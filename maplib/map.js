@@ -1,6 +1,7 @@
 // 별지 웹 지도 (모든 게임 공용, /<게임>/map/ 페이지가 불러 씀). 데이터는 별지 저장소
 // games/<게임>/pipeline/build_web_map.py 가 만든 <게임>/map/data, tiles, icons, themes.
-// 게임별 차이는 data/layout.json 값으로만: themes(테마 목록), attribution(지도 출처), label_icons(마커를 종류별 아이콘으로)
+// 게임별 차이는 data/layout.json 값으로만: themes(테마 목록), attribution(지도 출처), label_icons(마커를 종류별 아이콘으로),
+// maps(캔버스에 붙인 지도 한 장씩: 고른 지도 영역만 보여 주고 나머지는 가림)
 // 좌표 = 앱 지도 캔버스 px. 줌 0 = 원본 1:1, -1 = 1/2 ...
 // 패널은 앱 패널(category_panel.dart)과 같은 구성. 앱에서만 되는 것(단축키·미니맵·투명도·업데이트)은 뺌
 (() => {
@@ -55,6 +56,7 @@
     favDirty: store.get('favDirty', false),
     query: '',
     area: null,          // 지금 보고 있는 지역 (자동)
+    mapKey: store.get('mapKey', null),
     view: 'main',
   };
   // 획득 기록 (point id). 로그인하면 account.js 가 서버와 합침
@@ -65,7 +67,11 @@
   let byName;    // 카드 이름 -> 카드
   let allPoints = [];
   let notices = null;
-  let map, markerLayer;
+  let map, markerLayer, mask;
+  let MAPS = [];   // [{key, names, rect:[x,y,w,h]}]
+  let cur;         // 지금 고른 지도
+  const inMap = (p, m = cur) => p[2] >= m.rect[0] && p[2] < m.rect[0] + m.rect[2] && p[3] >= m.rect[1] && p[3] < m.rect[1] + m.rect[3];
+  const rectBounds = (m) => L.latLngBounds([m.rect[1], m.rect[0]], [m.rect[1] + m.rect[3], m.rect[0] + m.rect[2]]);
   let visible = [];       // [{p, card, group}]
   let clusterCache = { key: null, list: [] };
 
@@ -83,6 +89,9 @@
       for (const p of list) p[5] = +label;
       allPoints.push(...list);
     }
+    // maps 없는 예전 데이터는 캔버스 전체 한 장
+    MAPS = layout.maps?.length ? layout.maps : [{ key: 'all', name: '', rect: [0, 0, layout.width, layout.height] }];
+    cur = MAPS.find((m) => m.key === state.mapKey) || MAPS[0];
     if (layout.themes) {
       THEMES = layout.themes;
       if (!THEMES.includes(state.theme)) state.theme = 'd';
@@ -117,16 +126,58 @@
       maxZoom: 2, bounds, noWrap: true,
       keepBuffer: 3, errorTileUrl: EMPTY,
     }).addTo(map);
+    // 고른 지도 밖 가림막: 타일(200) 위, 마커(600) 아래
+    map.createPane('mask').style.zIndex = 250;
+    mask = L.polygon([], { pane: 'mask', stroke: false, fillColor: '#10171F', fillOpacity: 1, interactive: false }).addTo(map);
     markerLayer = L.layerGroup().addTo(map);
+    L.Control.MapPick = L.Control.extend({
+      onAdd() {
+        const d = L.DomUtil.create('div', 'map-pick');
+        d.id = 'map-pick';
+        L.DomEvent.disableClickPropagation(d);
+        L.DomEvent.disableScrollPropagation(d);
+        return d;
+      },
+    });
+    new L.Control.MapPick({ position: 'topright' }).addTo(map);
     const saved = store.get('view', null);
-    if (saved) map.setView([saved[1], saved[0]], saved[2]);
-    else map.fitBounds(bounds);
+    // 저장한 자리가 고른 지도 안이면 그대로
+    const keep = saved && inMap([0, 0, saved[0], saved[1]]);
+    if (keep) map.setView([saved[1], saved[0]], saved[2]);
+    showMap(cur, !keep);
     map.on('zoomend moveend', () => {
       const c = map.getCenter();
       store.set('view', [Math.round(c.lng), Math.round(c.lat), map.getZoom()]);
       drawMarkers();
       updateArea();
     });
+  }
+
+  // 지도 고르기: 그 영역만 보이게 가리고 움직일 수 있는 범위·최소 줌도 그 영역으로
+  function showMap(m, fit = true) {
+    cur = m;
+    state.mapKey = m.key;
+    store.set('mapKey', m.key);
+    const b = rectBounds(m);
+    const far = 1e6;
+    mask.setLatLngs([
+      [[-far, -far], [-far, far], [far, far], [far, -far]],
+      [b.getNorthWest(), b.getNorthEast(), b.getSouthEast(), b.getSouthWest()],
+    ]);
+    map.setMaxBounds(b.pad(0.25));
+    map.setMinZoom(Math.min(map.getBoundsZoom(b), 0) - 1);
+    if (fit) map.fitBounds(b);
+    areaAt = null;
+    renderMapPick();
+    updateVisible(); updateArea();
+  }
+
+  function renderMapPick() {
+    const el = $('map-pick');
+    if (!el) return;
+    el.hidden = MAPS.length < 2;
+    el.innerHTML = `<button type="button" class="map-pick-btn" title="${esc(t('pickMap'))}"><span class="val">${esc(nameOf(cur))}</span><span class="chev">${icon('down')}</span></button>
+      <div class="menu" hidden>${MAPS.map((m) => `<button type="button" data-map="${esc(m.key)}" class="${m === cur ? 'on' : ''}"><span class="ck">${icon('check')}</span>${esc(nameOf(m))}</button>`).join('')}</div>`;
   }
 
   // 지도 가운데 가까운 지점들의 지역 다수결 = 지금 보고 있는 지역 (앱 _updateArea)
@@ -137,6 +188,7 @@
     areaAt = [c.lng, c.lat];
     const near = [];
     for (const p of allPoints) {
+      if (!inMap(p)) continue;
       const d = (p[2] - c.lng) ** 2 + (p[3] - c.lat) ** 2;
       if (d > 600 * 600) continue;
       near.push([d, p[1]]);
@@ -177,7 +229,7 @@
       for (const card of sec.cards) {
         if (!state.cards.has(card.name)) continue;
         for (const p of cardPoints(card, markerRegion())) {
-          if (seen.has(p[0])) continue;
+          if (seen.has(p[0]) || !inMap(p)) continue;
           seen.add(p[0]);
           if (state.hideDone && progress.has(p[0])) continue;
           visible.push({ p, card, group: card.name + (p[4] ? '|u' : '') + (data.layout.label_icons ? '|' + p[5] : '') });
@@ -299,6 +351,7 @@
     $('privacy').href = API + '/privacy';
     $('hide-done').checked = state.hideDone;
     renderRegion();
+    renderMapPick();
     renderSettings();
     renderDonate();
     window.ByeoljiAccount?.render(lang);
@@ -337,6 +390,12 @@
     store.set('regionAuto', state.regionAuto);
     store.set('region', state.region);
     $('region-menu').hidden = true;
+    // 다른 지도에 있는 지역을 고르면 그 지도로
+    if (state.region != null) {
+      const p = allPoints.find((x) => x[1] === state.region);
+      const m = p && MAPS.find((x) => inMap(p, x));
+      if (m && m !== cur) showMap(m);
+    }
     renderRegion(); renderSections(); updateVisible();
   }
 
@@ -519,7 +578,15 @@
     $('search').addEventListener('input', (e) => { state.query = e.target.value; renderSections(); });
     $('region-btn').addEventListener('click', (e) => { e.stopPropagation(); $('region-menu').hidden = !$('region-menu').hidden; });
     $('region-menu').addEventListener('click', (e) => { const b = e.target.closest('[data-region]'); if (b) setRegion(b.dataset.region); });
-    document.addEventListener('click', (e) => { if (!e.target.closest('.region-wrap')) $('region-menu').hidden = true; });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.region-wrap')) $('region-menu').hidden = true;
+      if (!e.target.closest('.map-pick')) { const mm = document.querySelector('#map-pick .menu'); if (mm) mm.hidden = true; }
+    });
+    $('map-pick').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-map]');
+      if (b) { $('map-pick').querySelector('.menu').hidden = true; showMap(MAPS.find((m) => m.key === b.dataset.map)); return; }
+      if (e.target.closest('.map-pick-btn')) { const mm = $('map-pick').querySelector('.menu'); mm.hidden = !mm.hidden; }
+    });
     $('clear').addEventListener('click', () => { state.cards.clear(); store.set('cards', []); renderSections(); updateVisible(); });
     $('view-settings').addEventListener('click', (e) => {
       const el = e.target.closest('button');

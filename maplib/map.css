@@ -34,7 +34,7 @@ button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 #app { position: fixed; inset: 0; display: flex; }
-svg { width: 1em; height: 1em; fill: currentColor; flex: none; }
+svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; flex: none; }
 
 /* --- 패널 틀 --- */
 #panel {
@@ -255,3 +255,10 @@ svg { width: 1em; height: 1em; fill: currentColor; flex: none; }
 :lang(ru) .ad-slot::before { content: "Реклама"; }
 :lang(id) .ad-slot::before { content: "Iklan"; }
 :lang(es) .ad-slot::before { content: "Publicidad"; }
+
+/* --- 지도 고르기 (오른쪽 위) --- */
+.map-pick { position: relative; }
+.map-pick-btn { display: flex; align-items: center; gap: 8px; border: 1px solid var(--edge); border-radius: 8px; background: var(--card); padding: 8px 10px 8px 14px; color: var(--heading); font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+.map-pick-btn:hover { background: var(--card-hover); }
+.map-pick-btn .chev { color: var(--dim); font-size: 18px; }
+.map-pick .menu { left: auto; right: 0; min-width: 220px; }
