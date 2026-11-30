@@ -1,6 +1,6 @@
 // 별지 웹 지도 (모든 게임 공용, /<게임>/map/ 페이지가 불러 씀). 데이터는 별지 저장소
 // games/<게임>/pipeline/build_web_map.py 가 만든 <게임>/map/data, tiles, icons, themes.
-// 게임별 차이는 data/layout.json 값으로만: themes(테마 목록), attribution(지도 출처), label_icons(마커를 종류별 아이콘으로),
+// 게임별 차이는 data/layout.json 값으로만: themes(테마 목록), attribution(지도 출처),
 // maps(캔버스에 붙인 지도 한 장씩: 고른 지도 영역만 보여 주고 나머지는 가림)
 // 좌표 = 앱 지도 캔버스 px. 줌 0 = 원본 1:1, -1 = 1/2 ...
 // 패널은 앱 패널(category_panel.dart)과 같은 구성. 앱에서만 되는 것(단축키·미니맵·투명도·업데이트)은 뺌
@@ -84,9 +84,9 @@
     data = { layout, cats, points };
     byName = new Map();
     for (const sec of cats.sections) for (const c of sec.cards) byName.set(c.name, c);
-    // p[5] = 지점 종류 (label_icons 게임은 마커 아이콘이 종류별)
+    // p[5] = 지점 종류, p[6] = 같은 종류 안 변형(노부시 무리 등, 없으면 undefined). 마커 아이콘은 앱처럼 <종류>(_<변형>).png
     for (const [label, list] of Object.entries(points)) {
-      for (const p of list) p[5] = +label;
+      for (const p of list) { p[6] = p[5]; p[5] = +label; }
       allPoints.push(...list);
     }
     // maps 없는 예전 데이터는 캔버스 전체 한 장
@@ -226,6 +226,8 @@
     return out;
   }
 
+  const markerIcon = (p) => (p[6] ? `${p[5]}_${p[6]}` : p[5]);
+
   function updateVisible() {
     const seen = new Set();
     visible = [];
@@ -236,7 +238,7 @@
           if (seen.has(p[0]) || !inMap(p)) continue;
           seen.add(p[0]);
           if (state.hideDone && progress.has(p[0])) continue;
-          visible.push({ p, card, group: card.name + (p[4] ? '|u' : '') + (data.layout.label_icons ? '|' + p[5] : '') });
+          visible.push({ p, card, group: card.name + (p[4] ? '|u' : '') + '|' + markerIcon(p) });
         }
       }
     }
@@ -297,7 +299,7 @@
       const n = single ? '' : `<span class="n">${done}/${c.items.length}</span>`;
       const ic = L.divIcon({
         className: '', iconSize: [30, 30], iconAnchor: [15, 15],
-        html: `<div class="${cls}" style="background:${first.card.color}"><img src="icons/${data.layout.label_icons ? first.p[5] : first.card.icon}.png" alt="">${n}</div>`,
+        html: `<div class="${cls}" style="background:${first.card.color}"><img src="icons/${markerIcon(first.p)}.png" alt="">${n}</div>`,
       });
       const m = L.marker([c.y, c.x], { icon: ic, keyboard: false, title: nameOf(first.card) });
       m.on('click', () => {
