@@ -3,7 +3,7 @@
 원본(한국어, 루트)을 고친 뒤 다시 실행: python tools/lang_pages.py
 - 복사본마다 html lang, 제목, 설명, 대표 주소(canonical), og, hreflang 을 그 언어로
 - <meta name="byeolji-lang"> 로 페이지 언어를 알려 줌 (i18n.js, map.js 가 먼저 봄)
-- 안쪽 링크(/, /download/, /genshin/map/)는 같은 언어 주소로
+- 안쪽 링크(/, /download/, /genshin/map/, /wuwa/map/)는 같은 언어 주소로
 - 원본에도 hreflang 을 넣음. sitemap.xml 도 다시 씀
 """
 import os, re
@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://byeolji.app'
 LANGS = ['ko', 'en', 'ja', 'zh', 'ru', 'id', 'es']
 HTML_LANG = {'zh': 'zh-CN'}
-PAGES = ['/', '/download/', '/guide/', '/genshin/map/']
+PAGES = ['/', '/download/', '/guide/', '/genshin/map/', '/wuwa/map/']
 
 # 페이지별 제목·설명 (ko 는 원본 그대로)
 META = {
@@ -47,6 +47,14 @@ META = {
   'ru': ('Карта Byeolji · интерактивная карта Genshin Impact', 'Карта ресурсов Genshin Impact: сундуки, окулусы, местные диковинки и многое другое. Отмечайте собранное — синхронизация с приложениями Byeolji для ПК и Android.'),
   'id': ('Peta Byeolji · Peta interaktif Genshin Impact', 'Peta sumber daya Genshin Impact. Lihat lokasi peti, oculus, spesialisasi lokal, dan lainnya, lalu tandai yang sudah dikumpulkan, tersinkron dengan aplikasi PC dan Android Byeolji.'),
   'es': ('Mapa Byeolji · Mapa interactivo de Genshin Impact', 'Mapa de recursos de Genshin Impact. Encuentra cofres, óculos, especialidades locales y más, y marca lo que recojas sincronizado con las apps de Byeolji para PC y Android.'),
+ },
+ '/wuwa/map/': {
+  'en': ('Byeolji Map · Wuthering Waves interactive map (beta)', 'Wuthering Waves resource map (beta). Find supply chests, tidal heritages, sonance caskets, collectibles and more, and check off what you collect in sync with the Byeolji PC app.'),
+  'ja': ('Byeolji マップ · 鳴潮インタラクティブマップ(ベータ)', '鳴潮の資源マップ(ベータ)。宝箱・潮汐の贈物・音匣・採集物などの場所を確認し、獲得したところをチェックすると Byeolji の PC アプリと同期されます。'),
+  'zh': ('Byeolji 地图 · 鸣潮互动地图(测试版)', '鸣潮资源地图(测试版)。查看宝箱、潮汐之遗、声匣、采集物等位置，标记已获取的地点，与 Byeolji 电脑版同步。'),
+  'ru': ('Карта Byeolji · интерактивная карта Wuthering Waves (бета)', 'Карта ресурсов Wuthering Waves (бета): сундуки, наследия прилива, звуковые шкатулки, сбор и многое другое. Отмечайте собранное — синхронизация с приложением Byeolji для ПК.'),
+  'id': ('Peta Byeolji · Peta interaktif Wuthering Waves (beta)', 'Peta sumber daya Wuthering Waves (beta). Lihat lokasi peti, tidal heritage, sonance casket, bahan kumpulan, dan lainnya, lalu tandai yang sudah dikumpulkan, tersinkron dengan aplikasi PC Byeolji.'),
+  'es': ('Mapa Byeolji · Mapa interactivo de Wuthering Waves (beta)', 'Mapa de recursos de Wuthering Waves (beta). Encuentra cofres, legados de marea, cajas sonoras, recolectables y más, y marca lo que recojas sincronizado con la app de Byeolji para PC.'),
  },
 }
 

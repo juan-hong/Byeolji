@@ -308,4 +308,81 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/genshin/map/"/>
   </url>
+  <url>
+    <loc>https://byeolji.app/wuwa/map/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/en/wuwa/map/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/ja/wuwa/map/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/zh/wuwa/map/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/ru/wuwa/map/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/id/wuwa/map/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/es/wuwa/map/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
+  </url>
 </urlset>

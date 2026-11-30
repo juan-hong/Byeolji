@@ -68,7 +68,7 @@
   .pick::after { content: ""; flex: 1; height: 1px; background: rgba(234, 227, 204, .14); }
   .pick svg { width: 14px; height: 14px; fill: var(--gold); flex: none; }
 
-  /* 지도 목록: 원신 큰 장 + 준비 중 두 장. 각 장은 모서리 맞춤 표시가 붙은 지도 한 장 */
+  /* 지도 목록: 원신 큰 장 + 명조(베타)·준비 중 한 장. 각 장은 모서리 맞춤 표시가 붙은 지도 한 장 */
   .games { display: grid; grid-template-columns: 1.75fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; }
   .game {
     --line: rgba(234, 227, 204, .26);
@@ -95,6 +95,7 @@
   a.game:hover .go { background: #F7CD6C; }
   a.game:hover .go svg { transform: translateX(3px); }
   .game.soon { cursor: default; filter: grayscale(1) brightness(.85); }
+  .game .tag.beta { color: var(--gold); border-color: var(--gold); }
   .game .tag { position: absolute; top: 16px; right: 18px; font-size: 13px; color: var(--edge); background: rgba(11, 37, 46, .8);
     border: 1px solid rgba(234, 227, 204, .4); padding: 0 10px; line-height: 1.7; }
   @media (max-width: 720px) {
@@ -133,11 +134,12 @@
       <p class="feats" data-t="genshinDesc">자원 지도 · PC 오버레이 · 안드로이드</p>
       <span class="go"><span data-i18n="hub.open">지도 열기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></span>
     </a>
-    <!-- 준비 중 게임: 흑백 -->
-    <div class="game soon" aria-disabled="true" style="--bg: url('/shots/game-wuwa.webp'); --pos: 50% 22%">
-      <span class="tag" data-t="soon">준비 중</span>
+    <a class="game" href="/ja/wuwa/map/" style="--bg: url('/shots/game-wuwa.webp'); --pos: 50% 22%">
+      <span class="tag beta" data-t="beta">베타</span>
       <h2 data-t="wuwa">명조</h2>
-    </div>
+      <p class="feats" data-t="wuwaDesc">자원 지도 · PC 오버레이</p>
+    </a>
+    <!-- 준비 중 게임: 흑백 -->
     <div class="game soon" aria-disabled="true" style="--bg: url('/shots/game-hsr.webp'); --pos: 55% 22%">
       <span class="tag" data-t="soon">준비 중</span>
       <h2 data-t="hsr">붕괴: 스타레일</h2>
@@ -252,17 +254,17 @@
 (() => {
   const S = {
     en: { download: 'Download', windows: 'Windows', android: 'Android', genshin: 'Genshin Impact', genshinDesc: 'Resource map · PC overlay · Android',
-      soon: 'Coming soon', wuwa: 'Wuthering Waves', hsr: 'Honkai: Star Rail', },
+      soon: 'Coming soon', wuwa: 'Wuthering Waves', hsr: 'Honkai: Star Rail', beta: 'Beta', wuwaDesc: 'Resource map · PC overlay', },
     ja: { download: 'ダウンロード', windows: 'Windows', android: 'Android', genshin: '原神', genshinDesc: '資源マップ · PCオーバーレイ · Android',
-      soon: '準備中', wuwa: '鳴潮', hsr: '崩壊：スターレイル', },
+      soon: '準備中', wuwa: '鳴潮', hsr: '崩壊：スターレイル', beta: 'ベータ', wuwaDesc: '資源マップ · PCオーバーレイ', },
     zh: { download: '下载', windows: 'Windows', android: 'Android', genshin: '原神', genshinDesc: '资源地图 · PC 悬浮窗 · 安卓',
-      soon: '即将推出', wuwa: '鸣潮', hsr: '崩坏：星穹铁道', },
+      soon: '即将推出', wuwa: '鸣潮', hsr: '崩坏：星穹铁道', beta: '测试版', wuwaDesc: '资源地图 · PC 悬浮窗', },
     ru: { download: 'Скачать', windows: 'Windows', android: 'Android', genshin: 'Genshin Impact', genshinDesc: 'Карта ресурсов · оверлей для ПК · Android',
-      soon: 'Скоро', wuwa: 'Wuthering Waves', hsr: 'Honkai: Star Rail', },
+      soon: 'Скоро', wuwa: 'Wuthering Waves', hsr: 'Honkai: Star Rail', beta: 'Бета', wuwaDesc: 'Карта ресурсов · оверлей для ПК', },
     id: { download: 'Unduh', windows: 'Windows', android: 'Android', genshin: 'Genshin Impact', genshinDesc: 'Peta sumber daya · overlay PC · Android',
-      soon: 'Segera hadir', wuwa: 'Wuthering Waves', hsr: 'Honkai: Star Rail', },
+      soon: 'Segera hadir', wuwa: 'Wuthering Waves', hsr: 'Honkai: Star Rail', beta: 'Beta', wuwaDesc: 'Peta sumber daya · overlay PC', },
     es: { download: 'Descargar', windows: 'Windows', android: 'Android', genshin: 'Genshin Impact', genshinDesc: 'Mapa de recursos · overlay de PC · Android',
-      soon: 'Próximamente', wuwa: 'Wuthering Waves', hsr: 'Honkai: Star Rail', },
+      soon: 'Próximamente', wuwa: 'Wuthering Waves', hsr: 'Honkai: Star Rail', beta: 'Beta', wuwaDesc: 'Mapa de recursos · overlay de PC', },
   };
   const LANGS = ['ko', 'en', 'ja', 'zh', 'ru', 'id', 'es'];
   const ko = {};

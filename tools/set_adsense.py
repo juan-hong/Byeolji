@@ -11,7 +11,7 @@
 import argparse, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ['index.html', 'download/index.html', 'guide/index.html', 'genshin/map/index.html']
+PAGES = ['index.html', 'download/index.html', 'guide/index.html', 'genshin/map/index.html', 'wuwa/map/index.html']
 GOOGLE_CERT = 'f08c47fec0942fa0'  # 구글이 정해 둔 ads.txt 인증 id (모든 게시자 같음)
 
 
