@@ -411,7 +411,7 @@
     const out = [];
     if (!state.guideDone) {
       out.push(`<div class="box"><h3>${esc(t('guideTitle'))}</h3><ol>
-        ${[1, 2, 3, 4].map((i) => `<li>${esc(t('guide' + i))}</li>`).join('')}</ol>
+        ${[1, 2, 3, 4].map((i) => `<li>${esc(t(i === 4 && GAME === 'wuwa' ? 'guide4_wuwa' : 'guide' + i))}</li>`).join('')}</ol>
         <button type="button" class="ok" data-guide-done>${esc(t('guideDone'))}</button></div>`);
     }
     for (const n of notices?.notices || []) {
