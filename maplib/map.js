@@ -129,7 +129,10 @@
     }).addTo(map);
     // 고른 지도 밖 가림막: 타일(200) 위, 마커(600) 아래
     map.createPane('mask').style.zIndex = 250;
-    mask = L.polygon([], { pane: 'mask', stroke: false, fillColor: '#10171F', fillOpacity: 1, interactive: false }).addTo(map);
+    // padding 2 = 화면 5배 크기로 그려 둠. 기본(0.1)이면 줌아웃 애니메이션 중 가림막이 같이 줄어 옆 지도가 잠깐 보임
+    mask = L.polygon([], {
+      renderer: L.svg({ pane: 'mask', padding: 2 }), stroke: false, fillColor: '#10171F', fillOpacity: 1, interactive: false,
+    }).addTo(map);
     markerLayer = L.layerGroup().addTo(map);
     L.Control.MapPick = L.Control.extend({
       onAdd() {
