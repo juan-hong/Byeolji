@@ -17,12 +17,12 @@ PAGES = ['/', '/download/', '/guide/', '/genshin/map/', '/wuwa/map/']
 # 페이지별 제목·설명 (ko 는 원본 그대로)
 META = {
  '/': {
-  'en': ('Byeolji · Genshin Impact & Wuthering Waves map', 'Byeolji: a resource map for Genshin Impact and Wuthering Waves, and a map overlay for the game. Your progress stays in sync across web, PC and Android with one account.'),
-  'ja': ('Byeolji · 原神・鳴潮マップ', 'Byeolji: 原神・鳴潮の資源マップと、ゲームの上に重ねる地図アプリ。Web・PC・Android どこでも同じアカウントで記録が続きます。'),
-  'zh': ('Byeolji · 原神、鸣潮地图', 'Byeolji: 原神、鸣潮资源地图，以及叠加在游戏上的地图应用。网页、电脑、安卓都能用同一账号同步记录。'),
-  'ru': ('Byeolji · карта Genshin Impact и Wuthering Waves', 'Byeolji: карта ресурсов Genshin Impact и Wuthering Waves и оверлей карты поверх игры. Прогресс синхронизируется между вебом, ПК и Android одним аккаунтом.'),
-  'id': ('Byeolji · Peta Genshin Impact & Wuthering Waves', 'Byeolji: peta sumber daya Genshin Impact dan Wuthering Waves serta overlay peta di atas game. Progres tersinkron di web, PC, dan Android dengan satu akun.'),
-  'es': ('Byeolji · Mapa de Genshin Impact y Wuthering Waves', 'Byeolji: mapa de recursos de Genshin Impact y Wuthering Waves y superposición del mapa sobre el juego. Tu progreso se sincroniza entre web, PC y Android con una cuenta.'),
+  'en': ('Byeolji · Game helper overlay', 'Byeolji: an all-in-one game helper overlay that puts resource maps on top of your game, plus interactive web maps. Your progress stays in sync across web, PC and Android with one account.'),
+  'ja': ('Byeolji · ゲーム補助オーバーレイ', 'Byeolji: ゲームの上に資源マップを重ねる総合ゲーム補助オーバーレイと Web マップ。Web・PC・Android どこでも同じアカウントで記録が続きます。'),
+  'zh': ('Byeolji · 游戏辅助叠加工具', 'Byeolji: 把资源地图叠加在游戏上的综合游戏辅助叠加工具和网页地图。网页、电脑、安卓都能用同一账号同步记录。'),
+  'ru': ('Byeolji · игровой помощник-оверлей', 'Byeolji: универсальный игровой помощник-оверлей с картами ресурсов поверх игры и веб-карты. Прогресс синхронизируется между вебом, ПК и Android одним аккаунтом.'),
+  'id': ('Byeolji · Overlay bantuan game', 'Byeolji: overlay bantuan game serbaguna yang menampilkan peta sumber daya di atas game, plus peta web. Progres tersinkron di web, PC, dan Android dengan satu akun.'),
+  'es': ('Byeolji · Overlay de ayuda para juegos', 'Byeolji: un overlay de ayuda para juegos todo en uno que pone mapas de recursos sobre tu juego, más mapas web. Tu progreso se sincroniza entre web, PC y Android con una cuenta.'),
  },
  '/guide/': {
   'en': ('Byeolji · How to use', 'How to use Byeolji: the Genshin Impact and Wuthering Waves PC overlay (Windows) and the Android app. Open the map, pick resources, mark spots collected, hotkeys, floating and live tracking modes, account sync.'),
