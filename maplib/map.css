@@ -48,8 +48,9 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .grip:hover::after, .grip:active::after { opacity: 1; }
 /* 테마 수채화 풍경: 아래쪽에 옅게, 글자 많은 위쪽은 바탕색으로 덮음 (앱 ThemeBackdrop) */
 .backdrop { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; }
-.backdrop::before { content: ""; position: absolute; inset: 0; background: var(--bg-img) center bottom / cover no-repeat; opacity: .4; }
-.backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--panel) 35%, transparent 85%); }
+.backdrop::before { content: ""; position: absolute; inset: 0; background: var(--bg-img) center bottom / cover no-repeat; opacity: var(--bg-op, .4); }
+/* 앱 ThemeBackdrop 과 같은 가림: 맨 위 패널색 -> 12% 60% -> 40% 투명 */
+.backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--panel), color-mix(in srgb, var(--panel) 60%, transparent) 12%, transparent 40%); }
 .has-backdrop .backdrop { opacity: 1; }
 #panel > :not(.backdrop) { position: relative; }
 

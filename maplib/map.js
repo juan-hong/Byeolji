@@ -92,6 +92,7 @@
     // maps 없는 예전 데이터는 캔버스 전체 한 장
     MAPS = layout.maps?.length ? layout.maps : [{ key: 'all', name: '', rect: [0, 0, layout.width, layout.height] }];
     cur = MAPS.find((m) => m.key === state.mapKey) || MAPS[0];
+    if (layout.theme_opacity != null) $('panel').style.setProperty('--bg-op', layout.theme_opacity);
     if (layout.themes) {
       THEMES = layout.themes;
       if (!THEMES.includes(state.theme)) state.theme = 'd';
@@ -336,7 +337,10 @@
     panel.classList.toggle('big', state.txt > 1);
     // 기본 테마는 바탕 그림 없음 (앱과 같음)
     panel.classList.toggle('has-backdrop', state.theme !== 'd');
-    panel.style.setProperty('--bg-img', state.theme === 'd' ? 'none' : `url("themes/${state.theme}.webp")`);
+    // 절대 주소로: CSS 변수의 상대 주소는 map.css 위치(/maplib/) 기준으로 풀림
+    panel.style.setProperty('--bg-img', state.theme === 'd' ? 'none' : `url("${new URL(`themes/${state.theme}.webp`, location.href).href}")`);
+    // 그림 진하기 (layout.json theme_opacity = game.json app.theme_backdrop_opacity, 앱과 같음)
+    if (data?.layout.theme_opacity != null) panel.style.setProperty('--bg-op', data.layout.theme_opacity);
   }
 
   function renderStatic() {
