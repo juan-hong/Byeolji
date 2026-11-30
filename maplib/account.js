@@ -82,7 +82,7 @@ async function pullAndMerge() {
   }
 }
 
-// 웹은 종료 시점이 없어서 바뀌고 4초 뒤 올림 (탭 숨길 때는 바로)
+// 웹은 종료 시점이 없어서 바뀌고 30초 뒤 올림 (탭 숨길 때는 바로). 연달아 체크하면 몰아서 한 번
 async function push() {
   clearTimeout(pushTimer);
   pushTimer = null;
@@ -191,7 +191,7 @@ window.ByeoljiAccount = {
   localChanged() {
     if (!user) return;
     clearTimeout(pushTimer);
-    pushTimer = setTimeout(push, 4000);
+    pushTimer = setTimeout(push, 30000);
   },
   favoritesChanged() {
     if (!user) return;
