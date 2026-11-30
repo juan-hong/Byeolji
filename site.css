@@ -53,6 +53,16 @@ code { color: var(--edge); }
 /* 첫 화면: 측량도 한 장 + 투명 별지 */
 .survey { max-width: 1240px; margin: 0 auto; padding: 8px 28px 0; }
 .sheet-frame { position: relative; padding: 26px 0 0 26px; }
+/* 게임 탭 (지도 위) */
+.hero-tabs { display: flex; gap: 6px; margin: 0 0 12px 26px; }
+.hero-tabs button { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid #2E5A66; border-radius: 999px;
+  background: transparent; color: #9FB8BC; font: inherit; font-size: 14px; cursor: pointer; }
+.hero-tabs button:hover:not(:disabled) { color: #EAE3CC; border-color: #5F8A92; }
+.hero-tabs button[aria-selected="true"] { background: #EAE3CC; border-color: #EAE3CC; color: #10232A; font-weight: 700; }
+.hero-tabs button:disabled { opacity: .45; cursor: default; }
+.hero-tabs .tag { font-size: 11px; padding: 1px 6px; border-radius: 4px; border: 1px solid currentColor; line-height: 1.4; }
+.hero-tabs .tag.beta { color: #D9B45A; }
+@media (max-width: 900px) { .hero-tabs { margin-left: 0; flex-wrap: wrap; } }
 .ticks { position: absolute; display: flex; color: #5F8A92; font-size: 12px; pointer-events: none; }
 .ticks-top { top: 0; left: 26px; right: 0; justify-content: space-around; }
 .ticks-left { top: 26px; bottom: 0; left: 0; width: 26px; flex-direction: column; justify-content: space-around; align-items: center; }

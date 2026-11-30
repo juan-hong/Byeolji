@@ -4,19 +4,49 @@
   const film = document.getElementById('film');
   const edge = document.getElementById('edge');
   const box = document.getElementById('markers');
-  const data = window.MOND;
-  if (!plate || !data) return;
+  if (!plate || !window.MOND) return;
 
-  for (const [x, y, k] of data.m) {
-    const kind = data.kinds[k];
-    const el = document.createElement('span');
-    el.className = 'mk';
-    el.style.left = x + '%';
-    el.style.top = y + '%';
-    el.style.setProperty('--c', kind.color);
-    el.innerHTML = `<img src="/icons/${kind.icon}.png" alt="">`;
-    box.appendChild(el);
-  }
+  // 게임별 첫 화면: 지도 그림 + 마커(shots/<이름>.js) + 문구 키 (i18n.js)
+  const GAMES = {
+    genshin: { img: '/shots/mond.webp', data: window.MOND, keys: { alt: 'hero.alt', lede: 'hero.lede', fine: 'hero.fine', caption: 'hero.caption' } },
+    wuwa: { img: '/shots/huanglong.webp', data: window.HUANGLONG, keys: { alt: 'hero.wuwa.alt', lede: 'hero.wuwa.lede', fine: 'hero.wuwa.fine', caption: 'hero.wuwa.caption' } },
+  };
+  const drawMarkers = (data) => {
+    box.textContent = '';
+    for (const [x, y, k] of data.m) {
+      const kind = data.kinds[k];
+      const el = document.createElement('span');
+      el.className = 'mk';
+      el.style.left = x + '%';
+      el.style.top = y + '%';
+      el.style.setProperty('--c', kind.color);
+      el.innerHTML = `<img src="${kind.src || `/icons/${kind.icon}.png`}" alt="">`;
+      box.appendChild(el);
+    }
+  };
+  drawMarkers(window.MOND);
+
+  const tabs = document.querySelectorAll('.hero-tabs [data-game]');
+  const show = (id) => {
+    const g = GAMES[id];
+    if (!g?.data) return;
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.game === id)));
+    const img = document.getElementById('hero-map');
+    img.src = g.img;
+    // 언어 바꿀 때도 이 키로 다시 번역 (i18n.js 가 data-i18n 을 다시 읽음)
+    img.dataset.i18nAttr = 'alt:' + g.keys.alt;
+    img.alt = window.t?.(g.keys.alt) || img.alt;
+    for (const k of ['lede', 'fine', 'caption']) {
+      const el = document.getElementById('hero-' + k);
+      if (!el) continue;
+      el.dataset.i18n = g.keys[k];
+      el.innerHTML = window.t?.(g.keys[k]) || el.innerHTML;
+    }
+    drawMarkers(g.data);
+  };
+  tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.game)));
+  // 다른 게임 그림은 첫 화면 뜬 뒤 미리 받아 둠 (탭 누를 때 깜빡임 없게)
+  addEventListener('load', () => { for (const g of Object.values(GAMES)) new Image().src = g.img; });
 
   let cut = 40;
   const set = (v) => {

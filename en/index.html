@@ -151,12 +151,25 @@
 <main class="intro">
   <!-- 첫 화면: 측량도(실제 게임 큰 지도) 위에 투명 별지 한 장 -->
   <section class="survey" aria-labelledby="title">
+    <!-- 게임 탭: 누른 게임의 지도·마커·문구로 (site.js). 준비 중 게임은 못 누름 -->
+    <div class="hero-tabs" role="tablist" data-i18n-attr="aria-label:hero.games" aria-label="게임">
+      <button type="button" role="tab" aria-selected="true" data-game="genshin"><span data-t="genshin">원신</span></button>
+      <button type="button" role="tab" aria-selected="false" data-game="wuwa"><span data-t="wuwa">명조</span><span class="tag beta" data-t="beta">베타</span></button>
+      <button type="button" role="tab" aria-selected="false" disabled><span data-t="hsr">붕괴: 스타레일</span><span class="tag" data-t="soon">준비 중</span></button>
+    </div>
+    <!-- 명조 탭 한국어 원문 (i18n.js 가 여기서 읽음) -->
+    <div hidden>
+      <span data-i18n="hero.wuwa.alt">명조 지도의 금주 주변. 투명 시트를 덮은 쪽에만 자원 마커가 보인다.</span>
+      <span data-i18n="hero.wuwa.lede">명조 PC 버전에서 큰 지도와 미니맵 위에 자원 위치를 바로 띄워 주는 무료 명조 보조 프로그램입니다.</span>
+      <span data-i18n="hero.wuwa.fine">무료 · Windows 10/11 64비트 · Kuro Games와 무관한 팬 프로젝트</span>
+      <span data-i18n="hero.wuwa.caption">금주 주변 지도에 Byeolji 데이터로 중추 비콘, 소형 비콘, 조석의 유산, 사운드박스, 달수초 등 144곳을 앱과 같은 방식으로 찍은 모습.</span>
+    </div>
     <div class="sheet-frame">
       <div class="ticks ticks-top" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
       <div class="ticks ticks-left" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
 
       <div class="plate" id="plate">
-        <img class="map" src="/shots/mond.webp" data-i18n-attr="alt:hero.alt" alt="원신 지도의 몬드성 주변. 투명 시트를 덮은 쪽에만 자원 마커가 보인다." width="2956" height="1806">
+        <img class="map" id="hero-map" src="/shots/mond.webp" data-i18n-attr="alt:hero.alt" alt="원신 지도의 몬드성 주변. 투명 시트를 덮은 쪽에만 자원 마커가 보인다." width="2956" height="1806">
         <div class="film" id="film" aria-hidden="true">
           <div class="markers" id="markers"></div>
           <span class="reg reg-tr"></span><span class="reg reg-br"></span>
@@ -170,15 +183,15 @@
 
       <div class="label">
         <h1 id="title" data-i18n="hero.title">지도 위에<br>별지 한 장.</h1>
-        <p class="lede" data-i18n="hero.lede">원신 PC 버전에서 큰 지도와 미니맵 위에 자원 위치를 바로 띄워 주는 무료 원신 보조 프로그램입니다.</p>
+        <p class="lede" id="hero-lede" data-i18n="hero.lede">원신 PC 버전에서 큰 지도와 미니맵 위에 자원 위치를 바로 띄워 주는 무료 원신 보조 프로그램입니다.</p>
         <a class="dl" href="/en/download/">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>
           <span data-i18n="hero.download">Windows용 내려받기</span>
         </a>
-        <p class="fine" data-i18n="hero.fine">무료 · Windows 10/11 64비트 · HoYoverse와 무관한 팬 프로젝트</p>
+        <p class="fine" id="hero-fine" data-i18n="hero.fine">무료 · Windows 10/11 64비트 · HoYoverse와 무관한 팬 프로젝트</p>
       </div>
     </div>
-    <p class="caption" data-i18n="hero.caption">몬드성 주변 지도에 Byeolji 데이터로 워프 포인트, 일곱신상, 민들레 씨앗, 풍차 국화 등 144곳을 앱과 같은 방식으로 찍은 모습.</p>
+    <p class="caption" id="hero-caption" data-i18n="hero.caption">몬드성 주변 지도에 Byeolji 데이터로 워프 포인트, 일곱신상, 민들레 씨앗, 풍차 국화 등 144곳을 앱과 같은 방식으로 찍은 모습.</p>
   </section>
 
   <!-- 범례: 지도 아래 붙는 설명 상자처럼 -->
@@ -247,6 +260,7 @@
 </footer>
 
 <script src="/shots/mond.js"></script>
+<script src="/shots/huanglong.js"></script>
 <script src="/i18n.js"></script>
 <script src="/site.js"></script>
 <script src="/kakaopay.js"></script>
@@ -270,6 +284,9 @@
   const ko = {};
   document.querySelectorAll('[data-t]').forEach((el) => { ko[el.dataset.t] = el.textContent; });
   const pick = () => {
+    // 언어별 주소(/en/ 등)는 그 언어로 고정 (i18n.js 와 같음)
+    const page = document.querySelector('meta[name="byeolji-lang"]')?.content;
+    if (LANGS.includes(page)) return page;
     const q = new URLSearchParams(location.search).get('lang');
     if (LANGS.includes(q)) return q;
     try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch {}
