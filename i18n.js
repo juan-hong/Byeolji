@@ -5,6 +5,8 @@ window.I18N = {
   en: {
     'nav.download': "Download",
     'nav.guide': "Guide",
+    'nav.login': 'Sign in',
+    'nav.mypage': 'My page',
     'guide.title': "How to use",
     'guide.pc': "PC (Windows)",
     'guide.android': "Android",
@@ -91,6 +93,8 @@ window.I18N = {
   ja: {
     'nav.download': "ダウンロード",
     'nav.guide': "使い方",
+    'nav.login': 'ログイン',
+    'nav.mypage': 'マイページ',
     'guide.title': "使い方",
     'guide.pc': "PC (Windows)",
     'guide.android': "Android",
@@ -177,6 +181,8 @@ window.I18N = {
   zh: {
     'nav.download': "下载",
     'nav.guide': "使用方法",
+    'nav.login': '登录',
+    'nav.mypage': '个人主页',
     'guide.title': "使用方法",
     'guide.pc': "电脑 (Windows)",
     'guide.android': "安卓",
@@ -263,6 +269,8 @@ window.I18N = {
   ru: {
     'nav.download': "Скачать",
     'nav.guide': "Как пользоваться",
+    'nav.login': 'Войти',
+    'nav.mypage': 'Мой профиль',
     'guide.title': "Как пользоваться",
     'guide.pc': "ПК (Windows)",
     'guide.android': "Android",
@@ -349,6 +357,8 @@ window.I18N = {
   id: {
     'nav.download': "Unduh",
     'nav.guide': "Panduan",
+    'nav.login': 'Masuk',
+    'nav.mypage': 'Halaman saya',
     'guide.title': "Cara pakai",
     'guide.pc': "PC (Windows)",
     'guide.android': "Android",
@@ -435,6 +445,8 @@ window.I18N = {
   es: {
     'nav.download': "Descargar",
     'nav.guide': "Guía",
+    'nav.login': 'Iniciar sesión',
+    'nav.mypage': 'Mi página',
     'guide.title': "Cómo se usa",
     'guide.pc': "PC (Windows)",
     'guide.android': "Android",
@@ -567,7 +579,7 @@ window.I18N = {
     try { localStorage.setItem('lang', next); } catch {}
     // 메인·다운로드·사용법·지도 페이지면 그 언어 주소로 이동 (한국어는 루트)
     const path = location.pathname.replace(/^\/(en|ja|zh|ru|id|es)(?=\/)/, '');
-    if (['/', '/download/', '/guide/', '/genshin/map/'].includes(path)) {
+    if (['/', '/download/', '/guide/', '/genshin/map/', '/wuwa/map/', '/account/'].includes(path)) {
       const target = (next === 'ko' ? '' : '/' + next) + path;
       if (target !== location.pathname) { location.href = target + location.hash; return; }
     }

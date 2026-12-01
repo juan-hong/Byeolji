@@ -92,6 +92,20 @@
     // maps 없는 예전 데이터는 캔버스 전체 한 장
     MAPS = layout.maps?.length ? layout.maps : [{ key: 'all', name: '', rect: [0, 0, layout.width, layout.height] }];
     cur = MAPS.find((m) => m.key === state.mapKey) || MAPS[0];
+    // ?card=<카드 이름> (마이페이지 '지도 열기'): 그 자원을 켜고, 첫 지점이 있는 지도를 통째로 보여 줌
+    const want = new URLSearchParams(location.search).get('card');
+    const wc = want && byName.get(want);
+    if (wc) {
+      state.cards.add(want);
+      store.set('cards', [...state.cards]);
+      // 고정 지역이면 그 자원이 안 보일 수 있어서 자동으로
+      state.regionAuto = true;
+      store.set('regionAuto', true);
+      const p = wc.label_ids.flatMap((l) => points[l] || []).find((x) => wc.area_id == null || x[1] === wc.area_id);
+      const m = p && MAPS.find((x) => inMap([0, 0, p[2], p[3]], x));
+      if (m) { cur = m; state.mapKey = m.key; }
+      store.set('view', null);
+    }
     if (layout.theme_opacity != null) $('panel').style.setProperty('--bg-op', layout.theme_opacity);
     if (layout.themes) {
       THEMES = layout.themes;

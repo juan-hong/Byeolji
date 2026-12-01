@@ -3,7 +3,7 @@
 원본(한국어, 루트)을 고친 뒤 다시 실행: python tools/lang_pages.py
 - 복사본마다 html lang, 제목, 설명, 대표 주소(canonical), og, hreflang 을 그 언어로
 - <meta name="byeolji-lang"> 로 페이지 언어를 알려 줌 (i18n.js, map.js 가 먼저 봄)
-- 안쪽 링크(/, /download/, /genshin/map/, /wuwa/map/)는 같은 언어 주소로
+- 안쪽 링크(/, /download/, /genshin/map/, /wuwa/map/, /account/)는 같은 언어 주소로
 - 원본에도 hreflang 을 넣음. sitemap.xml 도 다시 씀
 """
 import os, re
@@ -12,7 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://byeolji.app'
 LANGS = ['ko', 'en', 'ja', 'zh', 'ru', 'id', 'es']
 HTML_LANG = {'zh': 'zh-CN'}
-PAGES = ['/', '/download/', '/guide/', '/genshin/map/', '/wuwa/map/']
+PAGES = ['/', '/download/', '/guide/', '/genshin/map/', '/wuwa/map/', '/account/']
 
 # 페이지별 제목·설명 (ko 는 원본 그대로)
 META = {
@@ -55,6 +55,14 @@ META = {
   'ru': ('Карта Byeolji · интерактивная карта Wuthering Waves (бета)', 'Карта ресурсов Wuthering Waves (бета): сундуки, наследия прилива, звуковые шкатулки, сбор и многое другое. Отмечайте собранное — синхронизация с приложением Byeolji для ПК.'),
   'id': ('Peta Byeolji · Peta interaktif Wuthering Waves (beta)', 'Peta sumber daya Wuthering Waves (beta). Lihat lokasi peti, tidal heritage, sonance casket, bahan kumpulan, dan lainnya, lalu tandai yang sudah dikumpulkan, tersinkron dengan aplikasi PC Byeolji.'),
   'es': ('Mapa Byeolji · Mapa interactivo de Wuthering Waves (beta)', 'Mapa de recursos de Wuthering Waves (beta). Encuentra cofres, legados de marea, cajas sonoras, recolectables y más, y marca lo que recojas sincronizado con la app de Byeolji para PC.'),
+ },
+ '/account/': {
+  'en': ('Byeolji · My page', 'Byeolji my page: sign in to see your collection progress for Genshin Impact and Wuthering Waves by region and category, achievements and favorites. Your records follow you across web, PC and Android.'),
+  'ja': ('Byeolji · マイページ', 'Byeolji マイページ: ログインして原神・鳴潮の獲得の進行状況を地域別・分類別に、実績とお気に入りまでひと目で確認。Web・PC・Android の記録がつながります。'),
+  'zh': ('Byeolji · 个人主页', 'Byeolji 个人主页：登录后可一眼查看原神、鸣潮按地区和分类的获取进度、成就和收藏。网页、电脑、安卓的记录互通。'),
+  'ru': ('Byeolji · Мой профиль', 'Профиль Byeolji: войдите, чтобы видеть прогресс сбора в Genshin Impact и Wuthering Waves по регионам и категориям, достижения и избранное. Записи синхронизируются между вебом, ПК и Android.'),
+  'id': ('Byeolji · Halaman saya', 'Halaman saya Byeolji: masuk untuk melihat progres pengumpulan Genshin Impact dan Wuthering Waves per wilayah dan kategori, pencapaian, dan favorit. Catatan tersambung di web, PC, dan Android.'),
+  'es': ('Byeolji · Mi página', 'Mi página de Byeolji: inicia sesión para ver tu progreso de Genshin Impact y Wuthering Waves por región y categoría, logros y favoritos. Tus registros te siguen en web, PC y Android.'),
  },
 }
 

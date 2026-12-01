@@ -207,6 +207,8 @@ document.addEventListener('visibilitychange', () => {
 onAuthStateChanged(auth, (u) => {
   const was = user;
   user = u;
+  // 다른 페이지 위쪽 메뉴의 로그인/마이페이지 표시용 (account/nav.js)
+  try { localStorage.setItem('byeolji.signedIn', u ? '1' : '0'); } catch {}
   if (u && !was) { pullAndMerge(); pullFavorites(); }
   if (!u) { status = ''; serverAt = undefined; }
   render(mapApi()?.lang() || lang);

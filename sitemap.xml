@@ -385,4 +385,81 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
   </url>
+  <url>
+    <loc>https://byeolji.app/account/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/account/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/account/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/en/account/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/account/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/account/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/ja/account/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/account/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/account/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/zh/account/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/account/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/account/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/ru/account/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/account/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/account/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/id/account/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/account/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/account/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/es/account/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/account/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/account/"/>
+  </url>
 </urlset>
