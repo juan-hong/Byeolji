@@ -21,6 +21,7 @@ const REFRESH_GAP = 30000;
 // 마이페이지 전용 문구. 로그인 문구는 maplib/strings.js (웹 지도와 같음)
 const STR = {
   ko: {
+    admin: '관리자',
     title: '마이페이지', navLogin: '로그인', loginHint: '로그인하면 웹·PC·안드로이드 어디서든 획득 기록과 즐겨찾기가 이어지고, 여기서 게임별 진행 현황과 업적을 볼 수 있어요.',
     provider_password: '이메일 계정', provider_google: 'Google 계정', joined: '가입 {d}', lastSeen: '마지막 로그인 {d}',
     resetPw: '비밀번호 재설정 메일 받기', total: '전체 획득', achDone: '달성한 업적', favCount: '즐겨찾기',
@@ -34,6 +35,7 @@ const STR = {
     ach_fav: '단골', ach_fav_d: '즐겨찾기 3개 등록', newAch: '업적 달성: {name}', loadError: '기록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.',
   },
   en: {
+    admin: 'Admin',
     title: 'My page', navLogin: 'Sign in', loginHint: 'Sign in to carry your collected spots and favorites across web, PC and Android, and see your progress and achievements for each game here.',
     provider_password: 'Email account', provider_google: 'Google account', joined: 'Joined {d}', lastSeen: 'Last sign-in {d}',
     resetPw: 'Send password reset email', total: 'Collected', achDone: 'Achievements', favCount: 'Favorites',
@@ -47,6 +49,7 @@ const STR = {
     ach_fav: 'Regular', ach_fav_d: 'Add 3 favorites', newAch: 'Achievement unlocked: {name}', loadError: "Couldn't load your progress. Please refresh in a moment.",
   },
   ja: {
+    admin: '管理者',
     title: 'マイページ', navLogin: 'ログイン', loginHint: 'ログインすると Web・PC・Android どこでも獲得記録とお気に入りがつながり、ここでゲームごとの進行状況と実績を確認できます。',
     provider_password: 'メールアカウント', provider_google: 'Google アカウント', joined: '登録 {d}', lastSeen: '最終ログイン {d}',
     resetPw: 'パスワード再設定メールを受け取る', total: '獲得数', achDone: '達成した実績', favCount: 'お気に入り',
@@ -60,6 +63,7 @@ const STR = {
     ach_fav: '常連', ach_fav_d: 'お気に入りを 3 つ登録', newAch: '実績達成: {name}', loadError: '記録を読み込めませんでした。しばらくしてから更新してください。',
   },
   zh: {
+    admin: '管理员',
     title: '个人主页', navLogin: '登录', loginHint: '登录后，网页、电脑、安卓都能延续获取记录和收藏，并在这里查看各游戏的进度和成就。',
     provider_password: '邮箱账号', provider_google: 'Google 账号', joined: '注册于 {d}', lastSeen: '最后登录 {d}',
     resetPw: '发送重设密码邮件', total: '已获取', achDone: '已达成成就', favCount: '收藏',
@@ -73,6 +77,7 @@ const STR = {
     ach_fav: '常客', ach_fav_d: '收藏 3 个', newAch: '达成成就: {name}', loadError: '无法读取记录，请稍后刷新。',
   },
   ru: {
+    admin: 'Админ',
     title: 'Мой профиль', navLogin: 'Войти', loginHint: 'Войдите, чтобы собранные точки и избранное были с вами в вебе, на ПК и Android, а здесь смотрите прогресс и достижения по каждой игре.',
     provider_password: 'Аккаунт по почте', provider_google: 'Аккаунт Google', joined: 'С нами с {d}', lastSeen: 'Последний вход {d}',
     resetPw: 'Письмо для сброса пароля', total: 'Собрано', achDone: 'Достижения', favCount: 'Избранное',
@@ -86,6 +91,7 @@ const STR = {
     ach_fav: 'Завсегдатай', ach_fav_d: 'Добавьте 3 в избранное', newAch: 'Достижение получено: {name}', loadError: 'Не удалось загрузить прогресс. Обновите страницу чуть позже.',
   },
   id: {
+    admin: 'Admin',
     title: 'Halaman saya', navLogin: 'Masuk', loginHint: 'Masuk agar titik yang dikumpulkan dan favoritmu tersambung di web, PC, dan Android, lalu lihat progres dan pencapaian tiap game di sini.',
     provider_password: 'Akun email', provider_google: 'Akun Google', joined: 'Bergabung {d}', lastSeen: 'Terakhir masuk {d}',
     resetPw: 'Kirim email reset kata sandi', total: 'Terkumpul', achDone: 'Pencapaian', favCount: 'Favorit',
@@ -99,6 +105,7 @@ const STR = {
     ach_fav: 'Langganan', ach_fav_d: 'Tambahkan 3 favorit', newAch: 'Pencapaian terbuka: {name}', loadError: 'Gagal memuat progres. Coba muat ulang sebentar lagi.',
   },
   es: {
+    admin: 'Admin',
     title: 'Mi página', navLogin: 'Iniciar sesión', loginHint: 'Inicia sesión para llevar tus puntos recogidos y favoritos entre web, PC y Android, y ver aquí tu progreso y logros de cada juego.',
     provider_password: 'Cuenta de correo', provider_google: 'Cuenta de Google', joined: 'Desde {d}', lastSeen: 'Último inicio {d}',
     resetPw: 'Enviar correo para cambiar la contraseña', total: 'Recogidos', achDone: 'Logros', favCount: 'Favoritos',
@@ -142,7 +149,8 @@ const remote = {};    // 게임 -> {collected: Set, favorites: []}
 let lastSync = null;
 let lastFetch = 0;
 let loadFailed = false;
-let seenAch = null;   // 지금 화면에 보인 달성 업적 (새로 달성하면 알림)
+let seenAch = null;
+let isAdmin = false;  // 서버 ADMIN_EMAILS (GET /v1/me)   // 지금 화면에 보인 달성 업적 (새로 달성하면 알림)
 
 // --- 게임 데이터 (지도 페이지와 같은 파일, 브라우저 캐시 공유) ---
 async function loadGame(g) {
@@ -189,6 +197,7 @@ async function fetchRemote(force = false) {
       const [p, f] = await Promise.all([call(`/v1/progress?game=${g}`), call(`/v1/favorites?game=${g}`)]);
       remote[g] = { collected: new Set(p?.collected || []), favorites: f?.cards || [] };
     }));
+    isAdmin = !!(await call('/v1/me').catch(() => null))?.is_admin;
     lastSync = new Date();
     loadFailed = false;
   } catch (e) {
@@ -306,7 +315,7 @@ function renderAccount() {
     <div class="profile">
       <div class="avatar">${user.photoURL ? `<img src="${esc(user.photoURL)}" alt="" referrerpolicy="no-referrer">` : esc(initial)}</div>
       <div>
-        <div class="email">${esc(user.email || user.displayName || '')}</div>
+        <div class="email">${esc(user.email || user.displayName || '')}${isAdmin ? ` <span class="admin">${esc(t('admin'))}</span>` : ''}</div>
         <div class="facts"><span>${esc(t('provider_' + provider))}</span>
           <span>${esc(fmt('joined', { d: fmtDate(user.metadata.creationTime) }))}</span>
           <span>${esc(fmt('lastSeen', { d: fmtDate(user.metadata.lastSignInTime) }))}</span></div>
@@ -439,6 +448,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) fetc
 
 onAuthStateChanged(auth, async (u) => {
   user = u;
+  isAdmin = false;
   try { localStorage.setItem('byeolji.signedIn', u ? '1' : '0'); } catch {}
   error = ''; info = '';
   render();

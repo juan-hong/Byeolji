@@ -104,3 +104,6 @@
 .badge .t { font-weight: 700; font-size: 15px; }
 .badge .d { font-size: 13px; color: var(--dim); }
 .badge .bar { grid-column: 1 / -1; height: 5px; margin-top: 6px; }
+
+/* 관리자 표시 (서버 ADMIN_EMAILS) */
+.admin { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: #E07A6B; color: #2A0F0A; font-size: 12px; font-weight: 700; }
