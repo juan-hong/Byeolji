@@ -78,16 +78,16 @@ const STR = {
   },
   'zh-tw': {
     admin: '管理員',
-    title: '個人頁面', navLogin: '登入', loginHint: '登入後，網頁、電腦、Android 都能延續取得紀錄和收藏，並在這裡查看各遊戲的進度和成就。',
+    title: '個人頁面', navLogin: '登入', loginHint: '登入後，網頁、電腦、Android 都能延續收集紀錄和收藏，並在這裡查看各遊戲的進度和成就。',
     provider_password: '電子郵件帳號', provider_google: 'Google 帳號', joined: '註冊於 {d}', lastSeen: '最後登入 {d}',
-    resetPw: '寄送重設密碼郵件', total: '已取得', achDone: '已達成成就', favCount: '收藏',
+    resetPw: '寄送重設密碼郵件', total: '已收集', achDone: '已達成成就', favCount: '收藏',
     synced: '最後同步 {t}', live: '在地圖分頁勾選後會立即反映', refresh: '重新整理',
     genshin: '原神', wuwa: '鳴潮', overall: '總進度', byRegion: '依地區', bySection: '依分類',
     goals: '快要收集完', noGoals: '暫時沒有推薦。先去地圖上勾選資源吧！',
     favorites: '收藏進度', noFav: '還沒有收藏。在地圖上點卡片的星號試試。',
     left: '還剩 {n} 處', complete: '完成！', openMap: '開啟地圖', achievements: '成就',
-    ach_first: '第一步', ach_first_d: '第一次取得 1 處', ach_collect: '收集家 {n}', ach_collect_d: '取得 {n} 處',
-    ach_complete: '全收集 {n}', ach_complete_d: '{n} 種資源全部取得', ach_region: '探險家 {p}%', ach_region_d: '探索一個地區的 {p}%',
+    ach_first: '第一步', ach_first_d: '第一次收集 1 處', ach_collect: '收集家 {n}', ach_collect_d: '收集 {n} 處',
+    ach_complete: '全收集 {n}', ach_complete_d: '{n} 種資源全部收集', ach_region: '探險家 {p}%', ach_region_d: '探索一個地區的 {p}%',
     ach_fav: '常客', ach_fav_d: '收藏 3 個', newAch: '達成成就：{name}', loadError: '無法讀取紀錄，請稍後重新整理。',
   },
   pt: {
@@ -153,7 +153,9 @@ const MAP_STR = window.BYEOLJI_STR || {};
 let lang = 'ko';
 const t = (k) => STR[lang]?.[k] ?? MAP_STR[lang]?.[k] ?? STR.en[k] ?? MAP_STR.en?.[k] ?? k;
 const fmt = (k, o) => Object.entries(o).reduce((s, [a, b]) => s.replaceAll(`{${a}}`, b), t(k));
-const num = (n) => n.toLocaleString(({ zh: 'zh-CN', 'zh-tw': 'zh-TW', pt: 'pt-BR' })[lang] || lang);
+// 브라우저 로캘 (번체·포르투갈어는 지역까지)
+const locale = () => ({ zh: 'zh-CN', 'zh-tw': 'zh-TW', pt: 'pt-BR' })[lang] || lang;
+const num = (n) => n.toLocaleString(locale());
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nameOf = (o) => (o.names && o.names[lang]) || o.name;
 const pct = (d, n) => (n ? Math.floor((d / n) * 1000) / 10 : 0);
@@ -293,7 +295,7 @@ function achievements(g, s) {
 // --- 화면 ---
 const bar = (d, n) => `<div class="bar"><i style="width:${n ? Math.min(100, (d / n) * 100) : 0}%"></i></div>`;
 const mapLink = (g, card) => `${langBase()}/${g}/map/${card ? `?card=${encodeURIComponent(card)}` : ''}`;
-const fmtDate = (s) => (s ? new Date(s).toLocaleDateString(lang === 'zh' ? 'zh-CN' : lang, { year: 'numeric', month: 'short', day: 'numeric' }) : '-');
+const fmtDate = (s) => (s ? new Date(s).toLocaleDateString(locale(), { year: 'numeric', month: 'short', day: 'numeric' }) : '-');
 
 function renderLogin() {
   const up = mode === 'signUp';
@@ -363,7 +365,7 @@ function renderAccount() {
       <div class="stat"><b>${favN}</b><span>${esc(t('favCount'))}</span></div>
     </div>
     <div class="sync"><span><i class="live-dot" aria-hidden="true"></i>${esc(t('live'))}</span>
-      <span>${lastSync ? esc(fmt('synced', { t: lastSync.toLocaleTimeString(lang === 'zh' ? 'zh-CN' : lang, { hour: '2-digit', minute: '2-digit' }) })) : ''}
+      <span>${lastSync ? esc(fmt('synced', { t: lastSync.toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' }) })) : ''}
       <button class="btn" id="acc-refresh" type="button">${esc(t('refresh'))}</button></span></div>
     ${loadFailed ? `<p class="err">${esc(t('loadError'))}</p>` : ''}
   </div>
