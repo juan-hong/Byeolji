@@ -15,6 +15,8 @@
 <link rel="alternate" hreflang="en" href="https://byeolji.app/en/">
 <link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/">
 <link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/">
+<link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/">
 <link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/">
 <link rel="alternate" hreflang="id" href="https://byeolji.app/id/">
 <link rel="alternate" hreflang="es" href="https://byeolji.app/es/">
@@ -116,7 +118,7 @@
     <a class="nav-dl nav-end" href="/es/guide/" data-i18n="nav.guide">사용법</a>
     <label class="lang-label" for="lang">Language :</label>
     <select id="lang" aria-label="Language">
-      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">中文</option>
+      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="zh-tw">繁體中文</option><option value="pt">Português</option>
       <option value="ru">Русский</option><option value="id">Bahasa Indonesia</option><option value="es">Español</option>
     </select>
     <a class="nav-dl nav-acc" id="nav-account" href="/es/account/">로그인</a>
@@ -276,6 +278,10 @@
       soon: '準備中', wuwa: '鳴潮', hsr: '崩壊：スターレイル', beta: 'ベータ', wuwaDesc: '資源マップ · PCオーバーレイ', },
     zh: { download: '下载', windows: 'Windows', android: 'Android', genshin: '原神', genshinDesc: '资源地图 · PC 悬浮窗 · 安卓',
       soon: '即将推出', wuwa: '鸣潮', hsr: '崩坏：星穹铁道', beta: '测试版', wuwaDesc: '资源地图 · PC 悬浮窗', },
+    'zh-tw': { download: '下載', windows: 'Windows', android: 'Android', genshin: '原神', genshinDesc: '資源地圖 · PC 懸浮窗 · Android',
+      soon: '即將推出', wuwa: '鳴潮', hsr: '崩壞：星穹鐵道', beta: '測試版', wuwaDesc: '資源地圖 · PC 懸浮窗', },
+    pt: { download: 'Baixar', windows: 'Windows', android: 'Android', genshin: 'Genshin Impact', genshinDesc: 'Mapa de recursos · Overlay para PC · Android',
+      soon: 'Em breve', wuwa: 'Wuthering Waves', hsr: 'Honkai: Star Rail', beta: 'Beta', wuwaDesc: 'Mapa de recursos · Overlay para PC', },
     ru: { download: 'Скачать', windows: 'Windows', android: 'Android', genshin: 'Genshin Impact', genshinDesc: 'Карта ресурсов · оверлей для ПК · Android',
       soon: 'Скоро', wuwa: 'Wuthering Waves', hsr: 'Honkai: Star Rail', beta: 'Бета', wuwaDesc: 'Карта ресурсов · оверлей для ПК', },
     id: { download: 'Unduh', windows: 'Windows', android: 'Android', genshin: 'Genshin Impact', genshinDesc: 'Peta sumber daya · overlay PC · Android',
@@ -283,7 +289,7 @@
     es: { download: 'Descargar', windows: 'Windows', android: 'Android', genshin: 'Genshin Impact', genshinDesc: 'Mapa de recursos · overlay de PC · Android',
       soon: 'Próximamente', wuwa: 'Wuthering Waves', hsr: 'Honkai: Star Rail', beta: 'Beta', wuwaDesc: 'Mapa de recursos · overlay de PC', },
   };
-  const LANGS = ['ko', 'en', 'ja', 'zh', 'ru', 'id', 'es'];
+  const LANGS = ['ko', 'en', 'ja', 'zh', 'zh-tw', 'pt', 'ru', 'id', 'es'];
   const ko = {};
   document.querySelectorAll('[data-t]').forEach((el) => { ko[el.dataset.t] = el.textContent; });
   const pick = () => {
@@ -293,11 +299,11 @@
     const q = new URLSearchParams(location.search).get('lang');
     if (LANGS.includes(q)) return q;
     try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch {}
-    for (const l of navigator.languages || ['en']) { const b = l.slice(0, 2).toLowerCase(); if (LANGS.includes(b)) return b; }
+    for (const l of navigator.languages || ['en']) { const lc = String(l).toLowerCase(); const b = /^zh-(tw|hk|mo|hant)/.test(lc) ? 'zh-tw' : lc.split('-')[0]; if (LANGS.includes(b)) return b; }
     return 'en';
   };
   const apply = (lang) => {
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.documentElement.lang = ({ zh: 'zh-CN', 'zh-tw': 'zh-TW', pt: 'pt-BR' })[lang] || lang;
     document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = (S[lang] || ko)[el.dataset.t] ?? ko[el.dataset.t]; });
     document.getElementById('lang').value = lang;
   };

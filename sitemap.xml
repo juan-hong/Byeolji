@@ -6,6 +6,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/"/>
@@ -17,6 +19,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/"/>
@@ -28,6 +32,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/"/>
@@ -39,6 +45,34 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/zh-tw/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/"/>
@@ -50,6 +84,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/"/>
@@ -61,6 +97,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/"/>
@@ -72,6 +110,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/"/>
@@ -83,6 +123,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/download/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/download/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/download/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/download/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/download/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/download/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/download/"/>
@@ -94,6 +136,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/download/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/download/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/download/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/download/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/download/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/download/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/download/"/>
@@ -105,6 +149,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/download/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/download/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/download/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/download/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/download/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/download/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/download/"/>
@@ -116,6 +162,34 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/download/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/download/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/download/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/download/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/download/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/download/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/download/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/zh-tw/download/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/download/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/download/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/download/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/download/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/download/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/download/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/download/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/download/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/download/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/pt/download/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/download/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/download/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/download/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/download/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/download/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/download/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/download/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/download/"/>
@@ -127,6 +201,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/download/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/download/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/download/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/download/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/download/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/download/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/download/"/>
@@ -138,6 +214,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/download/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/download/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/download/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/download/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/download/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/download/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/download/"/>
@@ -149,6 +227,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/download/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/download/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/download/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/download/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/download/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/download/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/download/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/download/"/>
@@ -160,6 +240,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/guide/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/guide/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/guide/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/guide/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/guide/"/>
@@ -171,6 +253,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/guide/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/guide/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/guide/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/guide/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/guide/"/>
@@ -182,6 +266,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/guide/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/guide/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/guide/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/guide/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/guide/"/>
@@ -193,6 +279,34 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/guide/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/guide/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/guide/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/guide/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/guide/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/zh-tw/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/guide/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/guide/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/guide/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/pt/guide/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/guide/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/guide/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/guide/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/guide/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/guide/"/>
@@ -204,6 +318,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/guide/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/guide/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/guide/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/guide/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/guide/"/>
@@ -215,6 +331,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/guide/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/guide/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/guide/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/guide/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/guide/"/>
@@ -226,6 +344,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/guide/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/guide/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/guide/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/guide/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/guide/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/guide/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/guide/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/guide/"/>
@@ -237,6 +357,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/genshin/map/"/>
@@ -248,6 +370,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/genshin/map/"/>
@@ -259,6 +383,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/genshin/map/"/>
@@ -270,6 +396,34 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/genshin/map/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/zh-tw/genshin/map/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/genshin/map/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/pt/genshin/map/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/genshin/map/"/>
@@ -281,6 +435,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/genshin/map/"/>
@@ -292,6 +448,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/genshin/map/"/>
@@ -303,6 +461,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/genshin/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/genshin/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/genshin/map/"/>
@@ -314,8 +474,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
   </url>
@@ -325,8 +485,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
   </url>
@@ -336,8 +496,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
   </url>
@@ -347,30 +507,30 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
   </url>
   <url>
-    <loc>https://byeolji.app/ru/wuwa/map/</loc>
+    <loc>https://byeolji.app/zh-tw/wuwa/map/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
   </url>
   <url>
-    <loc>https://byeolji.app/id/wuwa/map/</loc>
+    <loc>https://byeolji.app/pt/wuwa/map/</loc>
     <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
   </url>
@@ -380,8 +540,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/wuwa/map/"/>
-    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/wuwa/map/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/wuwa/map/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/wuwa/map/"/>
   </url>
@@ -391,6 +551,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/account/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/account/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
@@ -402,6 +564,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/account/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/account/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
@@ -413,6 +577,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/account/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/account/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
@@ -424,6 +590,34 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/account/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/account/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/account/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/zh-tw/account/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/account/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/account/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/account/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
+    <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://byeolji.app/account/"/>
+  </url>
+  <url>
+    <loc>https://byeolji.app/pt/account/</loc>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://byeolji.app/account/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/account/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/account/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
@@ -435,6 +629,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/account/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/account/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
@@ -446,6 +642,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/account/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/account/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>
@@ -457,6 +655,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://byeolji.app/en/account/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/account/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/account/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/account/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/account/"/>
     <xhtml:link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/account/"/>
     <xhtml:link rel="alternate" hreflang="id" href="https://byeolji.app/id/account/"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://byeolji.app/es/account/"/>

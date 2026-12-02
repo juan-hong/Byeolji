@@ -10,8 +10,15 @@ import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://byeolji.app'
-LANGS = ['ko', 'en', 'ja', 'zh', 'ru', 'id', 'es']
-HTML_LANG = {'zh': 'zh-CN'}
+LANGS = ['ko', 'en', 'ja', 'zh', 'zh-tw', 'pt', 'ru', 'id', 'es']
+HTML_LANG = {'zh': 'zh-CN', 'zh-tw': 'zh-TW', 'pt': 'pt-BR'}
+HREFLANG = {'zh': 'zh-Hans', 'zh-tw': 'zh-Hant'}
+# 게임별 언어 (앱 games/<게임>/game.json languages 와 같게). 명조는 게임에 ru·id 번역이 없어서 그 주소를 안 만듦
+# 빠진 언어로 들어오면 _redirects 가 영어 주소로 보냄
+PAGE_LANGS = {'/wuwa/map/': [l for l in LANGS if l not in ('ru', 'id')]}
+
+def langs_of(page):
+    return PAGE_LANGS.get(page, LANGS)
 PAGES = ['/', '/download/', '/guide/', '/genshin/map/', '/wuwa/map/', '/account/']
 
 # 페이지별 제목·설명 (ko 는 원본 그대로)
@@ -20,6 +27,8 @@ META = {
   'en': ('Byeolji · Game helper overlay', 'Byeolji: an all-in-one game helper overlay that puts resource maps on top of your game, plus interactive web maps. Your progress stays in sync across web, PC and Android with one account.'),
   'ja': ('Byeolji · ゲーム補助オーバーレイ', 'Byeolji: ゲームの上に資源マップを重ねる総合ゲーム補助オーバーレイと Web マップ。Web・PC・Android どこでも同じアカウントで記録が続きます。'),
   'zh': ('Byeolji · 游戏辅助叠加工具', 'Byeolji: 把资源地图叠加在游戏上的综合游戏辅助叠加工具和网页地图。网页、电脑、安卓都能用同一账号同步记录。'),
+  'zh-tw': ('Byeolji · 遊戲輔助疊加工具', 'Byeolji：把資源地圖疊加在遊戲上的綜合遊戲輔助工具和網頁地圖。網頁、電腦、Android 都能用同一個帳號同步紀錄。'),
+  'pt': ('Byeolji · Overlay de ajuda para jogos', 'Byeolji: um overlay de ajuda para jogos completo que coloca mapas de recursos sobre o seu jogo, além de mapas web. Seu progresso fica sincronizado entre web, PC e Android com uma conta.'),
   'ru': ('Byeolji · игровой помощник-оверлей', 'Byeolji: универсальный игровой помощник-оверлей с картами ресурсов поверх игры и веб-карты. Прогресс синхронизируется между вебом, ПК и Android одним аккаунтом.'),
   'id': ('Byeolji · Overlay bantuan game', 'Byeolji: overlay bantuan game serbaguna yang menampilkan peta sumber daya di atas game, plus peta web. Progres tersinkron di web, PC, dan Android dengan satu akun.'),
   'es': ('Byeolji · Overlay de ayuda para juegos', 'Byeolji: un overlay de ayuda para juegos todo en uno que pone mapas de recursos sobre tu juego, más mapas web. Tu progreso se sincroniza entre web, PC y Android con una cuenta.'),
@@ -28,6 +37,8 @@ META = {
   'en': ('Byeolji · How to use', 'How to use Byeolji: the Genshin Impact and Wuthering Waves PC overlay (Windows) and the Android app. Open the map, pick resources, mark spots collected, hotkeys, floating and live tracking modes, account sync.'),
   'ja': ('Byeolji · 使い方', 'Byeolji の使い方: 原神・鳴潮PCオーバーレイ(Windows)とAndroidアプリ。地図を開く、素材を選ぶ、入手済みにする、ショートカット、フローティング・リアルタイム追跡、アカウント同期。'),
   'zh': ('Byeolji · 使用方法', 'Byeolji 使用方法：原神、鸣潮电脑叠加工具(Windows)和安卓应用。打开地图、选择资源、标记已获得、快捷键、悬浮窗与实时追踪、账号同步。'),
+  'zh-tw': ('Byeolji · 使用方法', 'Byeolji 使用方法：原神、鳴潮電腦疊加工具（Windows）和 Android 應用程式。開啟地圖、選擇資源、標記已取得、快捷鍵、懸浮窗與即時追蹤、帳號同步。'),
+  'pt': ('Byeolji · Como usar', 'Como usar o Byeolji: o overlay de Genshin Impact e Wuthering Waves para PC (Windows) e o app para Android. Abrir o mapa, escolher recursos, marcar o que coletou, atalhos, modos flutuante e ao vivo, sincronização.'),
   'ru': ('Byeolji · Как пользоваться', 'Как пользоваться Byeolji: оверлей Genshin Impact и Wuthering Waves для ПК (Windows) и приложение для Android. Карта, выбор ресурсов, отметки, горячие клавиши, плавающее окно и отслеживание, синхронизация.'),
   'id': ('Byeolji · Cara pakai', 'Cara pakai Byeolji: overlay Genshin Impact dan Wuthering Waves untuk PC (Windows) dan aplikasi Android. Buka peta, pilih sumber daya, tandai yang diambil, pintasan, mode mengambang dan pelacakan langsung, sinkron akun.'),
   'es': ('Byeolji · Cómo se usa', 'Cómo usar Byeolji: el overlay de Genshin Impact y Wuthering Waves para PC (Windows) y la app de Android. Abrir el mapa, elegir recursos, marcar lo recogido, atajos, modos flotante y en vivo, sincronización.'),
@@ -36,6 +47,8 @@ META = {
   'en': ('Byeolji · Download', 'Download Byeolji: the Genshin Impact and Wuthering Waves map overlay for Windows and the Genshin Android app (beta), with requirements and install guides.'),
   'ja': ('Byeolji · ダウンロード', 'Byeolji のダウンロード: Windows 用の原神・鳴潮マップオーバーレイと原神 Android アプリ(ベータ)、推奨スペックとインストールガイド。'),
   'zh': ('Byeolji · 下载', '下载 Byeolji: Windows 版原神、鸣潮地图叠加工具和原神安卓应用(测试版)，以及配置要求和安装指南。'),
+  'zh-tw': ('Byeolji · 下載', '下載 Byeolji：Windows 版原神、鳴潮地圖疊加工具和原神 Android 應用程式（測試版），以及配備需求和安裝指南。'),
+  'pt': ('Byeolji · Baixar', 'Baixe o Byeolji: o overlay de mapa de Genshin Impact e Wuthering Waves para Windows e o app de Genshin para Android (beta), com requisitos e guias de instalação.'),
   'ru': ('Byeolji · Скачать', 'Скачать Byeolji: оверлей карты Genshin Impact и Wuthering Waves для Windows и приложение Genshin для Android (бета), требования и инструкции по установке.'),
   'id': ('Byeolji · Unduh', 'Unduh Byeolji: overlay peta Genshin Impact dan Wuthering Waves untuk Windows dan aplikasi Android Genshin (beta), dengan spesifikasi dan panduan instalasi.'),
   'es': ('Byeolji · Descargar', 'Descarga Byeolji: la superposición del mapa de Genshin Impact y Wuthering Waves para Windows y la app de Genshin para Android (beta), con requisitos y guías de instalación.'),
@@ -44,6 +57,8 @@ META = {
   'en': ('Byeolji Map · Genshin Impact interactive map', 'Genshin Impact resource map. Find chests, oculi, local specialties and more, and check off what you collect in sync with the Byeolji PC and Android apps.'),
   'ja': ('Byeolji マップ · 原神インタラクティブマップ', '原神の資源マップ。宝箱・神瞳・特産品などの場所を確認し、獲得したところをチェックすると Byeolji の PC・Android アプリと同期されます。'),
   'zh': ('Byeolji 地图 · 原神互动地图', '原神资源地图。查看宝箱、神瞳、特产等位置，标记已获取的地点，与 Byeolji 电脑版和安卓版同步。'),
+  'zh-tw': ('Byeolji 地圖 · 原神互動地圖', '原神資源地圖。查看寶箱、神瞳、區域特產等位置，標記已取得的地點，與 Byeolji 電腦版和 Android 版同步。'),
+  'pt': ('Mapa Byeolji · Mapa interativo de Genshin Impact', 'Mapa de recursos de Genshin Impact. Encontre baús, óculos, especialidades locais e mais, e marque o que coletou em sincronia com os apps do Byeolji para PC e Android.'),
   'ru': ('Карта Byeolji · интерактивная карта Genshin Impact', 'Карта ресурсов Genshin Impact: сундуки, окулусы, местные диковинки и многое другое. Отмечайте собранное — синхронизация с приложениями Byeolji для ПК и Android.'),
   'id': ('Peta Byeolji · Peta interaktif Genshin Impact', 'Peta sumber daya Genshin Impact. Lihat lokasi peti, oculus, spesialisasi lokal, dan lainnya, lalu tandai yang sudah dikumpulkan, tersinkron dengan aplikasi PC dan Android Byeolji.'),
   'es': ('Mapa Byeolji · Mapa interactivo de Genshin Impact', 'Mapa de recursos de Genshin Impact. Encuentra cofres, óculos, especialidades locales y más, y marca lo que recojas sincronizado con las apps de Byeolji para PC y Android.'),
@@ -52,6 +67,8 @@ META = {
   'en': ('Byeolji Map · Wuthering Waves interactive map (beta)', 'Wuthering Waves resource map (beta). Find supply chests, tidal heritages, sonance caskets, collectibles and more, and check off what you collect in sync with the Byeolji PC app.'),
   'ja': ('Byeolji マップ · 鳴潮インタラクティブマップ(ベータ)', '鳴潮の資源マップ(ベータ)。宝箱・潮汐の贈物・音匣・採集物などの場所を確認し、獲得したところをチェックすると Byeolji の PC アプリと同期されます。'),
   'zh': ('Byeolji 地图 · 鸣潮互动地图(测试版)', '鸣潮资源地图(测试版)。查看宝箱、潮汐之遗、声匣、采集物等位置，标记已获取的地点，与 Byeolji 电脑版同步。'),
+  'zh-tw': ('Byeolji 地圖 · 鳴潮互動地圖（測試版）', '鳴潮資源地圖（測試版）。查看寶箱、潮汐之遺、聲匣、採集物等位置，標記已取得的地點，與 Byeolji 電腦版同步。'),
+  'pt': ('Mapa Byeolji · Mapa interativo de Wuthering Waves (beta)', 'Mapa de recursos de Wuthering Waves (beta). Encontre baús, Patrimônios das Marés, Cubos Ressonantes, coletáveis e mais, e marque o que coletou em sincronia com o app do Byeolji para PC.'),
   'ru': ('Карта Byeolji · интерактивная карта Wuthering Waves (бета)', 'Карта ресурсов Wuthering Waves (бета): сундуки, наследия прилива, звуковые шкатулки, сбор и многое другое. Отмечайте собранное — синхронизация с приложением Byeolji для ПК.'),
   'id': ('Peta Byeolji · Peta interaktif Wuthering Waves (beta)', 'Peta sumber daya Wuthering Waves (beta). Lihat lokasi peti, tidal heritage, sonance casket, bahan kumpulan, dan lainnya, lalu tandai yang sudah dikumpulkan, tersinkron dengan aplikasi PC Byeolji.'),
   'es': ('Mapa Byeolji · Mapa interactivo de Wuthering Waves (beta)', 'Mapa de recursos de Wuthering Waves (beta). Encuentra cofres, legados de marea, cajas sonoras, recolectables y más, y marca lo que recojas sincronizado con la app de Byeolji para PC.'),
@@ -60,6 +77,8 @@ META = {
   'en': ('Byeolji · My page', 'Byeolji my page: sign in to see your collection progress for Genshin Impact and Wuthering Waves by region and category, achievements and favorites. Your records follow you across web, PC and Android.'),
   'ja': ('Byeolji · マイページ', 'Byeolji マイページ: ログインして原神・鳴潮の獲得の進行状況を地域別・分類別に、実績とお気に入りまでひと目で確認。Web・PC・Android の記録がつながります。'),
   'zh': ('Byeolji · 个人主页', 'Byeolji 个人主页：登录后可一眼查看原神、鸣潮按地区和分类的获取进度、成就和收藏。网页、电脑、安卓的记录互通。'),
+  'zh-tw': ('Byeolji · 個人頁面', 'Byeolji 個人頁面：登入後可一眼查看原神、鳴潮依地區和分類的取得進度、成就和收藏。網頁、電腦、Android 的紀錄互通。'),
+  'pt': ('Byeolji · Minha página', 'Minha página do Byeolji: entre na conta para ver seu progresso de Genshin Impact e Wuthering Waves por região e categoria, conquistas e favoritos. Seus registros te acompanham na web, no PC e no Android.'),
   'ru': ('Byeolji · Мой профиль', 'Профиль Byeolji: войдите, чтобы видеть прогресс сбора в Genshin Impact и Wuthering Waves по регионам и категориям, достижения и избранное. Записи синхронизируются между вебом, ПК и Android.'),
   'id': ('Byeolji · Halaman saya', 'Halaman saya Byeolji: masuk untuk melihat progres pengumpulan Genshin Impact dan Wuthering Waves per wilayah dan kategori, pencapaian, dan favorit. Catatan tersambung di web, PC, dan Android.'),
   'es': ('Byeolji · Mi página', 'Mi página de Byeolji: inicia sesión para ver tu progreso de Genshin Impact y Wuthering Waves por región y categoría, logros y favoritos. Tus registros te siguen en web, PC y Android.'),
@@ -70,7 +89,7 @@ def url(lang, page):
     return SITE + ('' if lang == 'ko' else '/' + lang) + page
 
 def alternates(page):
-    out = [f'<link rel="alternate" hreflang="{HTML_LANG.get(l, l) if l != "zh" else "zh-Hans"}" href="{url(l, page)}">' for l in LANGS]
+    out = [f'<link rel="alternate" hreflang="{HREFLANG.get(l, l)}" href="{url(l, page)}">' for l in langs_of(page)]
     out.append(f'<link rel="alternate" hreflang="x-default" href="{url("ko", page)}">')
     return '\n'.join(out)
 
@@ -96,7 +115,7 @@ for page in PAGES:
     # 원본: hreflang 만
     src = with_alternates(src, page)
     open(path, 'w', encoding='utf-8', newline='').write(src)
-    for lang in LANGS[1:]:
+    for lang in langs_of(page)[1:]:
         title, desc = META[page][lang]
         s = src
         s = re.sub(r'<html lang="ko"', f'<html lang="{HTML_LANG.get(lang, lang)}"', s, count=1)
@@ -110,7 +129,8 @@ for page in PAGES:
         s = s.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<meta name="byeolji-lang" content="{lang}">', 1)
         # 안쪽 페이지 링크는 같은 언어로
         for p in PAGES:
-            s = s.replace(f'href="{p}"', f'href="/{lang}{p}"')
+            to = lang if lang in langs_of(p) else 'en'
+            s = s.replace(f'href="{p}"', f'href="/{to}{p}"')
         # (base 는 링크 바꾼 뒤에 넣어야 언어 주소로 안 바뀜)
         if page != '/':
             s = s.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="{page}">', 1)
@@ -122,11 +142,11 @@ for page in PAGES:
 # sitemap
 items = []
 for page in PAGES:
-    links = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{"zh-Hans" if l == "zh" else l}" href="{url(l, page)}"/>' for l in LANGS)
+    links = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{HREFLANG.get(l, l)}" href="{url(l, page)}"/>' for l in langs_of(page))
     links += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{url("ko", page)}"/>'
-    for l in LANGS:
+    for l in langs_of(page):
         items.append(f'  <url>\n    <loc>{url(l, page)}</loc>\n{links}\n  </url>')
 open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + '\n'.join(items) + '\n</urlset>\n')
-print('ok', len(PAGES) * (len(LANGS) - 1), 'pages')
+print('ok', sum(len(langs_of(p)) - 1 for p in PAGES), 'pages')

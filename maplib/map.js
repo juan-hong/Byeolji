@@ -7,10 +7,11 @@
 (() => {
   const API = 'https://genshin-overlay-api-483165482465.us-central1.run.app';
   const S = window.BYEOLJI_STR || {};
-  const LANGS = ['en', 'ko', 'ja', 'zh', 'ru', 'id', 'es'];
-  const LANG_NAMES = { en: 'English', ko: '한국어', ja: '日本語', zh: '简体中文', ru: 'Русский', id: 'Bahasa Indonesia', es: 'Español' };
+  const LANG_NAMES = { en: 'English', ko: '한국어', ja: '日本語', zh: '简体中文', 'zh-tw': '繁體中文', pt: 'Português', ru: 'Русский', id: 'Bahasa Indonesia', es: 'Español' };
   // 주소의 게임 (/genshin/map/, /en/wuwa/map/ ...). 서버 기록·브라우저 저장도 게임마다 따로
   const GAME = (location.pathname.match(/\/(genshin|wuwa)\/map\//) || [null, 'genshin'])[1];
+  // 게임별 언어 (앱 games/<게임>/game.json languages 와 같게). 명조는 게임에 ru·id 번역이 없어서 뺌
+  const LANGS = Object.keys(LANG_NAMES).filter((l) => GAME !== 'wuwa' || (l !== 'ru' && l !== 'id'));
   // 원신 테마. 다른 게임은 layout.json themes 로 바꿈 (load 뒤)
   let THEMES = ['d', 'mond', 'liyue', 'inazuma', 'sumeru', 'fontaine', 'natlan', 'nodkrai', 'snezhnaya'];
   const SCALES = [[0.9, 'uiScaleS'], [1, 'uiScaleM'], [1.15, 'uiScaleL'], [1.3, 'uiScaleXL']];
@@ -28,7 +29,7 @@
     const q = new URLSearchParams(location.search).get('lang');
     if (LANGS.includes(q)) return q;
     try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch {}
-    for (const l of navigator.languages || ['en']) { const b = l.slice(0, 2).toLowerCase(); if (LANGS.includes(b)) return b; }
+    for (const l of navigator.languages || ['en']) { const lc = String(l).toLowerCase(); const b = /^zh-(tw|hk|mo|hant)/.test(lc) ? 'zh-tw' : lc.split('-')[0]; if (LANGS.includes(b)) return b; }
     return 'en';
   };
 
@@ -348,7 +349,7 @@
   // --- 패널: 공통 ---
   function applyLook() {
     const root = document.documentElement;
-    root.lang = lang === 'zh' ? 'zh-CN' : lang;
+    root.lang = ({ zh: 'zh-CN', 'zh-tw': 'zh-TW', pt: 'pt-BR' })[lang] || lang;
     root.dataset.theme = state.theme;
     root.style.setProperty('--ui', state.ui);
     root.style.setProperty('--txt', state.txt);

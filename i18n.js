@@ -266,6 +266,182 @@ window.I18N = {
     'privacy.link': '隐私政策',
     'footer': 'Byeolji 是与 HoYoverse、库洛游戏无关的个人粉丝项目，原神、鸣潮及其游戏数据、图片的权利分别归 HoYoverse、库洛游戏所有。',
   },
+  'zh-tw': {
+    'nav.download': "下載",
+    'nav.guide': "使用方法",
+    'nav.login': '登入',
+    'nav.mypage': '個人頁面',
+    'guide.title': "使用方法",
+    'guide.pc': "電腦 (Windows)",
+    'guide.android': "Android",
+    'guide.pcLead': '疊加在原神、鳴潮電腦版上使用的 Windows 應用程式。安裝後啟動 Byeolji 並選擇遊戲，資源標記就會出現在遊戲畫面上。',
+    'guide.androidLead': "Android 應用程式（測試版）提供資源地圖，以及疊加在遊戲上的懸浮窗和即時追蹤模式。",
+    'guide.keys': "快捷鍵",
+    'guide.dl': "下載",
+    'guide.map': "開啟網頁地圖",
+    'guide.tw1t': "打開地圖",
+    'guide.tw1': "在遊戲中打開大地圖（M），標記就會出現，並隨地圖移動。",
+    'guide.tw2t': "選擇資源",
+    'guide.tw2': "點擊想看的資源卡片即可顯示。點卡片上的星號，會收進最上方的收藏。",
+    'guide.tw3t': "標記已收集",
+    'guide.tw3': "按住<kbd>Ctrl</kbd>鍵點擊標記即可記為已收集，再點一次取消。",
+    'guide.tw4t': "快捷鍵",
+    'guide.tw4': "<kbd>F7</kbd>鍵開關此面板，<kbd>F6</kbd>鍵開關標記。按鍵可在設定中變更。",
+    'guide.tw5t': "設定",
+    'guide.tw5': "在設定（齒輪）中可以變更標記大小、透明度、主題和語言。",
+    'guide.tw6t': "帳號同步",
+    'guide.tw6': "登入後，收集紀錄和收藏會與其他電腦、手機和網頁地圖同步。",
+    'guide.tw7t': "切換遊戲",
+    'guide.tw7': "點上方的首頁按鈕可返回遊戲選擇畫面。此說明可在設定最下方再次打開。",
+    'guide.tm1t': "選擇資源",
+    'guide.tm1': "點擊想看的資源卡片即可顯示。點卡片上的星號，會收進最上方的收藏。",
+    'guide.tm2t': "在地圖上打勾",
+    'guide.tm2': "點地圖上的標記即可記為已收集。點合併的標記會放大到該位置。",
+    'guide.tm3t': "懸浮模式",
+    'guide.tm3': "點地圖右上角的懸浮模式，遊戲上方會出現小地圖視窗。點泡泡開啟或關閉。",
+    'guide.tm4t': "即時追蹤",
+    'guide.tm4': "即時追蹤會辨識遊戲大地圖，並直接在上面顯示標記。點泡泡開啟面板。",
+    'guide.tm5t': "打勾模式",
+    'guide.tm5': "在即時追蹤面板中開啟打勾模式後，點標記即可記為已收集。關閉後恢復遊戲操作。",
+    'guide.tm6t': "關閉與同步",
+    'guide.tm6': "把泡泡拖到螢幕底部即可關閉。登入後，收集紀錄和收藏會與電腦、網頁地圖同步。",
+    'hub.tag': '把資源地圖疊加在遊戲上的綜合遊戲輔助工具。網頁、電腦、Android 都能用同一個帳號同步紀錄。',
+    'hub.pick': '選擇地圖',
+    'hub.open': '開啟地圖',
+    'how.sub': '在遊戲畫面上能看到的',
+    'how.mini.ring': '小地圖',
+    'meta.title': 'Byeolji · 在原神地圖上顯示資源標記',
+    'meta.desc': '在原神 PC 版大地圖和小地圖上直接顯示資源位置的免費 Windows 疊加層應用程式。',
+    'nav.how': '使用方法', 'nav.install': '安裝', 'nav.about': '關於作者',
+    'hero.alt': '蒙德城周邊的原神地圖。只有被透明薄片覆蓋的一側才顯示資源標記。',
+    'hero.slider': '透明薄片的位置（覆蓋處顯示標記）',
+    'hero.drag': '← 拖曳試試',
+    'hero.title': '在地圖上，<br>覆一張星圖。',
+    'hero.lede': '在原神 PC 版的大地圖和小地圖上直接顯示資源位置的免費輔助工具。',
+    'hero.download': '下載 Windows 版',
+    'hero.fine': '免費 · Windows 10/11 64位元 · 與 HoYoverse 無關的粉絲專案',
+    'hero.caption': '在蒙德城周邊地圖上，用 Byeolji 的資料按應用程式相同的方式標出傳送錨點、七天神像、蒲公英籽、風車菊等 144 處。',
+    'hero.games': '遊戲',
+    'hero.wuwa.alt': '今州周邊的鳴潮地圖。只有被透明薄片覆蓋的一側才顯示資源標記。',
+    'hero.wuwa.lede': '在鳴潮 PC 版的大地圖和小地圖上直接顯示資源位置的免費輔助工具。',
+    'hero.wuwa.fine': '免費 · Windows 10/11 64位元 · 與庫洛遊戲無關的粉絲專案',
+    'hero.wuwa.caption': '在今州周邊地圖上，用 Byeolji 的資料按應用程式相同的方式標出中樞信標、小型信標、潮汐之遺、聲匣、月藻等 144 處。',
+    'how.title': '圖例',
+    'how.map.t': '按<kbd>M</kbd>打開地圖',
+    'how.map.d': '拖曳或縮放地圖時，會辨識畫面，選好的標記隨之移動。支援地下層、手把操作，以及各種比例的螢幕。',
+    'how.wuwa.map.d': '拖曳或縮放地圖時，會辨識畫面，選好的標記隨之移動。支援地下層，以及各種比例的螢幕。',
+    'how.mini.t': '走路時看小地圖',
+    'how.mini.d': '小地圖的圓圈裡也會顯示附近的資源，不用再打開地圖。',
+    'how.done.t': '已收集的地點變淡',
+    'how.done.d': '<kbd>Ctrl</kbd>+點擊標記即可設為已取得（按鍵可在設定中變更）。登入後可在多台電腦間同步紀錄（登入為選用）。',
+    'keys.title': '快捷鍵', 'keys.f6': '顯示/隱藏地圖標記', 'keys.f7': '開啟/關閉資源面板', 'keys.f8': '重新定位', 'keys.f10': '診斷畫面',
+    'install.title': '安裝時出現的警告',
+    'install.why': 'Chrome 或 Windows 會提示「可能有危險」。這不是因為有病毒，而是因為這是個人製作的免費程式，還沒有程式碼簽章（開發者認證章），而且每出一個新版本，下載人數都會從 0 重新計算。請務必只從本頁的下載按鈕（GitHub）取得安裝檔。',
+    'ui.chrome.msg': '這個檔案不常被下載', 'ui.chrome.delete': '刪除', 'ui.chrome.keep': '保留',
+    'install.s1.t': 'Chrome 封鎖時點「保留」',
+    'install.s1.d': '點右上角的下載圖示，選擇「保留」或「繼續」。找不到的話在網址列輸入<code>chrome://downloads</code>。',
+    'ui.smart.title': 'Windows 已保護您的電腦', 'ui.smart.msg': 'Microsoft Defender SmartScreen 已阻止無法辨識的應用程式啟動。', 'ui.smart.more': '其他資訊', 'ui.smart.dont': '不要執行',
+    'install.s2.t': '藍色視窗點「其他資訊」→「仍要執行」',
+    'install.s2.d': '一開始執行按鈕是隱藏的，點「其他資訊」後才會出現。',
+    'ui.uac.msg': '您要允許此應用程式變更您的裝置嗎？', 'ui.uac.yes': '是', 'ui.uac.no': '否',
+    'install.s3.t': '系統管理員權限點「是」',
+    'install.s3.d': '在原神這類以系統管理員權限執行的遊戲上，Byeolji 也需要相同權限，快捷鍵和滑鼠才能生效。',
+    'about.title': '關於作者',
+    'about.text': '非常重視大家的回饋，發現小 bug 或有建議都歡迎寄信給我。',
+    'about.mail': 'support@byeolji.app（電子郵件）', 'about.kofi': '在 Ko-fi 支持我',
+    'privacy.title': '隱私',
+    'privacy.text': '遊戲畫面只用於辨識地圖位置，絕不會傳送到你的電腦之外。登入僅用於同步，為選用功能。',
+    'privacy.link': '隱私權政策',
+    'footer': 'Byeolji 是與 HoYoverse、庫洛遊戲無關的個人粉絲專案，原神、鳴潮及其遊戲資料、圖片的權利分別歸 HoYoverse、庫洛遊戲所有。',
+  },
+  pt: {
+    'nav.download': "Baixar",
+    'nav.guide': "Guia",
+    'nav.login': 'Entrar',
+    'nav.mypage': 'Minha página',
+    'guide.title': "Como usar",
+    'guide.pc': "PC (Windows)",
+    'guide.android': "Android",
+    'guide.pcLead': 'Um app para Windows que fica por cima de Genshin Impact e Wuthering Waves no PC. Instale, abra o Byeolji, escolha o jogo e os marcadores de recursos aparecem sobre a tela do jogo.',
+    'guide.androidLead': "O app para Android (beta) tem o mapa de recursos e os modos flutuante e de rastreamento ao vivo, que ficam por cima do jogo.",
+    'guide.keys': "Atalhos",
+    'guide.dl': "Baixar",
+    'guide.map': "Abrir o mapa web",
+    'guide.tw1t': "Abra o mapa",
+    'guide.tw1': "Abra o mapa do jogo (M). Os marcadores aparecem e acompanham o mapa quando você o move.",
+    'guide.tw2t': "Escolha recursos",
+    'guide.tw2': "Toque em um cartão de recurso para mostrá-lo. Toque na estrela do cartão para fixá-lo nos Favoritos, no topo.",
+    'guide.tw3t': "Marque como coletado",
+    'guide.tw3': "Segure <kbd>Ctrl</kbd> e clique em um marcador para marcá-lo como coletado. Faça de novo para desfazer.",
+    'guide.tw4t': "Atalhos",
+    'guide.tw4': "<kbd>F7</kbd> abre ou fecha este painel, <kbd>F6</kbd> mostra ou oculta os marcadores. Você pode trocar as teclas nas Configurações.",
+    'guide.tw5t': "Configurações",
+    'guide.tw5': "Abra as Configurações (ícone de engrenagem) para mudar o tamanho e a opacidade dos marcadores, o tema e o idioma.",
+    'guide.tw6t': "Sincronize sua conta",
+    'guide.tw6': "Entre na conta para sincronizar os locais encontrados e os favoritos com outros PCs, seu celular e o mapa web.",
+    'guide.tw7t': "Trocar de jogo",
+    'guide.tw7': "O botão de início no topo leva de volta à escolha de jogo. Você pode abrir este guia de novo no fim das Configurações.",
+    'guide.tm1t': "Escolha recursos",
+    'guide.tm1': "Toque em um cartão de recurso para mostrá-lo. Toque na estrela do cartão para fixá-lo nos Favoritos, no topo.",
+    'guide.tm2t': "Marque no mapa",
+    'guide.tm2': "Toque em um marcador no mapa para marcá-lo como coletado. Tocar em um marcador agrupado aproxima o mapa ali.",
+    'guide.tm3t': "Modo flutuante",
+    'guide.tm3': "Toque em Modo flutuante, no canto superior direito do mapa, para mostrar uma janelinha de mapa sobre o jogo. Toque na bolha para abrir ou fechar.",
+    'guide.tm4t': "Rastreamento ao vivo",
+    'guide.tm4': "O rastreamento ao vivo lê o mapa do jogo e mostra os marcadores direto em cima dele. Toque na bolha para abrir o painel.",
+    'guide.tm5t': "Modo de marcação",
+    'guide.tm5': "Ative o Modo de marcação no painel do rastreamento ao vivo e toque nos marcadores para marcá-los como coletados. Desative para voltar a controlar o jogo.",
+    'guide.tm6t': "Desligar e sincronizar",
+    'guide.tm6': "Arraste a bolha até a parte de baixo da tela para desligar. Entre na conta para sincronizar os locais encontrados e os favoritos com o PC e o mapa web.",
+    'hub.tag': 'Um ajudante de jogos completo que coloca mapas de recursos direto sobre o seu jogo. Na web, no PC ou no Android, seu progresso acompanha uma única conta.',
+    'hub.pick': 'Escolha um mapa',
+    'hub.open': 'Abrir mapa',
+    'how.sub': 'O que você vê na tela do jogo',
+    'how.mini.ring': 'Minimapa',
+    'meta.title': 'Byeolji · Overlay de mapa do Genshin Impact com marcadores de recursos',
+    'meta.desc': 'Overlay gratuito para Windows para Genshin Impact no PC: veja onde estão os recursos (especialidades locais, minérios, materiais) direto no mapa e no minimapa do jogo, sem alternar para um mapa interativo.',
+    'nav.how': 'Como funciona', 'nav.install': 'Instalar', 'nav.about': 'Sobre',
+    'hero.alt': 'O mapa de Genshin perto de Mondstadt. Os marcadores de recursos aparecem só sob a folha transparente.',
+    'hero.slider': 'Posição da folha transparente (os marcadores aparecem onde ela cobre)',
+    'hero.drag': '← Arraste',
+    'hero.title': 'Uma folha de estrelas<br>sobre o seu mapa.',
+    'hero.lede': 'Um ajudante gratuito para Genshin Impact no PC que mostra onde estão os recursos direto no mapa e no minimapa do jogo.',
+    'hero.download': 'Baixar para Windows',
+    'hero.fine': 'Grátis · Windows 10/11 64 bits · Projeto de fã, sem vínculo com a HoYoverse',
+    'hero.caption': 'O mapa perto de Mondstadt com 144 locais dos dados do Byeolji (Pontos de Teleporte, Estátuas dos Sete, Sementes de Dandelion e mais), posicionados do mesmo jeito que no app.',
+    'hero.games': 'Jogos',
+    'hero.wuwa.alt': 'O mapa de Wuthering Waves perto de Jinzhou. Os marcadores de recursos aparecem só sob a folha transparente.',
+    'hero.wuwa.lede': 'Um ajudante gratuito para Wuthering Waves no PC que mostra onde estão os recursos direto no mapa e no minimapa do jogo.',
+    'hero.wuwa.fine': 'Grátis · Windows 10/11 64 bits · Projeto de fã, sem vínculo com a Kuro Games',
+    'hero.wuwa.caption': 'O mapa perto de Jinzhou com 144 locais dos dados do Byeolji (Nexos de Ressonância, Postes de Ressonância, Patrimônios das Marés, Cubos Ressonantes, Erva-lunar e mais), posicionados do mesmo jeito que no app.',
+    'how.title': 'Legenda',
+    'how.map.t': 'Abra o mapa com <kbd>M</kbd>',
+    'how.map.d': 'Arraste ou dê zoom no mapa e os marcadores escolhidos acompanham. Funciona no subterrâneo, com controle e em monitores de qualquer proporção.',
+    'how.wuwa.map.d': 'Arraste ou dê zoom no mapa e os marcadores escolhidos acompanham. Funciona nos andares subterrâneos e em monitores de qualquer proporção.',
+    'how.mini.t': 'Andando? Olhe o minimapa',
+    'how.mini.d': 'Os recursos por perto também aparecem dentro do minimapa, então você não precisa reabrir o mapa.',
+    'how.done.t': 'Locais coletados ficam apagados',
+    'how.done.d': '<kbd>Ctrl</kbd>+clique em um marcador para marcá-lo como encontrado (dá para trocar a tecla nas Configurações). Entre na conta para sincronizar o progresso entre PCs (entrar é opcional).',
+    'keys.title': 'Atalhos', 'keys.f6': 'Mostrar/ocultar marcadores do mapa', 'keys.f7': 'Abrir/fechar o painel de recursos', 'keys.f8': 'Achar minha posição de novo', 'keys.f10': 'Diagnóstico',
+    'install.title': 'Os avisos que você vai ver ao instalar',
+    'install.why': 'O Chrome ou o Windows vão avisar que o arquivo "pode ser perigoso". Não é por causa de vírus: o Byeolji é um programa gratuito feito por uma pessoa, então ainda não tem assinatura de código (um selo de autor verificado), e cada versão nova começa a contagem de downloads do zero. Baixe o instalador só pelo botão desta página (GitHub).',
+    'ui.chrome.msg': 'Este arquivo não costuma ser baixado', 'ui.chrome.delete': 'Excluir', 'ui.chrome.keep': 'Manter',
+    'install.s1.t': 'Se o Chrome bloquear: "Manter"',
+    'install.s1.d': 'Clique no ícone de download no canto superior direito e escolha "Manter" ou "Continuar". Não aparece? Digite <code>chrome://downloads</code> na barra de endereço.',
+    'ui.smart.title': 'O Windows protegeu o computador', 'ui.smart.msg': 'O Microsoft Defender SmartScreen impediu a inicialização de um aplicativo não reconhecido.', 'ui.smart.more': 'Mais informações', 'ui.smart.dont': 'Não executar',
+    'install.s2.t': 'Janela azul: "Mais informações" → "Executar assim mesmo"',
+    'install.s2.d': 'O botão de executar fica escondido no início. Ele aparece depois que você clica em "Mais informações".',
+    'ui.uac.msg': 'Deseja permitir que este aplicativo faça alterações no seu dispositivo?', 'ui.uac.yes': 'Sim', 'ui.uac.no': 'Não',
+    'install.s3.t': 'Permissão de administrador: "Sim"',
+    'install.s3.d': 'Sobre jogos que rodam como administrador, como Genshin, o Byeolji precisa da mesma permissão para os atalhos e o mouse funcionarem.',
+    'about.title': 'Quem fez',
+    'about.text': 'Seu feedback é muito importante para mim, então mande um e-mail com qualquer bug ou ideia, por menor que seja.',
+    'about.mail': 'support@byeolji.app (e-mail)', 'about.kofi': 'Apoiar no Ko-fi',
+    'privacy.title': 'Privacidade',
+    'privacy.text': 'A tela do jogo é usada só para reconhecer a posição no mapa e nunca sai do seu PC. Entrar na conta serve só para sincronizar e é opcional.',
+    'privacy.link': 'Política de privacidade',
+    'footer': 'O Byeolji é um projeto pessoal de fã, sem vínculo com a HoYoverse nem com a Kuro Games. Genshin Impact, Wuthering Waves e seus dados e imagens pertencem à HoYoverse e à Kuro Games, respectivamente.',
+  },
   ru: {
     'nav.download': "Скачать",
     'nav.guide': "Как пользоваться",
@@ -534,7 +710,7 @@ window.I18N = {
 
 // 적용: 한국어 원문은 처음 읽을 때 저장해 두고, 고른 언어 문장으로 바꿈
 (() => {
-  const LANGS = ['ko', 'en', 'ja', 'zh', 'ru', 'id', 'es'];
+  const LANGS = ['ko', 'en', 'ja', 'zh', 'zh-tw', 'pt', 'ru', 'id', 'es'];
   const ko = {};
   document.querySelectorAll('[data-i18n]').forEach((el) => { ko[el.dataset.i18n] = el.innerHTML; });
   document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
@@ -551,7 +727,8 @@ window.I18N = {
     if (LANGS.includes(q)) return q;
     try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch {}
     for (const l of navigator.languages || [navigator.language || 'en']) {
-      const base = String(l).toLowerCase().split('-')[0];
+      const lc = String(l).toLowerCase();
+      const base = /^zh-(tw|hk|mo|hant)/.test(lc) ? 'zh-tw' : lc.split('-')[0];
       if (LANGS.includes(base)) return base;
     }
     return 'en';
@@ -561,7 +738,7 @@ window.I18N = {
 
   const apply = (lang) => {
     window.byeoljiLang = lang;
-    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+    document.documentElement.lang = ({ zh: 'zh-CN', 'zh-tw': 'zh-TW', pt: 'pt-BR' })[lang] || lang;
     document.querySelectorAll('[data-i18n]').forEach((el) => { el.innerHTML = window.t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
       const [attr, key] = el.dataset.i18nAttr.split(':');
@@ -578,9 +755,10 @@ window.I18N = {
     const next = e.target.value;
     try { localStorage.setItem('lang', next); } catch {}
     // 메인·다운로드·사용법·지도 페이지면 그 언어 주소로 이동 (한국어는 루트)
-    const path = location.pathname.replace(/^\/(en|ja|zh|ru|id|es)(?=\/)/, '');
+    const path = location.pathname.replace(/^\/(en|ja|zh-tw|zh|pt|ru|id|es)(?=\/)/, '');
     if (['/', '/download/', '/guide/', '/genshin/map/', '/wuwa/map/', '/account/'].includes(path)) {
-      const target = (next === 'ko' ? '' : '/' + next) + path;
+      const to = path === '/wuwa/map/' && (next === 'ru' || next === 'id') ? 'en' : next;
+      const target = (to === 'ko' ? '' : '/' + to) + path;
       if (target !== location.pathname) { location.href = target + location.hash; return; }
     }
     apply(next);

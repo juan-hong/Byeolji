@@ -76,6 +76,34 @@ const STR = {
     ach_complete: '全收集 {n}', ach_complete_d: '{n} 种资源全部获取', ach_region: '探险家 {p}%', ach_region_d: '探索一个地区的 {p}%',
     ach_fav: '常客', ach_fav_d: '收藏 3 个', newAch: '达成成就: {name}', loadError: '无法读取记录，请稍后刷新。',
   },
+  'zh-tw': {
+    admin: '管理員',
+    title: '個人頁面', navLogin: '登入', loginHint: '登入後，網頁、電腦、Android 都能延續取得紀錄和收藏，並在這裡查看各遊戲的進度和成就。',
+    provider_password: '電子郵件帳號', provider_google: 'Google 帳號', joined: '註冊於 {d}', lastSeen: '最後登入 {d}',
+    resetPw: '寄送重設密碼郵件', total: '已取得', achDone: '已達成成就', favCount: '收藏',
+    synced: '最後同步 {t}', live: '在地圖分頁勾選後會立即反映', refresh: '重新整理',
+    genshin: '原神', wuwa: '鳴潮', overall: '總進度', byRegion: '依地區', bySection: '依分類',
+    goals: '快要收集完', noGoals: '暫時沒有推薦。先去地圖上勾選資源吧！',
+    favorites: '收藏進度', noFav: '還沒有收藏。在地圖上點卡片的星號試試。',
+    left: '還剩 {n} 處', complete: '完成！', openMap: '開啟地圖', achievements: '成就',
+    ach_first: '第一步', ach_first_d: '第一次取得 1 處', ach_collect: '收集家 {n}', ach_collect_d: '取得 {n} 處',
+    ach_complete: '全收集 {n}', ach_complete_d: '{n} 種資源全部取得', ach_region: '探險家 {p}%', ach_region_d: '探索一個地區的 {p}%',
+    ach_fav: '常客', ach_fav_d: '收藏 3 個', newAch: '達成成就：{name}', loadError: '無法讀取紀錄，請稍後重新整理。',
+  },
+  pt: {
+    admin: 'Admin',
+    title: 'Minha página', navLogin: 'Entrar', loginHint: 'Entre na conta para levar seus locais coletados e favoritos entre web, PC e Android, e ver aqui o progresso e as conquistas de cada jogo.',
+    provider_password: 'Conta de e-mail', provider_google: 'Conta Google', joined: 'Desde {d}', lastSeen: 'Último login {d}',
+    resetPw: 'Enviar e-mail de redefinição de senha', total: 'Coletados', achDone: 'Conquistas', favCount: 'Favoritos',
+    synced: 'Última sincronização {t}', live: 'O que você marcar na aba do mapa aparece aqui na hora', refresh: 'Atualizar',
+    genshin: 'Genshin Impact', wuwa: 'Wuthering Waves', overall: 'Progresso geral', byRegion: 'Por região', bySection: 'Por categoria',
+    goals: 'Quase lá', noGoals: 'Ainda sem sugestões. Comece a marcar recursos no mapa!',
+    favorites: 'Progresso dos favoritos', noFav: 'Nenhum favorito ainda. Toque na estrela de um cartão no mapa.',
+    left: 'faltam {n}', complete: 'Completo!', openMap: 'Abrir mapa', achievements: 'Conquistas',
+    ach_first: 'Primeiro passo', ach_first_d: 'Colete seu primeiro local', ach_collect: 'Colecionador {n}', ach_collect_d: 'Colete {n} locais',
+    ach_complete: 'Completista {n}', ach_complete_d: 'Complete {n} tipos de recurso', ach_region: 'Explorador {p}%', ach_region_d: 'Explore {p}% de uma região',
+    ach_fav: 'Freguês', ach_fav_d: 'Adicione 3 favoritos', newAch: 'Conquista desbloqueada: {name}', loadError: 'Não foi possível carregar seu progresso. Atualize daqui a pouco.',
+  },
   ru: {
     admin: 'Админ',
     title: 'Мой профиль', navLogin: 'Войти', loginHint: 'Войдите, чтобы собранные точки и избранное были с вами в вебе, на ПК и Android, а здесь смотрите прогресс и достижения по каждой игре.',
@@ -125,7 +153,7 @@ const MAP_STR = window.BYEOLJI_STR || {};
 let lang = 'ko';
 const t = (k) => STR[lang]?.[k] ?? MAP_STR[lang]?.[k] ?? STR.en[k] ?? MAP_STR.en?.[k] ?? k;
 const fmt = (k, o) => Object.entries(o).reduce((s, [a, b]) => s.replaceAll(`{${a}}`, b), t(k));
-const num = (n) => n.toLocaleString(lang === 'zh' ? 'zh-CN' : lang);
+const num = (n) => n.toLocaleString(({ zh: 'zh-CN', 'zh-tw': 'zh-TW', pt: 'pt-BR' })[lang] || lang);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const nameOf = (o) => (o.names && o.names[lang]) || o.name;
 const pct = (d, n) => (n ? Math.floor((d / n) * 1000) / 10 : 0);

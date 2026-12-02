@@ -8,3 +8,10 @@
 /app / 301
 /app/ / 301
 /app/* / 301
+# 명조는 ru·id 페이지 없음 (게임에 번역 없음) -> 영어
+/ru/wuwa/map/ /en/wuwa/map/ 301
+/ru/wuwa/map /en/wuwa/map/ 301
+/ru/wuwa/map/* /en/wuwa/map/:splat 301
+/id/wuwa/map/ /en/wuwa/map/ 301
+/id/wuwa/map /en/wuwa/map/ 301
+/id/wuwa/map/* /en/wuwa/map/:splat 301
