@@ -139,9 +139,12 @@ for page in PAGES:
         head = f'<!-- 자동 생성 (tools/lang_pages.py). 직접 고치지 말고 원본을 고친 뒤 다시 실행 -->\n'
         open(out, 'w', encoding='utf-8', newline='').write(s.replace('<!doctype html>\n', '<!doctype html>\n' + head, 1))
 
-# sitemap
+# sitemap. 마이페이지는 로그인 화면뿐이라 뺌 (noindex, 광고 없음)
+NO_INDEX = {'/account/'}
 items = []
 for page in PAGES:
+    if page in NO_INDEX:
+        continue
     links = '\n'.join(f'    <xhtml:link rel="alternate" hreflang="{HREFLANG.get(l, l)}" href="{url(l, page)}"/>' for l in langs_of(page))
     links += f'\n    <xhtml:link rel="alternate" hreflang="x-default" href="{url("ko", page)}"/>'
     for l in langs_of(page):
