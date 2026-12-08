@@ -281,3 +281,7 @@ footer p { margin: 0; }
 :lang(ru) .ad-slot::before { content: "Реклама"; }
 :lang(id) .ad-slot::before { content: "Iklan"; }
 :lang(es) .ad-slot::before { content: "Publicidad"; }
+
+/* 다운로드 버튼 밑 예비 주소 링크 (dl-mirror.js) */
+.dl-alt { display: block; margin-top: 8px; font-size: 13px; color: inherit; opacity: .7; text-decoration: underline; text-underline-offset: 3px; }
+.dl-alt:hover { opacity: 1; }
