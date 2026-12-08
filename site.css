@@ -285,3 +285,14 @@ footer p { margin: 0; }
 /* 다운로드 버튼 밑 예비 주소 링크 (dl-mirror.js) */
 .dl-alt { display: block; margin-top: 8px; font-size: 13px; color: inherit; opacity: .7; text-decoration: underline; text-underline-offset: 3px; }
 .dl-alt:hover { opacity: 1; }
+
+/* 바닥글 소개·문의 링크 */
+footer .foot-links { margin-top: 8px; }
+footer .foot-links a { color: inherit; }
+/* 소개·자주 묻는 질문 (/about/) */
+.about-page { max-width: 820px; margin: 0 auto; padding: 24px 28px 0; line-height: 1.75; font-size: 16px; }
+.about-page h2 { margin: 40px 0 12px; }
+.about-page h3 { margin: 24px 0 6px; font-size: 1.05em; }
+.about-page p, .about-page ul { margin: 0 0 12px; }
+.about-page a { color: #F7CD6C; }
+.about-page .note { margin-top: 36px; font-size: .88em; opacity: .75; }

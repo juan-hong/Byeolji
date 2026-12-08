@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- 자동 생성 (tools/lang_pages.py). 직접 고치지 말고 원본을 고친 뒤 다시 실행 -->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<base href="/about/">
+<meta name="byeolji-lang" content="ja">
+<meta name="google-adsense-account" content="ca-pub-1716096958492737">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byeolji · 紹介・よくある質問</title>
+<meta name="description" content="Byeolji の紹介とよくある質問：原神・鳴潮の素材マップ、Windows・Android オーバーレイアプリ、料金、アカウントの安全、記録の同期、お問い合わせ。">
+<link rel="canonical" href="https://byeolji.app/ja/about/">
+<!-- lang-pages:alternates -->
+<link rel="alternate" hreflang="ko" href="https://byeolji.app/about/">
+<link rel="alternate" hreflang="en" href="https://byeolji.app/en/about/">
+<link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/about/">
+<link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/about/">
+<link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/about/">
+<link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/about/">
+<link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/about/">
+<link rel="alternate" hreflang="id" href="https://byeolji.app/id/about/">
+<link rel="alternate" hreflang="es" href="https://byeolji.app/es/about/">
+<link rel="alternate" hreflang="x-default" href="https://byeolji.app/about/">
+<!-- /lang-pages:alternates -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Byeolji">
+<meta property="og:url" content="https://byeolji.app/ja/about/">
+<meta property="og:title" content="Byeolji · 紹介・よくある質問">
+<meta property="og:description" content="Byeolji の紹介とよくある質問：原神・鳴潮の素材マップ、Windows・Android オーバーレイアプリ、料金、アカウントの安全、記録の同期、お問い合わせ。">
+<meta property="og:image" content="https://byeolji.app/og.jpg">
+<link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Noto+Serif+SC:wght@400;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .hub { max-width: 1040px; margin: 0 auto; padding: 0 20px 40px; }
+  .hub-top { display: flex; align-items: center; gap: 10px; padding: 16px 0; }
+  .hub-top .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; margin-right: 18px; white-space: nowrap; }
+  .hub-top .brand img { border-radius: 7px; }
+  .nav-dl, .hub-top select { min-height: 40px; display: inline-flex; align-items: center; color: var(--text); text-decoration: none;
+    border: 1.5px solid rgba(234, 227, 204, .35); border-radius: 6px; padding: 0 14px; font: inherit; font-size: 15px; background: rgba(11, 37, 46, .55); white-space: nowrap; }
+  .nav-dl:hover, .hub-top select:hover { border-color: var(--gold); color: var(--gold); }
+  .nav-dl[aria-current="page"] { border-color: var(--gold); color: var(--gold); }
+  .nav-end { margin-right: auto; }
+  .hub-top option { background: var(--ink); color: var(--text); }
+  .lang-label { color: var(--dim); font-size: 14px; margin-right: -4px; white-space: nowrap; }
+  @media (max-width: 560px) {
+    .hub-top { gap: 8px; flex-wrap: wrap; }
+    .hub-top .brand { margin-right: auto; }
+    .nav-end { margin-right: 0; }
+    .lang-label { display: none; }
+    .nav-dl, .hub-top select { min-height: 44px; padding: 0 10px; }
+    .hub-top select { max-width: 116px; }
+  }
+
+  /* 제목 + 갈래 고르기 (PC / 안드로이드) */
+  .g-head { padding: clamp(40px, 8vh, 80px) 0 28px; }
+  .g-head h1 { font-size: clamp(44px, 8vw, 72px); line-height: 1; letter-spacing: -.02em; margin: 0 0 30px; }
+  .tabs { display: inline-flex; padding: 4px; gap: 4px; border: 1.5px solid rgba(234, 227, 204, .35); border-radius: 8px; background: rgba(11, 37, 46, .6); }
+  .tabs button { min-height: 46px; padding: 0 22px; border: 0; border-radius: 5px; background: transparent; color: var(--dim); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px; transition: background .2s, color .2s; }
+  .tabs button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabs button:hover { color: var(--text); }
+  .tabs button[aria-selected="true"] { background: var(--gold); color: var(--gold-ink); }
+
+  /* 단계: 왼쪽 금색 번호 + 세로 길 (지도 위 경로처럼 점선) */
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; padding-top: 18px; }
+  .panel[hidden] { display: none; }
+  .lead { margin: 0 0 30px; color: var(--text); font-size: 18px; max-width: 60ch; }
+  .g-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  .g-steps li { counter-increment: s; position: relative; padding: 0 0 34px 68px; }
+  .g-steps li::before { content: counter(s); position: absolute; left: 0; top: -4px; width: 44px; height: 44px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--ink); border: 2px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 19px; }
+  .g-steps li::after { content: ""; position: absolute; left: 21px; top: 46px; bottom: 4px; border-left: 2px dashed rgba(234, 227, 204, .22); }
+  .g-steps li:last-child { padding-bottom: 0; }
+  .g-steps li:last-child::after { display: none; }
+  .g-steps h3 { margin: 4px 0 6px; font-size: 21px; line-height: 1.35; }
+  .g-steps p { margin: 0; color: var(--dim); max-width: 58ch; }
+
+  /* 옆 상자: 단축키·내려받기 */
+  .side { position: sticky; top: 24px; padding: 26px 24px; background: rgba(11, 37, 46, .72); border: 1.5px solid var(--edge); }
+  .side::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(234, 227, 204, .22); pointer-events: none; }
+  .side h2 { font-size: 18px; margin: 0 0 14px; }
+  .side ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+  .side li { display: flex; align-items: center; gap: 12px; color: var(--dim); font-size: 15px; line-height: 1.4; }
+  .side kbd { min-width: 2.6em; text-align: center; color: var(--text); background: #143C48; font-size: 16px; font-weight: 700; padding: 2px .4em 4px; border-radius: 6px; }
+  .cta { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; background: var(--gold); color: var(--gold-ink);
+    text-decoration: none; font-weight: 700; font-size: 18px; border-radius: 4px; transition: background .2s; }
+  .cta:hover { background: #F7CD6C; }
+  .cta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cta-2 { position: relative; z-index: 1; display: block; margin-top: 12px; text-align: center; color: var(--text); }
+  @media (max-width: 860px) {
+    .panel { grid-template-columns: 1fr; gap: 36px; }
+    .side { position: static; }
+  }
+  @media (max-width: 480px) {
+    .tabs { display: flex; }
+    .tabs button { flex: 1; justify-content: center; padding: 0 10px; font-size: 16px; }
+    .g-steps li { padding-left: 58px; }
+  }
+</style>
+</head>
+<body>
+<div class="hub">
+  <header class="hub-top">
+    <a class="brand" href="/ja/"><img src="/icon.png" alt="" width="30" height="30">Byeolji</a>
+    <a class="nav-dl" href="/ja/download/" data-i18n="nav.download">다운로드</a>
+    <a class="nav-dl nav-end" href="/ja/guide/" data-i18n="nav.guide">사용법</a>
+    <label class="lang-label" for="lang">Language :</label>
+    <select id="lang" aria-label="Language">
+      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="zh-tw">繁體中文</option><option value="pt">Português</option>
+      <option value="ru">Русский</option><option value="id">Bahasa Indonesia</option><option value="es">Español</option>
+    </select>
+    <a class="nav-dl nav-acc" id="nav-account" href="/ja/account/">로그인</a>
+  </header>
+
+  <main class="about-page">
+<!-- page-text -->
+<h1 class="page-title">Byeolji について</h1>
+<p>Byeolji は、ゲーム内の素材の位置を地図で表示する無料のゲーム補助ツールです。現在は原神と鳴潮に対応しています。ウェブマップ、Windows オーバーレイアプリ、Android アプリ（ベータ）の3つの方法で使え、1つのアカウントで記録が引き継がれます。個人が開発・運営するファンプロジェクトです。</p>
+<ul>
+<li><a href="/ja/genshin/map/">原神ウェブマップ</a>：14 地域、10万5千か所以上</li>
+<li><a href="/ja/wuwa/map/">鳴潮ウェブマップ</a>：15 地域、2万700か所以上</li>
+<li><a href="/ja/download/">Windows・Android アプリのダウンロード</a>と<a href="/ja/guide/">使い方</a></li>
+</ul>
+<h2>よくある質問</h2>
+<h3>無料ですか？</h3>
+<p>はい、すべての機能が無料です。サイトには広告が表示され、希望される方は支援することもできます。</p>
+<h3>アカウント停止の心配はありませんか？</h3>
+<p>Byeolji はゲームのファイルやメモリには触れず、画面だけを見て位置を探します。ゲームの上に絵を重ねて表示するだけで、ゲーム操作を代行することはありません。</p>
+<h3>どの端末で使えますか？</h3>
+<p>Windows 10/11 64ビット、Android 11 以降です。ウェブマップは最新のブラウザならどれでも使えます。</p>
+<h3>画面共有の権限はなぜ必要ですか？</h3>
+<p>Android のリアルタイム追跡でゲームの大きな地図を認識するためだけに使います。画面は端末内だけで処理し、どこにも送信しません。</p>
+<h3>記録はどこに保存されますか？</h3>
+<p>ログインしない場合はその端末だけに、ログインするとアカウントのサーバーに保存され、他の端末と共有されます。アカウントを削除すると記録も削除されます。</p>
+<h3>地図にない場所があります。</h3>
+<p>ゲームのアップデート直後は抜けている地点があることがあります。データは継続して更新しています。</p>
+<h3>ほかのゲームにも対応しますか？</h3>
+<p>今後増やしていく予定です。</p>
+<h2>お問い合わせ</h2>
+<p>不具合の報告、ご提案、その他のお問い合わせは <a href="mailto:support@byeolji.app">support@byeolji.app</a> までお送りください。</p>
+<p class="note">Byeolji は HoYoverse、Kuro Games とは関係のない個人のファンプロジェクトです。原神・鳴潮およびゲームデータ・画像の権利は、それぞれ HoYoverse、Kuro Games に帰属します。</p>
+<!-- /page-text -->
+  </main>
+</div>
+
+<footer>
+  <p data-i18n="footer">Byeolji는 HoYoverse, Kuro Games와 관계없는 개인 팬 프로젝트이며, 원신·명조와 게임 데이터·이미지의 권리는 각각 HoYoverse, Kuro Games에 있습니다.</p>
+<p class="foot-links"><a href="/ja/about/" data-i18n="nav.about">소개·자주 묻는 질문</a> · <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
+</footer>
+
+<script src="/i18n.js"></script>
+<script src="/account/nav.js"></script>
+<script src="/ads.js"></script>
+</body>
+</html>

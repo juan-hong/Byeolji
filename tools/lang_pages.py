@@ -19,7 +19,7 @@ PAGE_LANGS = {'/wuwa/map/': [l for l in LANGS if l not in ('ru', 'id')]}
 
 def langs_of(page):
     return PAGE_LANGS.get(page, LANGS)
-PAGES = ['/', '/download/', '/guide/', '/genshin/map/', '/wuwa/map/', '/account/']
+PAGES = ['/', '/download/', '/guide/', '/about/', '/genshin/map/', '/wuwa/map/', '/account/']
 
 # 페이지별 제목·설명 (ko 는 원본 그대로)
 META = {
@@ -73,6 +73,16 @@ META = {
   'id': ('Peta Byeolji · Peta interaktif Wuthering Waves (beta)', 'Peta sumber daya Wuthering Waves (beta). Lihat lokasi peti, tidal heritage, sonance casket, bahan kumpulan, dan lainnya, lalu tandai yang sudah dikumpulkan, tersinkron dengan aplikasi PC Byeolji.'),
   'es': ('Mapa Byeolji · Mapa interactivo de Wuthering Waves (beta)', 'Mapa de recursos de Wuthering Waves (beta). Encuentra cofres, legados de marea, cajas sonoras, recolectables y más, y marca lo que recojas sincronizado con la app de Byeolji para PC.'),
  },
+ '/about/': {
+  'en': ('Byeolji · About & FAQ', 'About Byeolji and FAQ: resource maps for Genshin Impact and Wuthering Waves, the Windows and Android overlay apps, cost, account safety, progress sync and contact.'),
+  'ja': ('Byeolji · 紹介・よくある質問', 'Byeolji の紹介とよくある質問：原神・鳴潮の素材マップ、Windows・Android オーバーレイアプリ、料金、アカウントの安全、記録の同期、お問い合わせ。'),
+  'zh': ('Byeolji · 介绍与常见问题', 'Byeolji 介绍与常见问题：原神、鸣潮资源地图，Windows 与安卓悬浮窗应用，费用、账号安全、记录同步和联系方式。'),
+  'zh-tw': ('Byeolji · 介紹與常見問題', 'Byeolji 介紹與常見問題：原神、鳴潮資源地圖，Windows 與 Android 懸浮窗應用程式，費用、帳號安全、紀錄同步和聯絡方式。'),
+  'pt': ('Byeolji · Sobre e perguntas frequentes', 'Sobre o Byeolji e perguntas frequentes: mapas de recursos de Genshin Impact e Wuthering Waves, apps de sobreposição para Windows e Android, custo, segurança da conta, sincronização e contato.'),
+  'ru': ('Byeolji · О проекте и FAQ', 'О Byeolji и частые вопросы: карты ресурсов Genshin Impact и Wuthering Waves, оверлей для Windows и Android, стоимость, безопасность аккаунта, синхронизация и контакты.'),
+  'id': ('Byeolji · Tentang & FAQ', 'Tentang Byeolji dan FAQ: peta sumber daya Genshin Impact dan Wuthering Waves, aplikasi overlay Windows dan Android, biaya, keamanan akun, sinkronisasi progres, dan kontak.'),
+  'es': ('Byeolji · Acerca de y preguntas frecuentes', 'Acerca de Byeolji y preguntas frecuentes: mapas de recursos de Genshin Impact y Wuthering Waves, apps superpuestas para Windows y Android, coste, seguridad de la cuenta, sincronización y contacto.'),
+ },
  '/account/': {
   'en': ('Byeolji · My page', 'Byeolji my page: sign in to see your collection progress for Genshin Impact and Wuthering Waves by region and category, achievements and favorites. Your records follow you across web, PC and Android.'),
   'ja': ('Byeolji · マイページ', 'Byeolji マイページ: ログインして原神・鳴潮の獲得の進行状況を地域別・分類別に、実績とお気に入りまでひと目で確認。Web・PC・Android の記録がつながります。'),
@@ -104,6 +114,16 @@ def with_alternates(s, page):
     block = f'{MARK_A}\n{alternates(page)}\n{MARK_B}\n'
     return re.sub(r'(<link rel="canonical"[^>]*>\n)', lambda m: m.group(1) + block, s, count=1)
 
+from page_text import TEXT
+PT_A, PT_B = '<!-- page-text -->', '<!-- /page-text -->'
+
+def with_text(s, page, lang):
+    """<!-- page-text --> 자리에 그 언어 본문 (tools/page_text.py)"""
+    if PT_A not in s:
+        return s
+    body = TEXT[page][lang].strip('\n')
+    return re.sub(re.escape(PT_A) + r'.*?' + re.escape(PT_B), lambda m: PT_A + '\n' + body + '\n' + PT_B, s, count=1, flags=re.S)
+
 def set_attr(s, pattern, value):
     s2, n = re.subn(pattern, lambda m: m.group(1) + value + m.group(2), s, count=1)
     return s2
@@ -114,10 +134,11 @@ for page in PAGES:
     assert '<link rel="canonical"' in src, page
     # 원본: hreflang 만
     src = with_alternates(src, page)
+    src = with_text(src, page, 'ko')
     open(path, 'w', encoding='utf-8', newline='').write(src)
     for lang in langs_of(page)[1:]:
         title, desc = META[page][lang]
-        s = src
+        s = with_text(src, page, lang)
         s = re.sub(r'<html lang="ko"', f'<html lang="{HTML_LANG.get(lang, lang)}"', s, count=1)
         s = re.sub(r'<title>[^<]*</title>', f'<title>{title}</title>', s, count=1)
         s = set_attr(s, r'(<meta name="description" content=")[^"]*(")', desc)

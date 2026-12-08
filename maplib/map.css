@@ -33,7 +33,14 @@ html, body { margin: 0; height: 100%; background: var(--sea); color: var(--text)
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
-#app { position: fixed; inset: 0; display: flex; }
+/* 지도는 첫 화면을 꽉 채우고, 아래로 내리면 설명 본문 (.map-about) */
+#app { position: relative; height: 100vh; height: 100dvh; display: flex; }
+.map-about { max-width: 860px; margin: 0 auto; padding: 48px 24px 72px; font-size: 15px; line-height: 1.75; }
+.map-about h2 { font-size: 1.5em; color: var(--heading); margin: 0 0 14px; }
+.map-about h3 { font-size: 1.1em; color: var(--heading); margin: 28px 0 8px; }
+.map-about p, .map-about ul, .map-about ol { margin: 0 0 12px; }
+.map-about a { color: var(--accent); }
+.map-about .note { margin-top: 32px; font-size: .88em; opacity: .75; }
 svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; flex: none; }
 
 /* --- 패널 틀 --- */

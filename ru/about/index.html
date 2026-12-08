@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- 자동 생성 (tools/lang_pages.py). 직접 고치지 말고 원본을 고친 뒤 다시 실행 -->
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<base href="/about/">
+<meta name="byeolji-lang" content="ru">
+<meta name="google-adsense-account" content="ca-pub-1716096958492737">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byeolji · О проекте и FAQ</title>
+<meta name="description" content="О Byeolji и частые вопросы: карты ресурсов Genshin Impact и Wuthering Waves, оверлей для Windows и Android, стоимость, безопасность аккаунта, синхронизация и контакты.">
+<link rel="canonical" href="https://byeolji.app/ru/about/">
+<!-- lang-pages:alternates -->
+<link rel="alternate" hreflang="ko" href="https://byeolji.app/about/">
+<link rel="alternate" hreflang="en" href="https://byeolji.app/en/about/">
+<link rel="alternate" hreflang="ja" href="https://byeolji.app/ja/about/">
+<link rel="alternate" hreflang="zh-Hans" href="https://byeolji.app/zh/about/">
+<link rel="alternate" hreflang="zh-Hant" href="https://byeolji.app/zh-tw/about/">
+<link rel="alternate" hreflang="pt" href="https://byeolji.app/pt/about/">
+<link rel="alternate" hreflang="ru" href="https://byeolji.app/ru/about/">
+<link rel="alternate" hreflang="id" href="https://byeolji.app/id/about/">
+<link rel="alternate" hreflang="es" href="https://byeolji.app/es/about/">
+<link rel="alternate" hreflang="x-default" href="https://byeolji.app/about/">
+<!-- /lang-pages:alternates -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Byeolji">
+<meta property="og:url" content="https://byeolji.app/ru/about/">
+<meta property="og:title" content="Byeolji · О проекте и FAQ">
+<meta property="og:description" content="О Byeolji и частые вопросы: карты ресурсов Genshin Impact и Wuthering Waves, оверлей для Windows и Android, стоимость, безопасность аккаунта, синхронизация и контакты.">
+<meta property="og:image" content="https://byeolji.app/og.jpg">
+<link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Noto+Serif+SC:wght@400;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+  .hub { max-width: 1040px; margin: 0 auto; padding: 0 20px 40px; }
+  .hub-top { display: flex; align-items: center; gap: 10px; padding: 16px 0; }
+  .hub-top .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; margin-right: 18px; white-space: nowrap; }
+  .hub-top .brand img { border-radius: 7px; }
+  .nav-dl, .hub-top select { min-height: 40px; display: inline-flex; align-items: center; color: var(--text); text-decoration: none;
+    border: 1.5px solid rgba(234, 227, 204, .35); border-radius: 6px; padding: 0 14px; font: inherit; font-size: 15px; background: rgba(11, 37, 46, .55); white-space: nowrap; }
+  .nav-dl:hover, .hub-top select:hover { border-color: var(--gold); color: var(--gold); }
+  .nav-dl[aria-current="page"] { border-color: var(--gold); color: var(--gold); }
+  .nav-end { margin-right: auto; }
+  .hub-top option { background: var(--ink); color: var(--text); }
+  .lang-label { color: var(--dim); font-size: 14px; margin-right: -4px; white-space: nowrap; }
+  @media (max-width: 560px) {
+    .hub-top { gap: 8px; flex-wrap: wrap; }
+    .hub-top .brand { margin-right: auto; }
+    .nav-end { margin-right: 0; }
+    .lang-label { display: none; }
+    .nav-dl, .hub-top select { min-height: 44px; padding: 0 10px; }
+    .hub-top select { max-width: 116px; }
+  }
+
+  /* 제목 + 갈래 고르기 (PC / 안드로이드) */
+  .g-head { padding: clamp(40px, 8vh, 80px) 0 28px; }
+  .g-head h1 { font-size: clamp(44px, 8vw, 72px); line-height: 1; letter-spacing: -.02em; margin: 0 0 30px; }
+  .tabs { display: inline-flex; padding: 4px; gap: 4px; border: 1.5px solid rgba(234, 227, 204, .35); border-radius: 8px; background: rgba(11, 37, 46, .6); }
+  .tabs button { min-height: 46px; padding: 0 22px; border: 0; border-radius: 5px; background: transparent; color: var(--dim); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 10px; transition: background .2s, color .2s; }
+  .tabs button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabs button:hover { color: var(--text); }
+  .tabs button[aria-selected="true"] { background: var(--gold); color: var(--gold-ink); }
+
+  /* 단계: 왼쪽 금색 번호 + 세로 길 (지도 위 경로처럼 점선) */
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; padding-top: 18px; }
+  .panel[hidden] { display: none; }
+  .lead { margin: 0 0 30px; color: var(--text); font-size: 18px; max-width: 60ch; }
+  .g-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+  .g-steps li { counter-increment: s; position: relative; padding: 0 0 34px 68px; }
+  .g-steps li::before { content: counter(s); position: absolute; left: 0; top: -4px; width: 44px; height: 44px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--ink); border: 2px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 19px; }
+  .g-steps li::after { content: ""; position: absolute; left: 21px; top: 46px; bottom: 4px; border-left: 2px dashed rgba(234, 227, 204, .22); }
+  .g-steps li:last-child { padding-bottom: 0; }
+  .g-steps li:last-child::after { display: none; }
+  .g-steps h3 { margin: 4px 0 6px; font-size: 21px; line-height: 1.35; }
+  .g-steps p { margin: 0; color: var(--dim); max-width: 58ch; }
+
+  /* 옆 상자: 단축키·내려받기 */
+  .side { position: sticky; top: 24px; padding: 26px 24px; background: rgba(11, 37, 46, .72); border: 1.5px solid var(--edge); }
+  .side::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(234, 227, 204, .22); pointer-events: none; }
+  .side h2 { font-size: 18px; margin: 0 0 14px; }
+  .side ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
+  .side li { display: flex; align-items: center; gap: 12px; color: var(--dim); font-size: 15px; line-height: 1.4; }
+  .side kbd { min-width: 2.6em; text-align: center; color: var(--text); background: #143C48; font-size: 16px; font-weight: 700; padding: 2px .4em 4px; border-radius: 6px; }
+  .cta { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; background: var(--gold); color: var(--gold-ink);
+    text-decoration: none; font-weight: 700; font-size: 18px; border-radius: 4px; transition: background .2s; }
+  .cta:hover { background: #F7CD6C; }
+  .cta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .cta-2 { position: relative; z-index: 1; display: block; margin-top: 12px; text-align: center; color: var(--text); }
+  @media (max-width: 860px) {
+    .panel { grid-template-columns: 1fr; gap: 36px; }
+    .side { position: static; }
+  }
+  @media (max-width: 480px) {
+    .tabs { display: flex; }
+    .tabs button { flex: 1; justify-content: center; padding: 0 10px; font-size: 16px; }
+    .g-steps li { padding-left: 58px; }
+  }
+</style>
+</head>
+<body>
+<div class="hub">
+  <header class="hub-top">
+    <a class="brand" href="/ru/"><img src="/icon.png" alt="" width="30" height="30">Byeolji</a>
+    <a class="nav-dl" href="/ru/download/" data-i18n="nav.download">다운로드</a>
+    <a class="nav-dl nav-end" href="/ru/guide/" data-i18n="nav.guide">사용법</a>
+    <label class="lang-label" for="lang">Language :</label>
+    <select id="lang" aria-label="Language">
+      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="zh-tw">繁體中文</option><option value="pt">Português</option>
+      <option value="ru">Русский</option><option value="id">Bahasa Indonesia</option><option value="es">Español</option>
+    </select>
+    <a class="nav-dl nav-acc" id="nav-account" href="/ru/account/">로그인</a>
+  </header>
+
+  <main class="about-page">
+<!-- page-text -->
+<h1 class="page-title">О Byeolji</h1>
+<p>Byeolji — бесплатный помощник для игр, который показывает на карте, где находятся игровые ресурсы. Сейчас поддерживаются Genshin Impact и Wuthering Waves. Пользоваться можно тремя способами: веб-карта, оверлей для Windows и приложение для Android (бета), а прогресс переносится между ними через один аккаунт. Это фанатский проект, который делает и поддерживает один человек.</p>
+<ul>
+<li><a href="/ru/genshin/map/">Веб-карта Genshin Impact</a>: 14 регионов, более 105 тысяч точек</li>
+<li><a href="/en/wuwa/map/">Веб-карта Wuthering Waves</a>: 15 регионов, более 20 700 точек</li>
+<li><a href="/ru/download/">Скачать приложения для Windows и Android</a> и <a href="/ru/guide/">инструкция</a></li>
+</ul>
+<h2>Частые вопросы</h2>
+<h3>Это бесплатно?</h3>
+<p>Да, все функции бесплатны. На сайте показывается реклама, а при желании проект можно поддержать.</p>
+<h3>Не забанят ли мой игровой аккаунт?</h3>
+<p>Byeolji не трогает файлы и память игры — он только смотрит на экран, чтобы определить ваше положение. Он лишь рисует слой поверх игры и никогда не играет за вас.</p>
+<h3>Какие устройства поддерживаются?</h3>
+<p>Windows 10/11 64-бит и Android 11 или новее. Веб-карта работает в любом современном браузере.</p>
+<h3>Зачем нужно разрешение на трансляцию экрана?</h3>
+<p>Только чтобы отслеживание в реальном времени на Android распознавало игровую карту. Экран обрабатывается на устройстве и никуда не отправляется.</p>
+<h3>Где хранится мой прогресс?</h3>
+<p>Без входа — только на этом устройстве. После входа — на сервере аккаунта, и он доступен на других ваших устройствах. При удалении аккаунта прогресс тоже удаляется.</p>
+<h3>На карте не хватает некоторых точек.</h3>
+<p>Сразу после обновления игры некоторых точек может не быть. Данные постоянно обновляются.</p>
+<h3>Будут ли другие игры?</h3>
+<p>Мы планируем со временем добавлять новые.</p>
+<h2>Связь</h2>
+<p>Сообщения об ошибках, предложения и другие вопросы присылайте на <a href="mailto:support@byeolji.app">support@byeolji.app</a>.</p>
+<p class="note">Byeolji — личный фанатский проект, не связанный с HoYoverse и Kuro Games. Права на Genshin Impact, Wuthering Waves, их игровые данные и изображения принадлежат HoYoverse и Kuro Games соответственно.</p>
+<!-- /page-text -->
+  </main>
+</div>
+
+<footer>
+  <p data-i18n="footer">Byeolji는 HoYoverse, Kuro Games와 관계없는 개인 팬 프로젝트이며, 원신·명조와 게임 데이터·이미지의 권리는 각각 HoYoverse, Kuro Games에 있습니다.</p>
+<p class="foot-links"><a href="/ru/about/" data-i18n="nav.about">소개·자주 묻는 질문</a> · <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
+</footer>
+
+<script src="/i18n.js"></script>
+<script src="/account/nav.js"></script>
+<script src="/ads.js"></script>
+</body>
+</html>
