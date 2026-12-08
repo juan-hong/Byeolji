@@ -15,6 +15,9 @@
   // 원신 테마. 다른 게임은 layout.json themes 로 바꿈 (load 뒤)
   let THEMES = ['d', 'mond', 'liyue', 'inazuma', 'sumeru', 'fontaine', 'natlan', 'nodkrai', 'snezhnaya'];
   const SCALES = [[0.9, 'uiScaleS'], [1, 'uiScaleM'], [1.15, 'uiScaleL'], [1.3, 'uiScaleXL']];
+  // 마커 크기 배율. 앱 kMarkerScales 와 같은 값
+  const MARKER_SCALES = [[0.6, 'uiScaleS'], [0.8, 'uiScaleM'], [1, 'uiScaleL'], [1.25, 'uiScaleXL']];
+  const MK = 30;
 
   // 원신은 예전 키 그대로 (이미 쓰던 사람 기록), 다른 게임은 byeolji.<게임>.map.
   const PREFIX = GAME === 'genshin' ? 'byeolji.map.' : `byeolji.${GAME}.map.`;
@@ -48,6 +51,7 @@
     layout: store.get('layout', 'list'),
     ui: store.get('ui', 1),
     txt: store.get('txt', 1),
+    mk: store.get('mk', 1),
     theme: store.get('theme', 'd'),
     guideDone: store.get('guideDone', false),
     dismissed: new Set(store.get('dismissed', [])),
@@ -312,8 +316,9 @@
       const single = c.items.length === 1;
       const cls = 'mk' + (single && done ? ' done' : '') + (first.p[4] ? ' under' : '');
       const n = single ? '' : `<span class="n">${done}/${c.items.length}</span>`;
+      const sz = Math.round(MK * (Number(state.mk) || 1));
       const ic = L.divIcon({
-        className: '', iconSize: [30, 30], iconAnchor: [15, 15],
+        className: '', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2],
         html: `<div class="${cls}" style="background:${first.card.color}"><img src="icons/${markerIcon(first.p)}.png" alt="">${n}</div>`,
       });
       const m = L.marker([c.y, c.x], { icon: ic, keyboard: false, title: nameOf(first.card) });
@@ -353,6 +358,7 @@
     root.dataset.theme = state.theme;
     root.style.setProperty('--ui', state.ui);
     root.style.setProperty('--txt', state.txt);
+    root.style.setProperty('--mk', state.mk);
     const panel = $('panel');
     panel.classList.toggle('big', state.txt > 1);
     // 기본 테마는 바탕 그림 없음 (앱과 같음)
@@ -555,6 +561,8 @@
     $('set-layout').innerHTML = chip('data-layout', 'list', t('layoutList'), state.layout === 'list') + chip('data-layout', 'card', t('layoutCard'), state.layout === 'card');
     $('set-ui').innerHTML = SCALES.map(([v, k]) => chip('data-ui', v, t(k), v === state.ui)).join('');
     $('set-text').innerHTML = SCALES.map(([v, k]) => chip('data-txt', v, t(k), v === state.txt)).join('');
+    const mkEl = $('set-marker');
+    if (mkEl) mkEl.innerHTML = MARKER_SCALES.map(([v, k]) => chip('data-mk', v, t(k), v === state.mk)).join('');
     // 테마 버튼은 그 테마 색으로 (data-theme 이 그 버튼의 변수를 바꿈)
     $('set-theme').innerHTML = THEMES.map((id) => `<button type="button" class="theme${id === state.theme ? ' on' : ''}" data-theme="${id}" data-set-theme="${id}" style="background:var(--panel);color:var(--text)"><i style="background:var(--accent)"></i>${esc(t('theme_' + id))}</button>`).join('');
   }
@@ -564,6 +572,7 @@
     store.set(key, value);
     applyLook(); renderSettings();
     if (key === 'layout' || key === 'txt') renderSections();
+    if (key === 'mk') drawMarkers();
   }
 
   // --- 이벤트 ---
@@ -622,6 +631,7 @@
       } else if (el.dataset.layout) setSetting('layout', el.dataset.layout);
       else if (el.dataset.ui) setSetting('ui', Number(el.dataset.ui));
       else if (el.dataset.txt) setSetting('txt', Number(el.dataset.txt));
+      else if (el.dataset.mk) setSetting('mk', Number(el.dataset.mk));
       else if (el.dataset.setTheme) setSetting('theme', el.dataset.setTheme);
       else if (el.id === 'show-guide') { state.guideDone = false; store.set('guideDone', false); renderTop(); showView('main'); }
     });
