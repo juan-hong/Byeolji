@@ -31,6 +31,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3z"/></symbol>
   <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7zm7.4-2.5.1-1-.1-1 2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L4.6 11l-.1 1 .1 1-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7 7 0 0 0 1.7-1l2.5 1 2-3.5z"/></symbol>
   <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm-1-5h2v2h-2zm1-9.5a3.6 3.6 0 0 0-3.6 3.6h2a1.6 1.6 0 1 1 2.3 1.4c-1 .5-1.7 1.3-1.7 2.5v.5h2v-.4c0-.5.3-.8.8-1.1A3.6 3.6 0 0 0 12 5.5z"/></symbol>
   <symbol id="i-user" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 3.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7zm0 14a7.5 7.5 0 0 1-5.8-2.8c.9-1.6 3.4-2.7 5.8-2.7s4.9 1.1 5.8 2.7A7.5 7.5 0 0 1 12 19.5z"/></symbol>
@@ -56,6 +57,7 @@
     <header class="ph">
       <a class="brand" href="/es/">Byeolji</a>
       <a id="btn-guide" class="ib" href="/es/guide/"><svg><use href="#i-help"/></svg></a>
+      <a id="btn-home" class="ib" href="/es/"><svg><use href="#i-home"/></svg></a>
       <button id="btn-settings" class="ib" type="button"><svg><use href="#i-gear"/></svg></button>
       <button id="btn-account" class="ib" type="button"><svg><use href="#i-user"/></svg><i class="dot" hidden></i></button>
       <button id="close-panel" class="ib only-narrow" type="button"><svg><use href="#i-min"/></svg></button>
@@ -65,6 +67,7 @@
     <div id="view-main" class="view">
       <div class="tools">
         <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off"></label>
+        <div class="map-pick" id="map-pick" hidden></div>
         <div class="region-wrap">
           <button id="region-btn" class="region-bar" type="button"></button>
           <div id="region-menu" class="menu" hidden></div>
@@ -75,6 +78,7 @@
       <div class="scroll">
         <div id="top-cards"></div>
         <div id="sections"></div>
+        <button id="open-about" class="about-link" type="button" data-t="mapAbout"></button>
         <div class="ad-slot" data-ad="map"></div>
       </div>
     </div>
@@ -100,19 +104,11 @@
     </div>
 
     <!-- 계정 (account.js 가 채움) -->
-    <div id="view-account" class="view" hidden>
+    <!-- 지도 소개 (검색·광고 심사용 본문, tools/page_text.py) -->
+    <div id="view-about" class="view" hidden>
       <div class="scroll pad">
         <button class="back" type="button" data-back><svg><use href="#i-back"/></svg><span data-t="back"></span></button>
-        <h2 data-t="account"></h2>
-        <div id="account-box"></div>
-      </div>
-    </div>
-  </aside>
-  <main id="map"></main>
-  <button id="open-panel" class="fab only-narrow" type="button" aria-label="Byeolji"><img src="/icon.png" alt=""></button>
-  <div id="toast" role="status" hidden></div>
-</div>
-<article class="map-about" id="about-map">
+        <article class="map-about">
 <!-- page-text -->
 <h2>Mapa interactivo de Genshin Impact</h2>
 <p>El mapa de Genshin Impact de Byeolji es un mapa web gratuito que muestra recursos, cofres, óculus y enemigos de todo Teyvat en una sola pantalla. Ahora incluye <b>14 regiones</b>, <b>769 categorías</b> y <b>más de 105 000 ubicaciones</b>. Funciona en el navegador sin instalar nada, en PC y en el móvil.</p>
@@ -140,7 +136,21 @@
 <p>¿Te cansa cambiar entre el mapa web y el juego? Prueba la app Byeolji. En PC muestra los marcadores sobre el mapa del juego; en Android abre un pequeño mapa flotante o sigue tu posición en tiempo real. Descárgala gratis en la <a href="/es/download/">página de descarga</a>.</p>
 <p class="note">Byeolji es un proyecto de fans sin relación con HoYoverse. Los nombres del juego y las imágenes del mapa pertenecen a HoYoverse. ¿Más dudas? Consulta <a href="/es/about/">Acerca de y preguntas frecuentes</a>.</p>
 <!-- /page-text -->
-</article>
+        </article>
+      </div>
+    </div>
+    <div id="view-account" class="view" hidden>
+      <div class="scroll pad">
+        <button class="back" type="button" data-back><svg><use href="#i-back"/></svg><span data-t="back"></span></button>
+        <h2 data-t="account"></h2>
+        <div id="account-box"></div>
+      </div>
+    </div>
+  </aside>
+  <main id="map"></main>
+  <button id="open-panel" class="fab only-narrow" type="button" aria-label="Byeolji"><img src="/icon.png" alt=""></button>
+  <div id="toast" role="status" hidden></div>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha512-puJW3E/qXDqYp9IfhAI54BJEaWIfloJ7JWs7OeD5i6ruC9JZL1gERT1wjtwXFlh7CjE7ZJ+/vcRZRkIYIb6p4g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="/maplib/strings.js"></script>
 <script src="/maplib/map.js"></script>

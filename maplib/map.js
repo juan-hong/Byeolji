@@ -153,16 +153,6 @@
       renderer: L.svg({ pane: 'mask', padding: 2 }), stroke: false, fillColor: '#10171F', fillOpacity: 1, interactive: false,
     }).addTo(map);
     markerLayer = L.layerGroup().addTo(map);
-    L.Control.MapPick = L.Control.extend({
-      onAdd() {
-        const d = L.DomUtil.create('div', 'map-pick');
-        d.id = 'map-pick';
-        L.DomEvent.disableClickPropagation(d);
-        L.DomEvent.disableScrollPropagation(d);
-        return d;
-      },
-    });
-    new L.Control.MapPick({ position: 'topright' }).addTo(map);
     const saved = store.get('view', null);
     // 저장한 자리가 고른 지도 안이면 그대로
     const keep = saved && inMap([0, 0, saved[0], saved[1]]);
@@ -374,6 +364,8 @@
     $('search').placeholder = t('search');
     document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = t(el.dataset.t); });
     $('btn-guide').title = t('guide');
+    $('btn-home').title = t('home');
+    $('btn-home').setAttribute('aria-label', t('home'));
     $('btn-guide').setAttribute('aria-label', t('guide'));
     $('btn-settings').title = t('settings');
     $('btn-account').title = t('account');
@@ -389,7 +381,7 @@
 
   function showView(v) {
     state.view = v;
-    for (const id of ['main', 'settings', 'account']) $('view-' + id).hidden = id !== v;
+    for (const id of ['main', 'settings', 'account', 'about']) $('view-' + id).hidden = id !== v;
     $('btn-settings').classList.toggle('on', v === 'settings');
     $('btn-account').classList.toggle('on', v === 'account');
   }
@@ -641,6 +633,7 @@
   // 화면 전환·패널 열기는 데이터 받기 전에도 되게 (받는 데 1~2초)
   function bindViews() {
     $('btn-settings').addEventListener('click', () => showView(state.view === 'settings' ? 'main' : 'settings'));
+    $('open-about').addEventListener('click', () => showView('about'));
     $('btn-account').addEventListener('click', () => showView(state.view === 'account' ? 'main' : 'account'));
     document.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => showView('main')));
     $('open-panel').addEventListener('click', () => $('panel').classList.add('open'));

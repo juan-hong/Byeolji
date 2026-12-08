@@ -33,14 +33,17 @@ html, body { margin: 0; height: 100%; background: var(--sea); color: var(--text)
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
-/* 지도는 첫 화면을 꽉 채우고, 아래로 내리면 설명 본문 (.map-about) */
-#app { position: relative; height: 100vh; height: 100dvh; display: flex; }
-.map-about { max-width: 860px; margin: 0 auto; padding: 48px 24px 72px; font-size: 15px; line-height: 1.75; }
-.map-about h2 { font-size: 1.5em; color: var(--heading); margin: 0 0 14px; }
-.map-about h3 { font-size: 1.1em; color: var(--heading); margin: 28px 0 8px; }
-.map-about p, .map-about ul, .map-about ol { margin: 0 0 12px; }
+#app { position: fixed; inset: 0; display: flex; }
+/* 지도 소개 화면 (패널 안) */
+.about-link { display: block; width: 100%; margin: 14px 0 4px; padding: 10px; border: 1px dashed var(--edge); border-radius: 8px; background: none; color: var(--dim); font-size: .9em; }
+.about-link:hover { color: var(--heading); border-color: var(--line-strong); }
+.map-about { line-height: 1.7; font-size: calc(14px * var(--txt, 1)); }
+.map-about h2 { font-size: 1.3em; color: var(--heading); margin: 6px 0 12px; }
+.map-about h3 { font-size: 1.05em; color: var(--heading); margin: 22px 0 6px; }
+.map-about p, .map-about ul, .map-about ol { margin: 0 0 10px; }
+.map-about ul, .map-about ol { padding-left: 20px; }
 .map-about a { color: var(--accent); }
-.map-about .note { margin-top: 32px; font-size: .88em; opacity: .75; }
+.map-about .note { margin-top: 24px; font-size: .88em; opacity: .75; }
 svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; flex: none; }
 
 /* --- 패널 틀 --- */
@@ -266,8 +269,9 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 :lang(es) .ad-slot::before { content: "Publicidad"; }
 
 /* --- 지도 고르기 (오른쪽 위) --- */
-.map-pick { position: relative; }
-.map-pick-btn { display: flex; align-items: center; gap: 8px; border: 1px solid var(--edge); border-radius: 8px; background: var(--card); padding: 8px 10px 8px 14px; color: var(--heading); font-weight: 700; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); }
+.map-pick { position: relative; margin-bottom: 8px; }
+.map-pick-btn { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; border-radius: 8px; background: var(--card); padding: 9px 8px 9px 12px; color: var(--heading); font-weight: 700; text-align: left; }
+.map-pick-btn .val { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .map-pick-btn:hover { background: var(--card-hover); }
 .map-pick-btn .chev { color: var(--dim); font-size: 18px; }
-.map-pick .menu { left: auto; right: 0; min-width: 220px; }
+.map-pick .menu { left: 0; right: 0; }
