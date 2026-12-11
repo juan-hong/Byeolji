@@ -232,40 +232,40 @@
   "htmlAttrs": " data-theme=\"d\"",
   "text": {
    "ko": [
-    "Byeolji 지도 · 명조: 워더링 웨이브 인터랙티브 맵 (베타)",
-    "명조: 워더링 웨이브 자원 위치 지도 (베타). 보물 상자·조석의 유산·소리 상자·채집물 등 위치를 보고 획득한 곳을 체크하면 별지 PC 앱과 동기화됩니다."
+    "Byeolji 지도 · 명조: 워더링 웨이브 인터랙티브 맵",
+    "명조: 워더링 웨이브 자원 위치 지도. 보물 상자·조석의 유산·소리 상자·채집물 등 위치를 보고 획득한 곳을 체크하면 별지 PC 앱과 동기화됩니다."
    ],
    "en": [
-    "Byeolji Map · Wuthering Waves interactive map (beta)",
-    "Wuthering Waves resource map (beta). Find supply chests, tidal heritages, sonance caskets, collectibles and more, and check off what you collect in sync with the Byeolji PC app."
+    "Byeolji Map · Wuthering Waves interactive map",
+    "Wuthering Waves resource map. Find supply chests, tidal heritages, sonance caskets, collectibles and more, and check off what you collect in sync with the Byeolji PC app."
    ],
    "ja": [
-    "Byeolji マップ · 鳴潮インタラクティブマップ(ベータ)",
-    "鳴潮の資源マップ(ベータ)。宝箱・潮汐の贈物・音匣・採集物などの場所を確認し、獲得したところをチェックすると Byeolji の PC アプリと同期されます。"
+    "Byeolji マップ · 鳴潮インタラクティブマップ",
+    "鳴潮の資源マップ。宝箱・潮汐の贈物・音匣・採集物などの場所を確認し、獲得したところをチェックすると Byeolji の PC アプリと同期されます。"
    ],
    "zh": [
-    "Byeolji 地图 · 鸣潮互动地图(测试版)",
-    "鸣潮资源地图(测试版)。查看宝箱、潮汐之遗、声匣、采集物等位置，标记已获取的地点，与 Byeolji 电脑版同步。"
+    "Byeolji 地图 · 鸣潮互动地图",
+    "鸣潮资源地图。查看宝箱、潮汐之遗、声匣、采集物等位置，标记已获取的地点，与 Byeolji 电脑版同步。"
    ],
    "zh-tw": [
-    "Byeolji 地圖 · 鳴潮互動地圖（測試版）",
-    "鳴潮資源地圖（測試版）。查看寶箱、潮汐之遺、聲匣、採集物等位置，標記已收集的地點，與 Byeolji 電腦版同步。"
+    "Byeolji 地圖 · 鳴潮互動地圖",
+    "鳴潮資源地圖。查看寶箱、潮汐之遺、聲匣、採集物等位置，標記已收集的地點，與 Byeolji 電腦版同步。"
    ],
    "pt": [
-    "Mapa Byeolji · Mapa interativo de Wuthering Waves (beta)",
-    "Mapa de recursos de Wuthering Waves (beta). Encontre baús, Patrimônios das Marés, Cubos Ressonantes, coletáveis e mais, e marque o que coletou em sincronia com o app do Byeolji para PC."
+    "Mapa Byeolji · Mapa interativo de Wuthering Waves",
+    "Mapa de recursos de Wuthering Waves. Encontre baús, Patrimônios das Marés, Cubos Ressonantes, coletáveis e mais, e marque o que coletou em sincronia com o app do Byeolji para PC."
    ],
    "ru": [
-    "Карта Byeolji · интерактивная карта Wuthering Waves (бета)",
-    "Карта ресурсов Wuthering Waves (бета): сундуки, наследия прилива, звуковые шкатулки, сбор и многое другое. Отмечайте собранное — синхронизация с приложением Byeolji для ПК."
+    "Карта Byeolji · интерактивная карта Wuthering Waves",
+    "Карта ресурсов Wuthering Waves: сундуки, наследия прилива, звуковые шкатулки, сбор и многое другое. Отмечайте собранное — синхронизация с приложением Byeolji для ПК."
    ],
    "id": [
-    "Peta Byeolji · Peta interaktif Wuthering Waves (beta)",
-    "Peta sumber daya Wuthering Waves (beta). Lihat lokasi peti, tidal heritage, sonance casket, bahan kumpulan, dan lainnya, lalu tandai yang sudah dikumpulkan, tersinkron dengan aplikasi PC Byeolji."
+    "Peta Byeolji · Peta interaktif Wuthering Waves",
+    "Peta sumber daya Wuthering Waves. Lihat lokasi peti, tidal heritage, sonance casket, bahan kumpulan, dan lainnya, lalu tandai yang sudah dikumpulkan, tersinkron dengan aplikasi PC Byeolji."
    ],
    "es": [
-    "Mapa Byeolji · Mapa interactivo de Wuthering Waves (beta)",
-    "Mapa de recursos de Wuthering Waves (beta). Encuentra cofres, legados de marea, cajas sonoras, recolectables y más, y marca lo que recojas sincronizado con la app de Byeolji para PC."
+    "Mapa Byeolji · Mapa interactivo de Wuthering Waves",
+    "Mapa de recursos de Wuthering Waves. Encuentra cofres, legados de marea, cajas sonoras, recolectables y más, y marca lo que recojas sincronizado con la app de Byeolji para PC."
    ]
   }
  },

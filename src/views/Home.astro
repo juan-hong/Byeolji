@@ -31,9 +31,10 @@ const d = pageT(lang, 'home');
   .mast-tag { margin: 22px 0 0; max-width: 32ch; font-size: clamp(19px, 2.2vw, 24px); line-height: 1.6; color: var(--text); text-wrap: pretty; }
   .pick { display: flex; align-items: center; gap: 12px; margin: 34px 0 14px; font-size: 15px; color: var(--dim); }
   .pick::after { content: ""; flex: 1; height: 1px; background: rgba(234, 227, 204, .14); }
+  .pick { scroll-margin-top: 24px; }
   .pick svg { width: 14px; height: 14px; fill: var(--gold); flex: none; }
 
-  /* 지도 목록: 원신 큰 장 + 명조(베타)·준비 중 한 장. 각 장은 모서리 맞춤 표시가 붙은 지도 한 장 */
+  /* 지도 목록: 원신 큰 장 + 명조·준비 중 한 장. 각 장은 모서리 맞춤 표시가 붙은 지도 한 장 */
   .games { display: grid; grid-template-columns: 1.75fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; }
   .game {
     --line: rgba(234, 227, 204, .26);
@@ -169,7 +170,7 @@ const d = pageT(lang, 'home');
     </p>
   </section>
 
-  <p class="pick"><svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M0-22 4.4-4.4 22 0 4.4 4.4 0 22-4.4 4.4-22 0-4.4-4.4z"/></svg><span data-i18n="hub.pick" set:html={t('hub.pick')}></span></p>
+  <p class="pick" id="pick"><svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M0-22 4.4-4.4 22 0 4.4 4.4 0 22-4.4 4.4-22 0-4.4-4.4z"/></svg><span data-i18n="hub.pick" set:html={t('hub.pick')}></span></p>
   <div class="games">
     <a class="game main" href={L('/genshin/map/')} style="--bg: url('/shots/game-genshin.webp'); --pos: 52% 40%">
       <h2 data-t="genshin">{d('genshin')}</h2>
@@ -177,7 +178,6 @@ const d = pageT(lang, 'home');
       <span class="go"><span data-i18n="hub.open" set:html={t('hub.open')}></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></span>
     </a>
     <a class="game" href={L('/wuwa/map/')} style="--bg: url('/shots/game-wuwa.webp'); --pos: 50% 22%">
-      <span class="tag beta" data-t="beta">{d('beta')}</span>
       <h2 data-t="wuwa">{d('wuwa')}</h2>
       <p class="feats" data-t="wuwaDesc">{d('wuwaDesc')}</p>
     </a>
@@ -196,7 +196,7 @@ const d = pageT(lang, 'home');
     <!-- 게임 탭: 누른 게임의 지도·마커·문구로 (site.js). 준비 중 게임은 못 누름 -->
     <div class="hero-tabs" role="tablist" data-i18n-attr="aria-label:hero.games" aria-label={t('hero.games')}>
       <button type="button" role="tab" aria-selected="true" data-game="genshin"><span data-t="genshin">{d('genshin')}</span></button>
-      <button type="button" role="tab" aria-selected="false" data-game="wuwa"><span data-t="wuwa">{d('wuwa')}</span><span class="tag beta" data-t="beta">{d('beta')}</span></button>
+      <button type="button" role="tab" aria-selected="false" data-game="wuwa"><span data-t="wuwa">{d('wuwa')}</span></button>
       <button type="button" role="tab" aria-selected="false" disabled><span data-t="hsr">{d('hsr')}</span><span class="tag" data-t="soon">{d('soon')}</span></button>
     </div>
     <!-- 명조 탭 한국어 원문 (i18n.js 가 여기서 읽음) -->
@@ -246,7 +246,7 @@ const d = pageT(lang, 'home');
         <img src="/shots/web-map.webp" width="800" height="500" loading="lazy" decoding="async" data-i18n-attr="alt:plat.web.alt" alt={t('plat.web.alt')}>
         <h3><span data-i18n="plat.web.t" set:html={t('plat.web.t')}></span></h3>
         <p data-i18n="plat.web.d" set:html={t('plat.web.d')}></p>
-        <a class="more" href={L('/genshin/map/')}><span data-i18n="plat.web.a" set:html={t('plat.web.a')}></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></a>
+        <a class="more" href="#pick"><span data-i18n="plat.web.a" set:html={t('plat.web.a')}></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></a>
       </article>
       <article class="plat">
         <img src="/shots/pc-minimap.webp" width="960" height="600" loading="lazy" decoding="async" data-i18n-attr="alt:plat.pc.alt" alt={t('plat.pc.alt')}>

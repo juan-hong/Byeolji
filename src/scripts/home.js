@@ -34,7 +34,8 @@
       if (calm.matches) return;
       e.preventDefault();
       const opening = !d.open || d.dataset.closing === '1';
-      const from = ans.getBoundingClientRect().height;
+      // 닫힌 details 안은 숨김 상태라도 옛 높이가 잡힘. 열 때는 0부터
+      const from = d.open ? ans.getBoundingClientRect().height : 0;
       if (anim) anim.cancel();
       d.open = true;
       d.dataset.closing = opening ? '' : '1';
