@@ -1,4 +1,4 @@
-// 문구 한곳. src/i18n/<언어>.json = { site, home, download, map }
+// 문구 한곳. src/i18n/<언어>.json = { site, home, download, map, account }
 import ko from '../i18n/ko.json';
 import en from '../i18n/en.json';
 import ja from '../i18n/ja.json';
@@ -11,7 +11,7 @@ import es from '../i18n/es.json';
 import { LANGS } from './langs';
 
 type Dict = Record<string, string>;
-export type Section = 'site' | 'home' | 'download' | 'map';
+export type Section = 'site' | 'home' | 'download' | 'map' | 'account';
 export const STRINGS: Record<string, Record<Section, Dict>> = { ko, en, ja, zh, 'zh-tw': zhTw, pt, ru, id, es };
 
 // 빌드 때 채우는 글자. 없으면 한국어 (예전 i18n.js window.t 와 같음)

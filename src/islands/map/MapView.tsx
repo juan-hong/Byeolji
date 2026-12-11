@@ -172,7 +172,7 @@ export default function MapView(props: Props) {
       const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
       const Tiles = Lf.TileLayer.extend({
         getTileUrl: (c: Leaflet.Coords) => (have[-c.z]?.has(`${c.x}_${c.y}`) ? `tiles/${-c.z}/${c.x}_${c.y}.webp` : EMPTY),
-      });
+      }) as unknown as typeof Leaflet.TileLayer;
       new Tiles('', {
         tileSize: tile, minNativeZoom: -(levels - 1), maxNativeZoom: 0, minZoom: -5,
         // 지도 상한(0.5)보다 커야 함: Leaflet 이 줌을 반올림(0.5 -> 1)해서 타일을 고름

@@ -1,12 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
-import { siteT, pageT } from '../lib/i18n';
+import { siteT, STRINGS } from '../lib/i18n';
+import AccountApp from '../islands/account/AccountApp';
 import { pageHref } from '../lib/langs';
 
 const { lang } = Astro.props;
 const page = '/account/';
 const L = (p: string) => pageHref(lang, p);
 const t = siteT(lang);
+// 서버 렌더용 문구 (그 언어·영어). 브라우저에선 strings.js 들의 9개 언어를 씀
+const pick = (sec: 'account' | 'map') => Object.fromEntries([...new Set([lang, 'en'])].map((l) => [l, STRINGS[l][sec]]));
 ---
 <Base lang={lang} page={page}>
 <Fragment slot="head">
@@ -28,9 +31,7 @@ const t = siteT(lang);
 </div>
 
 <main class="hub acc">
-  <h1 class="page-title" id="acc-title">마이페이지</h1>
-  <!-- 로그인 전: 로그인·회원가입 / 로그인 후: 계정·진행 현황·업적 (account.js 가 그림) -->
-  <div id="acc-root" aria-live="polite"><p class="acc-loading">…</p></div>
+  <AccountApp client:load lang={lang} acc={pick('account')} map={pick('map')} />
   <div class="ad-slot" data-ad="account"></div>
 </main>
 
@@ -40,5 +41,5 @@ const t = siteT(lang);
 
 <script is:inline src="/maplib/strings.js"></script>
 <script is:inline src="/i18n.js"></script>
-<script is:inline type="module" src="/account/account.js"></script>
+<script is:inline src="/account/strings.js"></script>
 </Base>
