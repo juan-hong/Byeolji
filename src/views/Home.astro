@@ -1,10 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import { siteT, pageT } from '../lib/i18n';
 import { pageHref } from '../lib/langs';
 
 const { lang } = Astro.props;
 const page = '/';
 const L = (p: string) => pageHref(lang, p);
+const t = siteT(lang);
+const d = pageT(lang, 'home');
 ---
 <Base lang={lang} page={page}>
 <Fragment slot="head">
@@ -90,8 +93,8 @@ const L = (p: string) => pageHref(lang, p);
 <div class="hub">
   <header class="hub-top">
     <a class="brand" href={L('/')}><img src="/icon.png" alt="" width="30" height="30">Byeolji</a>
-    <a class="nav-dl" href={L('/download/')} data-t="download">다운로드</a>
-    <a class="nav-dl nav-end" href={L('/guide/')} data-i18n="nav.guide">사용법</a>
+    <a class="nav-dl" href={L('/download/')} data-t="download">{d('download')}</a>
+    <a class="nav-dl nav-end" href={L('/guide/')} data-i18n="nav.guide" set:html={t('nav.guide')}></a>
     <label class="lang-label" for="lang">Language :</label>
     <select id="lang" aria-label="Language">
       <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="zh-tw">繁體中文</option><option value="pt">Português</option>
@@ -103,25 +106,25 @@ const L = (p: string) => pageHref(lang, p);
   <section class="mast">
     <span class="mast-star" aria-hidden="true"><svg viewBox="-26 -26 52 52"><path d="M0-24 5-5 24 0 5 5 0 24-5 5-24 0-5-5z"/><circle r="15"/><circle r="19.5" stroke-dasharray=".6 1.4"/></svg></span>
     <p class="mast-name">Byeolji<span class="star" aria-hidden="true"></span></p>
-    <p class="mast-tag" data-i18n="hub.tag">게임 위에 자원 지도를 띄우는 종합 게임 보조 오버레이 프로그램. 웹·PC·안드로이드 어디서든 같은 계정으로 기록이 이어집니다.</p>
+    <p class="mast-tag" data-i18n="hub.tag" set:html={t('hub.tag')}></p>
   </section>
 
-  <p class="pick"><svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M0-22 4.4-4.4 22 0 4.4 4.4 0 22-4.4 4.4-22 0-4.4-4.4z"/></svg><span data-i18n="hub.pick">지도 고르기</span></p>
+  <p class="pick"><svg viewBox="-26 -26 52 52" aria-hidden="true"><path d="M0-22 4.4-4.4 22 0 4.4 4.4 0 22-4.4 4.4-22 0-4.4-4.4z"/></svg><span data-i18n="hub.pick" set:html={t('hub.pick')}></span></p>
   <div class="games">
     <a class="game main" href={L('/genshin/map/')} style="--bg: url('/shots/game-genshin.webp'); --pos: 52% 40%">
-      <h2 data-t="genshin">원신</h2>
-      <p class="feats" data-t="genshinDesc">자원 지도 · PC 오버레이 · 안드로이드</p>
-      <span class="go"><span data-i18n="hub.open">지도 열기</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></span>
+      <h2 data-t="genshin">{d('genshin')}</h2>
+      <p class="feats" data-t="genshinDesc">{d('genshinDesc')}</p>
+      <span class="go"><span data-i18n="hub.open" set:html={t('hub.open')}></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></span>
     </a>
     <a class="game" href={L('/wuwa/map/')} style="--bg: url('/shots/game-wuwa.webp'); --pos: 50% 22%">
-      <span class="tag beta" data-t="beta">베타</span>
-      <h2 data-t="wuwa">명조</h2>
-      <p class="feats" data-t="wuwaDesc">자원 지도 · PC 오버레이</p>
+      <span class="tag beta" data-t="beta">{d('beta')}</span>
+      <h2 data-t="wuwa">{d('wuwa')}</h2>
+      <p class="feats" data-t="wuwaDesc">{d('wuwaDesc')}</p>
     </a>
     <!-- 준비 중 게임: 흑백 -->
     <div class="game soon" aria-disabled="true" style="--bg: url('/shots/game-hsr.webp'); --pos: 55% 22%">
-      <span class="tag" data-t="soon">준비 중</span>
-      <h2 data-t="hsr">붕괴: 스타레일</h2>
+      <span class="tag" data-t="soon">{d('soon')}</span>
+      <h2 data-t="hsr">{d('hsr')}</h2>
     </div>
   </div>
 </div>
@@ -131,85 +134,85 @@ const L = (p: string) => pageHref(lang, p);
   <!-- 첫 화면: 측량도(실제 게임 큰 지도) 위에 투명 별지 한 장 -->
   <section class="survey" aria-labelledby="title">
     <!-- 게임 탭: 누른 게임의 지도·마커·문구로 (site.js). 준비 중 게임은 못 누름 -->
-    <div class="hero-tabs" role="tablist" data-i18n-attr="aria-label:hero.games" aria-label="게임">
-      <button type="button" role="tab" aria-selected="true" data-game="genshin"><span data-t="genshin">원신</span></button>
-      <button type="button" role="tab" aria-selected="false" data-game="wuwa"><span data-t="wuwa">명조</span><span class="tag beta" data-t="beta">베타</span></button>
-      <button type="button" role="tab" aria-selected="false" disabled><span data-t="hsr">붕괴: 스타레일</span><span class="tag" data-t="soon">준비 중</span></button>
+    <div class="hero-tabs" role="tablist" data-i18n-attr="aria-label:hero.games" aria-label={t('hero.games')}>
+      <button type="button" role="tab" aria-selected="true" data-game="genshin"><span data-t="genshin">{d('genshin')}</span></button>
+      <button type="button" role="tab" aria-selected="false" data-game="wuwa"><span data-t="wuwa">{d('wuwa')}</span><span class="tag beta" data-t="beta">{d('beta')}</span></button>
+      <button type="button" role="tab" aria-selected="false" disabled><span data-t="hsr">{d('hsr')}</span><span class="tag" data-t="soon">{d('soon')}</span></button>
     </div>
     <!-- 명조 탭 한국어 원문 (i18n.js 가 여기서 읽음) -->
     <div hidden>
-      <span data-i18n="hero.wuwa.alt">명조 지도의 금주 주변. 투명 시트를 덮은 쪽에만 자원 마커가 보인다.</span>
-      <span data-i18n="hero.wuwa.lede">명조 PC 버전에서 큰 지도와 미니맵 위에 자원 위치를 바로 띄워 주는 무료 명조 보조 프로그램입니다.</span>
-      <span data-i18n="hero.wuwa.fine">무료 · Windows 10/11 64비트 · Kuro Games와 무관한 팬 프로젝트</span>
-      <span data-i18n="how.wuwa.map.d">지도를 열고 끌고 확대해도 화면을 알아보고 지정한 마커가 따라옵니다. 지하 층도, 여러 비율의 모니터도 지원합니다.</span>
-      <span data-i18n="hero.wuwa.caption">금주 주변 지도에 Byeolji 데이터로 중추 비콘, 소형 비콘, 조석의 유산, 사운드박스, 달수초 등 144곳을 앱과 같은 방식으로 찍은 모습.</span>
+      <span data-i18n="hero.wuwa.alt" set:html={t('hero.wuwa.alt')}></span>
+      <span data-i18n="hero.wuwa.lede" set:html={t('hero.wuwa.lede')}></span>
+      <span data-i18n="hero.wuwa.fine" set:html={t('hero.wuwa.fine')}></span>
+      <span data-i18n="how.wuwa.map.d" set:html={t('how.wuwa.map.d')}></span>
+      <span data-i18n="hero.wuwa.caption" set:html={t('hero.wuwa.caption')}></span>
     </div>
     <div class="sheet-frame">
       <div class="ticks ticks-top" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
       <div class="ticks ticks-left" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
 
       <div class="plate" id="plate">
-        <img class="map" id="hero-map" src="/shots/mond.webp" data-i18n-attr="alt:hero.alt" alt="원신 지도의 몬드성 주변. 투명 시트를 덮은 쪽에만 자원 마커가 보인다." width="2956" height="1806">
+        <img class="map" id="hero-map" src="/shots/mond.webp" data-i18n-attr="alt:hero.alt" alt={t('hero.alt')} width="2956" height="1806">
         <div class="film" id="film" aria-hidden="true">
           <div class="markers" id="markers"></div>
           <span class="reg reg-tr"></span><span class="reg reg-br"></span>
         </div>
-        <div class="edge" id="edge" role="slider" tabindex="0" data-i18n-attr="aria-label:hero.slider" aria-label="투명 시트 위치 (덮인 쪽에 마커가 보여요)"
+        <div class="edge" id="edge" role="slider" tabindex="0" data-i18n-attr="aria-label:hero.slider" aria-label={t('hero.slider')}
              aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
           <span class="knob" aria-hidden="true"><svg viewBox="-26 -26 52 52"><path d="M0-22 4.4-4.4 22 0 4.4 4.4 0 22-4.4 4.4-22 0-4.4-4.4z"/><circle r="3.6"/></svg></span>
         </div>
-        <p class="pencil" aria-hidden="true" data-i18n="hero.drag">← 끌어 보세요</p>
+        <p class="pencil" aria-hidden="true" data-i18n="hero.drag" set:html={t('hero.drag')}></p>
       </div>
 
       <div class="label">
-        <h1 id="title" data-i18n="hero.title">지도 위에<br>별지 한 장.</h1>
-        <p class="lede" id="hero-lede" data-i18n="hero.lede">원신 PC 버전에서 큰 지도와 미니맵 위에 자원 위치를 바로 띄워 주는 무료 게임 보조 프로그램입니다.</p>
+        <h1 id="title" data-i18n="hero.title" set:html={t('hero.title')}></h1>
+        <p class="lede" id="hero-lede" data-i18n="hero.lede" set:html={t('hero.lede')}></p>
         <a class="dl" href={L('/download/')}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>
-          <span data-i18n="hero.download">Windows용 내려받기</span>
+          <span data-i18n="hero.download" set:html={t('hero.download')}></span>
         </a>
-        <p class="fine" id="hero-fine" data-i18n="hero.fine">무료 · Windows 10/11 64비트 · HoYoverse와 무관한 팬 프로젝트</p>
+        <p class="fine" id="hero-fine" data-i18n="hero.fine" set:html={t('hero.fine')}></p>
       </div>
     </div>
-    <p class="caption" id="hero-caption" data-i18n="hero.caption">몬드성 주변 지도에 Byeolji 데이터로 워프 포인트, 일곱신상, 민들레 씨앗, 풍차 국화 등 144곳을 앱과 같은 방식으로 찍은 모습.</p>
+    <p class="caption" id="hero-caption" data-i18n="hero.caption" set:html={t('hero.caption')}></p>
   </section>
 
   <!-- 범례: 지도 아래 붙는 설명 상자처럼 -->
   <!-- 범례: 인쇄 지도 귀퉁이의 범례 상자. 제목이 테두리에 걸치고, 기호 세 칸 + 아래 단축키 줄 -->
   <section class="legend" id="how" aria-labelledby="how-h">
     <div class="legend-box">
-      <h2 id="how-h"><span data-i18n="how.title">범례</span></h2>
-      <p class="legend-sub" data-i18n="how.sub">게임 화면에서 보이는 것</p>
+      <h2 id="how-h"><span data-i18n="how.title" set:html={t('how.title')}></span></h2>
+      <p class="legend-sub" data-i18n="how.sub" set:html={t('how.sub')}></p>
       <dl class="symbols">
         <div>
           <dt>
             <span class="sym sym-map" aria-hidden="true"><span class="mk" id="sym-map" style="--c:#295A6B"><img src="/icons/3.png" alt=""></span></span>
-            <span data-i18n="how.map.t"><kbd>M</kbd>으로 지도를 열면</span>
+            <span data-i18n="how.map.t" set:html={t('how.map.t')}></span>
           </dt>
-          <dd id="how-map-d" data-i18n="how.map.d">지도를 열고 끌고 확대해도 화면을 알아보고 지정한 마커가 따라옵니다. 지하 층도, 컨트롤러 조작 모드도, 여러 비율의 모니터도 지원합니다.</dd>
+          <dd id="how-map-d" data-i18n="how.map.d" set:html={t('how.map.d')}></dd>
         </div>
         <div>
           <dt>
             <span class="sym sym-mini" aria-hidden="true"><span class="mk" id="sym-mini" style="--c:#6B4F29"><img src="/icons/43.png" alt=""></span><i class="you"></i></span>
-            <span data-i18n="how.mini.t">걸어 다닐 땐 미니맵에</span>
+            <span data-i18n="how.mini.t" set:html={t('how.mini.t')}></span>
           </dt>
-          <dd data-i18n="how.mini.d">미니맵 원 안에도 가까운 자원이 뜹니다. 지도를 다시 열 필요가 없습니다.</dd>
+          <dd data-i18n="how.mini.d" set:html={t('how.mini.d')}></dd>
         </div>
         <div>
           <dt>
             <span class="sym sym-done" aria-hidden="true"><span class="mk" id="sym-done" style="--c:#6B4B29"><img src="/icons/37.png" alt=""></span><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></span>
-            <span data-i18n="how.done.t">모은 곳은 흐리게</span>
+            <span data-i18n="how.done.t" set:html={t('how.done.t')}></span>
           </dt>
-          <dd data-i18n="how.done.d">마커를 <kbd>Ctrl</kbd>+클릭하면 획득 표시(키는 설정에서 바꿀 수 있습니다). 로그인하면 여러 PC에서 기록이 동기화됩니다(로그인은 선택 사항).</dd>
+          <dd data-i18n="how.done.d" set:html={t('how.done.d')}></dd>
         </div>
       </dl>
       <div class="keys">
-        <h3 data-i18n="keys.title">단축키</h3>
+        <h3 data-i18n="keys.title" set:html={t('keys.title')}></h3>
         <ul>
-          <li><kbd>F6</kbd><span data-i18n="keys.f6">지도 마커 켜기·끄기</span></li>
-          <li><kbd>F7</kbd><span data-i18n="keys.f7">자원 고르는 패널 열기·닫기</span></li>
-          <li><kbd>F8</kbd><span data-i18n="keys.f8">위치 다시 찾기</span></li>
-          <li><kbd>F10</kbd><span data-i18n="keys.f10">진단 화면</span></li>
+          <li><kbd>F6</kbd><span data-i18n="keys.f6" set:html={t('keys.f6')}></span></li>
+          <li><kbd>F7</kbd><span data-i18n="keys.f7" set:html={t('keys.f7')}></span></li>
+          <li><kbd>F8</kbd><span data-i18n="keys.f8" set:html={t('keys.f8')}></span></li>
+          <li><kbd>F10</kbd><span data-i18n="keys.f10" set:html={t('keys.f10')}></span></li>
         </ul>
       </div>
     </div>
@@ -219,25 +222,25 @@ const L = (p: string) => pageHref(lang, p);
 
   <section class="about" id="about" aria-labelledby="about-h">
     <div>
-      <h2 id="about-h"><span data-i18n="about.title">만든 사람</span> <span class="byline">jua</span></h2>
-      <p data-i18n="about.text">사용자 피드백을 굉장히 중요하게 생각합니다. 발견하신 사소한 버그나 건의는 메일로 편하게 보내 주세요.</p>
+      <h2 id="about-h"><span data-i18n="about.title" set:html={t('about.title')}></span> <span class="byline">jua</span></h2>
+      <p data-i18n="about.text" set:html={t('about.text')}></p>
       <p class="row">
-        <a class="line" href="mailto:support@byeolji.app" data-i18n="about.mail">support@byeolji.app(메일)</a>
-        <a class="line" href="https://ko-fi.com/byeolji" data-i18n="about.kofi">Ko-fi로 후원</a>
+        <a class="line" href="mailto:support@byeolji.app" data-i18n="about.mail" set:html={t('about.mail')}></a>
+        <a class="line" href="https://ko-fi.com/byeolji" data-i18n="about.kofi" set:html={t('about.kofi')}></a>
         <a class="line" href="https://qr.kakaopay.com/FJiI97iYg" data-only="ko">카카오페이로 후원</a>
       </p>
     </div>
     <div>
-      <h2 data-i18n="privacy.title">개인정보</h2>
-      <p data-i18n="privacy.text">게임 화면은 위치를 알아보는 데만 쓰고, 절대 내 PC 밖으로 보내지 않습니다. 로그인은 동기화에만 쓰이며 선택 사항입니다.</p>
-      <p class="row"><a class="line" href="https://genshin-overlay-api-483165482465.us-central1.run.app/privacy" data-i18n="privacy.link">개인정보처리방침</a></p>
+      <h2 data-i18n="privacy.title" set:html={t('privacy.title')}></h2>
+      <p data-i18n="privacy.text" set:html={t('privacy.text')}></p>
+      <p class="row"><a class="line" href="https://genshin-overlay-api-483165482465.us-central1.run.app/privacy" data-i18n="privacy.link" set:html={t('privacy.link')}></a></p>
     </div>
   </section>
 </main>
 
 <footer>
-  <p data-i18n="footer">Byeolji는 HoYoverse, Kuro Games와 관계없는 개인 팬 프로젝트이며, 원신·명조와 게임 데이터·이미지의 권리는 각각 HoYoverse, Kuro Games에 있습니다.</p>
-<p class="foot-links"><a href={L('/about/')} data-i18n="nav.about">소개·자주 묻는 질문</a> · <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
+  <p data-i18n="footer" set:html={t('footer')}></p>
+<p class="foot-links"><a href={L('/about/')} data-i18n="nav.about" set:html={t('nav.about')}></a> · <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
 </footer>
 
 <script is:inline src="/shots/mond.js"></script>

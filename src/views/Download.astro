@@ -1,10 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import { siteT, pageT } from '../lib/i18n';
 import { pageHref } from '../lib/langs';
 
 const { lang } = Astro.props;
 const page = '/download/';
 const L = (p: string) => pageHref(lang, p);
+const t = siteT(lang);
+const d = pageT(lang, 'download');
 ---
 <Base lang={lang} page={page}>
 <Fragment slot="head">
@@ -52,8 +55,8 @@ const L = (p: string) => pageHref(lang, p);
 <div class="hub">
   <header class="hub-top">
     <a class="brand" href={L('/')}><img src="/icon.png" alt="" width="30" height="30">Byeolji</a>
-    <a class="nav-dl" href={L('/download/')} data-t="download" aria-current="page">다운로드</a>
-    <a class="nav-dl nav-end" href={L('/guide/')} data-i18n="nav.guide">사용법</a>
+    <a class="nav-dl" href={L('/download/')} data-t="download" aria-current="page">{d('download')}</a>
+    <a class="nav-dl nav-end" href={L('/guide/')} data-i18n="nav.guide" set:html={t('nav.guide')}></a>
     <label class="lang-label" for="lang">Language :</label>
     <select id="lang" aria-label="Language">
       <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="zh-tw">繁體中文</option><option value="pt">Português</option>
@@ -62,7 +65,7 @@ const L = (p: string) => pageHref(lang, p);
     <a class="nav-dl nav-acc" id="nav-account" href={L('/account/')}>로그인</a>
   </header>
 
-  <h1 class="page-title" data-t="title">다운로드</h1>
+  <h1 class="page-title" data-t="title">{d('title')}</h1>
 
   <div class="platforms">
     <section class="platform" aria-labelledby="win-h">
@@ -70,11 +73,11 @@ const L = (p: string) => pageHref(lang, p);
       <p class="ver" id="win-ver"></p>
       <a class="dl" id="win-dl" href="https://github.com/juan-hong/Byeolji/releases/latest">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>
-        <span data-t="winBtn">Windows용 내려받기</span>
+        <span data-t="winBtn">{d('winBtn')}</span>
       </a>
       <table class="specs">
-        <tr><th scope="row" data-t="min">최소 사양</th><td data-t="winMin">Windows 10 64비트 (2004 이상) · RAM 8GB</td></tr>
-        <tr><th scope="row" data-t="rec">권장 사양</th><td data-t="winRec">Windows 11 64비트 · RAM 16GB</td></tr>
+        <tr><th scope="row" data-t="min">{d('min')}</th><td data-t="winMin">{d('winMin')}</td></tr>
+        <tr><th scope="row" data-t="rec">{d('rec')}</th><td data-t="winRec">{d('winRec')}</td></tr>
       </table>
     </section>
 
@@ -83,75 +86,75 @@ const L = (p: string) => pageHref(lang, p);
       <p class="ver" id="and-ver"></p>
       <a class="dl off" id="and-dl" href="https://github.com/juan-hong/Byeolji/releases/latest" aria-disabled="true">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>
-        <span id="and-label" data-t="soon">준비 중</span>
+        <span id="and-label" data-t="soon">{d('soon')}</span>
       </a>
       <table class="specs">
-        <tr><th scope="row" data-t="min">최소 사양</th><td data-t="andMin">Android 11 · RAM 8GB</td></tr>
-        <tr><th scope="row" data-t="rec">권장 사양</th><td data-t="andRec">Android 13 이상 · RAM 12GB</td></tr>
+        <tr><th scope="row" data-t="min">{d('min')}</th><td data-t="andMin">{d('andMin')}</td></tr>
+        <tr><th scope="row" data-t="rec">{d('rec')}</th><td data-t="andRec">{d('andRec')}</td></tr>
       </table>
     </section>
   </div>
-  <p class="spec-note" style="margin-top:14px" data-t="specNote">원신·명조가 원활하게 돌아가는 기기 기준입니다. 무료이며 HoYoverse, Kuro Games와 무관한 팬 프로젝트입니다.</p>
+  <p class="spec-note" style="margin-top:14px" data-t="specNote">{d('specNote')}</p>
 
-  <h2 class="guide-title" data-t="guide">설치 가이드</h2>
+  <h2 class="guide-title" data-t="guide">{d('guide')}</h2>
   <div class="guide-tabs" role="tablist" aria-label="Guide">
-    <button type="button" role="tab" id="tab-win" aria-selected="true" aria-controls="install" data-t="winTab">Windows 설치 가이드</button>
-    <button type="button" role="tab" id="tab-and" aria-selected="false" aria-controls="and-guide" data-t="andTab">Android 설치 가이드</button>
+    <button type="button" role="tab" id="tab-win" aria-selected="true" aria-controls="install" data-t="winTab">{d('winTab')}</button>
+    <button type="button" role="tab" id="tab-and" aria-selected="false" aria-controls="and-guide" data-t="andTab">{d('andTab')}</button>
   </div>
 </div>
 
 <main>
   <section class="install" id="install" role="tabpanel" aria-labelledby="install-h">
-    <h2 id="install-h" data-i18n="install.title">설치할 때 뜨는 경고</h2>
-    <p class="why" data-i18n="install.why">크롬이나 Windows가 "위험할 수 있다"고 경고합니다. 바이러스가 있어서가 아니라, 개인이 만든 무료 프로그램이라 아직 코드 서명(제작자 확인 도장)이 없고, 새 버전이 나올 때마다 받은 사람 수가 0부터 다시 세어지기 때문입니다. 설치 파일은 꼭 이 페이지의 내려받기 버튼(GitHub)에서만 받아 주세요.</p>
+    <h2 id="install-h" data-i18n="install.title" set:html={t('install.title')}></h2>
+    <p class="why" data-i18n="install.why" set:html={t('install.why')}></p>
 
     <ol class="steps">
       <li>
         <div class="shot shot-chrome" aria-hidden="true">
-          <div class="cb-row"><span class="cb-ico">!</span><span class="cb-file">Byeolji.Setup.exe<br><small data-i18n="ui.chrome.msg">흔히 다운로드되는 파일이 아닙니다</small></span></div>
-          <div class="cb-btns"><span data-i18n="ui.chrome.delete">삭제</span><span class="hl" data-i18n="ui.chrome.keep">유지</span></div>
+          <div class="cb-row"><span class="cb-ico">!</span><span class="cb-file">Byeolji.Setup.exe<br><small data-i18n="ui.chrome.msg" set:html={t('ui.chrome.msg')}></small></span></div>
+          <div class="cb-btns"><span data-i18n="ui.chrome.delete" set:html={t('ui.chrome.delete')}></span><span class="hl" data-i18n="ui.chrome.keep" set:html={t('ui.chrome.keep')}></span></div>
         </div>
-        <h3 data-i18n="install.s1.t">크롬이 막으면 "유지"</h3>
-        <p data-i18n="install.s1.d">오른쪽 위 다운로드 아이콘을 눌러 "유지"나 "계속"을 눌러 주세요. 안 보이면 주소창에 <code>chrome://downloads</code>를 입력하세요.</p>
+        <h3 data-i18n="install.s1.t" set:html={t('install.s1.t')}></h3>
+        <p data-i18n="install.s1.d" set:html={t('install.s1.d')}></p>
       </li>
       <li>
         <div class="shot shot-smart" aria-hidden="true">
-          <b data-i18n="ui.smart.title">Windows의 PC 보호</b>
-          <span data-i18n="ui.smart.msg">Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.</span>
-          <span class="hl-link" data-i18n="ui.smart.more">추가 정보</span>
-          <span class="sm-btn" data-i18n="ui.smart.dont">실행 안 함</span>
+          <b data-i18n="ui.smart.title" set:html={t('ui.smart.title')}></b>
+          <span data-i18n="ui.smart.msg" set:html={t('ui.smart.msg')}></span>
+          <span class="hl-link" data-i18n="ui.smart.more" set:html={t('ui.smart.more')}></span>
+          <span class="sm-btn" data-i18n="ui.smart.dont" set:html={t('ui.smart.dont')}></span>
         </div>
-        <h3 data-i18n="install.s2.t">파란 창은 "추가 정보" → "실행"</h3>
-        <p data-i18n="install.s2.d">처음엔 실행 버튼이 숨어 있습니다. "추가 정보"를 누르면 나타납니다.</p>
+        <h3 data-i18n="install.s2.t" set:html={t('install.s2.t')}></h3>
+        <p data-i18n="install.s2.d" set:html={t('install.s2.d')}></p>
       </li>
       <li>
         <div class="shot shot-uac" aria-hidden="true">
-          <b data-i18n="ui.uac.msg">이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?</b>
+          <b data-i18n="ui.uac.msg" set:html={t('ui.uac.msg')}></b>
           <span>Byeolji</span>
-          <span class="uac-btns"><span class="hl" data-i18n="ui.uac.yes">예</span><span data-i18n="ui.uac.no">아니요</span></span>
+          <span class="uac-btns"><span class="hl" data-i18n="ui.uac.yes" set:html={t('ui.uac.yes')}></span><span data-i18n="ui.uac.no" set:html={t('ui.uac.no')}></span></span>
         </div>
-        <h3 data-i18n="install.s3.t">관리자 권한은 "예"</h3>
-        <p data-i18n="install.s3.d">원신처럼 관리자 권한으로 돌아가는 게임 위에서는 같은 권한이어야 단축키와 마우스를 인식할 수 있습니다.</p>
+        <h3 data-i18n="install.s3.t" set:html={t('install.s3.t')}></h3>
+        <p data-i18n="install.s3.d" set:html={t('install.s3.d')}></p>
       </li>
     </ol>
   </section>
 
   <section class="install" id="and-guide" role="tabpanel" aria-labelledby="and-guide-h" hidden>
-    <h2 id="and-guide-h" data-t="andGuide">Android 설치</h2>
+    <h2 id="and-guide-h" data-t="andGuide">{d('andGuide')}</h2>
     <ol class="steps android-steps">
-      <li><div class="shot shot-and" aria-hidden="true"><b>Byeolji.apk</b><span class="dim" data-t="sDone">다운로드 완료</span><div class="and-btns"><span class="hl" data-t="sOpen">열기</span></div></div><h3 data-t="a1t">APK 내려받기</h3><p data-t="a1d">위 버튼으로 APK 파일을 받습니다. 플레이 스토어가 아니라 GitHub에서 받는 파일입니다.</p></li>
-      <li><div class="shot shot-and" aria-hidden="true"><b data-t="sUnknown">알 수 없는 앱 설치</b><span class="dim">Chrome</span><div class="row"><span data-t="sAllow">이 출처 허용</span><span class="tog hl"></span></div></div><h3 data-t="a2t">"출처를 알 수 없는 앱" 허용</h3><p data-t="a2d">파일을 열면 설치를 막는 창이 뜹니다. "설정"을 눌러 이 출처 허용을 켠 뒤 돌아와서 설치하세요.</p></li>
-      <li><div class="shot shot-and" aria-hidden="true"><b data-t="sPP">Play 프로텍트</b><span class="dim" data-t="sPPmsg">확인되지 않은 앱입니다</span><div class="and-btns"><span class="hl" data-t="sMore">세부정보</span></div><span class="dim" data-t="sAnyway">→ 무시하고 설치</span></div><h3 data-t="a3t">Play 프로텍트 경고</h3><p data-t="a3d">"확인되지 않은 앱"이라고 나오면 "세부정보" → "무시하고 설치"를 누르세요. 문구는 기기마다 조금 다릅니다.</p></li>
-      <li><div class="shot shot-and" aria-hidden="true"><b>Byeolji</b><div class="row"><span data-t="sOverlay">다른 앱 위에 표시</span><span class="tog hl"></span></div><div class="row"><span data-t="sNotif">알림</span><span class="tog"></span></div></div><h3 data-t="a4t">권한 허용</h3><p data-t="a4d">별지를 켜고 "다른 앱 위에 표시"와 알림 권한을 허용하세요. 알림은 메모리 부족 등으로 별지가 꺼졌을 때 알려 드리는 데 씁니다.</p></li>
-      <li><div class="shot shot-and" aria-hidden="true"><b data-t="sShareQ">Byeolji로 화면 공유를 시작할까요?</b><span class="sel hl" data-t="sOneApp">앱 하나 공유</span><span class="dim" data-t="sGenshin">→ 원신</span><div class="and-btns"><span data-t="sNext">다음</span></div></div><h3 data-t="a5t">실시간 추적 켜기</h3><p data-t="a5d">오른쪽 위 "실시간 추적"을 누르고, 화면 공유 창에서 "앱 하나 공유 → 원신"을 고르세요. 화면은 기기 안에서만 쓰고 밖으로 보내지 않습니다.</p></li>
+      <li><div class="shot shot-and" aria-hidden="true"><b>Byeolji.apk</b><span class="dim" data-t="sDone">{d('sDone')}</span><div class="and-btns"><span class="hl" data-t="sOpen">{d('sOpen')}</span></div></div><h3 data-t="a1t">{d('a1t')}</h3><p data-t="a1d">{d('a1d')}</p></li>
+      <li><div class="shot shot-and" aria-hidden="true"><b data-t="sUnknown">{d('sUnknown')}</b><span class="dim">Chrome</span><div class="row"><span data-t="sAllow">{d('sAllow')}</span><span class="tog hl"></span></div></div><h3 data-t="a2t">{d('a2t')}</h3><p data-t="a2d">{d('a2d')}</p></li>
+      <li><div class="shot shot-and" aria-hidden="true"><b data-t="sPP">{d('sPP')}</b><span class="dim" data-t="sPPmsg">{d('sPPmsg')}</span><div class="and-btns"><span class="hl" data-t="sMore">{d('sMore')}</span></div><span class="dim" data-t="sAnyway">{d('sAnyway')}</span></div><h3 data-t="a3t">{d('a3t')}</h3><p data-t="a3d">{d('a3d')}</p></li>
+      <li><div class="shot shot-and" aria-hidden="true"><b>Byeolji</b><div class="row"><span data-t="sOverlay">{d('sOverlay')}</span><span class="tog hl"></span></div><div class="row"><span data-t="sNotif">{d('sNotif')}</span><span class="tog"></span></div></div><h3 data-t="a4t">{d('a4t')}</h3><p data-t="a4d">{d('a4d')}</p></li>
+      <li><div class="shot shot-and" aria-hidden="true"><b data-t="sShareQ">{d('sShareQ')}</b><span class="sel hl" data-t="sOneApp">{d('sOneApp')}</span><span class="dim" data-t="sGenshin">{d('sGenshin')}</span><div class="and-btns"><span data-t="sNext">{d('sNext')}</span></div></div><h3 data-t="a5t">{d('a5t')}</h3><p data-t="a5d">{d('a5d')}</p></li>
     </ol>
   </section>
   <div class="ad-slot" data-ad="download"></div>
 </main>
 
 <footer>
-  <p data-i18n="footer">Byeolji는 HoYoverse, Kuro Games와 관계없는 개인 팬 프로젝트이며, 원신·명조와 게임 데이터·이미지의 권리는 각각 HoYoverse, Kuro Games에 있습니다.</p>
-<p class="foot-links"><a href={L('/about/')} data-i18n="nav.about">소개·자주 묻는 질문</a> · <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
+  <p data-i18n="footer" set:html={t('footer')}></p>
+<p class="foot-links"><a href={L('/about/')} data-i18n="nav.about" set:html={t('nav.about')}></a> · <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
 </footer>
 
 <script is:inline src="/i18n.js"></script>
