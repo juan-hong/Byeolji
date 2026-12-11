@@ -21,9 +21,18 @@
   apply();
   document.addEventListener('langchange', apply);
 
-  // 최신 릴리스에서 설치 파일(exe)·APK 찾아 버튼 연결. APK 가 아직 없으면 준비 중 그대로
+  // 최신 릴리스에서 설치 파일(exe)·APK 찾아 버튼 연결. APK 가 아직 없으면 준비 중 그대로.
+  // GitHub API 한도(IP당 시간 60번) 걸리면 예비 주소 latest.json 으로 같은 모양 만들어 씀. 받는 주소는 GitHub 릴리스 그대로
+  const fromMirror = () => fetch('https://dl.byeolji.app/Byeolji/latest.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((j) => ({
+      tag_name: j.tag,
+      assets: (j.assets || []).map((x) => ({ name: x.name, size: x.size,
+        browser_download_url: `https://github.com/juan-hong/Byeolji/releases/download/${encodeURIComponent(j.tag)}/${encodeURIComponent(x.name)}` })),
+    }));
   fetch('https://api.github.com/repos/juan-hong/Byeolji/releases/latest')
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .catch(fromMirror)
     .then((rel) => {
       const v = String(rel.tag_name || '').replace(/^v/i, '');
       const mb = (a) => Math.round(a.size / 1048576);
