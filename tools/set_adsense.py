@@ -3,15 +3,15 @@
   python tools/set_adsense.py ca-pub-1234567890123456
   python tools/set_adsense.py ca-pub-1234567890123456 --home 111 --guide 222 --download 333 --map 444
 
-- ads.js 의 CLIENT·SLOTS
-- ads.txt (google.com, pub-..., DIRECT, f08c47fec0942fa0)
-- 원본 페이지 4개의 <meta name="google-adsense-account"> (사이트 소유 확인용)
-그 뒤 언어별 페이지도 다시 만듦 (tools/lang_pages.py). 끝나면 커밋·푸시만 하면 됨
+- public/ads.js 의 CLIENT·SLOTS
+- public/ads.txt (google.com, pub-..., DIRECT, f08c47fec0942fa0)
+- src/layouts/Base.astro 의 <meta name="google-adsense-account"> (사이트 소유 확인용, 모든 페이지 공통)
+끝나면 커밋·푸시만 하면 됨 (Cloudflare 가 빌드)
 """
-import argparse, os, re, subprocess, sys
+import argparse, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ['index.html', 'download/index.html', 'guide/index.html', 'genshin/map/index.html', 'wuwa/map/index.html']
+PAGES = ['src/layouts/Base.astro']
 GOOGLE_CERT = 'f08c47fec0942fa0'  # 구글이 정해 둔 ads.txt 인증 id (모든 게시자 같음)
 
 
@@ -24,7 +24,7 @@ def main():
     if not re.fullmatch(r'ca-pub-\d{10,20}', a.client):
         sys.exit('게시자 id 는 ca-pub-숫자 꼴이어야 함')
 
-    p = os.path.join(ROOT, 'ads.js')
+    p = os.path.join(ROOT, 'public', 'ads.js')
     s = open(p, encoding='utf-8').read()
     s = re.sub(r"const CLIENT = '[^']*';", f"const CLIENT = '{a.client}';", s, count=1)
     for k in ('home', 'guide', 'download', 'map'):
@@ -36,7 +36,7 @@ def main():
     open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
     pub = a.client.removeprefix('ca-')
-    open(os.path.join(ROOT, 'ads.txt'), 'w', encoding='utf-8', newline='\n').write(
+    open(os.path.join(ROOT, 'public', 'ads.txt'), 'w', encoding='utf-8', newline='\n').write(
         f'google.com, {pub}, DIRECT, {GOOGLE_CERT}\n')
 
     for page in PAGES:
@@ -45,7 +45,6 @@ def main():
         s = re.sub(r'(<meta name="google-adsense-account" content=")[^"]*(")', rf'\g<1>{a.client}\g<2>', s, count=1)
         open(p, 'w', encoding='utf-8', newline='').write(s)
 
-    subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'lang_pages.py')], check=True)
     print('done:', a.client, {k: getattr(a, k) for k in ('home', 'guide', 'download', 'map') if getattr(a, k)})
 
 

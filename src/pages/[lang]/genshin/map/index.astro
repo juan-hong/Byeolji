@@ -1,0 +1,8 @@
+---
+import View from '../../../../views/GenshinMap.astro';
+import { langPaths } from '../../../../lib/langs';
+
+export const getStaticPaths = () => langPaths('/genshin/map/');
+const { lang } = Astro.props;
+---
+<View lang={lang} />

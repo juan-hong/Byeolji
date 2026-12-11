@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import { pageHref } from '../lib/langs';
+
+const { lang } = Astro.props;
+const page = '/download/';
+const L = (p: string) => pageHref(lang, p);
+---
+<Base lang={lang} page={page}>
+<Fragment slot="head">
+<link rel="stylesheet" href="/site.css">
+<style is:inline>
+  .hub { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .hub-top { display: flex; align-items: center; gap: 14px; padding: 18px 0; }
+  .hub-top .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; margin-right: 18px; white-space: nowrap; }
+  .nav-end { margin-right: auto; }
+  .hub-top .brand img { border-radius: 7px; }
+  .nav-dl { min-height: 40px; display: inline-flex; align-items: center; color: var(--text); text-decoration: none; border: 1.5px solid rgba(234, 227, 204, .35); border-radius: 6px; padding: 0 14px; font-size: 15px; white-space: nowrap; }
+  .nav-dl:hover, .nav-dl[aria-current="page"] { color: var(--gold); border-color: var(--gold); }
+  .lang-label { color: var(--dim); font-size: 14px; margin-right: -6px; white-space: nowrap; }
+  .hub-top select { background: transparent; color: var(--text); border: 1px solid rgba(234, 227, 204, .25); border-radius: 7px; padding: 4px 6px; font: inherit; }
+  .hub-top option { background: var(--ink); }
+  @media (max-width: 560px) { .hub-top { gap: 8px; flex-wrap: wrap; } .hub-top .brand { margin-right: auto; } .nav-end { margin-right: 0; } .nav-dl { min-height: 44px; padding: 0 10px; } .hub-top select { max-width: 116px; } .lang-label { display: none; } }
+  .page-title { font-size: clamp(28px, 5vw, 40px); margin: 40px 0 28px; }
+  .platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  section.platform { margin: 0; max-width: none; border: 1px solid rgba(234, 227, 204, .22); border-radius: 16px; padding: 24px; background: rgba(11, 37, 46, .55); display: flex; flex-direction: column; gap: 14px; }
+  .platform h2 { margin: 0; font-size: 24px; }
+  .platform .ver { color: var(--dim); font-size: 14px; min-height: 1.4em; }
+  .platform .dl { align-self: flex-start; }
+  .platform .dl.off { background: transparent; color: var(--dim); border: 1px solid rgba(234, 227, 204, .3); box-shadow: none; pointer-events: none; }
+  .specs { border-collapse: collapse; width: 100%; font-size: 15px; }
+  .specs th { text-align: left; font-weight: 700; padding: 8px 12px 8px 0; white-space: nowrap; vertical-align: top; width: 7.5em; }
+  .specs td { padding: 8px 0; color: var(--dim); border-bottom: 1px solid rgba(46, 90, 102, .6); }
+  .specs tr:first-child th, .specs tr:first-child td { border-top: 1px solid rgba(46, 90, 102, .6); }
+  .spec-note { color: #8FA6A9; font-size: 13px; margin: 0; }
+  .guide-title { font-size: 30px; margin: 88px 0 0; }
+  .android-steps { margin-top: 8px; }
+  .guide-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 0; }
+  .guide-tabs button { font: inherit; font-size: 15px; color: var(--dim); background: transparent; border: 1px solid rgba(234, 227, 204, .25); border-radius: 999px; padding: 6px 16px; cursor: pointer; }
+  .guide-tabs button[aria-selected="true"] { color: var(--ink); background: var(--gold); border-color: var(--gold); font-weight: 700; }
+  .install[hidden] { display: none; }
+  .shot-and { background: #F7F7FA; color: #1A1A1A; border-radius: 14px; font-family: system-ui, "Malgun Gothic", sans-serif; }
+  .shot-and b { font-weight: 600; font-size: 14px; }
+  .shot-and .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .shot-and .tog { flex: none; width: 34px; height: 18px; border-radius: 9px; background: #3E7BFA; position: relative; }
+  .shot-and .tog::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .shot-and .and-btns { margin-top: auto; display: flex; gap: 16px; justify-content: flex-end; color: #3E7BFA; font-weight: 600; }
+  .shot-and .sel { align-self: flex-start; border: 1px solid #C9CCD3; border-radius: 8px; padding: 3px 10px; }
+  .shot-and .dim { color: #6B6F78; }
+</style>
+</Fragment>
+<div class="hub">
+  <header class="hub-top">
+    <a class="brand" href={L('/')}><img src="/icon.png" alt="" width="30" height="30">Byeolji</a>
+    <a class="nav-dl" href={L('/download/')} data-t="download" aria-current="page">다운로드</a>
+    <a class="nav-dl nav-end" href={L('/guide/')} data-i18n="nav.guide">사용법</a>
+    <label class="lang-label" for="lang">Language :</label>
+    <select id="lang" aria-label="Language">
+      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="zh-tw">繁體中文</option><option value="pt">Português</option>
+      <option value="ru">Русский</option><option value="id">Bahasa Indonesia</option><option value="es">Español</option>
+    </select>
+    <a class="nav-dl nav-acc" id="nav-account" href={L('/account/')}>로그인</a>
+  </header>
+
+  <h1 class="page-title" data-t="title">다운로드</h1>
+
+  <div class="platforms">
+    <section class="platform" aria-labelledby="win-h">
+      <h2 id="win-h">Windows</h2>
+      <p class="ver" id="win-ver"></p>
+      <a class="dl" id="win-dl" href="https://github.com/juan-hong/Byeolji/releases/latest">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>
+        <span data-t="winBtn">Windows용 내려받기</span>
+      </a>
+      <table class="specs">
+        <tr><th scope="row" data-t="min">최소 사양</th><td data-t="winMin">Windows 10 64비트 (2004 이상) · RAM 8GB</td></tr>
+        <tr><th scope="row" data-t="rec">권장 사양</th><td data-t="winRec">Windows 11 64비트 · RAM 16GB</td></tr>
+      </table>
+    </section>
+
+    <section class="platform" aria-labelledby="and-h">
+      <h2 id="and-h">Android</h2>
+      <p class="ver" id="and-ver"></p>
+      <a class="dl off" id="and-dl" href="https://github.com/juan-hong/Byeolji/releases/latest" aria-disabled="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>
+        <span id="and-label" data-t="soon">준비 중</span>
+      </a>
+      <table class="specs">
+        <tr><th scope="row" data-t="min">최소 사양</th><td data-t="andMin">Android 11 · RAM 8GB</td></tr>
+        <tr><th scope="row" data-t="rec">권장 사양</th><td data-t="andRec">Android 13 이상 · RAM 12GB</td></tr>
+      </table>
+    </section>
+  </div>
+  <p class="spec-note" style="margin-top:14px" data-t="specNote">원신·명조가 원활하게 돌아가는 기기 기준입니다. 무료이며 HoYoverse, Kuro Games와 무관한 팬 프로젝트입니다.</p>
+
+  <h2 class="guide-title" data-t="guide">설치 가이드</h2>
+  <div class="guide-tabs" role="tablist" aria-label="Guide">
+    <button type="button" role="tab" id="tab-win" aria-selected="true" aria-controls="install" data-t="winTab">Windows 설치 가이드</button>
+    <button type="button" role="tab" id="tab-and" aria-selected="false" aria-controls="and-guide" data-t="andTab">Android 설치 가이드</button>
+  </div>
+</div>
+
+<main>
+  <section class="install" id="install" role="tabpanel" aria-labelledby="install-h">
+    <h2 id="install-h" data-i18n="install.title">설치할 때 뜨는 경고</h2>
+    <p class="why" data-i18n="install.why">크롬이나 Windows가 "위험할 수 있다"고 경고합니다. 바이러스가 있어서가 아니라, 개인이 만든 무료 프로그램이라 아직 코드 서명(제작자 확인 도장)이 없고, 새 버전이 나올 때마다 받은 사람 수가 0부터 다시 세어지기 때문입니다. 설치 파일은 꼭 이 페이지의 내려받기 버튼(GitHub)에서만 받아 주세요.</p>
+
+    <ol class="steps">
+      <li>
+        <div class="shot shot-chrome" aria-hidden="true">
+          <div class="cb-row"><span class="cb-ico">!</span><span class="cb-file">Byeolji.Setup.exe<br><small data-i18n="ui.chrome.msg">흔히 다운로드되는 파일이 아닙니다</small></span></div>
+          <div class="cb-btns"><span data-i18n="ui.chrome.delete">삭제</span><span class="hl" data-i18n="ui.chrome.keep">유지</span></div>
+        </div>
+        <h3 data-i18n="install.s1.t">크롬이 막으면 "유지"</h3>
+        <p data-i18n="install.s1.d">오른쪽 위 다운로드 아이콘을 눌러 "유지"나 "계속"을 눌러 주세요. 안 보이면 주소창에 <code>chrome://downloads</code>를 입력하세요.</p>
+      </li>
+      <li>
+        <div class="shot shot-smart" aria-hidden="true">
+          <b data-i18n="ui.smart.title">Windows의 PC 보호</b>
+          <span data-i18n="ui.smart.msg">Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.</span>
+          <span class="hl-link" data-i18n="ui.smart.more">추가 정보</span>
+          <span class="sm-btn" data-i18n="ui.smart.dont">실행 안 함</span>
+        </div>
+        <h3 data-i18n="install.s2.t">파란 창은 "추가 정보" → "실행"</h3>
+        <p data-i18n="install.s2.d">처음엔 실행 버튼이 숨어 있습니다. "추가 정보"를 누르면 나타납니다.</p>
+      </li>
+      <li>
+        <div class="shot shot-uac" aria-hidden="true">
+          <b data-i18n="ui.uac.msg">이 앱이 디바이스를 변경할 수 있도록 허용하시겠어요?</b>
+          <span>Byeolji</span>
+          <span class="uac-btns"><span class="hl" data-i18n="ui.uac.yes">예</span><span data-i18n="ui.uac.no">아니요</span></span>
+        </div>
+        <h3 data-i18n="install.s3.t">관리자 권한은 "예"</h3>
+        <p data-i18n="install.s3.d">원신처럼 관리자 권한으로 돌아가는 게임 위에서는 같은 권한이어야 단축키와 마우스를 인식할 수 있습니다.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="install" id="and-guide" role="tabpanel" aria-labelledby="and-guide-h" hidden>
+    <h2 id="and-guide-h" data-t="andGuide">Android 설치</h2>
+    <ol class="steps android-steps">
+      <li><div class="shot shot-and" aria-hidden="true"><b>Byeolji.apk</b><span class="dim" data-t="sDone">다운로드 완료</span><div class="and-btns"><span class="hl" data-t="sOpen">열기</span></div></div><h3 data-t="a1t">APK 내려받기</h3><p data-t="a1d">위 버튼으로 APK 파일을 받습니다. 플레이 스토어가 아니라 GitHub에서 받는 파일입니다.</p></li>
+      <li><div class="shot shot-and" aria-hidden="true"><b data-t="sUnknown">알 수 없는 앱 설치</b><span class="dim">Chrome</span><div class="row"><span data-t="sAllow">이 출처 허용</span><span class="tog hl"></span></div></div><h3 data-t="a2t">"출처를 알 수 없는 앱" 허용</h3><p data-t="a2d">파일을 열면 설치를 막는 창이 뜹니다. "설정"을 눌러 이 출처 허용을 켠 뒤 돌아와서 설치하세요.</p></li>
+      <li><div class="shot shot-and" aria-hidden="true"><b data-t="sPP">Play 프로텍트</b><span class="dim" data-t="sPPmsg">확인되지 않은 앱입니다</span><div class="and-btns"><span class="hl" data-t="sMore">세부정보</span></div><span class="dim" data-t="sAnyway">→ 무시하고 설치</span></div><h3 data-t="a3t">Play 프로텍트 경고</h3><p data-t="a3d">"확인되지 않은 앱"이라고 나오면 "세부정보" → "무시하고 설치"를 누르세요. 문구는 기기마다 조금 다릅니다.</p></li>
+      <li><div class="shot shot-and" aria-hidden="true"><b>Byeolji</b><div class="row"><span data-t="sOverlay">다른 앱 위에 표시</span><span class="tog hl"></span></div><div class="row"><span data-t="sNotif">알림</span><span class="tog"></span></div></div><h3 data-t="a4t">권한 허용</h3><p data-t="a4d">별지를 켜고 "다른 앱 위에 표시"와 알림 권한을 허용하세요. 알림은 메모리 부족 등으로 별지가 꺼졌을 때 알려 드리는 데 씁니다.</p></li>
+      <li><div class="shot shot-and" aria-hidden="true"><b data-t="sShareQ">Byeolji로 화면 공유를 시작할까요?</b><span class="sel hl" data-t="sOneApp">앱 하나 공유</span><span class="dim" data-t="sGenshin">→ 원신</span><div class="and-btns"><span data-t="sNext">다음</span></div></div><h3 data-t="a5t">실시간 추적 켜기</h3><p data-t="a5d">오른쪽 위 "실시간 추적"을 누르고, 화면 공유 창에서 "앱 하나 공유 → 원신"을 고르세요. 화면은 기기 안에서만 쓰고 밖으로 보내지 않습니다.</p></li>
+    </ol>
+  </section>
+  <div class="ad-slot" data-ad="download"></div>
+</main>
+
+<footer>
+  <p data-i18n="footer">Byeolji는 HoYoverse, Kuro Games와 관계없는 개인 팬 프로젝트이며, 원신·명조와 게임 데이터·이미지의 권리는 각각 HoYoverse, Kuro Games에 있습니다.</p>
+<p class="foot-links"><a href={L('/about/')} data-i18n="nav.about">소개·자주 묻는 질문</a> · <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
+</footer>
+
+<script is:inline src="/i18n.js"></script>
+<script is:inline src="/account/nav.js"></script>
+<script is:inline src="/download/download.js"></script>
+<script is:inline src="/dl-mirror.js"></script>
+<script is:inline src="/ads.js"></script>
+</Base>

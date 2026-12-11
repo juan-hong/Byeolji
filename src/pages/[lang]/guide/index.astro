@@ -1,0 +1,8 @@
+---
+import View from '../../../views/Guide.astro';
+import { langPaths } from '../../../lib/langs';
+
+export const getStaticPaths = () => langPaths('/guide/');
+const { lang } = Astro.props;
+---
+<View lang={lang} />

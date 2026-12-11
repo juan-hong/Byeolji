@@ -1,0 +1,46 @@
+---
+// 모든 페이지 공통 head. 제목·설명·canonical·hreflang·og 는 src/i18n/meta.json
+import META from '../i18n/meta.json';
+import { HTML_LANG, HREFLANG, langsOf, url } from '../lib/langs';
+
+interface Props { lang: string; page: string }
+const { lang, page } = Astro.props;
+const m = (META as Record<string, any>)[page];
+const [title, desc] = m.text[lang];
+const ogDesc = lang === 'ko' ? m.ogDescKo : m.ogDescKo != null ? desc : null;
+const canonical = url(lang, page);
+const alts = langsOf(page);
+const htmlAttrs = Object.fromEntries([...m.htmlAttrs.matchAll(/([\w-]+)="([^"]*)"/g)].map((x: RegExpMatchArray) => [x[1], x[2]]));
+---
+<!doctype html>
+<html lang={HTML_LANG[lang] ?? lang} {...htmlAttrs}>
+<head>
+<meta charset="utf-8">
+{lang !== 'ko' && <meta name="byeolji-lang" content={lang}>}
+{lang !== 'ko' && page !== '/' && <base href={page}>}
+<meta name="google-adsense-account" content="ca-pub-1716096958492737">
+<meta name="viewport" content={m.viewport}>
+{m.noindex && <meta name="robots" content="noindex">}
+<title>{title}</title>
+<meta name="description" content={desc}>
+<link rel="canonical" href={canonical}>
+{alts.map((l) => <link rel="alternate" hreflang={HREFLANG[l] ?? l} href={url(l, page)}>)}
+<link rel="alternate" hreflang="x-default" href={url('ko', page)}>
+{m.og && <>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Byeolji">
+<meta property="og:url" content={canonical}>
+<meta property="og:title" content={title}>
+{ogDesc != null && <meta property="og:description" content={ogDesc}>}
+<meta property="og:image" content="https://byeolji.app/og.jpg">
+</>}
+<link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+JP:wght@400;700&family=Noto+Serif+SC:wght@400;700&family=Noto+Serif:wght@400;700&display=swap" rel="stylesheet">
+<slot name="head" />
+</head>
+<body>
+<slot />
+</body>
+</html>

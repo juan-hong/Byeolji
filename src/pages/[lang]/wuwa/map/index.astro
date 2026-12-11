@@ -1,0 +1,8 @@
+---
+import View from '../../../../views/WuwaMap.astro';
+import { langPaths } from '../../../../lib/langs';
+
+export const getStaticPaths = () => langPaths('/wuwa/map/');
+const { lang } = Astro.props;
+---
+<View lang={lang} />
