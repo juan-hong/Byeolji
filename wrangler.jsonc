@@ -1,0 +1,8 @@
+// Cloudflare Workers 정적 배포 설정. 빌드 결과 dist 만 올림 (빌드 명령은 대시보드 npm run build)
+{
+  "name": "byeolji-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
