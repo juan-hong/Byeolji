@@ -32,7 +32,7 @@
 html, body { margin: 0; height: 100%; background: var(--sea); color: var(--text); font: 14px/1.5 var(--font); }
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
-[hidden] { display: none !important; }
+[hidden] { display: none; }
 #app { position: fixed; inset: 0; display: flex; }
 /* 지도 소개 화면 (패널 안) */
 .about-link { display: block; width: 100%; margin: 14px 0 4px; padding: 10px; border: 1px dashed var(--edge); border-radius: 8px; background: none; color: var(--dim); font-size: .9em; }
@@ -177,7 +177,7 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .acts span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: rgba(0, 0, 0, .35); color: var(--text); font-size: 15px; }
 .tile.on .acts span { background: rgba(0, 0, 0, .12); color: var(--on-sel); }
 .acts span:hover { background: var(--accent); color: var(--on-sel); }
-@media (hover: none) { .acts { display: none !important; } }
+@media (hover: none) { .acts { display: none; } }
 
 /* --- 설정·계정 화면 --- */
 .back { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: var(--dim); padding: 6px 4px; font-size: .9em; }
@@ -223,8 +223,8 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 /* --- 지도 --- */
 #map { flex: 1; background: var(--sea); }
 .leaflet-container { background: var(--sea); font: inherit; }
-.leaflet-control-attribution { background: rgba(15, 23, 31, .7) !important; color: #9BA1B0 !important; }
-.leaflet-control-attribution a { color: #9BA1B0 !important; }
+.leaflet-control-attribution { background: rgba(15, 23, 31, .7); color: #9BA1B0; }
+.leaflet-control-attribution a { color: #9BA1B0; }
 
 /* 마커: 아이콘 동그라미 + 묶음 수. 테두리는 테마 선택색 (앱 markerRing) */
 .mk { position: relative; display: flex; align-items: center; justify-content: center; width: calc(30px * var(--mk, 1)); height: calc(30px * var(--mk, 1)); border-radius: 50%; border: 2px solid var(--sel); box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
@@ -247,7 +247,7 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
   #panel.open ~ #open-panel { display: none; }
   .grip { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none; } }
 
 /* 즐겨찾기 별: 카드 누르기와 따로. 넣은 카드는 금색 (사이트 북극성) */
 .fav { display: inline-flex; flex: none; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 6px; color: var(--dim); opacity: .7; cursor: pointer; }
@@ -275,3 +275,8 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .map-pick-btn:hover { background: var(--card-hover); }
 .map-pick-btn .chev { color: var(--dim); font-size: 18px; }
 .map-pick .menu { left: 0; right: 0; }
+
+/* Google 로그인: 흰 바탕 + 컬러 G (Google 버튼 가이드) */
+.outline.gbtn { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; font-family: Roboto, "Noto Sans KR", system-ui, sans-serif; font-weight: 500; gap: 12px; }
+.outline.gbtn:hover { background: #f8f9fa; border-color: #c6c9cc; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.gbtn .g-logo { flex: none; }

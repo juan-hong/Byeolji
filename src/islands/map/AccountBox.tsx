@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { errKey, logOut, resetPassword, signIn, signInGoogle, signUp } from '../../lib/auth';
 import type { App } from './MapApp';
 import { Ic } from './Panel';
+import GoogleG from '../GoogleG';
 
 export default function AccountBox({ app }: { app: App }) {
   const { t, account } = app;
@@ -39,6 +40,6 @@ export default function AccountBox({ app }: { app: App }) {
     {!up && <div className="right"><button className="link" id="acc-reset" type="button" onClick={() => run(async () => { await resetPassword(email.trim()); setInfo(t('resetSent')); })}>{t('forgotPassword')}</button></div>}
     {error && <div className="err">{error}</div>}{info && <div className="msg">{info}</div>}
     <div className="or">{t('or')}</div>
-    <button className="outline" id="acc-google" type="button" onClick={() => run(signInGoogle)}><Ic id="user" />{t('google')}</button>
+    <button className="outline gbtn" id="acc-google" type="button" onClick={() => run(signInGoogle)}><GoogleG /><span>{t('google')}</span></button>
   </>;
 }

@@ -93,3 +93,8 @@
 
 /* 관리자 표시 (서버 ADMIN_EMAILS) */
 .admin { display: inline-block; vertical-align: middle; margin-left: 6px; padding: 1px 9px; border-radius: 999px; background: #E07A6B; color: #2A0F0A; font-size: 12px; font-weight: 700; }
+
+/* Google 로그인: 흰 바탕 + 컬러 G (Google 버튼 가이드) */
+.acc .btn.gbtn { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; font-family: Roboto, "Noto Sans KR", system-ui, sans-serif; font-weight: 500; gap: 12px; }
+.acc .btn.gbtn:hover { background: #f8f9fa; border-color: #c6c9cc; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+.gbtn .g-logo { flex: none; }

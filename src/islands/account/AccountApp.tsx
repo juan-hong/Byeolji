@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { getFavorites, getMe, getProgress, type Game } from '../../lib/api';
 import { errKey, logOut, resetPassword, signIn, signInGoogle, signUp, watchUser, type User } from '../../lib/auth';
 import { makeStore } from '../map/core';
+import GoogleG from '../GoogleG';
 
 type Dict = Record<string, Record<string, string>>;
 type Props = { lang: string; acc: Dict; map: Dict };
@@ -321,7 +322,7 @@ function Login({ t, mode, setMode, run, setInfo, msgs }: {
     {!up && <button className="link" id="acc-reset" type="button" onClick={() => run(async () => { await resetPassword(mail()); setInfo(t('resetSent')); })}>{t('forgotPassword')}</button>}
     {msgs}
     <div className="or">{t('or')}</div>
-    <button className="btn google" id="acc-google" type="button" onClick={() => run(signInGoogle)}>{t('google')}</button>
+    <button className="btn google gbtn" id="acc-google" type="button" onClick={() => run(signInGoogle)}><GoogleG /><span>{t('google')}</span></button>
   </div>;
 }
 

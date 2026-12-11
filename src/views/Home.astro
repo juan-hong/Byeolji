@@ -63,6 +63,22 @@ const d = pageT(lang, 'home');
   .game .tag.beta { color: var(--gold); border-color: var(--gold); }
   .game .tag { position: absolute; top: 16px; right: 18px; font-size: 13px; color: var(--edge); background: rgba(11, 37, 46, .8);
     border: 1px solid rgba(234, 227, 204, .4); padding: 0 10px; line-height: 1.7; }
+  /* 넓은 화면: 세 장 가로 한 줄. 마우스 올린 장이 큰 장이 됨 (준비 중은 제외) */
+  @media (min-width: 901px) {
+    .games { display: flex; height: 400px; }
+    .game { flex: 1 1 0; min-width: 0; min-height: 0; transition: flex-grow .5s var(--ease), border-color .25s, box-shadow .35s var(--ease); }
+    .game.main { flex-grow: 2.2; min-height: 0; }
+    .games:has(a.game:hover) .game.main:not(:hover) { flex-grow: 1; padding: 22px 24px; }
+    .games a.game:hover { flex-grow: 2.2; padding: 30px 32px; }
+    .game h2 { transition: font-size .4s var(--ease); }
+    .games a.game:hover h2, .games:not(:has(a.game:hover)) .game.main h2 { font-size: clamp(28px, 3.4vw, 40px); }
+    .games:has(a.game:hover) .game.main:not(:hover) h2 { font-size: 22px; }
+  }
+  @media (min-width: 901px) and (prefers-reduced-motion: reduce) { .game, .game h2 { transition: none; } }
+  @media (max-width: 900px) {
+    .games { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .game.main { grid-column: 1 / -1; grid-row: auto; min-height: 320px; }
+  }
   @media (max-width: 720px) {
     section.mast { padding: 40px 0 28px; }
     .mast-star { width: 86vw; margin-top: -43vw; right: -30vw; }
@@ -72,15 +88,13 @@ const d = pageT(lang, 'home');
   }
   @media (max-width: 420px) { .games { grid-template-columns: 1fr; } }
 
-  /* 첫 화면 버튼: 웹 지도(금색) · 앱 받기(선) */
+  /* 첫 화면 버튼: 앱 받기(선) */
   .mast-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 0; }
-  .btn-gold, .btn-line { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 24px 0 20px; border-radius: 4px;
+  .btn-line { display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 24px 0 20px; border-radius: 4px;
     font-weight: 700; font-size: 18px; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
-  .btn-gold { background: var(--gold); color: var(--gold-ink); }
-  .btn-gold:hover { background: #F7CD6C; }
   .btn-line { border: 1.5px solid rgba(234, 227, 204, .45); color: var(--text); background: rgba(11, 37, 46, .55); }
   .btn-line:hover { border-color: var(--gold); color: var(--gold); }
-  .btn-gold svg, .btn-line svg { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .btn-line svg { width: 21px; height: 21px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* 세 기기: 실제 화면 세 장 나란히 */
   .box-sub { margin: 0 0 26px; color: #8FA6A9; font-size: 15px; }
@@ -113,9 +127,14 @@ const d = pageT(lang, 'home');
     transform: rotate(45deg) translate(-2px, -2px); transition: transform .25s var(--ease); }
   .faq details[open] summary::after { transform: rotate(225deg); }
   .faq summary:hover { color: var(--gold); }
+  .faq details .ans { overflow: hidden; }
   .faq details p { margin: 0 0 18px; color: var(--dim); font-size: 15.5px; line-height: 1.7; max-width: 62ch; }
   .faq .more { margin-top: 10px; }
   .tb .ver-num { margin: 0 0 14px; font-size: 34px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+  .tb .ver-num small { margin-left: 12px; font-size: 15px; font-weight: 400; color: var(--dim); letter-spacing: 0; }
+  .ver-notes { margin: 0 0 20px; padding: 0; list-style: none; color: var(--dim); font-size: 15.5px; line-height: 1.55; }
+  .ver-notes li { position: relative; padding-left: 18px; margin: 0 0 6px; }
+  .ver-notes li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); }
 
   @media (max-width: 1000px) {
     .plat-grid { grid-template-columns: 1fr 1fr; }
@@ -146,7 +165,6 @@ const d = pageT(lang, 'home');
     <p class="mast-name">Byeolji<span class="star" aria-hidden="true"></span></p>
     <p class="mast-tag" data-i18n="hub.tag" set:html={t('hub.tag')}></p>
     <p class="mast-cta">
-      <a class="btn-gold" href={L('/genshin/map/')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13m6-11v13"/></svg><span data-i18n="hub.webmap" set:html={t('hub.webmap')}></span></a>
       <a class="btn-line" href={L('/download/')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg><span data-i18n="hub.getapp" set:html={t('hub.getapp')}></span></a>
     </p>
   </section>
@@ -272,19 +290,19 @@ const d = pageT(lang, 'home');
         <h2 data-i18n="faq.title" set:html={t('faq.title')}></h2>
         <details>
           <summary data-i18n="faq.q1" set:html={t('faq.q1')}></summary>
-          <p data-i18n="faq.a1" set:html={t('faq.a1')}></p>
+          <div class="ans"><p data-i18n="faq.a1" set:html={t('faq.a1')}></p></div>
         </details>
         <details>
           <summary data-i18n="faq.q2" set:html={t('faq.q2')}></summary>
-          <p data-i18n="faq.a2" set:html={t('faq.a2')}></p>
+          <div class="ans"><p data-i18n="faq.a2" set:html={t('faq.a2')}></p></div>
         </details>
         <details>
           <summary data-i18n="faq.q3" set:html={t('faq.q3')}></summary>
-          <p data-i18n="faq.a3" set:html={t('faq.a3')}></p>
+          <div class="ans"><p data-i18n="faq.a3" set:html={t('faq.a3')}></p></div>
         </details>
         <details>
           <summary data-i18n="faq.q4" set:html={t('faq.q4')}></summary>
-          <p data-i18n="faq.a4" set:html={t('faq.a4')}></p>
+          <div class="ans"><p data-i18n="faq.a4" set:html={t('faq.a4')}></p></div>
         </details>
         <a class="more" href={L('/about/')}><span data-i18n="faq.more" set:html={t('faq.more')}></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5-5m5 5-5 5"/></svg></a>
       </div>
@@ -307,9 +325,10 @@ const d = pageT(lang, 'home');
       </div>
       <div class="tb-cell">
         <h2><svg class="h-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="5.5"/></svg><span data-i18n="ver.title" set:html={t('ver.title')}></span></h2>
-        <!-- 버전 번호는 home.js 가 예비 주소 latest.json 에서 채움 -->
+        <!-- 번호·날짜·바뀐 점은 home.js 가 GitHub 최신 릴리스에서 매번 읽어 채움 -->
         <p class="ver-num" id="ver-num" hidden></p>
-        <p class="row"><a class="chip-link" href="https://github.com/juan-hong/Byeolji/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h7.5l3.5 3.5v11.5H7z"/><path d="M10 11h5m-5 3.5h5"/></svg><span data-i18n="ver.notes" set:html={t('ver.notes')}></span></a></p>
+        <ul class="ver-notes" id="ver-notes" hidden></ul>
+        <p class="row"><a class="chip-link" id="ver-link" href="https://github.com/juan-hong/Byeolji/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h7.5l3.5 3.5v11.5H7z"/><path d="M10 11h5m-5 3.5h5"/></svg><span data-i18n="ver.notes" set:html={t('ver.notes')}></span></a></p>
       </div>
     </div>
   </section>
