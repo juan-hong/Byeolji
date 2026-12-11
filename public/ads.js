@@ -16,12 +16,10 @@
   s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT;
   document.head.appendChild(s);
 
-  for (const box of boxes) {
+  // 지도 패널처럼 React 가 그리는 자리(data-ad-late)는 그쪽이 붙은 뒤 fill 로 부름. 채웠으면 true
+  const fill = (box) => {
     const slot = SLOTS[box.dataset.ad];
-    if (!slot) {
-      box.remove();
-      continue;
-    }
+    if (!slot) return false;
     const ins = document.createElement('ins');
     ins.className = 'adsbygoogle';
     ins.style.display = 'block';
@@ -31,5 +29,11 @@
     ins.dataset.fullWidthResponsive = 'true';
     box.appendChild(ins);
     (window.adsbygoogle = window.adsbygoogle || []).push({});
+    return true;
+  };
+  window.ByeoljiAds = { fill };
+  for (const box of boxes) {
+    if (box.hasAttribute('data-ad-late')) continue;
+    if (!fill(box)) box.remove();
   }
 })();

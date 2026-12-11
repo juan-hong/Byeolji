@@ -1,0 +1,249 @@
+// 별지 웹 지도 (모든 게임 공용). 예전 maplib/map.js + maplib/account.js 를 React 로 옮김.
+// 데이터는 별지 저장소 games/<게임>/pipeline/build_web_map.py 가 만든 <게임>/map/data, tiles, icons, themes.
+// 게임별 차이는 data/layout.json 값으로만: themes, attribution, maps(캔버스에 붙인 지도 한 장씩)
+// 좌표 = 앱 지도 캔버스 px. 줌 0 = 원본 1:1. 패널은 앱 패널(category_panel.dart)과 같은 구성
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import type { Game, Notices } from '../../lib/api';
+import { getNotices } from '../../lib/api';
+import {
+  GENSHIN_THEMES, cardPoints, inMap, loadData, makeStore, makeT, markerIcon, nameIn, pickLang,
+  type Data, type Dict, type MapRect,
+} from './core';
+import MapView, { type Visible } from './MapView';
+import Panel from './Panel';
+import { useAccount } from './useAccount';
+
+export type Settings = {
+  cards: string[]; regionAuto: boolean; region: number | null; hideDone: boolean; folded: string[];
+  layout: 'list' | 'card'; ui: number; txt: number; mk: number; theme: string; guideDone: boolean; dismissed: string[];
+  // 즐겨찾기 카드 이름 (넣은 순서). favAt = 마지막으로 바꾼 시각(ms), favDirty = 아직 안 올림
+  favorites: string[]; favAt: number; favDirty: boolean; mapKey: string | null; panelW: number | null;
+};
+const DEFAULTS: Settings = {
+  cards: [], regionAuto: true, region: null, hideDone: false, folded: [], layout: 'list', ui: 1, txt: 1, mk: 1, theme: 'd',
+  guideDone: false, dismissed: [], favorites: [], favAt: 0, favDirty: false, mapKey: null, panelW: null,
+};
+
+type Props = { game: Game; lang: string; str: Dict; unofficialKey: string; links: Links; children?: ReactNode };
+// 안쪽 페이지 주소 (언어별)
+type Links = { home: string; guide: string; download: string };
+
+export default function MapApp({ game, lang: pageLang, str, unofficialKey, links, children }: Props) {
+  const store = useMemo(() => makeStore(game), [game]);
+  // 서버 렌더는 기본값, 브라우저에서 저장값으로 바꿈 (하이드레이션 어긋나지 않게)
+  const [s, setS] = useState<Settings>(DEFAULTS);
+  const [lang, setLang] = useState(pageLang);
+  const [progress, setProgressState] = useState<Set<number>>(() => new Set());
+  const [data, setData] = useState<Data | null>(null);
+  const [cur, setCur] = useState<MapRect | null>(null);
+  const [fitKey, setFitKey] = useState(0);
+  const [area, setArea] = useState<number | null>(null);
+  const [notices, setNotices] = useState<Notices | null>(null);
+  const [themes, setThemes] = useState(GENSHIN_THEMES);
+  const [toastText, setToast] = useState<string | null>(null);
+  const [panelOpen, setPanelOpen] = useState(false);
+  const mapApi = useRef<{ invalidate: () => void } | null>(null);
+
+  // strings.js 가 있으면 9개 언어 다 (설정에서 언어 바꿈), 없으면 서버 렌더용으로 받은 것
+  const S = (typeof window !== 'undefined' && (window as any).BYEOLJI_STR) || str;
+  const t = useMemo(() => makeT(S, lang), [S, lang]);
+  const nameOf = useMemo(() => nameIn(lang), [lang]);
+
+  const set = useCallback(<K extends keyof Settings>(k: K, v: Settings[K]) => {
+    store.set(k, v);
+    setS((o) => ({ ...o, [k]: v }));
+  }, [store]);
+  // 직전 값 기준으로 바꿈 (같은 틱에 두 번 눌러도 안 잃게)
+  const update = useCallback(<K extends keyof Settings>(k: K, fn: (v: Settings[K]) => Settings[K]) => {
+    setS((o) => { const v = fn(o[k]); store.set(k, v); return { ...o, [k]: v }; });
+  }, [store]);
+  const flip = (list: string[], x: string) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
+
+  // 획득 기록 (point id). 로그인하면 useAccount 가 서버와 합침
+  const progressRef = useRef(progress);
+  progressRef.current = progress;
+  const setProgress = useCallback((next: Set<number>) => {
+    store.set('progress', [...next]);
+    progressRef.current = next;
+    setProgressState(next);
+  }, [store]);
+  const favRef = useRef(s);
+  favRef.current = s;
+
+  const account = useAccount(game, t, {
+    progress: () => [...progressRef.current],
+    setProgress: (ids) => setProgress(new Set(ids)),
+    favorites: () => ({ cards: [...favRef.current.favorites], at: favRef.current.favAt, dirty: favRef.current.favDirty }),
+    setFavorites: (cards, at) => { set('favorites', [...cards]); set('favAt', at); set('favDirty', false); },
+    favoritesPushed: () => set('favDirty', false),
+  });
+
+  // 처음: 저장값·언어 읽고 데이터·공지 받음
+  useEffect(() => {
+    const loaded = { ...DEFAULTS };
+    for (const k of Object.keys(DEFAULTS) as (keyof Settings)[]) (loaded as any)[k] = store.get(k, DEFAULTS[k]);
+    const l = pickLang(game, pageLang);
+    setLang(l);
+    setProgressState(new Set(store.get<number[]>('progress', [])));
+    loadData().then((d) => {
+      let mapKey = loaded.mapKey;
+      // ?card=<카드 이름> (마이페이지 '지도 열기'): 그 자원을 켜고, 첫 지점이 있는 지도를 통째로 보여 줌
+      const want = new URLSearchParams(location.search).get('card');
+      const wc = want && d.byName.get(want);
+      if (wc) {
+        if (!loaded.cards.includes(want)) loaded.cards = [...loaded.cards, want];
+        store.set('cards', loaded.cards);
+        // 고정 지역이면 그 자원이 안 보일 수 있어서 자동으로
+        loaded.regionAuto = true;
+        store.set('regionAuto', true);
+        const p = wc.label_ids.flatMap((lb) => d.points[lb] || []).find((x) => wc.area_id == null || x[1] === wc.area_id);
+        const m = p && d.maps.find((x) => inMap([0, 0, p[2], p[3]] as any, x));
+        if (m) { mapKey = m.key; store.set('mapKey', m.key); }
+        store.set('view', null);
+      }
+      if (d.layout.themes) {
+        setThemes(d.layout.themes);
+        if (!d.layout.themes.includes(loaded.theme)) loaded.theme = 'd';
+      }
+      loaded.mapKey = mapKey;
+      setS(loaded);
+      setCur(d.maps.find((m) => m.key === mapKey) || d.maps[0]);
+      setData(d);
+      // 처음 온 사람: 패널부터 (좁은 화면)
+      if (!loaded.cards.length && innerWidth <= 720) setPanelOpen(true);
+      getNotices().then(setNotices).catch((e) => console.warn('notices', e));
+    });
+    setS(loaded);
+  }, []);
+
+  // 겉모양: html 언어·테마·배율 (예전 applyLook)
+  useEffect(() => {
+    const root = document.documentElement;
+    root.lang = ({ zh: 'zh-CN', 'zh-tw': 'zh-TW', pt: 'pt-BR' } as Record<string, string>)[lang] || lang;
+    root.dataset.theme = s.theme;
+    root.style.setProperty('--ui', String(s.ui));
+    root.style.setProperty('--txt', String(s.txt));
+    root.style.setProperty('--mk', String(s.mk));
+    if (s.panelW) root.style.setProperty('--panel-w', s.panelW + 'px');
+    else root.style.removeProperty('--panel-w');
+    mapApi.current?.invalidate();
+  }, [lang, s.theme, s.ui, s.txt, s.mk, s.panelW]);
+
+  // 패널 목록·개수의 지역 (자동이면 지금 보는 지역). 지도 마커는 고정 지역일 때만 거름
+  const panelRegion = s.regionAuto ? area : s.region;
+  const markerRegion = s.regionAuto ? null : s.region;
+
+  const visible = useMemo<Visible[]>(() => {
+    if (!data || !cur) return [];
+    const seen = new Set<number>();
+    const out: Visible[] = [];
+    const on = new Set(s.cards);
+    for (const sec of data.cats.sections) {
+      for (const card of sec.cards) {
+        if (!on.has(card.name)) continue;
+        for (const p of cardPoints(data, card, markerRegion)) {
+          if (seen.has(p[0]) || !inMap(p, cur)) continue;
+          seen.add(p[0]);
+          if (s.hideDone && progress.has(p[0])) continue;
+          out.push({ p, card, group: card.name + (p[4] ? '|u' : '') + '|' + markerIcon(p) });
+        }
+      }
+    }
+    return out;
+  // 획득 숨기기일 때만 획득 기록에 따라 바뀜
+  }, [data, cur, s.cards, markerRegion, s.hideDone, s.hideDone ? progress : null]);
+
+  const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const toast = (text: string) => {
+    setToast(text);
+    clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(null), 1200);
+  };
+
+  const changedProgress = (next: Set<number>) => {
+    setProgress(next);
+    account.localChanged();
+  };
+  const toggle = (id: number) => {
+    const next = new Set(progressRef.current);
+    next.has(id) ? next.delete(id) : next.add(id);
+    toast(next.has(id) ? t('collected') : t('uncollected'));
+    changedProgress(next);
+  };
+
+  const showMap = (m: MapRect) => {
+    store.set('mapKey', m.key);
+    setS((o) => ({ ...o, mapKey: m.key }));
+    setCur(m);
+    setFitKey((k) => k + 1);
+  };
+
+  const setRegion = (v: string) => {
+    const auto = v === 'auto';
+    const region = auto || v === 'all' ? null : Number(v);
+    set('regionAuto', auto);
+    set('region', region);
+    // 다른 지도에 있는 지역을 고르면 그 지도로
+    if (region != null && data) {
+      const p = data.all.find((x) => x[1] === region);
+      const m = p && data.maps.find((x) => inMap(p, x));
+      if (m && m !== cur) showMap(m);
+    }
+  };
+
+  const bulk = (name: string, collected: boolean) => {
+    const c = data!.byName.get(name)!;
+    const pts = cardPoints(data!, c, panelRegion);
+    const msg = t(collected ? 'confirmCollectAll' : 'confirmUncollectAll').replace('{name}', nameOf(c)).replace('{n}', String(pts.length));
+    if (!confirm(msg)) return;
+    const next = new Set(progressRef.current);
+    for (const p of pts) collected ? next.add(p[0]) : next.delete(p[0]);
+    changedProgress(next);
+  };
+
+  const toggleFav = (name: string) => {
+    update('favorites', (f) => flip(f, name));
+    set('favAt', Date.now());
+    set('favDirty', true);
+    account.favoritesChanged();
+  };
+
+  const changeLang = (l: string) => {
+    setLang(l);
+    try { localStorage.setItem('lang', l); } catch {}
+  };
+
+  const app = {
+    game, lang, t, nameOf, s, set, data, cur, progress, area, panelRegion, notices, themes, unofficialKey,
+    homeHref: links.home, guideHref: links.guide, downloadHref: links.download,
+    setRegion, showMap, bulk, toggleFav, changeLang,
+    update, flip,
+    toggleCard: (name: string) => update('cards', (c) => flip(c, name)),
+    clearCards: () => set('cards', []),
+    panelOpen, setPanelOpen, account,
+  };
+
+  return (
+    <div id="app">
+      <Panel app={app}>{children}</Panel>
+      <MapView
+        data={data} cur={cur} fitKey={fitKey} visible={visible} progress={progress} mk={s.mk} nameOf={nameOf} store={store}
+        onToggle={toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; }}
+      />
+      <button id="open-panel" className="fab only-narrow" type="button" aria-label="Byeolji" onClick={() => setPanelOpen(true)}><img src="/icon.png" alt="" /></button>
+      <div id="toast" role="status" hidden={toastText == null}>{toastText}</div>
+    </div>
+  );
+}
+
+// Panel 이 받는 것
+export type App = {
+  game: Game; lang: string; t: (k: string) => string; nameOf: (o: { name: string; names?: Record<string, string> }) => string;
+  s: Settings; set: <K extends keyof Settings>(k: K, v: Settings[K]) => void;
+  update: <K extends keyof Settings>(k: K, fn: (v: Settings[K]) => Settings[K]) => void; flip: (list: string[], x: string) => string[]; data: Data | null; cur: MapRect | null;
+  progress: Set<number>; area: number | null; panelRegion: number | null; notices: Notices | null; themes: string[]; unofficialKey: string;
+  homeHref: string; guideHref: string; downloadHref: string;
+  setRegion: (v: string) => void; showMap: (m: MapRect) => void; bulk: (name: string, collected: boolean) => void;
+  toggleFav: (name: string) => void; changeLang: (l: string) => void; toggleCard: (name: string) => void; clearCards: () => void;
+  panelOpen: boolean; setPanelOpen: (v: boolean) => void; account: ReturnType<typeof useAccount>;
+};

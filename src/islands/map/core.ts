@@ -1,0 +1,78 @@
+// 지도 공용: 데이터 모양, 브라우저 저장, 문구. 예전 maplib/map.js 앞부분 그대로 옮김
+import type { Game } from '../../lib/api';
+
+export const LANG_NAMES: Record<string, string> = { en: 'English', ko: '한국어', ja: '日本語', zh: '简体中文', 'zh-tw': '繁體中文', pt: 'Português', ru: 'Русский', id: 'Bahasa Indonesia', es: 'Español' };
+// 게임별 언어 (앱 game.json languages 와 같게). 명조는 ru·id 없음
+export const langsOf = (game: Game) => Object.keys(LANG_NAMES).filter((l) => game !== 'wuwa' || (l !== 'ru' && l !== 'id'));
+export const GENSHIN_THEMES = ['d', 'mond', 'liyue', 'inazuma', 'sumeru', 'fontaine', 'natlan', 'nodkrai', 'snezhnaya'];
+export const SCALES: [number, string][] = [[0.9, 'uiScaleS'], [1, 'uiScaleM'], [1.15, 'uiScaleL'], [1.3, 'uiScaleXL']];
+// 마커 크기 배율. 앱 kMarkerScales 와 같은 값
+export const MARKER_SCALES: [number, string][] = [[0.6, 'uiScaleS'], [0.8, 'uiScaleM'], [1, 'uiScaleL'], [1.25, 'uiScaleXL']];
+export const MK = 30;
+export const FAV_SEC = '__favorites__';
+export const PANEL_W = [260, 720];
+
+// 지점: [id, 지역, x, y, 지하, 종류(label), 변형]
+export type Point = [number, number | null, number, number, number | undefined, number, any];
+export type Card = { name: string; names?: Record<string, string>; label_ids: number[]; area_id?: number | null; color: string; icon: string; count_by_area?: Record<string, number> };
+export type Section = { name: string; names?: Record<string, string>; cards: Card[] };
+export type Region = { area_id: number; name: string; names?: Record<string, string> };
+export type MapRect = { key: string; name: string; names?: Record<string, string>; rect: [number, number, number, number] };
+export type Layout = { width: number; height: number; tile: number; levels: number; have: Record<string, string[]>; attribution?: string; maps?: MapRect[]; themes?: string[]; theme_opacity?: number };
+export type Data = { layout: Layout; cats: { sections: Section[]; regions: Region[] }; points: Record<string, Point[]>; all: Point[]; byName: Map<string, Card>; maps: MapRect[] };
+
+// 원신은 예전 키 그대로 (이미 쓰던 사람 기록), 다른 게임은 byeolji.<게임>.map.
+export const makeStore = (game: Game) => {
+  const prefix = game === 'genshin' ? 'byeolji.map.' : `byeolji.${game}.map.`;
+  return {
+    get<T>(k: string, d: T): T { try { const v = localStorage.getItem(prefix + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k: string, v: unknown) { try { localStorage.setItem(prefix + k, JSON.stringify(v)); } catch {} },
+  };
+};
+export type Store = ReturnType<typeof makeStore>;
+
+export const pickLang = (game: Game, pageLang: string) => {
+  const langs = langsOf(game);
+  // 언어별 주소(/en/genshin/map/ 등)는 그 언어로 고정
+  if (pageLang !== 'ko' && langs.includes(pageLang)) return pageLang;
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q && langs.includes(q)) return q;
+  try { const s = localStorage.getItem('lang'); if (s && langs.includes(s)) return s; } catch {}
+  for (const l of navigator.languages || ['en']) { const lc = String(l).toLowerCase(); const b = /^zh-(tw|hk|mo|hant)/.test(lc) ? 'zh-tw' : lc.split('-')[0]; if (langs.includes(b)) return b; }
+  return 'en';
+};
+
+// 문구: 그 언어 -> 영어 -> 한국어 -> 키 (예전 map.js t 와 같음)
+export type Dict = Record<string, Record<string, string>>;
+export const makeT = (S: Dict, lang: string) => (k: string): string => S[lang]?.[k] ?? S.en?.[k] ?? S.ko?.[k] ?? k;
+export const nameIn = (lang: string) => (o: { name: string; names?: Record<string, string> }) => o.names?.[lang] || o.name;
+
+export const inMap = (p: { 2: number; 3: number }, m: MapRect) => p[2] >= m.rect[0] && p[2] < m.rect[0] + m.rect[2] && p[3] >= m.rect[1] && p[3] < m.rect[1] + m.rect[3];
+export const markerIcon = (p: Point) => (p[6] ? `${p[5]}_${p[6]}` : String(p[5]));
+
+export function cardPoints(data: Data, card: Card, region: number | null) {
+  const out: Point[] = [];
+  for (const label of card.label_ids) {
+    for (const p of data.points[label] || []) {
+      if (card.area_id != null && p[1] !== card.area_id) continue;
+      if (region != null && p[1] !== region) continue;
+      out.push(p);
+    }
+  }
+  return out;
+}
+
+export async function loadData(): Promise<Data> {
+  const [layout, cats, points] = await Promise.all(['layout', 'categories', 'points'].map((f) => fetch(`data/${f}.json`).then((r) => r.json())));
+  const byName = new Map<string, Card>();
+  for (const sec of cats.sections) for (const c of sec.cards) byName.set(c.name, c);
+  const all: Point[] = [];
+  // p[5] = 지점 종류, p[6] = 같은 종류 안 변형(노부시 무리 등). 마커 아이콘은 앱처럼 <종류>(_<변형>).png
+  for (const [label, list] of Object.entries(points as Record<string, Point[]>)) {
+    for (const p of list) { p[6] = p[5]; p[5] = +label; }
+    all.push(...list);
+  }
+  // maps 없는 예전 데이터는 캔버스 전체 한 장
+  const maps: MapRect[] = layout.maps?.length ? layout.maps : [{ key: 'all', name: '', rect: [0, 0, layout.width, layout.height] }];
+  return { layout, cats, points, all, byName, maps };
+}

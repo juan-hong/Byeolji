@@ -1,0 +1,317 @@
+// 지도 왼쪽 패널. 마크업·클래스는 예전 HTML 그대로 (map.css 가 꾸밈)
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { PRIVACY_URL } from '../../lib/api';
+import AccountBox from './AccountBox';
+import type { App } from './MapApp';
+import { FAV_SEC, LANG_NAMES, MARKER_SCALES, PANEL_W, SCALES, cardPoints, langsOf, type Card, type Section } from './core';
+
+export const Ic = ({ id }: { id: string }) => <svg><use href={`#i-${id}`} /></svg>;
+
+type View = 'main' | 'settings' | 'account' | 'about';
+
+export default function Panel({ app, children }: { app: App; children?: ReactNode }) {
+  const { t, s, set, data, lang, nameOf } = app;
+  const [view, setView] = useState<View>('main');
+  const [query, setQuery] = useState('');
+  const [regionOpen, setRegionOpen] = useState(false);
+  const [pickOpen, setPickOpen] = useState(false);
+  const panel = useRef<HTMLElement>(null);
+
+  // 바깥 누르면 메뉴 닫음
+  useEffect(() => {
+    const close = (e: MouseEvent) => {
+      const el = e.target as Element;
+      if (!el.closest('.region-wrap')) setRegionOpen(false);
+      if (!el.closest('.map-pick')) setPickOpen(false);
+    };
+    document.addEventListener('click', close);
+    return () => document.removeEventListener('click', close);
+  }, []);
+
+  const go = (v: View) => setView((cur) => (cur === v && v !== 'main' ? 'main' : v));
+  const back = <button className="back" type="button" onClick={() => setView('main')}><Ic id="back" /><span>{t('back')}</span></button>;
+  const look = s.theme === 'd' ? undefined : `url("${typeof location !== 'undefined' ? new URL(`themes/${s.theme}.webp`, location.href).href : ''}")`;
+
+  return (
+    <aside
+      id="panel" aria-label="Byeolji" ref={panel}
+      className={[app.panelOpen && 'open', s.txt > 1 && 'big', s.theme !== 'd' && 'has-backdrop'].filter(Boolean).join(' ') || undefined}
+      style={{
+        // 기본 테마는 바탕 그림 없음 (앱과 같음). 절대 주소로: CSS 변수의 상대 주소는 map.css 위치 기준으로 풀림
+        ['--bg-img' as any]: look ?? 'none',
+        // 그림 진하기 (layout.json theme_opacity = game.json app.theme_backdrop_opacity, 앱과 같음)
+        ...(data?.layout.theme_opacity != null ? { ['--bg-op' as any]: data.layout.theme_opacity } : {}),
+      }}
+    >
+      <div className="backdrop" aria-hidden="true"></div>
+      <header className="ph">
+        <a className="brand" href={app.homeHref}>Byeolji</a>
+        <a id="btn-guide" className="ib" href={app.guideHref} title={t('guide')} aria-label={t('guide')}><Ic id="help" /></a>
+        <a id="btn-home" className="ib" href={app.homeHref} title={t('home')} aria-label={t('home')}><Ic id="home" /></a>
+        <button id="btn-settings" className={'ib' + (view === 'settings' ? ' on' : '')} type="button" title={t('settings')} onClick={() => go('settings')}><Ic id="gear" /></button>
+        <button id="btn-account" className={'ib' + (view === 'account' ? ' on' : '')} type="button" title={t('account')} onClick={() => go('account')}><Ic id="user" /><i className="dot" hidden={!app.account.user}></i></button>
+        <button id="close-panel" className="ib only-narrow" type="button" title={t('closePanel')} onClick={() => app.setPanelOpen(false)}><Ic id="min" /></button>
+      </header>
+
+      {/* 목록 */}
+      <div id="view-main" className="view" hidden={view !== 'main'}>
+        <div className="tools">
+          <label className="search"><Ic id="search" /><input id="search" type="search" autoComplete="off" placeholder={t('search')} value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+          <MapPick app={app} open={pickOpen} setOpen={setPickOpen} />
+          <div className="region-wrap">
+            <RegionBar app={app} onClick={(e) => { e.stopPropagation(); setRegionOpen((o) => !o); }} />
+            <div id="region-menu" className="menu" hidden={!regionOpen}>
+              {data && <RegionMenu app={app} pick={(v) => { setRegionOpen(false); app.setRegion(v); }} />}
+            </div>
+          </div>
+          <div className="sel-bar"><span id="sel-count">{t('showing').replace('{n}', String(s.cards.length))}</span><button id="clear" className="link" type="button" onClick={app.clearCards}>{t('clearAll')}</button></div>
+          <div className="divider"><i></i></div>
+        </div>
+        <div className="scroll">
+          <TopCards app={app} />
+          <div id="sections">{data && <Sections app={app} query={query} />}</div>
+          <button id="open-about" className="about-link" type="button" onClick={() => setView('about')}>{t('mapAbout')}</button>
+          <AdSlot name="map" />
+        </div>
+      </div>
+
+      {/* 설정 */}
+      <div id="view-settings" className="view" hidden={view !== 'settings'}>
+        <div className="scroll pad">
+          {back}
+          <h2>{t('settings')}</h2>
+          <Settings app={app} showGuide={() => { set('guideDone', false); setView('main'); }} />
+        </div>
+      </div>
+
+      {/* 지도 소개 (검색·광고 심사용 본문, src/i18n/page_text.json) */}
+      <div id="view-about" className="view" hidden={view !== 'about'}>
+        <div className="scroll pad">
+          {back}
+          <article className="map-about">{children}</article>
+        </div>
+      </div>
+      <div id="view-account" className="view" hidden={view !== 'account'}>
+        <div className="scroll pad">
+          {back}
+          <h2>{t('account')}</h2>
+          <div id="account-box"><AccountBox app={app} /></div>
+        </div>
+      </div>
+      <Grip app={app} panel={panel} />
+    </aside>
+  );
+}
+
+function MapPick({ app, open, setOpen }: { app: App; open: boolean; setOpen: (f: (o: boolean) => boolean) => void }) {
+  const { data, cur, t, nameOf } = app;
+  const maps = data?.maps ?? [];
+  return (
+    <div className="map-pick" id="map-pick" hidden={maps.length < 2} onClick={(e) => {
+      if ((e.target as Element).closest('.map-pick-btn')) setOpen((o) => !o);
+    }}>
+      {cur && maps.length >= 2 && <>
+        <button type="button" className="map-pick-btn" title={t('pickMap')}><span className="val">{nameOf(cur)}</span><span className="chev"><Ic id="down" /></span></button>
+        <div className="menu" hidden={!open}>
+          {maps.map((m) => (
+            <button key={m.key} type="button" data-map={m.key} className={m === cur ? 'on' : ''} onClick={() => { setOpen(() => false); app.showMap(m); }}>
+              <span className="ck"><Ic id="check" /></span>{nameOf(m)}
+            </button>
+          ))}
+        </div>
+      </>}
+    </div>
+  );
+}
+
+function regionName(app: App, area: number | null) {
+  if (area == null || !app.data) return app.t('allRegions');
+  const r = app.data.cats.regions.find((x) => x.area_id === area);
+  return r ? app.nameOf(r) : app.t('allRegions');
+}
+
+function RegionBar({ app, onClick }: { app: App; onClick: (e: React.MouseEvent) => void }) {
+  const { s, t } = app;
+  const auto = s.regionAuto;
+  // 자동인데 근처에 지점이 없으면(전체를 보거나 바다) 전체 목록
+  return (
+    <button id="region-btn" className="region-bar" type="button" onClick={onClick}>
+      {app.data && <>
+        <span className="ico"><Ic id={auto ? 'loc' : 'pin'} /></span>
+        <span className="lb">{auto ? t('here') : t('region')}</span><span className="val">{regionName(app, auto ? app.area : s.region)}</span>
+        <span className="mode">{auto ? t('autoRegion') : t('fixedRegion')}</span><span className="chev"><Ic id="down" /></span>
+      </>}
+    </button>
+  );
+}
+
+function RegionMenu({ app, pick }: { app: App; pick: (v: string) => void }) {
+  const { s, t } = app;
+  const auto = s.regionAuto;
+  const item = (v: string, label: string, on: boolean) => (
+    <button key={v} type="button" data-region={v} className={on ? 'on' : ''} onClick={() => pick(v)}><span className="ck"><Ic id="check" /></span>{label}</button>
+  );
+  return <>
+    {item('auto', t('autoRegion'), auto)}<hr />
+    {item('all', t('allRegions'), !auto && s.region == null)}
+    {app.data!.cats.regions.map((r) => item(String(r.area_id), app.nameOf(r), !auto && s.region === r.area_id))}
+  </>;
+}
+
+// 사용법·공지
+function TopCards({ app }: { app: App }) {
+  const { s, t, set, lang, game } = app;
+  const pick = (m?: Record<string, string>) => (m && (m[lang] || m.en || m.ko)) || '';
+  return (
+    <div id="top-cards">
+      {!s.guideDone && (
+        <div className="box"><h3>{t('guideTitle')}</h3><ol>
+          {[1, 2, 3, 4].map((i) => <li key={i}>{t(i === 4 && game === 'wuwa' ? 'guide4_wuwa' : 'guide' + i)}</li>)}</ol>
+          <button type="button" className="ok" onClick={() => set('guideDone', true)}>{t('guideDone')}</button></div>
+      )}
+      {(app.notices?.notices || []).filter((n) => !(n.min_version || n.max_version || n.apps_only || s.dismissed.includes(n.id))).map((n) => (
+        // 버전을 정해 둔 공지(앱 전용)와 웹에서 볼 필요 없는 공지는 뺌
+        <div className="box" key={n.id}><h3><Ic id="mega" />{pick(n.title)}</h3><p>{pick(n.body)}</p>
+          <button type="button" className="ib x" title={t('dismiss')} onClick={() => app.update('dismissed', (d) => [...d, n.id])}><Ic id="close" /></button></div>
+      ))}
+    </div>
+  );
+}
+
+function Sections({ app, query }: { app: App; query: string }) {
+  const { s, t, set, data, nameOf, lang } = app;
+  const q = query.trim().toLowerCase();
+  const region = app.panelRegion;
+  const out: ReactNode[] = [];
+  // 즐겨찾기 모음을 맨 위에 (카드는 원래 섹션에도 그대로)
+  const favSec: Section = { name: FAV_SEC, names: { [lang]: t('favorites') }, cards: s.favorites.map((n) => data!.byName.get(n)).filter(Boolean) as Card[] };
+  for (const sec of favSec.cards.length ? [favSec, ...data!.cats.sections] : data!.cats.sections) {
+    const cards = sec.cards.filter((c) => {
+      if (region != null && c.count_by_area && !c.count_by_area[region]) return false;
+      if (!q) return true;
+      return nameOf(c).toLowerCase().includes(q) || c.name.toLowerCase().includes(q);
+    });
+    if (!cards.length) continue;
+    const on = cards.filter((c) => s.cards.includes(c.name)).length;
+    const closed = s.folded.includes(sec.name) && !q;
+    out.push(
+      <section key={sec.name} className={'sec' + (closed ? ' closed' : '') + (sec === favSec ? ' favs' : '')} data-sec={sec.name}>
+        <div className="sec-h" onClick={() => app.update('folded', (f) => app.flip(f, sec.name))}>
+          <span className="nm">{nameOf(sec)}</span><span className={'ct' + (on ? ' on' : '')}>{on ? on + ' / ' : ''}{cards.length}</span><span className="chev"><Ic id="down" /></span>
+        </div>
+        <div className="body">
+          {s.layout === 'card'
+            ? <div className="grid">{cards.map((c) => <Item key={c.name} app={app} c={c} region={region} tile />)}</div>
+            : cards.map((c) => <Item key={c.name} app={app} c={c} region={region} />)}
+        </div>
+      </section>,
+    );
+  }
+  if (!out.length) {
+    out.push(q
+      ? <div className="empty" key="e"><b>{t('noMatch').replace('{q}', query.trim())}</b>{t('noMatchHint')}</div>
+      : <div className="empty" key="e"><b>{t('noCardsInRegion')}</b><button type="button" className="link" onClick={() => app.setRegion('all')}>{t('showAllRegions')}</button></div>);
+  }
+  return <>{out}</>;
+}
+
+// 목록 한 줄(아이콘 · 이름 · 개수 · 스위치, 아래 획득 막대) 또는 카드(3열)
+function Item({ app, c, region, tile }: { app: App; c: Card; region: number | null; tile?: boolean }) {
+  const { s, t, nameOf, progress } = app;
+  const on = s.cards.includes(c.name);
+  const pts = cardPoints(app.data!, c, region);
+  const done = pts.filter((p) => progress.has(p[0])).length, total = pts.length;
+  const favOn = s.favorites.includes(c.name);
+  const stop = (fn: () => void) => (e: React.MouseEvent) => { e.stopPropagation(); fn(); };
+  const badge = <span className="badge" style={{ background: c.color }}><img src={`icons/${c.icon}.png`} alt="" loading="lazy" /></span>;
+  const fav = <span className={'fav' + (favOn ? ' on' : '')} title={t(favOn ? 'favoriteRemove' : 'favoriteAdd')} onClick={stop(() => app.toggleFav(c.name))}><Ic id={favOn ? 'star' : 'star-o'} /></span>;
+  const acts = <span className="acts">
+    <span title={t('collectAll')} onClick={stop(() => app.bulk(c.name, true))}><Ic id="all" /></span>
+    <span title={t('uncollectAll')} onClick={stop(() => app.bulk(c.name, false))}><Ic id="none" /></span>
+  </span>;
+  const common = {
+    role: 'button', tabIndex: 0, 'aria-pressed': on, 'data-card': c.name,
+    onClick: () => app.toggleCard(c.name),
+    // 줄·카드는 div 라서 엔터·스페이스도 누름으로
+    onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); app.toggleCard(c.name); } },
+  };
+  if (tile) {
+    const sub = done > 0 ? t('progress').replace('{done}', String(done)).replace('{total}', String(total)) : t('spots').replace('{n}', String(total));
+    return <div {...common} className={'tile' + (on ? ' on' : '')}>{badge}
+      <span className="ck"><Ic id="check" /></span>{fav}<span className="nm">{nameOf(c)}</span><span className="ct">{sub}</span>{acts}</div>;
+  }
+  return <div {...common} className={'row' + (on ? ' on' : '')}>{badge}
+    <span className="nm">{nameOf(c)}</span>{acts}<span className="ct">{done}/{total}</span>{fav}
+    <input type="checkbox" className="sw" tabIndex={-1} checked={on} readOnly aria-hidden="true" />
+    <span className="bar" style={{ width: `${total ? (done / total) * 100 : 0}%` }}></span></div>;
+}
+
+function Settings({ app, showGuide }: { app: App; showGuide: () => void }) {
+  const { s, t, set, lang, game } = app;
+  const chip = (key: string, on: boolean, label: string, fn: () => void) => <button key={key} type="button" className={'chip' + (on ? ' on' : '')} onClick={fn}>{label}</button>;
+  const n = app.notices;
+  const kofi = n?.donate_url, kakao = lang === 'ko' ? n?.kakaopay_url : null;
+  return <>
+    <h4>{t('language')}</h4><div className="chips" id="set-lang">{langsOf(game).map((l) => chip(l, l === lang, LANG_NAMES[l], () => app.changeLang(l)))}</div>
+    <h4>{t('layout')}</h4><div className="chips" id="set-layout">
+      {chip('list', s.layout === 'list', t('layoutList'), () => set('layout', 'list'))}{chip('card', s.layout === 'card', t('layoutCard'), () => set('layout', 'card'))}</div>
+    <h4>{t('uiScale')}</h4><div className="chips" id="set-ui">{SCALES.map(([v, k]) => chip('u' + v, v === s.ui, t(k), () => set('ui', v)))}</div>
+    <h4>{t('textScale')}</h4><div className="chips" id="set-text">{SCALES.map(([v, k]) => chip('t' + v, v === s.txt, t(k), () => set('txt', v)))}</div>
+    <h4>{t('markerScale')}</h4><div className="chips" id="set-marker">{MARKER_SCALES.map(([v, k]) => chip('m' + v, v === s.mk, t(k), () => set('mk', v)))}</div>
+    <h4>{t('theme')}</h4><div className="themes" id="set-theme">
+      {/* 테마 버튼은 그 테마 색으로 (data-theme 이 그 버튼의 변수를 바꿈) */}
+      {app.themes.map((id) => <button key={id} type="button" className={'theme' + (id === s.theme ? ' on' : '')} data-theme={id} style={{ background: 'var(--panel)', color: 'var(--text)' }} onClick={() => set('theme', id)}><i style={{ background: 'var(--accent)' }}></i>{t('theme_' + id)}</button>)}
+    </div>
+    <h4>{t('mapOptions')}</h4>
+    <label className="row-switch"><span>{t('hideCollected')}</span><input id="hide-done" type="checkbox" className="sw" checked={s.hideDone} onChange={(e) => set('hideDone', e.target.checked)} /></label>
+    <h4>{t('about')}</h4>
+    <p className="note">{t(app.unofficialKey)}</p>
+    <p className="links"><button className="link" type="button" id="show-guide" onClick={showGuide}>{t('showGuide')}</button> · <a id="privacy" href={PRIVACY_URL} target="_blank" rel="noopener">{t('privacy')}</a> · <a href={app.downloadHref}>{t('getApp')}</a></p>
+    <div id="donate">{(kofi || kakao) && <>
+      <p>{t('donateHint')}</p>
+      {kakao && <a href={kakao} target="_blank" rel="noopener">{t('donateKakao')}</a>}
+      {kofi && <a href={kofi} target="_blank" rel="noopener">{t('donateKofi')}</a>}
+    </>}</div>
+  </>;
+}
+
+// 광고 자리. ads.js 가 먼저 돌아도 이 자리는 안 건드리고(data-ad-late), 붙은 뒤 여기서 채움
+function AdSlot({ name }: { name: string }) {
+  const el = useRef<HTMLDivElement>(null);
+  const [gone, setGone] = useState(false);
+  useEffect(() => {
+    const ads = (window as any).ByeoljiAds;
+    if (el.current && ads && !ads.fill(el.current)) setGone(true);
+  }, []);
+  return gone ? null : <div className="ad-slot" data-ad={name} data-ad-late="" ref={el} suppressHydrationWarning></div>;
+}
+
+// 패널 오른쪽 끝을 끌어 폭 조절 (넓은 화면만). 폭은 패널 크기 배율 적용 전 px 로 저장, 두 번 누르면 기본 폭
+function Grip({ app, panel }: { app: App; panel: React.RefObject<HTMLElement | null> }) {
+  const { s, set } = app;
+  return <div className="grip" role="separator" aria-orientation="vertical"
+    onPointerDown={(e) => {
+      e.preventDefault();
+      const grip = e.currentTarget;
+      grip.setPointerCapture(e.pointerId);
+      const x0 = e.clientX;
+      const ui = Number(s.ui) || 1;
+      const w0 = panel.current!.getBoundingClientRect().width / ui;
+      let w: number | null = null;
+      const move = (ev: PointerEvent) => {
+        w = Math.round(Math.min(PANEL_W[1], Math.max(PANEL_W[0], w0 + (ev.clientX - x0) / ui)));
+        document.documentElement.style.setProperty('--panel-w', w + 'px');
+      };
+      const up = () => {
+        grip.removeEventListener('pointermove', move);
+        grip.removeEventListener('pointerup', up);
+        grip.removeEventListener('pointercancel', up);
+        if (w) set('panelW', w);
+      };
+      grip.addEventListener('pointermove', move);
+      grip.addEventListener('pointerup', up);
+      grip.addEventListener('pointercancel', up);
+    }}
+    onDoubleClick={() => set('panelW', null)}
+  ></div>;
+}
