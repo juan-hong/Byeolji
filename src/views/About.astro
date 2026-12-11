@@ -14,25 +14,8 @@ const pageText = localizeLinks(lang, (TEXT as Record<string, Record<string, stri
 <Fragment slot="head">
 <link rel="stylesheet" href="/site.css">
 <style is:inline>
-  .hub { max-width: 1040px; margin: 0 auto; padding: 0 20px 40px; }
-  .hub-top { display: flex; align-items: center; gap: 10px; padding: 16px 0; }
-  .hub-top .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; margin-right: 18px; white-space: nowrap; }
-  .hub-top .brand img { border-radius: 7px; }
-  .nav-dl, .hub-top select { min-height: 40px; display: inline-flex; align-items: center; color: var(--text); text-decoration: none;
-    border: 1.5px solid rgba(234, 227, 204, .35); border-radius: 6px; padding: 0 14px; font: inherit; font-size: 15px; background: rgba(11, 37, 46, .55); white-space: nowrap; }
-  .nav-dl:hover, .hub-top select:hover { border-color: var(--gold); color: var(--gold); }
-  .nav-dl[aria-current="page"] { border-color: var(--gold); color: var(--gold); }
-  .nav-end { margin-right: auto; }
-  .hub-top option { background: var(--ink); color: var(--text); }
-  .lang-label { color: var(--dim); font-size: 14px; margin-right: -4px; white-space: nowrap; }
-  @media (max-width: 560px) {
-    .hub-top { gap: 8px; flex-wrap: wrap; }
-    .hub-top .brand { margin-right: auto; }
-    .nav-end { margin-right: 0; }
-    .lang-label { display: none; }
-    .nav-dl, .hub-top select { min-height: 44px; padding: 0 10px; }
-    .hub-top select { max-width: 116px; }
-  }
+  /* 폭·머리 줄은 site.css 공통 */
+  .hub { padding-bottom: 40px; }
 
   /* 제목 + 갈래 고르기 (PC / 안드로이드) */
   .g-head { padding: clamp(40px, 8vh, 80px) 0 28px; }

@@ -23,4 +23,12 @@
     apply(e.target.value);
   });
   apply(pick());
+  // 표제란 최신 버전: 예비 주소의 latest.json (릴리스 때 r2_upload.py 가 올림). 못 읽으면 숫자 칸 숨긴 채로 둠
+  const ver = document.getElementById('ver-num');
+  if (ver) {
+    fetch('https://dl.byeolji.app/Byeolji/latest.json', { cache: 'no-cache' })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((j) => { if (j.tag) { ver.textContent = String(j.tag); ver.hidden = false; } })
+      .catch(() => {});
+  }
 })();

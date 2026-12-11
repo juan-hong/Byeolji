@@ -10,15 +10,11 @@
   const GAMES = {
     genshin: {
       img: '/shots/mond.webp', data: window.MOND,
-      keys: { alt: 'hero.alt', lede: 'hero.lede', fine: 'hero.fine', caption: 'hero.caption', 'map-d': 'how.map.d' },
-      // 범례 기호 아이콘 [그림, 색]
-      sym: { map: ['/icons/3.png', '#295A6B'], mini: ['/icons/43.png', '#6B4F29'], done: ['/icons/37.png', '#6B4B29'] },
+      keys: { alt: 'hero.alt', lede: 'hero.lede', fine: 'hero.fine', caption: 'hero.caption' },
     },
-    // 명조는 컨트롤러 조작 모드 인식이 없어서 지도 설명 문장이 다름
     wuwa: {
       img: '/shots/huanglong.webp', data: window.HUANGLONG,
-      keys: { alt: 'hero.wuwa.alt', lede: 'hero.wuwa.lede', fine: 'hero.wuwa.fine', caption: 'hero.wuwa.caption', 'map-d': 'how.wuwa.map.d' },
-      sym: { map: ['/wuwa/map/icons/2.png', '#295E6B'], mini: ['/wuwa/map/icons/122.png', '#6B2930'], done: ['/wuwa/map/icons/7.png', '#29596B'] },
+      keys: { alt: 'hero.wuwa.alt', lede: 'hero.wuwa.lede', fine: 'hero.wuwa.fine', caption: 'hero.wuwa.caption' },
     },
   };
   const drawMarkers = (data) => {
@@ -46,19 +42,13 @@
     // 언어 바꿀 때도 이 키로 다시 번역 (i18n.js 가 data-i18n 을 다시 읽음)
     img.dataset.i18nAttr = 'alt:' + g.keys.alt;
     img.alt = window.t?.(g.keys.alt) || img.alt;
-    for (const k of ['lede', 'fine', 'caption', 'map-d']) {
-      const el = document.getElementById((k === 'map-d' ? 'how-' : 'hero-') + k);
+    for (const k of ['lede', 'fine', 'caption']) {
+      const el = document.getElementById('hero-' + k);
       if (!el) continue;
       el.dataset.i18n = g.keys[k];
       el.innerHTML = window.t?.(g.keys[k]) || el.innerHTML;
     }
     drawMarkers(g.data);
-    for (const [k, [src, color]] of Object.entries(g.sym)) {
-      const el = document.getElementById('sym-' + k);
-      if (!el) continue;
-      el.style.setProperty('--c', color);
-      el.querySelector('img').src = src;
-    }
   };
   tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.game)));
   // 다른 게임 그림은 첫 화면 뜬 뒤 미리 받아 둠 (탭 누를 때 깜빡임 없게)

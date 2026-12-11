@@ -1,18 +1,4 @@
-/* 마이페이지 (/account/). 머리 줄은 다운로드 페이지와 같은 모양 */
-.hub { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
-.hub-top { display: flex; align-items: center; gap: 14px; padding: 18px 0; }
-.hub-top .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; margin-right: 18px; white-space: nowrap; }
-.hub-top .brand img { border-radius: 7px; }
-.nav-end { margin-right: auto; }
-.nav-dl { min-height: 40px; display: inline-flex; align-items: center; color: var(--text); text-decoration: none; border: 1.5px solid rgba(234, 227, 204, .35); border-radius: 6px; padding: 0 14px; font-size: 15px; white-space: nowrap; }
-.nav-dl:hover, .nav-dl[aria-current="page"] { color: var(--gold); border-color: var(--gold); }
-.lang-label { color: var(--dim); font-size: 14px; margin-right: -6px; white-space: nowrap; }
-.hub-top select { background: transparent; color: var(--text); border: 1px solid rgba(234, 227, 204, .25); border-radius: 7px; padding: 4px 6px; font: inherit; }
-.hub-top option { background: var(--ink); }
-@media (max-width: 560px) {
-  .hub-top { gap: 8px; flex-wrap: wrap; } .hub-top .brand { margin-right: auto; } .nav-end { margin-right: 0; }
-  .nav-dl { min-height: 44px; padding: 0 10px; } .hub-top select { max-width: 116px; } .lang-label { display: none; }
-}
+/* 마이페이지 (/account/). 폭·머리 줄은 site.css 공통 */
 .page-title { font-size: clamp(28px, 5vw, 40px); margin: 40px 0 24px; }
 
 /* 공통 상자 */

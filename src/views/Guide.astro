@@ -12,25 +12,8 @@ const t = siteT(lang);
 <Fragment slot="head">
 <link rel="stylesheet" href="/site.css">
 <style is:inline>
-  .hub { max-width: 1040px; margin: 0 auto; padding: 0 20px 40px; }
-  .hub-top { display: flex; align-items: center; gap: 10px; padding: 16px 0; }
-  .hub-top .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; text-decoration: none; margin-right: 18px; white-space: nowrap; }
-  .hub-top .brand img { border-radius: 7px; }
-  .nav-dl, .hub-top select { min-height: 40px; display: inline-flex; align-items: center; color: var(--text); text-decoration: none;
-    border: 1.5px solid rgba(234, 227, 204, .35); border-radius: 6px; padding: 0 14px; font: inherit; font-size: 15px; background: rgba(11, 37, 46, .55); white-space: nowrap; }
-  .nav-dl:hover, .hub-top select:hover { border-color: var(--gold); color: var(--gold); }
-  .nav-dl[aria-current="page"] { border-color: var(--gold); color: var(--gold); }
-  .nav-end { margin-right: auto; }
-  .hub-top option { background: var(--ink); color: var(--text); }
-  .lang-label { color: var(--dim); font-size: 14px; margin-right: -4px; white-space: nowrap; }
-  @media (max-width: 560px) {
-    .hub-top { gap: 8px; flex-wrap: wrap; }
-    .hub-top .brand { margin-right: auto; }
-    .nav-end { margin-right: 0; }
-    .lang-label { display: none; }
-    .nav-dl, .hub-top select { min-height: 44px; padding: 0 10px; }
-    .hub-top select { max-width: 116px; }
-  }
+  /* 폭·머리 줄은 site.css 공통 */
+  .hub { padding-bottom: 40px; }
 
   /* 제목 + 갈래 고르기 (PC / 안드로이드) */
   .g-head { padding: clamp(40px, 8vh, 80px) 0 28px; }
@@ -43,7 +26,8 @@ const t = siteT(lang);
   .tabs button[aria-selected="true"] { background: var(--gold); color: var(--gold-ink); }
 
   /* 단계: 왼쪽 금색 번호 + 세로 길 (지도 위 경로처럼 점선) */
-  .panel { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; padding-top: 18px; }
+  /* 넓은 화면에서 단계와 옆 상자가 멀어지지 않게 본문 칸 폭 제한 */
+  .panel { display: grid; grid-template-columns: minmax(0, 820px) 300px; gap: clamp(40px, 5vw, 80px); align-items: start; padding-top: 18px; }
   .panel[hidden] { display: none; }
   .lead { margin: 0 0 30px; color: var(--text); font-size: 18px; max-width: 60ch; }
   .g-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
