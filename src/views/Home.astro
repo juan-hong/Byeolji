@@ -181,11 +181,10 @@ const d = pageT(lang, 'home');
       <h2 data-t="wuwa">{d('wuwa')}</h2>
       <p class="feats" data-t="wuwaDesc">{d('wuwaDesc')}</p>
     </a>
-    <!-- 준비 중 게임: 흑백 -->
-    <div class="game soon" aria-disabled="true" style="--bg: url('/shots/game-hsr.webp'); --pos: 55% 22%">
-      <span class="tag" data-t="soon">{d('soon')}</span>
+        <a class="game" href={L('/hsr/map/')} style="--bg: url('/shots/game-hsr.webp'); --pos: 55% 22%">
       <h2 data-t="hsr">{d('hsr')}</h2>
-    </div>
+      <p class="feats" data-t="hsrDesc">{d('hsrDesc')}</p>
+    </a>
   </div>
 </div>
 

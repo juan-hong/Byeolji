@@ -127,7 +127,8 @@
   "wuwa": "명조",
   "wuwaDesc": "자원 지도 · PC 오버레이",
   "soon": "준비 중",
-  "hsr": "붕괴: 스타레일"
+  "hsr": "붕괴: 스타레일",
+  "hsrDesc": "자원 지도"
  },
  "download": {
   "download": "다운로드",
@@ -274,7 +275,11 @@
   "collected": "획득",
   "uncollected": "미획득",
   "unofficial": "HoYoverse와 관계없는 비공식 팬 도구입니다. 원신과 게임 데이터·이미지의 권리는 HoYoverse에 있습니다.",
-  "getApp": "앱 받기"
+  "getApp": "앱 받기",
+  "unofficial_hsr": "HoYoverse와 관계없는 비공식 팬 도구입니다. 붕괴: 스타레일과 게임 데이터·이미지의 권리는 HoYoverse에 있습니다.",
+  "guide4_hsr": "로그인하면 획득 기록이 계정에 저장되어 다른 기기에서도 이어집니다.",
+  "searchMap": "지도 검색",
+  "floor": "층"
  },
  "account": {
   "admin": "관리자",
@@ -316,6 +321,7 @@
   "ach_fav": "단골",
   "ach_fav_d": "즐겨찾기 3개 등록",
   "newAch": "업적 달성: {name}",
-  "loadError": "기록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요."
+  "loadError": "기록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.",
+  "hsr": "스타레일"
  }
 }

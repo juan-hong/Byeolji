@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { PRIVACY_URL } from '../../lib/api';
 import AccountBox from './AccountBox';
 import type { App } from './MapApp';
-import { FAV_SEC, LANG_NAMES, MARKER_SCALES, PANEL_W, SCALES, cardPoints, langsOf, type Card, type Section } from './core';
+import { FAV_SEC, LANG_NAMES, MARKER_SCALES, PANEL_W, SCALES, cardPoints, langsOf, type Card, type MapRect, type Section } from './core';
 
 export const Ic = ({ id }: { id: string }) => <svg><use href={`#i-${id}`} /></svg>;
 
@@ -104,21 +104,57 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
 }
 
 function MapPick({ app, open, setOpen }: { app: App; open: boolean; setOpen: (f: (o: boolean) => boolean) => void }) {
-  const { data, cur, t, nameOf } = app;
+  const { data, cur, t, nameOf, lang } = app;
   const maps = data?.maps ?? [];
+  const [q, setQ] = useState('');
+  const [planet, setPlanet] = useState(cur?.group);
+  // 메뉴 열 때마다 지금 지도의 행성부터
+  useEffect(() => { if (open) { setPlanet(cur?.group); setQ(''); } }, [open, cur?.group]);
+  const nm = (o?: Record<string, string>) => o?.[lang] || o?.ko || '';
+  const pick = (m: MapRect) => { setOpen(() => false); app.showMap(m); };
+  const btn = (m: MapRect, label: ReactNode, on: boolean) => (
+    <button key={m.key} type="button" data-map={m.key} className={on ? 'on' : ''} onClick={() => pick(m)}>
+      <span className="ck"><Ic id="check" /></span>{label}
+    </button>
+  );
+  const grouped = maps.some((m) => m.group);
+  let menu: ReactNode;
+  if (!grouped) {
+    menu = maps.map((m) => btn(m, nameOf(m), m === cur));
+  } else {
+    const groups = data?.layout.groups ?? [];
+    const query = q.trim().toLowerCase();
+    // 지역 = 같은 area 첫 층. 지금 보는 지역이면 지금 층 그대로
+    const areas: MapRect[] = [];
+    const seen = new Set<string>();
+    for (const m of maps) {
+      if (m.group !== planet || seen.has(m.area!)) continue;
+      seen.add(m.area!);
+      areas.push(m.area === cur?.area ? cur! : m);
+    }
+    menu = <>
+      <div className="planets">
+        {groups.map((g) => (
+          <button key={g.key} type="button" className={g.key === planet ? 'on' : ''} onClick={() => { setPlanet(g.key); setQ(''); }}>
+            <img src={`icons/planet_${g.key}.png`} alt="" loading="lazy" /><span>{nm(g.names)}</span>
+          </button>
+        ))}
+      </div>
+      <input className="map-q" type="search" value={q} placeholder={t('searchMap')} aria-label={t('searchMap')} onChange={(e) => setQ(e.target.value)} />
+      {query
+        ? maps.filter((m) => nameOf(m).toLowerCase().includes(query) || nm(m.group_names).toLowerCase().includes(query))
+          .slice(0, 80).map((m) => btn(m, <span className="two">{nameOf(m)}<small>{nm(m.group_names)}</small></span>, m === cur))
+        : areas.map((m) => btn(m, nm(m.area_names), m.area === cur?.area))}
+    </>;
+  }
+  const label = cur ? (grouped ? `${nm(cur.group_names)} · ${nm(cur.area_names)}` : nameOf(cur)) : '';
   return (
-    <div className="map-pick" id="map-pick" hidden={maps.length < 2} onClick={(e) => {
+    <div className={'map-pick' + (grouped ? ' grouped' : '')} id="map-pick" hidden={maps.length < 2} onClick={(e) => {
       if ((e.target as Element).closest('.map-pick-btn')) setOpen((o) => !o);
     }}>
       {cur && maps.length >= 2 && <>
-        <button type="button" className="map-pick-btn" title={t('pickMap')}><span className="val">{nameOf(cur)}</span><span className="chev"><Ic id="down" /></span></button>
-        <div className="menu" hidden={!open}>
-          {maps.map((m) => (
-            <button key={m.key} type="button" data-map={m.key} className={m === cur ? 'on' : ''} onClick={() => { setOpen(() => false); app.showMap(m); }}>
-              <span className="ck"><Ic id="check" /></span>{nameOf(m)}
-            </button>
-          ))}
-        </div>
+        <button type="button" className="map-pick-btn" title={t('pickMap')}><span className="val">{label}</span><span className="chev"><Ic id="down" /></span></button>
+        <div className="menu" hidden={!open}>{menu}</div>
       </>}
     </div>
   );
@@ -166,7 +202,7 @@ function TopCards({ app }: { app: App }) {
     <div id="top-cards">
       {!s.guideDone && (
         <div className="box"><h3>{t('guideTitle')}</h3><ol>
-          {[1, 2, 3, 4].map((i) => <li key={i}>{t(i === 4 && game === 'wuwa' ? 'guide4_wuwa' : 'guide' + i)}</li>)}</ol>
+          {[1, 2, 3, 4].map((i) => <li key={i}>{t(i === 4 && game !== 'genshin' ? 'guide4_' + game : 'guide' + i)}</li>)}</ol>
           <button type="button" className="ok" onClick={() => set('guideDone', true)}>{t('guideDone')}</button></div>
       )}
       {(app.notices?.notices || []).filter((n) => !(n.min_version || n.max_version || n.apps_only || s.dismissed.includes(n.id))).map((n) => (

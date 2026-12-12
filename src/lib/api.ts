@@ -4,7 +4,7 @@ import type { User } from 'firebase/auth';
 export const API = 'https://genshin-overlay-api-483165482465.us-central1.run.app';
 export const PRIVACY_URL = API + '/privacy';
 
-export type Game = 'genshin' | 'wuwa';
+export type Game = 'genshin' | 'wuwa' | 'hsr';
 
 export class ApiError extends Error {
   status: number;

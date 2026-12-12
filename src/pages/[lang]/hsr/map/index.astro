@@ -1,0 +1,8 @@
+---
+import View from '../../../../views/HsrMap.astro';
+import { langPaths } from '../../../../lib/langs';
+
+export const getStaticPaths = () => langPaths('/hsr/map/');
+const { lang } = Astro.props;
+---
+<View lang={lang} />

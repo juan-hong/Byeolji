@@ -17,8 +17,11 @@ export type Point = [number, number | null, number, number, number | undefined, 
 export type Card = { name: string; names?: Record<string, string>; label_ids: number[]; area_id?: number | null; color: string; icon: string; count_by_area?: Record<string, number> };
 export type Section = { name: string; names?: Record<string, string>; cards: Card[] };
 export type Region = { area_id: number; name: string; names?: Record<string, string> };
-export type MapRect = { key: string; name: string; names?: Record<string, string>; rect: [number, number, number, number] };
-export type Layout = { width: number; height: number; tile: number; levels: number; have: Record<string, string[]>; attribution?: string; maps?: MapRect[]; themes?: string[]; theme_opacity?: number };
+// 스타레일: group = 행성, area = 지역, floor = 층. 있으면 지도 고르기를 인게임처럼 행성 -> 지역 -> 층 버튼
+export type MapRect = { key: string; name: string; names?: Record<string, string>; rect: [number, number, number, number];
+  group?: string; group_names?: Record<string, string>; area?: string; area_names?: Record<string, string>; floor_names?: Record<string, string> };
+export type MapGroup = { key: string; names: Record<string, string> };
+export type Layout = { width: number; height: number; tile: number; levels: number; have: Record<string, string[]>; attribution?: string; maps?: MapRect[]; themes?: string[]; theme_opacity?: number; groups?: MapGroup[] };
 export type Data = { layout: Layout; cats: { sections: Section[]; regions: Region[] }; points: Record<string, Point[]>; all: Point[]; byName: Map<string, Card>; maps: MapRect[] };
 
 // 원신은 예전 키 그대로 (이미 쓰던 사람 기록), 다른 게임은 byeolji.<게임>.map.

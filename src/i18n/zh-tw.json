@@ -134,7 +134,8 @@
   "wuwa": "鳴潮",
   "hsr": "崩壞：星穹鐵道",
   "beta": "測試版",
-  "wuwaDesc": "資源地圖 · PC 懸浮窗"
+  "wuwaDesc": "資源地圖 · PC 懸浮窗",
+  "hsrDesc": "資源地圖"
  },
  "download": {
   "download": "下載",
@@ -281,7 +282,11 @@
   "uncollected": "未收集",
   "syncError": "無法與伺服器同步。",
   "unofficial": "與 HoYoverse 無關的非官方粉絲工具。原神及遊戲資料、圖片的權利歸 HoYoverse 所有。",
-  "getApp": "下載應用程式"
+  "getApp": "下載應用程式",
+  "unofficial_hsr": "與 HoYoverse 無關的非官方粉絲工具。崩壞：星穹鐵道及遊戲資料、圖片的權利歸 HoYoverse 所有。",
+  "guide4_hsr": "登入後獲取紀錄會儲存到帳號，在其他裝置上也能繼續。",
+  "searchMap": "搜尋地圖",
+  "floor": "樓層"
  },
  "account": {
   "admin": "管理員",
@@ -323,6 +328,7 @@
   "ach_fav": "常客",
   "ach_fav_d": "收藏 3 個",
   "newAch": "達成成就：{name}",
-  "loadError": "無法讀取紀錄，請稍後重新整理。"
+  "loadError": "無法讀取紀錄，請稍後重新整理。",
+  "hsr": "星穹鐵道"
  }
 }

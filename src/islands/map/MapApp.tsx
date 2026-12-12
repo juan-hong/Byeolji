@@ -223,6 +223,8 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     panelOpen, setPanelOpen, account,
   };
 
+  // 스타레일: 같은 지역의 다른 층 (트리 순서 = 위층부터)
+  const floors = cur?.area && data ? data.maps.filter((m) => m.area === cur.area) : [];
   return (
     <div id="app">
       <Panel app={app}>{children}</Panel>
@@ -230,6 +232,15 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
         data={data} cur={cur} fitKey={fitKey} visible={visible} progress={progress} mk={s.mk} nameOf={nameOf} store={store}
         onToggle={toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; }}
       />
+      {floors.length > 1 && (
+        <div id="floor-bar" role="group" aria-label={t('floor')}>
+          {floors.map((m) => (
+            <button key={m.key} type="button" className={m === cur ? 'on' : ''} aria-pressed={m === cur} onClick={() => showMap(m)}>
+              {nameOf({ name: m.floor_names?.ko || '', names: m.floor_names })}
+            </button>
+          ))}
+        </div>
+      )}
       <button id="open-panel" className="fab only-narrow" type="button" aria-label="Byeolji" onClick={() => setPanelOpen(true)}><img src="/icon.png" alt="" /></button>
       <div id="toast" role="status" hidden={toastText == null}>{toastText}</div>
     </div>

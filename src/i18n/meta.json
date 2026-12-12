@@ -269,6 +269,51 @@
    ]
   }
  },
+ "/hsr/map/": {
+  "og": false,
+  "ogDescKo": null,
+  "noindex": false,
+  "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+  "htmlAttrs": " data-theme=\"d\"",
+  "text": {
+   "ko": [
+    "Byeolji 지도 · 붕괴: 스타레일 인터랙티브 맵",
+    "붕괴: 스타레일 자원 위치 지도. 행성·지역·층별 지도에서 전리품·수수께끼·서적 위치를 보고 획득한 곳을 체크할 수 있습니다."
+   ],
+   "en": [
+    "Byeolji Map · Honkai: Star Rail interactive map",
+    "Honkai: Star Rail resource map. Find treasures, puzzles and readables on every planet, area and floor, and check off what you collect."
+   ],
+   "ja": [
+    "Byeolji マップ · 崩壊：スターレイル インタラクティブマップ",
+    "崩壊：スターレイルの資源マップ。惑星・エリア・フロアごとの地図で宝箱・謎解き・読み物の場所を確認し、獲得したところをチェックできます。"
+   ],
+   "zh": [
+    "Byeolji 地图 · 崩坏：星穹铁道互动地图",
+    "崩坏：星穹铁道资源地图。按星球、区域、楼层查看宝箱、谜题、书籍的位置，并标记已获取的地点。"
+   ],
+   "zh-tw": [
+    "Byeolji 地圖 · 崩壞：星穹鐵道互動地圖",
+    "崩壞：星穹鐵道資源地圖。按星球、區域、樓層查看寶箱、謎題、書籍的位置，並標記已收集的地點。"
+   ],
+   "pt": [
+    "Mapa Byeolji · Mapa interativo de Honkai: Star Rail",
+    "Mapa de recursos de Honkai: Star Rail. Encontre tesouros, enigmas e leituras em cada planeta, área e andar, e marque o que você já coletou."
+   ],
+   "ru": [
+    "Карта Byeolji · интерактивная карта Honkai: Star Rail",
+    "Карта ресурсов Honkai: Star Rail: сокровища, головоломки и книги на каждой планете, в каждой зоне и на каждом этаже. Отмечайте собранное."
+   ],
+   "id": [
+    "Peta Byeolji · Peta interaktif Honkai: Star Rail",
+    "Peta sumber daya Honkai: Star Rail. Lihat lokasi harta, teka-teki, dan bacaan di setiap planet, area, dan lantai, lalu tandai yang sudah kamu kumpulkan."
+   ],
+   "es": [
+    "Mapa Byeolji · Mapa interactivo de Honkai: Star Rail",
+    "Mapa de recursos de Honkai: Star Rail. Encuentra tesoros, acertijos y lecturas en cada planeta, zona y piso, y marca lo que ya recogiste."
+   ]
+  }
+ },
  "/account/": {
   "og": true,
   "ogDescKo": null,

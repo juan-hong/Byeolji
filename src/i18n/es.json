@@ -134,7 +134,8 @@
   "wuwa": "Wuthering Waves",
   "hsr": "Honkai: Star Rail",
   "beta": "Beta",
-  "wuwaDesc": "Mapa de recursos · overlay de PC"
+  "wuwaDesc": "Mapa de recursos · overlay de PC",
+  "hsrDesc": "Mapa de recursos"
  },
  "download": {
   "download": "Descargar",
@@ -281,7 +282,11 @@
   "collected": "Encontrado",
   "uncollected": "Sin encontrar",
   "unofficial": "Herramienta no oficial hecha por fans, sin relación con HoYoverse. Los derechos de Genshin Impact y sus datos e imágenes pertenecen a HoYoverse.",
-  "getApp": "Descargar app"
+  "getApp": "Descargar app",
+  "unofficial_hsr": "Herramienta no oficial hecha por fans, sin relación con HoYoverse. Los derechos de Honkai: Star Rail y sus datos e imágenes pertenecen a HoYoverse.",
+  "guide4_hsr": "Inicia sesión para guardar tu progreso en la cuenta y seguir en otros dispositivos.",
+  "searchMap": "Buscar mapas",
+  "floor": "Piso"
  },
  "account": {
   "admin": "Admin",
@@ -323,6 +328,7 @@
   "ach_fav": "Habitual",
   "ach_fav_d": "Añade 3 favoritos",
   "newAch": "Logro desbloqueado: {name}",
-  "loadError": "No se pudo cargar tu progreso. Actualiza en un momento."
+  "loadError": "No se pudo cargar tu progreso. Actualiza en un momento.",
+  "hsr": "Star Rail"
  }
 }

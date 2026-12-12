@@ -134,7 +134,8 @@
   "wuwa": "Wuthering Waves",
   "hsr": "Honkai: Star Rail",
   "beta": "Beta",
-  "wuwaDesc": "Resource map · PC overlay"
+  "wuwaDesc": "Resource map · PC overlay",
+  "hsrDesc": "Resource map"
  },
  "download": {
   "download": "Download",
@@ -281,7 +282,11 @@
   "uncollected": "Not found",
   "syncError": "Couldn't sync with the server.",
   "unofficial": "An unofficial fan tool, not affiliated with HoYoverse. Genshin Impact and its game data and images belong to HoYoverse.",
-  "getApp": "Get the app"
+  "getApp": "Get the app",
+  "unofficial_hsr": "An unofficial fan tool, not affiliated with HoYoverse. Honkai: Star Rail and its game data and images belong to HoYoverse.",
+  "guide4_hsr": "Sign in to save your progress to your account and pick it up on other devices.",
+  "searchMap": "Search maps",
+  "floor": "Floor"
  },
  "account": {
   "admin": "Admin",
@@ -323,6 +328,7 @@
   "ach_fav": "Regular",
   "ach_fav_d": "Add 3 favorites",
   "newAch": "Achievement unlocked: {name}",
-  "loadError": "Couldn't load your progress. Please refresh in a moment."
+  "loadError": "Couldn't load your progress. Please refresh in a moment.",
+  "hsr": "Star Rail"
  }
 }

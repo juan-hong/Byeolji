@@ -134,7 +134,8 @@
   "wuwa": "鳴潮",
   "hsr": "崩壊：スターレイル",
   "beta": "ベータ",
-  "wuwaDesc": "資源マップ · PCオーバーレイ"
+  "wuwaDesc": "資源マップ · PCオーバーレイ",
+  "hsrDesc": "資源マップ"
  },
  "download": {
   "download": "ダウンロード",
@@ -279,7 +280,11 @@
   "collected": "取得",
   "uncollected": "未取得",
   "unofficial": "HoYoverse とは関係のない非公式ファンツールです。原神およびゲームデータ・画像の権利は HoYoverse に帰属します。",
-  "getApp": "アプリ"
+  "getApp": "アプリ",
+  "unofficial_hsr": "HoYoverse とは関係のない非公式ファンツールです。崩壊：スターレイルおよびゲームデータ・画像の権利は HoYoverse に帰属します。",
+  "guide4_hsr": "ログインすると獲得記録がアカウントに保存され、ほかの端末でも続きから使えます。",
+  "searchMap": "マップを検索",
+  "floor": "フロア"
  },
  "account": {
   "admin": "管理者",
@@ -321,6 +326,7 @@
   "ach_fav": "常連",
   "ach_fav_d": "お気に入りを 3 つ登録",
   "newAch": "実績達成: {name}",
-  "loadError": "記録を読み込めませんでした。しばらくしてから更新してください。"
+  "loadError": "記録を読み込めませんでした。しばらくしてから更新してください。",
+  "hsr": "スターレイル"
  }
 }

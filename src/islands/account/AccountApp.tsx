@@ -11,7 +11,7 @@ import GoogleG from '../GoogleG';
 type Dict = Record<string, Record<string, string>>;
 type Props = { lang: string; acc: Dict; map: Dict };
 
-const GAMES: Game[] = ['genshin', 'wuwa'];
+const GAMES: Game[] = ['genshin', 'wuwa', 'hsr'];
 const REFRESH_GAP = 30000;
 
 type Card = { name: string; names?: Record<string, string>; icon: string; color: string; label_ids: number[]; area_id?: number | null };
@@ -120,7 +120,7 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
     document.addEventListener('langchange', onLang);
     // 지도 탭에서 체크·즐겨찾기를 바꾸면 바로 다시 셈
     const onStorage = (e: StorageEvent) => {
-      if (userRef.current && e.key && (e.key.startsWith('byeolji.map.') || e.key.startsWith('byeolji.wuwa.map.'))) setTick((x) => x + 1);
+      if (userRef.current && e.key && (e.key.startsWith('byeolji.map.') || /^byeolji\.(wuwa|hsr)\.map\./.test(e.key))) setTick((x) => x + 1);
     };
     addEventListener('storage', onStorage);
     const onVis = () => { if (!document.hidden) fetchRef.current(); };

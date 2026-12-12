@@ -43,7 +43,7 @@ window.I18N = __STRINGS__;
     try { localStorage.setItem('lang', next); } catch {}
     // 메인·다운로드·사용법·지도 페이지면 그 언어 주소로 이동 (한국어는 루트)
     const path = location.pathname.replace(/^\/(en|ja|zh-tw|zh|pt|ru|id|es)(?=\/)/, '');
-    if (['/', '/download/', '/guide/', '/genshin/map/', '/wuwa/map/', '/account/'].includes(path)) {
+    if (['/', '/download/', '/guide/', '/genshin/map/', '/wuwa/map/', '/hsr/map/', '/account/'].includes(path)) {
       const to = path === '/wuwa/map/' && (next === 'ru' || next === 'id') ? 'en' : next;
       const target = (to === 'ko' ? '' : '/' + to) + path;
       if (target !== location.pathname) { location.href = target + location.hash; return; }

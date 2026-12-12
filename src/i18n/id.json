@@ -134,7 +134,8 @@
   "wuwa": "Wuthering Waves",
   "hsr": "Honkai: Star Rail",
   "beta": "Beta",
-  "wuwaDesc": "Peta sumber daya · overlay PC"
+  "wuwaDesc": "Peta sumber daya · overlay PC",
+  "hsrDesc": "Peta sumber daya"
  },
  "download": {
   "download": "Unduh",
@@ -281,7 +282,11 @@
   "collected": "Ditemukan",
   "uncollected": "Belum ditemukan",
   "unofficial": "Alat penggemar tidak resmi, tidak berafiliasi dengan HoYoverse. Hak atas Genshin Impact serta data dan gambar gim milik HoYoverse.",
-  "getApp": "Unduh aplikasi"
+  "getApp": "Unduh aplikasi",
+  "unofficial_hsr": "Alat penggemar tidak resmi, tidak berafiliasi dengan HoYoverse. Hak atas Honkai: Star Rail serta data dan gambar gim milik HoYoverse.",
+  "guide4_hsr": "Masuk untuk menyimpan progres ke akun dan melanjutkannya di perangkat lain.",
+  "searchMap": "Cari peta",
+  "floor": "Lantai"
  },
  "account": {
   "admin": "Admin",
@@ -323,6 +328,7 @@
   "ach_fav": "Langganan",
   "ach_fav_d": "Tambahkan 3 favorit",
   "newAch": "Pencapaian terbuka: {name}",
-  "loadError": "Gagal memuat progres. Coba muat ulang sebentar lagi."
+  "loadError": "Gagal memuat progres. Coba muat ulang sebentar lagi.",
+  "hsr": "Star Rail"
  }
 }
