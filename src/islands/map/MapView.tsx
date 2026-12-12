@@ -20,6 +20,10 @@ type Props = {
   onReady: (api: { invalidate: () => void }) => void;
 };
 
+const safeColor = (c: string) => (/^#[0-9a-f]{3,8}$/i.test(c) ? c : '#888');
+const safeIcon = (x: string) => (/^[\w-]+$/.test(x) ? x : '0');
+const esc = (x: string) => x.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
+
 export default function MapView(props: Props) {
   const el = useRef<HTMLElement>(null);
   const L = useRef<typeof Leaflet | null>(null);
@@ -91,7 +95,8 @@ export default function MapView(props: Props) {
       const sz = Math.round(MK * (Number(mk) || 1));
       const ic = Lf.divIcon({
         className: '', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2],
-        html: `<div class="${cls}" style="background:${first.card.color}"><img src="icons/${markerIcon(first.p)}.png" alt="">${n}</div>`,
+        // 긁어 온 데이터가 html 로 들어가니 형식 검사
+        html: `<div class="${cls}" style="background:${safeColor(first.card.color)}"><img src="icons/${safeIcon(markerIcon(first.p))}.png" alt="">${n}</div>`,
       });
       const mm = Lf.marker([c.y, c.x], { icon: ic, keyboard: false, title: nameOf(first.card) });
       mm.on('click', () => {
@@ -163,7 +168,7 @@ export default function MapView(props: Props) {
         maxBounds: bounds.pad(0.25), maxBoundsViscosity: 0.6, attributionControl: true, zoomControl: false,
       }));
       Lf.control.zoom({ position: 'bottomright' }).addTo(m);
-      m.attributionControl.setPrefix('').addAttribution(`${data.layout.attribution || 'Map © HoYoverse'} · <a href="/">Byeolji</a>`);
+      m.attributionControl.setPrefix('').addAttribution(`${esc(data.layout.attribution || 'Map © HoYoverse')} · <a href="/">Byeolji</a>`);
       // 밑그림 전용 층: 타일(200) 아래. 기본 오버레이 층(400)에 두면 선명한 타일을 덮어 버림
       m.createPane('base').style.zIndex = '150';
       Lf.imageOverlay('tiles/base.webp', bounds, { interactive: false, pane: 'base' }).addTo(m);

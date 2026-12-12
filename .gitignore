@@ -6,3 +6,7 @@ PRODUCT.md
 node_modules/
 dist/
 .astro/
+
+# 로컬 상태·캐시
+.wrangler/
+__pycache__/

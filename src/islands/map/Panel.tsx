@@ -58,12 +58,12 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
         <div className="tools">
           <label className="search"><Ic id="search" /><input id="search" type="search" autoComplete="off" placeholder={t('search')} value={query} onChange={(e) => setQuery(e.target.value)} /></label>
           <MapPick app={app} open={pickOpen} setOpen={setPickOpen} />
-          <div className="region-wrap">
+          {!data?.layout.groups && <div className="region-wrap">
             <RegionBar app={app} onClick={(e) => { e.stopPropagation(); setRegionOpen((o) => !o); }} />
             <div id="region-menu" className="menu" hidden={!regionOpen}>
               {data && <RegionMenu app={app} pick={(v) => { setRegionOpen(false); app.setRegion(v); }} />}
             </div>
-          </div>
+          </div>}
           <div className="sel-bar"><span id="sel-count">{t('showing').replace('{n}', String(s.cards.length))}</span><button id="clear" className="link" type="button" onClick={app.clearCards}>{t('clearAll')}</button></div>
           <div className="divider"><i></i></div>
         </div>
@@ -200,7 +200,7 @@ function TopCards({ app }: { app: App }) {
   const pick = (m?: Record<string, string>) => (m && (m[lang] || m.en || m.ko)) || '';
   return (
     <div id="top-cards">
-      {!s.guideDone && (
+      {app.data && !s.guideDone && (
         <div className="box"><h3>{t('guideTitle')}</h3><ol>
           {[1, 2, 3, 4].map((i) => <li key={i}>{t(i === 4 && game !== 'genshin' ? 'guide4_' + game : 'guide' + i)}</li>)}</ol>
           <button type="button" className="ok" onClick={() => set('guideDone', true)}>{t('guideDone')}</button></div>
@@ -337,6 +337,7 @@ function Grip({ app, panel }: { app: App; panel: React.RefObject<HTMLElement | n
       const move = (ev: PointerEvent) => {
         w = Math.round(Math.min(PANEL_W[1], Math.max(PANEL_W[0], w0 + (ev.clientX - x0) / ui)));
         document.documentElement.style.setProperty('--panel-w', w + 'px');
+        app.invalidate();
       };
       const up = () => {
         grip.removeEventListener('pointermove', move);

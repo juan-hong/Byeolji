@@ -97,10 +97,13 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
     if (!force && Date.now() - lastFetch.current < REFRESH_GAP) return;
     lastFetch.current = Date.now();
     try {
-      const got = await Promise.all(GAMES.map(async (g) => {
+      // 게임 하나 실패해도 나머지는 보이게
+      const res = await Promise.allSettled(GAMES.map(async (g) => {
         const [p, f] = await Promise.all([getProgress(u, g), getFavorites(u, g)]);
         return [g, { collected: new Set(p?.collected || []), favorites: f?.cards || [] }] as const;
       }));
+      const got = res.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
+      if (!got.length) throw (res[0] as PromiseRejectedResult).reason;
       setRemote(Object.fromEntries(got));
       setIsAdmin(!!(await getMe(u).catch(() => null))?.is_admin);
       setLastSync(new Date());
@@ -132,7 +135,9 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
       setError(''); setInfo('');
       if (!u) return;
       try {
-        const loaded = await Promise.all(GAMES.map(async (g) => [g, await loadGame(g)] as const));
+        const res = await Promise.allSettled(GAMES.map(async (g) => [g, await loadGame(g)] as const));
+        const loaded = res.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
+        if (!loaded.length) throw (res[0] as PromiseRejectedResult).reason;
         setData(Object.fromEntries(loaded));
       } catch (e) {
         console.warn(e);

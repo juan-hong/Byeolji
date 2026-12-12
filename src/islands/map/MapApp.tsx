@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import type { Game, Notices } from '../../lib/api';
 import { getNotices } from '../../lib/api';
 import {
-  GENSHIN_THEMES, cardPoints, inMap, loadData, makeStore, makeT, markerIcon, nameIn, pickLang,
+  GENSHIN_THEMES, PANEL_W, cardPoints, inMap, loadData, makeStore, makeT, markerIcon, nameIn, pickLang,
   type Data, type Dict, type MapRect,
 } from './core';
 import MapView, { type Visible } from './MapView';
@@ -84,7 +84,12 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     for (const k of Object.keys(DEFAULTS) as (keyof Settings)[]) (loaded as any)[k] = store.get(k, DEFAULTS[k]);
     const l = pickLang(game, pageLang);
     setLang(l);
-    setProgressState(new Set(store.get<number[]>('progress', [])));
+    // ref도 바로 채움. 로그인 합치기가 렌더 전에 와도 빈 기록으로 안 덮게
+    const p0 = new Set(store.get<number[]>('progress', []));
+    progressRef.current = p0;
+    setProgressState(p0);
+    // 저장된 패널 폭은 허용 범위로 자름
+    if (loaded.panelW != null) loaded.panelW = Math.min(PANEL_W[1], Math.max(PANEL_W[0], loaded.panelW));
     loadData().then((d) => {
       let mapKey = loaded.mapKey;
       // ?card=<카드 이름> (마이페이지 '지도 열기'): 그 자원을 켜고, 첫 지점이 있는 지도를 통째로 보여 줌
@@ -106,7 +111,10 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
         if (!d.layout.themes.includes(loaded.theme)) loaded.theme = 'd';
       }
       loaded.mapKey = mapKey;
-      setS(loaded);
+      // 데이터 받는 동안 바뀐 값(서버 즐겨찾기·설정)은 살리고 여기서 정한 것만 넣음
+      const themesNow = d.layout.themes;
+      setS((o) => ({ ...o, cards: wc ? loaded.cards : o.cards, regionAuto: wc ? true : o.regionAuto,
+        theme: themesNow && !themesNow.includes(o.theme) ? 'd' : o.theme, mapKey }));
       setCur(d.maps.find((m) => m.key === mapKey) || d.maps[0]);
       setData(d);
       // 처음 온 사람: 패널부터 (좁은 화면)
@@ -130,8 +138,10 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   }, [lang, s.theme, s.ui, s.txt, s.mk, s.panelW]);
 
   // 패널 목록·개수의 지역 (자동이면 지금 보는 지역). 지도 마커는 고정 지역일 때만 거름
-  const panelRegion = s.regionAuto ? area : s.region;
-  const markerRegion = s.regionAuto ? null : s.region;
+  // 스타레일(지도 묶음 있음): 지역 고르기 없음. 지금 지도 = 지역이라 그 지도 자원만
+  const byMap = !!data?.layout.groups;
+  const panelRegion = byMap ? (cur ? +cur.key : null) : s.regionAuto ? area : s.region;
+  const markerRegion = byMap ? null : s.regionAuto ? null : s.region;
 
   const visible = useMemo<Visible[]>(() => {
     if (!data || !cur) return [];
@@ -220,7 +230,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     update, flip,
     toggleCard: (name: string) => update('cards', (c) => flip(c, name)),
     clearCards: () => set('cards', []),
-    panelOpen, setPanelOpen, account,
+    panelOpen, setPanelOpen, account, invalidate: () => mapApi.current?.invalidate(),
   };
 
   // 스타레일: 같은 지역의 다른 층 (트리 순서 = 위층부터)
@@ -257,4 +267,5 @@ export type App = {
   setRegion: (v: string) => void; showMap: (m: MapRect) => void; bulk: (name: string, collected: boolean) => void;
   toggleFav: (name: string) => void; changeLang: (l: string) => void; toggleCard: (name: string) => void; clearCards: () => void;
   panelOpen: boolean; setPanelOpen: (v: boolean) => void; account: ReturnType<typeof useAccount>;
+  invalidate: () => void;
 };
