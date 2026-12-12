@@ -21,7 +21,7 @@ export type Region = { area_id: number; name: string; names?: Record<string, str
 export type MapRect = { key: string; name: string; names?: Record<string, string>; rect: [number, number, number, number];
   group?: string; group_names?: Record<string, string>; area?: string; area_names?: Record<string, string>; floor_names?: Record<string, string> };
 export type MapGroup = { key: string; names: Record<string, string> };
-export type Layout = { width: number; height: number; tile: number; levels: number; have: Record<string, string[]>; attribution?: string; maps?: MapRect[]; themes?: string[]; theme_opacity?: number; groups?: MapGroup[] };
+export type Layout = { width: number; height: number; tile: number; levels: number; have: Record<string, string[]>; attribution?: string; maps?: MapRect[]; themes?: string[]; theme_opacity?: number; groups?: MapGroup[]; default_map?: string };
 export type Data = { layout: Layout; cats: { sections: Section[]; regions: Region[] }; points: Record<string, Point[]>; all: Point[]; byName: Map<string, Card>; maps: MapRect[] };
 
 // 원신은 예전 키 그대로 (이미 쓰던 사람 기록), 다른 게임은 byeolji.<게임>.map.

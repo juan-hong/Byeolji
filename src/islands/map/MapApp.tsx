@@ -115,7 +115,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       const themesNow = d.layout.themes;
       setS((o) => ({ ...o, cards: wc ? loaded.cards : o.cards, regionAuto: wc ? true : o.regionAuto,
         theme: themesNow && !themesNow.includes(o.theme) ? 'd' : o.theme, mapKey }));
-      setCur(d.maps.find((m) => m.key === mapKey) || d.maps[0]);
+      setCur(d.maps.find((m) => m.key === mapKey) || d.maps.find((m) => m.key === d.layout.default_map) || d.maps[0]);
       setData(d);
       // 처음 온 사람: 패널부터 (좁은 화면)
       if (!loaded.cards.length && innerWidth <= 720) setPanelOpen(true);
