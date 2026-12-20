@@ -27,6 +27,8 @@ type Props = {
   onReady: (api: { invalidate: () => void; focus: (p: Point) => void }) => void;
 };
 
+// 최대 확대. 원본 타일(0)보다 4배까지 늘려 봄
+const MAX_ZOOM = 2;
 const safeColor = (c: string) => (/^#[0-9a-f]{3,8}$/i.test(c) ? c : '#888');
 const safeIcon = (x: string) => (/^[\w-]+$/.test(x) ? x : '0');
 const esc = (x: string) => x.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
@@ -113,7 +115,7 @@ export default function MapView(props: Props) {
       const mm = Lf.marker([c.y, c.x], { icon: ic, keyboard: false, title: nameOf(first.card), zIndexOffset: ph.length ? 1000 : 0 });
       mm.on('click', (e: Leaflet.LeafletMouseEvent) => {
         const ev = e.originalEvent;
-        if (!single) m.setView([c.y, c.x], Math.min(m.getZoom() + 2, 0.5));
+        if (!single) m.setView([c.y, c.x], Math.min(m.getZoom() + 2, MAX_ZOOM));
         else if (ev?.ctrlKey || ev?.metaKey) onToggle(first.p[0]);
         else onMenu(first.p, first.card);
       });
@@ -185,8 +187,8 @@ export default function MapView(props: Props) {
       const crs = Lf.extend({}, Lf.CRS.Simple, { transformation: new Lf.Transformation(1, 0, 1, 0) });
       const bounds = Lf.latLngBounds([0, 0], [H, W]);
       const m = (map.current = Lf.map(el.current!, {
-        // 최대 0.5: 원본 1px 를 화면 1.4px 까지만 (더 키우면 흐려짐)
-        crs, minZoom: -5, maxZoom: 0.5, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90,
+        // 최대 MAX_ZOOM(2): 원본 1px 를 화면 4px 까지 (흐려져도 자세히 보는 게 나음)
+        crs, minZoom: -5, maxZoom: MAX_ZOOM, zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 90,
         maxBounds: bounds.pad(0.25), maxBoundsViscosity: 0.6, attributionControl: true, zoomControl: false,
       }));
       Lf.control.zoom({ position: 'bottomright' }).addTo(m);
@@ -202,8 +204,8 @@ export default function MapView(props: Props) {
       }) as unknown as typeof Leaflet.TileLayer;
       new Tiles('', {
         tileSize: tile, minNativeZoom: -(levels - 1), maxNativeZoom: 0, minZoom: -5,
-        // 지도 상한(0.5)보다 커야 함: Leaflet 이 줌을 반올림(0.5 -> 1)해서 타일을 고름
-        maxZoom: 2, bounds, noWrap: true,
+        // 지도 상한(MAX_ZOOM)보다 커야 함: Leaflet 이 줌을 반올림해서 타일을 고름
+        maxZoom: MAX_ZOOM + 1, bounds, noWrap: true,
         keepBuffer: 3, errorTileUrl: EMPTY,
       }).addTo(m);
       // 고른 지도 밖 가림막: 타일(200) 위, 마커(600) 아래
