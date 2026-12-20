@@ -101,8 +101,8 @@ function AdminList({ app, nameOfPoint }: { app: App; nameOfPoint: (id: number) =
   };
   return <>
     <div className="chips">
-      {['hidden', 'pending', 'approved'].map((s) => (
-        <button key={s} type="button" className={'chip' + (status === s ? ' on' : '')} onClick={() => setStatus(s)}>{s}</button>
+      {([['hidden', 'photoStHidden'], ['pending', 'photoStPending'], ['approved', 'photoStApproved']] as const).map(([s, k]) => (
+        <button key={s} type="button" className={'chip' + (status === s ? ' on' : '')} onClick={() => setStatus(s)}>{t(k)}</button>
       ))}
     </div>
     {rows.map((r) => (
@@ -110,9 +110,9 @@ function AdminList({ app, nameOfPoint }: { app: App; nameOfPoint: (id: number) =
         <img src={r.url} alt="" loading="lazy" />
         <figcaption><b>{nameOfPoint(r.point)}</b> · {r.text} <small>(+{r.up} / -{r.down} / !{r.reports})</small></figcaption>
         <div className="ph-row">
-          <button className="primary" type="button" onClick={() => act(r.id, 'approve')}>approve</button>
-          <button className="outline" type="button" onClick={() => act(r.id, 'reject')}>reject</button>
-          <button className="link" type="button" onClick={() => act(r.id, 'delete')}>delete</button>
+          <button className="primary" type="button" onClick={() => act(r.id, 'approve')}>{t('photoApprove')}</button>
+          <button className="outline" type="button" onClick={() => act(r.id, 'reject')}>{t('photoReject')}</button>
+          <button className="link" type="button" onClick={() => act(r.id, 'delete')}>{t('photoDelete')}</button>
         </div>
       </figure>
     ))}

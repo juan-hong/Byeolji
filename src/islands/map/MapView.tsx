@@ -107,7 +107,8 @@ export default function MapView(props: Props) {
         // 긁어 온 데이터가 html 로 들어가니 형식 검사
         html: `<div class="${cls}" style="background:${safeColor(first.card.color)}"><img src="icons/${safeIcon(markerIcon(first.p))}.png" alt="">${n}</div>`,
       });
-      const mm = Lf.marker([c.y, c.x], { icon: ic, keyboard: false, title: nameOf(first.card) });
+      // 사진 있는 마커는 겹쳐도 맨 위. 안 그러면 호버가 옆 마커에 먹힘
+      const mm = Lf.marker([c.y, c.x], { icon: ic, keyboard: false, title: nameOf(first.card), zIndexOffset: ph.length ? 1000 : 0 });
       mm.on('click', () => {
         if (single) onToggle(first.p[0]);
         else m.setView([c.y, c.x], Math.min(m.getZoom() + 2, 0.5));
