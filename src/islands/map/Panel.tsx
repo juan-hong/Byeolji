@@ -48,6 +48,7 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
         <a className="brand" href={app.homeHref}>Byeolji</a>
         <a id="btn-guide" className="ib" href={app.guideHref} title={t('guide')} aria-label={t('guide')}><Ic id="help" /></a>
         <a id="btn-home" className="ib" href={app.homeHref} title={t('home')} aria-label={t('home')}><Ic id="home" /></a>
+        <button id="btn-photos" className="ib" type="button" title={t('photoVerify')} aria-label={t('photoVerify')} onClick={app.openVotes}><Ic id="cam" /></button>
         <button id="btn-settings" className={'ib' + (view === 'settings' ? ' on' : '')} type="button" title={t('settings')} onClick={() => go('settings')}><Ic id="gear" /></button>
         <button id="btn-account" className={'ib' + (view === 'account' ? ' on' : '')} type="button" title={t('account')} onClick={() => go('account')}><Ic id="user" /><i className="dot" hidden={!app.account.user}></i></button>
         <button id="close-panel" className="ib only-narrow" type="button" title={t('closePanel')} onClick={() => app.setPanelOpen(false)}><Ic id="min" /></button>

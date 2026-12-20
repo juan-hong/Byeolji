@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react';
 import type * as Leaflet from 'leaflet';
 import { MK, inMap, markerIcon, type Card, type Data, type MapRect, type Point, type Store } from './core';
+import type { Approved } from '../../lib/photos';
 
 export type Visible = { p: Point; card: Card; group: string };
 type Cluster = { items: Visible[]; x: number; y: number };
@@ -16,13 +17,20 @@ type Props = {
   nameOf: (o: { name: string; names?: Record<string, string> }) => string;
   store: Store;
   onToggle: (id: number) => void;
+  // 승인된 마커 사진 (호버), 우클릭·길게 누르면 사진 창
+  photos: Approved | null;
+  photoHint: string;
+  onMenu: (p: Point, card: Card) => void;
   onArea: (area: number | null) => void;
-  onReady: (api: { invalidate: () => void }) => void;
+  onReady: (api: { invalidate: () => void; focus: (p: Point) => void }) => void;
 };
 
 const safeColor = (c: string) => (/^#[0-9a-f]{3,8}$/i.test(c) ? c : '#888');
 const safeIcon = (x: string) => (/^[\w-]+$/.test(x) ? x : '0');
 const esc = (x: string) => x.replace(/[&<>"']/g, (ch) => `&#${ch.charCodeAt(0)};`);
+// 스냅샷 파일 이름·주소 형식 검사 (html 로 들어감)
+const safeFile = (f: string) => /^[\w-]+\.(webp|jpg)$/.test(f);
+const safeBase = (b: string) => b.startsWith('https://dl.byeolji.app/photos/');
 
 export default function MapView(props: Props) {
   const el = useRef<HTMLElement>(null);
@@ -82,7 +90,7 @@ export default function MapView(props: Props) {
   const draw = () => {
     const m = map.current, Lf = L.current;
     if (!m || !Lf) return;
-    const { progress, mk, nameOf, onToggle } = p.current;
+    const { progress, mk, nameOf, onToggle, photos, photoHint, onMenu } = p.current;
     layer.current!.clearLayers();
     const b = m.getBounds().pad(0.15);
     for (const c of clusters()) {
@@ -90,7 +98,8 @@ export default function MapView(props: Props) {
       const first = c.items[0];
       const done = c.items.filter((v) => progress.has(v.p[0])).length;
       const single = c.items.length === 1;
-      const cls = 'mk' + (single && done ? ' done' : '') + (first.p[4] ? ' under' : '');
+      const ph = single && photos && safeBase(photos.base) ? (photos.points[first.p[0]] || []).filter((e) => safeFile(e.f)) : [];
+      const cls = 'mk' + (single && done ? ' done' : '') + (first.p[4] ? ' under' : '') + (ph.length ? ' ph' : '');
       const n = single ? '' : `<span class="n">${done}/${c.items.length}</span>`;
       const sz = Math.round(MK * (Number(mk) || 1));
       const ic = Lf.divIcon({
@@ -103,6 +112,14 @@ export default function MapView(props: Props) {
         if (single) onToggle(first.p[0]);
         else m.setView([c.y, c.x], Math.min(m.getZoom() + 2, 0.5));
       });
+      if (single) {
+        mm.on('contextmenu', (e: Leaflet.LeafletMouseEvent) => { e.originalEvent?.preventDefault(); onMenu(first.p, first.card); });
+        if (ph.length) {
+          const n = ph.length > 1 ? ` · 1/${ph.length}` : '';
+          mm.bindTooltip(`<div class="ph-tip"><img src="${esc(photos!.base + ph[0].f)}" alt="">${ph[0].t ? `<p>${esc(ph[0].t)}</p>` : ''}<small>${esc(nameOf(first.card))}${n} · ${esc(photoHint)}</small></div>`,
+            { direction: 'top', offset: [0, -sz / 2], opacity: 1, className: 'ph-tt' });
+        }
+      }
       layer.current!.addLayer(mm);
     }
   };
@@ -206,7 +223,7 @@ export default function MapView(props: Props) {
       cache.current.key = null;
       draw();
       updateArea();
-      props.onReady({ invalidate: () => m.invalidateSize({ pan: false }) });
+      props.onReady({ invalidate: () => m.invalidateSize({ pan: false }), focus: (pt) => m.setView([pt[3], pt[2]], 0) });
     });
     return () => { dead = true; };
   }, [props.data, props.cur]);
@@ -225,7 +242,7 @@ export default function MapView(props: Props) {
 
   // 보일 지점·획득·크기·언어 바뀌면 다시 그림
   useEffect(() => { cache.current.key = null; draw(); }, [props.visible]);
-  useEffect(() => { draw(); }, [props.progress, props.mk, props.nameOf]);
+  useEffect(() => { draw(); }, [props.progress, props.mk, props.nameOf, props.photos]);
 
   return <main id="map" ref={el}></main>;
 }

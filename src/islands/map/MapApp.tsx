@@ -5,12 +5,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Game, Notices } from '../../lib/api';
 import { getNotices } from '../../lib/api';
+import { getApproved, type Approved } from '../../lib/photos';
 import {
   GENSHIN_THEMES, PANEL_W, cardPoints, inMap, loadData, makeStore, makeT, markerIcon, nameIn, pickLang,
-  type Data, type Dict, type MapRect,
+  type Card, type Data, type Dict, type MapRect, type Point,
 } from './core';
 import MapView, { type Visible } from './MapView';
 import Panel from './Panel';
+import PhotoDialog from './PhotoDialog';
+import VoteDialog from './VoteDialog';
 import { useAccount } from './useAccount';
 
 export type Settings = {
@@ -42,7 +45,10 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   const [themes, setThemes] = useState(GENSHIN_THEMES);
   const [toastText, setToast] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
-  const mapApi = useRef<{ invalidate: () => void } | null>(null);
+  const mapApi = useRef<{ invalidate: () => void; focus: (p: Point) => void } | null>(null);
+  const [photos, setPhotos] = useState<Approved | null>(null);
+  const [photoOf, setPhotoOf] = useState<{ p: Point; card: Card } | null>(null);
+  const [votesOpen, setVotesOpen] = useState(false);
 
   // strings.js 가 있으면 9개 언어 다 (설정에서 언어 바꿈), 없으면 서버 렌더용으로 받은 것
   const S = (typeof window !== 'undefined' && (window as any).BYEOLJI_STR) || str;
@@ -120,6 +126,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       // 처음 온 사람: 패널부터 (좁은 화면)
       if (!loaded.cards.length && innerWidth <= 720) setPanelOpen(true);
       getNotices().then(setNotices).catch((e) => console.warn('notices', e));
+      getApproved(game).then(setPhotos);
     });
     setS(loaded);
   }, []);
@@ -231,6 +238,17 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     toggleCard: (name: string) => update('cards', (c) => flip(c, name)),
     clearCards: () => set('cards', []),
     panelOpen, setPanelOpen, account, invalidate: () => mapApi.current?.invalidate(),
+    store, openVotes: () => setVotesOpen(true),
+  };
+
+  // 검증 창 '지도에서 보기': 그 지점 지도로 옮기고 확대
+  const showPoint = (id: number) => {
+    const pt = data?.all.find((x) => x[0] === id);
+    if (!pt || !data) return;
+    const m = data.maps.find((x) => inMap(pt, x));
+    if (m && m !== cur) showMap(m);
+    setVotesOpen(false);
+    setTimeout(() => mapApi.current?.focus(pt), 50);
   };
 
   // 스타레일: 같은 지역의 다른 층 (트리 순서 = 위층부터)
@@ -241,7 +259,11 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       <MapView
         data={data} cur={cur} fitKey={fitKey} visible={visible} progress={progress} mk={s.mk} nameOf={nameOf} store={store}
         onToggle={toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; }}
+        photos={photos} photoHint={t('photoHoverHint')} onMenu={(pt, card) => setPhotoOf({ p: pt, card })}
       />
+      {photoOf && <PhotoDialog app={app} point={photoOf.p[0]} title={nameOf(photoOf.card)} photos={photos?.points[photoOf.p[0]] || []}
+        base={photos?.base || ''} onClose={() => setPhotoOf(null)} />}
+      {votesOpen && <VoteDialog app={app} onClose={() => setVotesOpen(false)} onShow={showPoint} />}
       {floors.length > 1 && (
         <div id="floor-bar" role="group" aria-label={t('floor')}>
           {floors.map((m) => (
@@ -268,4 +290,5 @@ export type App = {
   toggleFav: (name: string) => void; changeLang: (l: string) => void; toggleCard: (name: string) => void; clearCards: () => void;
   panelOpen: boolean; setPanelOpen: (v: boolean) => void; account: ReturnType<typeof useAccount>;
   invalidate: () => void;
+  store: ReturnType<typeof makeStore>; openVotes: () => void;
 };

@@ -296,3 +296,25 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 #floor-bar button { min-width: 64px; padding: 8px 12px; border: 0; border-radius: 7px; background: none; color: var(--text); font-weight: 700; font-size: 14px; }
 #floor-bar button:hover { background: var(--card-hover); }
 #floor-bar button.on { background: var(--accent); color: var(--ink, #0B1A20); }
+
+/* 사진 제보: 마커 호버 사진, 사진 창, 검증 창 */
+.mk.ph::after { content: ''; position: absolute; right: -2px; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: #F4C150; border: 1.5px solid #10171F; }
+.leaflet-tooltip.ph-tt { padding: 0; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 9px; color: inherit; box-shadow: 0 6px 20px rgba(0,0,0,.45); }
+.leaflet-tooltip.ph-tt::before { display: none; }
+.ph-tip { width: 260px; white-space: normal; }
+.ph-tip img { display: block; width: 100%; border-radius: 8px 8px 0 0; }
+.ph-tip p { margin: 6px 10px 0; font-size: 13px; line-height: 1.4; }
+.ph-tip small { display: block; margin: 4px 10px 8px; opacity: .7; }
+.ph-back { position: fixed; inset: 0; z-index: 1200; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.ph-dlg { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 12px; width: min(460px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.ph-dlg.wide { width: min(640px, 100%); }
+.ph-dlg header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ph-dlg h3 { margin: 6px 0 0; font-size: 15px; }
+.ph-view { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.ph-view img, .ph-prev { width: 100%; border-radius: 8px; background: #0B1218; }
+.ph-view figcaption { font-size: 13px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; }
+.ph-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ph-row small { margin-right: auto; opacity: .7; }
+.ph-file { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; align-self: flex-start; }
+.ph-file svg { width: 18px; height: 18px; fill: currentColor; }
+.ph-text { width: 100%; box-sizing: border-box; resize: vertical; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: transparent; color: inherit; }
