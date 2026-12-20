@@ -318,3 +318,16 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .ph-file { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; align-self: flex-start; }
 .ph-file svg { width: 18px; height: 18px; fill: currentColor; }
 .ph-text { width: 100%; box-sizing: border-box; resize: vertical; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: transparent; color: inherit; }
+
+/* 마커 정보 창: 오른쪽 고정, 폰은 아래 시트 */
+.mk.sel { outline: 3px solid #F4C150; outline-offset: 2px; }
+.mk-panel { position: fixed; right: 12px; top: 12px; max-height: calc(100vh - 24px); width: min(380px, calc(100vw - 24px)); z-index: 1100; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,.5); overflow: auto; padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.mk-panel header { display: flex; align-items: center; gap: 10px; }
+.mk-panel .mk-ic { width: 34px; height: 34px; border-radius: 50%; background: #0B1218; object-fit: contain; flex: none; }
+.mk-panel .mk-tt { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mk-panel .mk-tt b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk-panel .mk-tt .dim, .mk-panel .mk-tt small { color: var(--dim, #8a97a6); font-weight: 400; }
+.mk-panel h3 { margin: 6px 0 0; font-size: 15px; }
+.mk-panel .mk-done { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.mk-panel .mk-done svg { width: 16px; height: 16px; fill: currentColor; }
+@media (max-width: 720px) { .mk-panel { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 72vh; } }

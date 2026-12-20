@@ -181,6 +181,12 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     setProgress(next);
     account.localChanged();
   };
+  // 지역 id -> 이름 (정보 창)
+  const regionOf = (area: number) => {
+    const r = data?.cats.regions.find((x) => x.area_id === area);
+    return r ? nameOf(r) : '';
+  };
+
   const toggle = (id: number) => {
     const next = new Set(progressRef.current);
     next.has(id) ? next.delete(id) : next.add(id);
@@ -259,9 +265,10 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       <MapView
         data={data} cur={cur} fitKey={fitKey} visible={visible} progress={progress} mk={s.mk} nameOf={nameOf} store={store}
         onToggle={toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; }}
-        photos={photos} photoHint={t('photoHoverHint')} onMenu={(pt, card) => setPhotoOf({ p: pt, card })}
+        photos={photos} photoHint={t('photoHoverHint')} onMenu={(pt, card) => setPhotoOf({ p: pt, card })} selected={photoOf ? photoOf.p[0] : null}
       />
       {photoOf && <PhotoDialog app={app} point={photoOf.p[0]} title={nameOf(photoOf.card)} photos={photos?.points[photoOf.p[0]] || []}
+        region={regionOf(photoOf.p[1])} icon={markerIcon(photoOf.p)} done={progress.has(photoOf.p[0])} onToggle={() => toggle(photoOf.p[0])}
         base={photos?.base || ''} onClose={() => setPhotoOf(null)} />}
       {votesOpen && <VoteDialog app={app} onClose={() => setVotesOpen(false)} onShow={showPoint} />}
       {floors.length > 1 && (

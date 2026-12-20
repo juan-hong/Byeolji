@@ -17,10 +17,12 @@ type Props = {
   nameOf: (o: { name: string; names?: Record<string, string> }) => string;
   store: Store;
   onToggle: (id: number) => void;
-  // 승인된 마커 사진 (호버), 우클릭·길게 누르면 사진 창
+  // 승인된 마커 사진 (호버). 마커 누르면 정보 창, Ctrl+클릭은 바로 획득 표시
   photos: Approved | null;
   photoHint: string;
   onMenu: (p: Point, card: Card) => void;
+  // 정보 창 열린 지점 (테두리 강조)
+  selected: number | null;
   onArea: (area: number | null) => void;
   onReady: (api: { invalidate: () => void; focus: (p: Point) => void }) => void;
 };
@@ -90,7 +92,7 @@ export default function MapView(props: Props) {
   const draw = () => {
     const m = map.current, Lf = L.current;
     if (!m || !Lf) return;
-    const { progress, mk, nameOf, onToggle, photos, photoHint, onMenu } = p.current;
+    const { progress, mk, nameOf, onToggle, photos, photoHint, onMenu, selected } = p.current;
     layer.current!.clearLayers();
     const b = m.getBounds().pad(0.15);
     for (const c of clusters()) {
@@ -99,7 +101,7 @@ export default function MapView(props: Props) {
       const done = c.items.filter((v) => progress.has(v.p[0])).length;
       const single = c.items.length === 1;
       const ph = single && photos && safeBase(photos.base) ? (photos.points[first.p[0]] || []).filter((e) => safeFile(e.f)) : [];
-      const cls = 'mk' + (single && done ? ' done' : '') + (first.p[4] ? ' under' : '') + (ph.length ? ' ph' : '');
+      const cls = 'mk' + (single && done ? ' done' : '') + (first.p[4] ? ' under' : '') + (ph.length ? ' ph' : '') + (single && first.p[0] === selected ? ' sel' : '');
       const n = single ? '' : `<span class="n">${done}/${c.items.length}</span>`;
       const sz = Math.round(MK * (Number(mk) || 1));
       const ic = Lf.divIcon({
@@ -109,9 +111,11 @@ export default function MapView(props: Props) {
       });
       // 사진 있는 마커는 겹쳐도 맨 위. 안 그러면 호버가 옆 마커에 먹힘
       const mm = Lf.marker([c.y, c.x], { icon: ic, keyboard: false, title: nameOf(first.card), zIndexOffset: ph.length ? 1000 : 0 });
-      mm.on('click', () => {
-        if (single) onToggle(first.p[0]);
-        else m.setView([c.y, c.x], Math.min(m.getZoom() + 2, 0.5));
+      mm.on('click', (e: Leaflet.LeafletMouseEvent) => {
+        const ev = e.originalEvent;
+        if (!single) m.setView([c.y, c.x], Math.min(m.getZoom() + 2, 0.5));
+        else if (ev?.ctrlKey || ev?.metaKey) onToggle(first.p[0]);
+        else onMenu(first.p, first.card);
       });
       if (single) {
         mm.on('contextmenu', (e: Leaflet.LeafletMouseEvent) => { e.originalEvent?.preventDefault(); onMenu(first.p, first.card); });
@@ -243,7 +247,7 @@ export default function MapView(props: Props) {
 
   // 보일 지점·획득·크기·언어 바뀌면 다시 그림
   useEffect(() => { cache.current.key = null; draw(); }, [props.visible]);
-  useEffect(() => { draw(); }, [props.progress, props.mk, props.nameOf, props.photos]);
+  useEffect(() => { draw(); }, [props.progress, props.mk, props.nameOf, props.photos, props.selected]);
 
   return <main id="map" ref={el}></main>;
 }
