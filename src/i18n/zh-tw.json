@@ -326,7 +326,15 @@
   "photoBy": "{n}的投稿",
   "photoByAnon": "匿名投稿",
   "photoBadgePending": "驗證中",
-  "photoNickHint": "照片上會顯示你在我的頁面設定的暱稱。"
+  "photoNickHint": "照片上會顯示你在我的頁面設定的暱稱。",
+  "nickname": "暱稱",
+  "nickHint": "會以「某某的投稿」顯示在你投稿的照片上。2~16個字，留空則匿名。",
+  "nickSave": "儲存",
+  "nickSaved": "已儲存。",
+  "nickBad": "暱稱需為2~16個字。",
+  "nickTaken": "該暱稱已被他人使用。",
+  "nickNone": "無（匿名）",
+  "nickEdit": "變更"
  },
  "account": {
   "admin": "管理員",
@@ -374,6 +382,7 @@
   "nickHint": "會以「某某的投稿」顯示在你投稿的照片上。2~16個字，留空則匿名。",
   "nickSave": "儲存",
   "nickSaved": "已儲存。",
-  "nickBad": "暱稱需為2~16個字。"
+  "nickBad": "暱稱需為2~16個字。",
+  "nickTaken": "該暱稱已被他人使用。"
  }
 }

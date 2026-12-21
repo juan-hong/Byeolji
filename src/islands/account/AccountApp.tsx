@@ -280,7 +280,7 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
           const v = nick.trim();
           if (v && (v.length < 2 || v.length > 16)) { setNickMsg(t('nickBad')); return; }
           setNickMsg('');
-          setNickname(user, v).then((r) => { setNick(r.nickname || ''); setNickMsg(t('nickSaved')); }, () => setNickMsg(t('nickBad')));
+          setNickname(user, v).then((r) => { setNick(r.nickname || ''); setNickMsg(t('nickSaved')); }, (e) => setNickMsg(t(e?.status === 409 ? 'nickTaken' : 'nickBad')));
         }}>
           <label><b>{t('nickname')}</b><small>{t('nickHint')}</small>
             <input value={nick} maxLength={16} onChange={(e) => { setNick(e.target.value); setNickMsg(''); }} /></label>

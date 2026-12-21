@@ -319,7 +319,15 @@
   "photoBy": "{n}님의 제보",
   "photoByAnon": "익명 제보",
   "photoBadgePending": "검증 중",
-  "photoNickHint": "사진에는 마이페이지에서 정한 닉네임이 함께 표시돼요."
+  "photoNickHint": "사진에는 마이페이지에서 정한 닉네임이 함께 표시돼요.",
+  "nickname": "닉네임",
+  "nickHint": "사진 제보에 \"OO님의 제보\"로 표시돼요. 2~16자, 비우면 익명.",
+  "nickSave": "저장",
+  "nickSaved": "저장했어요.",
+  "nickBad": "닉네임은 2~16자로 정해 주세요.",
+  "nickTaken": "이미 다른 사람이 쓰는 닉네임이에요.",
+  "nickNone": "없음 (익명)",
+  "nickEdit": "바꾸기"
  },
  "account": {
   "admin": "관리자",
@@ -367,6 +375,7 @@
   "nickHint": "사진 제보에 \"OO님의 제보\"로 표시돼요. 2~16자, 비우면 익명.",
   "nickSave": "저장",
   "nickSaved": "저장했어요.",
-  "nickBad": "닉네임은 2~16자로 정해 주세요."
+  "nickBad": "닉네임은 2~16자로 정해 주세요.",
+  "nickTaken": "이미 다른 사람이 쓰는 닉네임이에요."
  }
 }

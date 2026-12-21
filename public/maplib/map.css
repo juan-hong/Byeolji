@@ -341,3 +341,9 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .ph-vote:disabled { opacity: .6; cursor: default; }
 .ph-acts .ph-report { margin-left: auto; }
 .ph-tip .ph-badge { margin-left: 6px; }
+/* 계정 상자 닉네임 줄·팝업 */
+.nick-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 14px; }
+.nick-row span { color: var(--dim, #8a97a6); }
+.nick-row b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nick-in { width: 100%; min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: rgba(0,0,0,.2); color: inherit; font: inherit; }
+.nick-in:focus { outline: none; border-color: var(--gold, #d8b15a); }

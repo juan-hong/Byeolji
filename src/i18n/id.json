@@ -326,7 +326,15 @@
   "photoBy": "Kiriman {n}",
   "photoByAnon": "Anonim",
   "photoBadgePending": "Sedang diverifikasi",
-  "photoNickHint": "Fotomu menampilkan nama panggilan yang kamu atur di Halaman Saya."
+  "photoNickHint": "Fotomu menampilkan nama panggilan yang kamu atur di Halaman Saya.",
+  "nickname": "Nama panggilan",
+  "nickHint": "Ditampilkan pada foto kirimanmu (\"Kiriman …\"). 2–16 karakter; kosongkan agar anonim.",
+  "nickSave": "Simpan",
+  "nickSaved": "Tersimpan.",
+  "nickBad": "Nama panggilan harus 2–16 karakter.",
+  "nickTaken": "Nama panggilan itu sudah dipakai.",
+  "nickNone": "Tidak ada (anonim)",
+  "nickEdit": "Ubah"
  },
  "account": {
   "admin": "Admin",
@@ -374,6 +382,7 @@
   "nickHint": "Ditampilkan pada foto kirimanmu (\"Kiriman …\"). 2–16 karakter; kosongkan agar anonim.",
   "nickSave": "Simpan",
   "nickSaved": "Tersimpan.",
-  "nickBad": "Nama panggilan harus 2–16 karakter."
+  "nickBad": "Nama panggilan harus 2–16 karakter.",
+  "nickTaken": "Nama panggilan itu sudah dipakai."
  }
 }
