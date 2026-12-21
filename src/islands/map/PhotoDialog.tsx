@@ -113,7 +113,7 @@ export default function PhotoDialog({ app, point, title, region, icon, done, onT
 
       <h3>{t('photoSubmit')}</h3>
       {!account.user ? <p className="hint">{t('photoLogin')}</p> : <>
-        <p className="hint">{t('photoGuide')} {t('photoNickHint')}</p>
+        <p className="hint">{t('photoGuide')}</p>
         <label className="ph-file outline"><Ic id="cam" /><span>{t('photoPick')}</span>
           <input type="file" accept="image/*" hidden onChange={(e) => pick(e.target.files?.[0])} /></label>
         {file && <img className="ph-prev" src={file.url} alt="" />}

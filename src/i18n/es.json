@@ -296,7 +296,7 @@
   "photoLogin": "Inicia sesión para enviar fotos o votar.",
   "photoNone": "Este marcador aún no tiene foto.",
   "photoSubmit": "Enviar foto",
-  "photoGuide": "Sube una captura del juego que muestre dónde está este recurso. Las dos esquinas inferiores (donde está tu UID) se tapan automáticamente. Se muestra a todos al instante. Con 5 me gusta queda verificada; con 5 no me gusta se retira.",
+  "photoGuide": "Haz una captura de este lugar en el juego y súbela.",
   "photoPick": "Elegir foto",
   "photoTextHint": "Describe el lugar (p. ej.: bajo el acantilado detrás de la roca, hasta 200 caracteres)",
   "photoSend": "Subir",
