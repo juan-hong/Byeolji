@@ -294,9 +294,9 @@
   "photoVerifyHint": "Estas fotos de marcadores foram enviadas por outros jogadores. Concorde se o local estiver certo, discorde se estiver errado. Com 5 votos a favor vira a foto do marcador; com 5 contra, é removida.",
   "photoVerifyEmpty": "Nenhuma foto para verificar no momento.",
   "photoLogin": "Entre na conta para enviar fotos ou votar.",
-  "photoNone": "Ainda não há foto aprovada para este marcador.",
+  "photoNone": "Ainda não há foto para este marcador.",
   "photoSubmit": "Enviar foto",
-  "photoGuide": "Envie uma captura de tela do jogo mostrando onde está este recurso. Os dois cantos inferiores (onde fica seu UID) são cobertos automaticamente. Com 5 votos a favor, vira a foto do marcador.",
+  "photoGuide": "Envie uma captura de tela do jogo mostrando onde está este recurso. Os dois cantos inferiores (onde fica seu UID) são cobertos automaticamente. Ela aparece para todos na hora. Com 5 curtidas é verificada; com 5 descurtidas é removida.",
   "photoPick": "Escolher foto",
   "photoTextHint": "Descreva o local (ex.: embaixo do penhasco atrás da rocha, até 200 caracteres)",
   "photoSend": "Enviar",
@@ -322,7 +322,11 @@
   "photoLimit": "Você não pode enviar mais fotos hoje (10 por dia).",
   "photoTooNew": "Você pode votar ou denunciar 3 dias após criar a conta.",
   "photoTooBig": "A foto é grande demais. Escolha outra.",
-  "photoFailed": "Algo deu errado. Tente novamente mais tarde."
+  "photoFailed": "Algo deu errado. Tente novamente mais tarde.",
+  "photoBy": "Enviado por {n}",
+  "photoByAnon": "Anônimo",
+  "photoBadgePending": "Em verificação",
+  "photoNickHint": "Suas fotos mostram o apelido definido em Minha página."
  },
  "account": {
   "admin": "Admin",
@@ -365,6 +369,11 @@
   "ach_fav_d": "Adicione 3 favoritos",
   "newAch": "Conquista desbloqueada: {name}",
   "loadError": "Não foi possível carregar seu progresso. Atualize daqui a pouco.",
-  "hsr": "Star Rail"
+  "hsr": "Star Rail",
+  "nickname": "Apelido",
+  "nickHint": "Aparece nas fotos que você enviar (\"Enviado por …\"). 2 a 16 caracteres; deixe vazio para ficar anônimo.",
+  "nickSave": "Salvar",
+  "nickSaved": "Salvo.",
+  "nickBad": "O apelido deve ter de 2 a 16 caracteres."
  }
 }

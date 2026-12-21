@@ -98,3 +98,10 @@
 .acc .btn.gbtn { background: #fff; color: #1f1f1f; border: 1px solid #dadce0; font-family: Roboto, "Noto Sans KR", system-ui, sans-serif; font-weight: 500; gap: 12px; }
 .acc .btn.gbtn:hover { background: #f8f9fa; border-color: #c6c9cc; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
 .gbtn .g-logo { flex: none; }
+/* 닉네임 (사진 제보에 표시) */
+.acc .nick { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; }
+.acc .nick label { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 4px; }
+.acc .nick small { color: var(--dim); font-size: 13px; }
+.acc .nick input { min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid rgba(234, 227, 204, .3); background: rgba(0, 0, 0, .2); color: var(--text); font: inherit; }
+.acc .nick input:focus { outline: none; border-color: var(--gold); }
+.acc .nick-msg { margin: 8px 0 0; font-size: 14px; color: var(--dim); }

@@ -294,9 +294,9 @@
   "photoVerifyHint": "These marker photos were submitted by other players. Agree if the location is right, disagree if it is wrong. 5 agrees make it the marker photo; 5 disagrees remove it.",
   "photoVerifyEmpty": "No photos to verify right now.",
   "photoLogin": "Sign in to submit photos or vote.",
-  "photoNone": "No approved photo for this marker yet.",
+  "photoNone": "No photo for this marker yet.",
   "photoSubmit": "Submit a photo",
-  "photoGuide": "Upload an in-game screenshot showing where this resource is. Both bottom corners (where your UID is) are covered automatically. With 5 agrees it becomes the marker photo.",
+  "photoGuide": "Upload an in-game screenshot showing where this resource is. Both bottom corners (where your UID is) are covered automatically. It shows to everyone right away. 5 likes verify it; 5 dislikes take it down.",
   "photoPick": "Choose photo",
   "photoTextHint": "Describe the spot (e.g. under the cliff behind the rock, up to 200 characters)",
   "photoSend": "Upload",
@@ -322,7 +322,11 @@
   "photoLimit": "You can't upload more photos today (10 per day).",
   "photoTooNew": "You can vote or report 3 days after signing up.",
   "photoTooBig": "The photo is too large. Please choose another one.",
-  "photoFailed": "Something went wrong. Please try again later."
+  "photoFailed": "Something went wrong. Please try again later.",
+  "photoBy": "Submitted by {n}",
+  "photoByAnon": "Anonymous",
+  "photoBadgePending": "Being verified",
+  "photoNickHint": "Your photos show the nickname you set on My Page."
  },
  "account": {
   "admin": "Admin",
@@ -365,6 +369,11 @@
   "ach_fav_d": "Add 3 favorites",
   "newAch": "Achievement unlocked: {name}",
   "loadError": "Couldn't load your progress. Please refresh in a moment.",
-  "hsr": "Star Rail"
+  "hsr": "Star Rail",
+  "nickname": "Nickname",
+  "nickHint": "Shown on your photo submissions (\"Submitted by …\"). 2–16 characters; leave empty to stay anonymous.",
+  "nickSave": "Save",
+  "nickSaved": "Saved.",
+  "nickBad": "Nickname must be 2–16 characters."
  }
 }

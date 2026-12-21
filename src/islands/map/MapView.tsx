@@ -20,6 +20,7 @@ type Props = {
   // 승인된 마커 사진 (호버). 마커 누르면 정보 창, Ctrl+클릭은 바로 획득 표시
   photos: Approved | null;
   photoHint: string;
+  photoBadge: string;
   onMenu: (p: Point, card: Card) => void;
   // 정보 창 열린 지점 (테두리 강조)
   selected: number | null;
@@ -94,7 +95,7 @@ export default function MapView(props: Props) {
   const draw = () => {
     const m = map.current, Lf = L.current;
     if (!m || !Lf) return;
-    const { progress, mk, nameOf, onToggle, photos, photoHint, onMenu, selected } = p.current;
+    const { progress, mk, nameOf, onToggle, photos, photoHint, photoBadge, onMenu, selected } = p.current;
     layer.current!.clearLayers();
     const b = m.getBounds().pad(0.15);
     for (const c of clusters()) {
@@ -123,7 +124,7 @@ export default function MapView(props: Props) {
         mm.on('contextmenu', (e: Leaflet.LeafletMouseEvent) => { e.originalEvent?.preventDefault(); onMenu(first.p, first.card); });
         if (ph.length) {
           const n = ph.length > 1 ? ` · 1/${ph.length}` : '';
-          mm.bindTooltip(`<div class="ph-tip"><img src="${esc(photos!.base + ph[0].f)}" alt="">${ph[0].t ? `<p>${esc(ph[0].t)}</p>` : ''}<small>${esc(nameOf(first.card))}${n} · ${esc(photoHint)}</small></div>`,
+          mm.bindTooltip(`<div class="ph-tip"><img src="${esc(photos!.base + ph[0].f)}" alt="">${ph[0].t ? `<p>${esc(ph[0].t)}</p>` : ''}<small>${esc(nameOf(first.card))}${n} · ${esc(photoHint)}${ph[0].s === 'p' ? `<span class="ph-badge">${esc(photoBadge)}</span>` : ''}</small></div>`,
             { direction: 'top', offset: [0, -sz / 2], opacity: 1, className: 'ph-tt' });
         }
       }

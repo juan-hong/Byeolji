@@ -294,9 +294,9 @@
   "photoVerifyHint": "這些是其他玩家提交的標記照片。位置正確請按同意，錯誤請按反對。同意滿5票即成為標記照片，反對滿5票則撤下。",
   "photoVerifyEmpty": "目前沒有待審核的照片。",
   "photoLogin": "請登入後提交照片或投票。",
-  "photoNone": "此標記還沒有通過審核的照片。",
+  "photoNone": "此標記還沒有照片。",
   "photoSubmit": "提交照片",
-  "photoGuide": "請上傳能看出此資源位置的遊戲截圖。畫面下方兩角（UID 位置）會自動遮擋。獲得5票同意後即成為標記照片。",
+  "photoGuide": "請上傳能看出此資源位置的遊戲截圖。畫面下方兩角（UID 位置）會自動遮擋。會立即向其他人顯示。獲得5個讚即通過驗證，5個倒讚則撤下。",
   "photoPick": "選擇照片",
   "photoTextHint": "位置說明（例：岩石後面的懸崖下，最多200字）",
   "photoSend": "上傳",
@@ -322,7 +322,11 @@
   "photoLimit": "今天不能再上傳照片了（每天10張）。",
   "photoTooNew": "註冊3天後才能投票或檢舉。",
   "photoTooBig": "照片太大，請選擇其他照片。",
-  "photoFailed": "處理失敗，請稍後再試。"
+  "photoFailed": "處理失敗，請稍後再試。",
+  "photoBy": "{n}的投稿",
+  "photoByAnon": "匿名投稿",
+  "photoBadgePending": "驗證中",
+  "photoNickHint": "照片上會顯示你在我的頁面設定的暱稱。"
  },
  "account": {
   "admin": "管理員",
@@ -365,6 +369,11 @@
   "ach_fav_d": "收藏 3 個",
   "newAch": "達成成就：{name}",
   "loadError": "無法讀取紀錄，請稍後重新整理。",
-  "hsr": "星穹鐵道"
+  "hsr": "星穹鐵道",
+  "nickname": "暱稱",
+  "nickHint": "會以「某某的投稿」顯示在你投稿的照片上。2~16個字，留空則匿名。",
+  "nickSave": "儲存",
+  "nickSaved": "已儲存。",
+  "nickBad": "暱稱需為2~16個字。"
  }
 }

@@ -7,20 +7,23 @@ export const PHOTO_TEXT_MAX = 200;
 const MAX_BYTES = 800_000;
 const MAX_SIDE = 1280;
 
-export type PhotoEntry = { id: string; f: string; t: string };
+// s: a 검증됨 / p 검증 중, u·n: 좋아요·싫어요 수, b: 올린 사람 닉네임 (예전 스냅샷엔 없음)
+export type PhotoEntry = { id: string; f: string; t: string; s?: 'a' | 'p'; u?: number; n?: number; b?: string };
 export type PendingEntry = PhotoEntry & { p: number };
 export type Approved = { base: string; points: Record<string, PhotoEntry[]> };
 export type Pending = { base: string; items: PendingEntry[] };
 
-const snap = async <T,>(game: Game, name: string, empty: T): Promise<T> => {
+// fresh: 내가 올리거나 투표한 직후. 브라우저 캐시 건너뜀
+const snap = async <T,>(game: Game, name: string, empty: T, fresh = false): Promise<T> => {
   try {
-    const res = await fetch(DL + `${game}/${name}.json`);
+    const res = await fetch(DL + `${game}/${name}.json` + (fresh ? `?t=${Date.now()}` : ''), fresh ? { cache: 'no-store' } : undefined);
     return res.ok ? await res.json() : empty;
   } catch { return empty; }
 };
-export const getApproved = (game: Game) => snap<Approved>(game, 'approved', { base: DL + game + '/', points: {} });
-// 투표 화면은 최신이 중요해서 캐시 무시 (그래도 CDN 2분 캐시는 탐)
-export const getPending = (game: Game) => snap<Pending>(game, 'pending', { base: DL + game + '/', items: [] });
+export const getApproved = (game: Game, fresh = false) => snap<Approved>(game, 'approved', { base: DL + game + '/', points: {} }, fresh);
+export const getPending = (game: Game, fresh = false) => snap<Pending>(game, 'pending', { base: DL + game + '/', items: [] }, fresh);
+// 서버가 스냅샷 다시 만드는 데 몇 초 걸림. 그 뒤에 새로 받기
+export const SNAP_DELAY = 3000;
 export const photoUrl = (base: string, e: { f: string }) => base + e.f;
 
 // 화면 아래 양쪽 모서리 = UID 자리 (원신 오른쪽 아래, 다른 게임은 왼쪽 아래일 수 있어서 둘 다)

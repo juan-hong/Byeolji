@@ -69,7 +69,7 @@ export default function VoteDialog({ app, onClose, onShow }: { app: App; onClose
           {items.slice(0, n).map((e) => (
             <figure key={e.id} className="ph-view">
               <img src={photoUrl(list!.base, e)} alt="" loading="lazy" />
-              <figcaption><b>{nameOfPoint(e.p)}</b>{e.t && <> · {e.t}</>}</figcaption>
+              <figcaption><b>{nameOfPoint(e.p)}</b>{e.t && <> · {e.t}</>}<div className="ph-by">{e.b ? t('photoBy').replace('{n}', e.b) : t('photoByAnon')} · 👍 {e.u || 0} · 👎 {e.n || 0}</div></figcaption>
               <div className="ph-row">
                 <button className="outline" type="button" onClick={() => onShow(e.p)}><Ic id="loc" />{t('photoShowOnMap')}</button>
                 {account.user && <>

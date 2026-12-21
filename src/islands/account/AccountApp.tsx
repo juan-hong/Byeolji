@@ -3,7 +3,7 @@
 // 실시간: 같은 브라우저의 지도 탭이 체크하면 localStorage 가 바뀜 -> storage 이벤트로 바로 다시 셈 (서버 요청 없음).
 // 서버 기록은 들어올 때·탭으로 돌아올 때(30초에 한 번까지)·새로고침 버튼으로만 받음
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { getFavorites, getMe, getProgress, type Game } from '../../lib/api';
+import { getFavorites, getMe, getProgress, setNickname, type Game } from '../../lib/api';
 import { errKey, logOut, resetPassword, signIn, signInGoogle, signUp, watchUser, type User } from '../../lib/auth';
 import { makeStore } from '../map/core';
 import GoogleG from '../GoogleG';
@@ -69,6 +69,9 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
   const [lastSync, setLastSync] = useState<Date | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
+  // 사진 제보에 보이는 닉네임. null = 아직 모름
+  const [nick, setNick] = useState<string | null>(null);
+  const [nickMsg, setNickMsg] = useState('');
   const [tick, setTick] = useState(0);
   const [toastText, setToast] = useState<string | null>(null);
   const userRef = useRef<User | null>(null);
@@ -105,7 +108,9 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
       const got = res.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
       if (!got.length) throw (res[0] as PromiseRejectedResult).reason;
       setRemote(Object.fromEntries(got));
-      setIsAdmin(!!(await getMe(u).catch(() => null))?.is_admin);
+      const me = await getMe(u).catch(() => null);
+      setIsAdmin(!!me?.is_admin);
+      if (me) setNick(me.nickname || '');
       setLastSync(new Date());
       setLoadFailed(false);
     } catch (e) {
@@ -268,6 +273,21 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
         </div>
         {msgs}
       </div>
+
+      {nick !== null && <div className="card">
+        <form className="nick" onSubmit={(e) => {
+          e.preventDefault();
+          const v = nick.trim();
+          if (v && (v.length < 2 || v.length > 16)) { setNickMsg(t('nickBad')); return; }
+          setNickMsg('');
+          setNickname(user, v).then((r) => { setNick(r.nickname || ''); setNickMsg(t('nickSaved')); }, () => setNickMsg(t('nickBad')));
+        }}>
+          <label><b>{t('nickname')}</b><small>{t('nickHint')}</small>
+            <input value={nick} maxLength={16} onChange={(e) => { setNick(e.target.value); setNickMsg(''); }} /></label>
+          <button className="btn primary" type="submit">{t('nickSave')}</button>
+        </form>
+        {nickMsg && <p className="nick-msg">{nickMsg}</p>}
+      </div>}
 
       <div className="card">
         <div className="stats">

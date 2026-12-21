@@ -43,4 +43,5 @@ export const getFavorites = (u: User, game: Game): Promise<Favorites> => call(u,
 export const putFavorites = (u: User, game: Game, cards: string[]) => call(u, 'PUT', `/v1/favorites?game=${game}`, { cards });
 
 // 관리자 여부 (서버 ADMIN_EMAILS)
-export const getMe = (u: User): Promise<{ is_admin?: boolean }> => call(u, 'GET', '/v1/me');
+export const getMe = (u: User): Promise<{ is_admin?: boolean; nickname?: string | null }> => call(u, 'GET', '/v1/me');
+export const setNickname = (u: User, nickname: string): Promise<{ nickname: string | null }> => call(u, 'PUT', '/v1/me/nickname', { nickname });

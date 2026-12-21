@@ -1,8 +1,8 @@
-// 마커 정보 창 (원신맵스처럼 마커 누르면 오른쪽에 열림): 이름·번호·지역, 승인 사진, 획득 표시,
-// 이 마커의 검증 중 사진에 동의/반대, 맨 아래 사진+글 제보. 마커가 정해져 있으니 따로 고를 것 없음
+// 마커 정보 창 (원신맵스처럼 마커 누르면 오른쪽에 열림): 이름·번호·지역, 획득 표시, 사진마다 제보자·좋아요/싫어요·신고,
+// 맨 아래 사진+글 제보. 마커가 정해져 있으니 따로 고를 것 없음
 import { useEffect, useState } from 'react';
 import {
-  PHOTO_TEXT_MAX, getPending, photoUrl, preparePhoto, reportPhoto, submitPhoto, votePhoto,
+  PHOTO_TEXT_MAX, SNAP_DELAY, getPending, photoUrl, preparePhoto, reportPhoto, submitPhoto, votePhoto,
   type PendingEntry, type PhotoEntry,
 } from '../../lib/photos';
 import type { App } from './MapApp';
@@ -10,7 +10,7 @@ import { Ic } from './Panel';
 
 type Props = {
   app: App; point: number; title: string; region: string; icon: string; done: boolean; onToggle: () => void;
-  photos: PhotoEntry[]; base: string; onClose: () => void;
+  photos: PhotoEntry[]; base: string; onClose: () => void; onChanged: () => void;
 };
 
 // 서버 오류 -> 문구 키
@@ -20,9 +20,8 @@ export const photoErr = (e: any) =>
 // 아이콘 이름은 파일 경로에 들어가니 형식 검사
 const safeIcon = (x: string) => (/^[\w-]+$/.test(x) ? x : '0');
 
-export default function PhotoDialog({ app, point, title, region, icon, done, onToggle, photos, base, onClose }: Props) {
+export default function PhotoDialog({ app, point, title, region, icon, done, onToggle, photos, base, onClose, onChanged }: Props) {
   const { t, account, game } = app;
-  const [i, setI] = useState(0);
   const [file, setFile] = useState<{ blob: Blob; type: string; url: string } | null>(null);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
@@ -30,18 +29,26 @@ export default function PhotoDialog({ app, point, title, region, icon, done, onT
   const [err, setErr] = useState('');
   const [pending, setPending] = useState<{ base: string; items: PendingEntry[] } | null>(null);
   const [voted, setVoted] = useState<Record<string, 1 | -1>>({});
-  const cur = photos[Math.min(i, photos.length - 1)];
 
   // 다른 마커로 바뀌면 처음부터
-  useEffect(() => { setI(0); setFile(null); setText(''); setMsg(''); setErr(''); }, [point]);
+  useEffect(() => { setFile(null); setText(''); setMsg(''); setErr(''); }, [point]);
   useEffect(() => () => { if (file) URL.revokeObjectURL(file.url); }, [file]);
   useEffect(() => {
     const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
     addEventListener('keydown', k);
     return () => removeEventListener('keydown', k);
   }, [onClose]);
-  useEffect(() => { getPending(game).then(setPending).catch(() => setPending(null)); }, [game]);
-  const here = pending ? pending.items.filter((e) => e.p === point) : [];
+  const loadPending = (fresh = false) => getPending(game, fresh).then(setPending).catch(() => setPending(null));
+  useEffect(() => { loadPending(); }, [game]);
+  // 내가 바꾼 뒤: 스냅샷 다시 만들어질 때쯤 새로 받기
+  const changed = () => { onChanged(); setTimeout(() => loadPending(true), SNAP_DELAY); };
+
+  // 마커 사진(검증됨 먼저 최대 3장) + 거기 못 든 검증 중 사진
+  const shown = new Set(photos.map((e) => e.id));
+  const list: { e: PhotoEntry; base: string }[] = [
+    ...photos.map((e) => ({ e, base })),
+    ...(pending ? pending.items.filter((e) => e.p === point && !shown.has(e.id)).map((e) => ({ e: { ...e, s: 'p' as const }, base: pending.base })) : []),
+  ];
 
   const pick = async (f: File | undefined) => {
     setErr(''); setMsg('');
@@ -55,18 +62,22 @@ export default function PhotoDialog({ app, point, title, region, icon, done, onT
       await submitPhoto(account.user, game, point, text.trim(), file.blob, file.type);
       setFile(null); setText('');
       setMsg(t('photoSent'));
+      changed();
     } catch (e) { setErr(t(photoErr(e))); }
     setBusy(false);
   };
   const report = async (id: string) => {
     if (!account.user || !confirm(t('photoReportConfirm'))) return;
     setErr(''); setMsg('');
-    try { await reportPhoto(account.user, id); setMsg(t('photoReported')); } catch (e) { setErr(t(photoErr(e))); }
+    try { await reportPhoto(account.user, id); setMsg(t('photoReported')); changed(); } catch (e) { setErr(t(photoErr(e))); }
   };
   const vote = async (id: string, v: 1 | -1) => {
     if (!account.user) return;
     setErr(''); setMsg('');
-    try { await votePhoto(account.user, id, v); setVoted((o) => ({ ...o, [id]: v })); } catch (e) { setErr(t(photoErr(e))); }
+    try { await votePhoto(account.user, id, v); setVoted((o) => ({ ...o, [id]: v })); changed(); } catch (e: any) {
+      // 내 사진엔 투표 못 함: 조용히 넘김
+      if (!(e?.status === 403 && e?.data?.detail === 'Own photo')) setErr(t(photoErr(e)));
+    }
   };
 
   return (
@@ -77,44 +88,32 @@ export default function PhotoDialog({ app, point, title, region, icon, done, onT
         <button className="ib" type="button" aria-label={t('close')} onClick={onClose}><Ic id="close" /></button>
       </header>
 
-      {cur ? (
-        <figure className="ph-view">
-          <img src={photoUrl(base, cur)} alt="" />
-          {cur.t && <figcaption>{cur.t}</figcaption>}
-          <div className="ph-row">
-            {photos.length > 1 && <>
-              <button className="outline" type="button" onClick={() => setI((i + photos.length - 1) % photos.length)}>‹</button>
-              <span>{i + 1}/{photos.length}</span>
-              <button className="outline" type="button" onClick={() => setI((i + 1) % photos.length)}>›</button>
-            </>}
-            {account.user && <button className="link" type="button" onClick={() => report(cur.id)}>{t('photoReport')}</button>}
-          </div>
-        </figure>
-      ) : <p className="hint">{t('photoNone')}</p>}
-
       <button className={'mk-done ' + (done ? 'outline' : 'primary')} type="button" onClick={onToggle}>
         <Ic id="check" />{t(done ? 'markUncollect' : 'markCollect')}
       </button>
 
-      {here.length > 0 && <>
-        <h3>{t('photoPendingHere')}</h3>
-        <p className="hint">{t('photoVerifyHint')}</p>
-        {here.map((e) => (
+      {list.length ? list.map(({ e, base: b }) => {
+        const open = e.s === 'p';
+        return (
           <figure key={e.id} className="ph-view">
-            <img src={photoUrl(pending!.base, e)} alt="" loading="lazy" />
+            <img src={photoUrl(b, e)} alt="" loading="lazy" />
             {e.t && <figcaption>{e.t}</figcaption>}
-            {account.user && <div className="ph-row">
-              <button className={voted[e.id] === 1 ? 'primary' : 'outline'} type="button" onClick={() => vote(e.id, 1)}>{t('photoAgree')}</button>
-              <button className={voted[e.id] === -1 ? 'primary' : 'outline'} type="button" onClick={() => vote(e.id, -1)}>{t('photoDisagree')}</button>
-              <button className="link" type="button" onClick={() => report(e.id)}>{t('photoReport')}</button>
-            </div>}
+            <div className="ph-by">{e.b ? t('photoBy').replace('{n}', e.b) : t('photoByAnon')}
+              {open && <span className="ph-badge">{t('photoBadgePending')}</span>}</div>
+            <div className="ph-row ph-acts">
+              <button className={'ph-vote ' + (voted[e.id] === 1 ? 'on' : '')} type="button" disabled={!account.user || !open}
+                aria-label={t('photoAgree')} title={t('photoAgree')} onClick={() => vote(e.id, 1)}>👍 {e.u || 0}</button>
+              <button className={'ph-vote ' + (voted[e.id] === -1 ? 'on' : '')} type="button" disabled={!account.user || !open}
+                aria-label={t('photoDisagree')} title={t('photoDisagree')} onClick={() => vote(e.id, -1)}>👎 {e.n || 0}</button>
+              {account.user && <button className="link ph-report" type="button" onClick={() => report(e.id)}>{t('photoReport')}</button>}
+            </div>
           </figure>
-        ))}
-      </>}
+        );
+      }) : <p className="hint">{t('photoNone')}</p>}
 
       <h3>{t('photoSubmit')}</h3>
       {!account.user ? <p className="hint">{t('photoLogin')}</p> : <>
-        <p className="hint">{t('photoGuide')}</p>
+        <p className="hint">{t('photoGuide')} {t('photoNickHint')}</p>
         <label className="ph-file outline"><Ic id="cam" /><span>{t('photoPick')}</span>
           <input type="file" accept="image/*" hidden onChange={(e) => pick(e.target.files?.[0])} /></label>
         {file && <img className="ph-prev" src={file.url} alt="" />}

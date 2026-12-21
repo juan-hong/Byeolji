@@ -294,9 +294,9 @@
   "photoVerifyHint": "Ini foto penanda kiriman pemain lain. Setuju jika lokasinya benar, tidak setuju jika salah. 5 setuju menjadikannya foto penanda; 5 tidak setuju akan menghapusnya.",
   "photoVerifyEmpty": "Belum ada foto untuk diverifikasi.",
   "photoLogin": "Masuk untuk mengirim foto atau memberi suara.",
-  "photoNone": "Penanda ini belum punya foto yang disetujui.",
+  "photoNone": "Penanda ini belum punya foto.",
   "photoSubmit": "Kirim foto",
-  "photoGuide": "Unggah tangkapan layar game yang menunjukkan lokasi sumber daya ini. Kedua sudut bawah (tempat UID) ditutup otomatis. Dengan 5 setuju, foto ini menjadi foto penanda.",
+  "photoGuide": "Unggah tangkapan layar game yang menunjukkan lokasi sumber daya ini. Kedua sudut bawah (tempat UID) ditutup otomatis. Foto langsung terlihat oleh semua orang. 5 suka membuatnya terverifikasi; 5 tidak suka menurunkannya.",
   "photoPick": "Pilih foto",
   "photoTextHint": "Jelaskan lokasinya (mis.: di bawah tebing di balik batu, maks. 200 karakter)",
   "photoSend": "Unggah",
@@ -322,7 +322,11 @@
   "photoLimit": "Hari ini tidak bisa mengunggah foto lagi (10 per hari).",
   "photoTooNew": "Bisa memberi suara atau melapor 3 hari setelah mendaftar.",
   "photoTooBig": "Fotonya terlalu besar. Pilih foto lain.",
-  "photoFailed": "Gagal diproses. Coba lagi nanti."
+  "photoFailed": "Gagal diproses. Coba lagi nanti.",
+  "photoBy": "Kiriman {n}",
+  "photoByAnon": "Anonim",
+  "photoBadgePending": "Sedang diverifikasi",
+  "photoNickHint": "Fotomu menampilkan nama panggilan yang kamu atur di Halaman Saya."
  },
  "account": {
   "admin": "Admin",
@@ -365,6 +369,11 @@
   "ach_fav_d": "Tambahkan 3 favorit",
   "newAch": "Pencapaian terbuka: {name}",
   "loadError": "Gagal memuat progres. Coba muat ulang sebentar lagi.",
-  "hsr": "Star Rail"
+  "hsr": "Star Rail",
+  "nickname": "Nama panggilan",
+  "nickHint": "Ditampilkan pada foto kirimanmu (\"Kiriman …\"). 2–16 karakter; kosongkan agar anonim.",
+  "nickSave": "Simpan",
+  "nickSaved": "Tersimpan.",
+  "nickBad": "Nama panggilan harus 2–16 karakter."
  }
 }

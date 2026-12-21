@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Game, Notices } from '../../lib/api';
 import { getNotices } from '../../lib/api';
-import { getApproved, type Approved } from '../../lib/photos';
+import { SNAP_DELAY, getApproved, type Approved } from '../../lib/photos';
 import {
   GENSHIN_THEMES, PANEL_W, cardPoints, inMap, loadData, makeStore, makeT, markerIcon, nameIn, pickLang,
   type Card, type Data, type Dict, type MapRect, type Point,
@@ -265,11 +265,12 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       <MapView
         data={data} cur={cur} fitKey={fitKey} visible={visible} progress={progress} mk={s.mk} nameOf={nameOf} store={store}
         onToggle={toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; }}
-        photos={photos} photoHint={t('photoHoverHint')} onMenu={(pt, card) => setPhotoOf({ p: pt, card })} selected={photoOf ? photoOf.p[0] : null}
+        photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} onMenu={(pt, card) => setPhotoOf({ p: pt, card })} selected={photoOf ? photoOf.p[0] : null}
       />
       {photoOf && <PhotoDialog app={app} point={photoOf.p[0]} title={nameOf(photoOf.card)} photos={photos?.points[photoOf.p[0]] || []}
         region={regionOf(photoOf.p[1])} icon={markerIcon(photoOf.p)} done={progress.has(photoOf.p[0])} onToggle={() => toggle(photoOf.p[0])}
-        base={photos?.base || ''} onClose={() => setPhotoOf(null)} />}
+        base={photos?.base || ''} onClose={() => setPhotoOf(null)}
+        onChanged={() => setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY)} />}
       {votesOpen && <VoteDialog app={app} onClose={() => setVotesOpen(false)} onShow={showPoint} />}
       {floors.length > 1 && (
         <div id="floor-bar" role="group" aria-label={t('floor')}>
