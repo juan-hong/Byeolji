@@ -87,7 +87,7 @@ function NickRow({ app, user }: { app: App; user: User }) {
         <input className="nick-in" autoFocus maxLength={16} value={val} onChange={(e) => { setVal(e.target.value); setErr(''); }}
           onKeyDown={(e) => { if (e.key === 'Enter') save(); }} />
         {err && <div className="err">{err}</div>}
-        <div className="ph-row"><span style={{ marginRight: 'auto' }} />
+        <div className="ph-row ph-acts"><span style={{ marginRight: 'auto' }} />
           <button className="outline" type="button" onClick={() => setOpen(false)}>{t('cancel')}</button>
           <button className="primary" type="button" disabled={busy} onClick={save}>{t('nickSave')}</button></div>
       </div>
