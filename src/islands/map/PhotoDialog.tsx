@@ -75,8 +75,8 @@ export default function PhotoDialog({ app, point, title, region, icon, done, onT
     if (!account.user) return;
     setErr(''); setMsg('');
     try { await votePhoto(account.user, id, v); setVoted((o) => ({ ...o, [id]: v })); changed(); } catch (e: any) {
-      // 내 사진엔 투표 못 함: 조용히 넘김
-      if (!(e?.status === 403 && e?.data?.detail === 'Own photo')) setErr(t(photoErr(e)));
+      // 내 사진엔 투표 못 함
+      setErr(t(e?.status === 403 && e?.data?.detail === 'Own photo' ? 'photoOwnVote' : photoErr(e)));
     }
   };
 

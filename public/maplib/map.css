@@ -342,8 +342,11 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .ph-acts .ph-report { margin-left: auto; }
 .ph-tip .ph-badge { margin-left: 6px; }
 /* 계정 상자 닉네임 줄·팝업 */
-.nick-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; font-size: 14px; }
-.nick-row span { color: var(--dim, #8a97a6); }
-.nick-row b { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nick-row { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: var(--card); margin-bottom: 12px; }
+.nick-row div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.nick-row small { color: var(--dim, #8a97a6); font-size: 12px; }
+.nick-row b { color: var(--heading); font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nick-btn { flex: none; height: 32px; padding: 0 14px; border: 1.2px solid var(--line-strong); border-radius: 16px; background: none; color: var(--heading); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.nick-btn:hover { border-color: var(--accent); color: var(--accent); }
 .nick-in { width: 100%; min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: rgba(0,0,0,.2); color: inherit; font: inherit; }
 .nick-in:focus { outline: none; border-color: var(--gold, #d8b15a); }

@@ -77,8 +77,10 @@ function NickRow({ app, user }: { app: App; user: User }) {
   };
 
   return <>
-    <div className="nick-row"><span>{t('nickname')}</span><b>{nick || t('nickNone')}</b>
-      <button className="link" type="button" onClick={() => { setVal(nick); setErr(''); setOpen(true); }}>{t('nickEdit')}</button></div>
+    <div className="nick-row">
+      <div><small>{t('nickname')}</small><b>{nick || t('nickNone')}</b></div>
+      <button className="nick-btn" type="button" onClick={() => { setVal(nick); setErr(''); setOpen(true); }}>{t('nickEdit')}</button>
+    </div>
     {open && <div className="ph-back" onClick={() => setOpen(false)}>
       <div className="ph-dlg" role="dialog" aria-label={t('nickname')} onClick={(e) => e.stopPropagation()}>
         <header><h3>{t('nickname')}</h3>

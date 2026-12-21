@@ -334,7 +334,8 @@
   "nickBad": "Nama panggilan harus 2–16 karakter.",
   "nickTaken": "Nama panggilan itu sudah dipakai.",
   "nickNone": "Tidak ada (anonim)",
-  "nickEdit": "Ubah"
+  "nickEdit": "Ubah",
+  "photoOwnVote": "Kamu tidak bisa memberi suara pada fotomu sendiri."
  },
  "account": {
   "admin": "Admin",
