@@ -298,7 +298,7 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 #floor-bar button.on { background: var(--accent); color: var(--ink, #0B1A20); }
 
 /* 사진 제보: 마커 호버 사진, 사진 창, 검증 창 */
-.mk.ph::after { content: ''; position: absolute; right: -2px; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: #F4C150; border: 1.5px solid #10171F; }
+.mk.mk-ph::after { content: ''; position: absolute; right: -2px; top: -2px; width: 9px; height: 9px; border-radius: 50%; background: #F4C150; border: 1.5px solid #10171F; }
 .leaflet-tooltip.ph-tt { padding: 0; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 9px; color: inherit; box-shadow: 0 6px 20px rgba(0,0,0,.45); }
 .leaflet-tooltip.ph-tt::before { display: none; }
 .ph-tip { width: 260px; white-space: normal; }

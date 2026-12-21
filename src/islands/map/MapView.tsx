@@ -104,7 +104,7 @@ export default function MapView(props: Props) {
       const done = c.items.filter((v) => progress.has(v.p[0])).length;
       const single = c.items.length === 1;
       const ph = single && photos && safeBase(photos.base) ? (photos.points[first.p[0]] || []).filter((e) => safeFile(e.f)) : [];
-      const cls = 'mk' + (single && done ? ' done' : '') + (first.p[4] ? ' under' : '') + (ph.length ? ' ph' : '') + (single && first.p[0] === selected ? ' sel' : '');
+      const cls = 'mk' + (single && done ? ' done' : '') + (first.p[4] ? ' under' : '') + (ph.length ? ' mk-ph' : '') + (single && first.p[0] === selected ? ' sel' : '');
       const n = single ? '' : `<span class="n">${done}/${c.items.length}</span>`;
       const sz = Math.round(MK * (Number(mk) || 1));
       const ic = Lf.divIcon({
