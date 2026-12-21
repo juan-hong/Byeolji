@@ -277,7 +277,7 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
                 if (v && (v.length < 2 || v.length > 16)) { setNickMsg(t('nickBad')); return; }
                 setNickMsg('');
                 setNickname(user, v).then((r) => { setNick(r.nickname || ''); setNickEdit(null); setNickMsg(t('nickSaved')); },
-                  (e) => setNickMsg(t(e?.status === 409 ? 'nickTaken' : 'nickBad')));
+                  (e) => setNickMsg(t(e?.status === 409 ? 'nickTaken' : e?.data?.detail === 'Nickname reserved' ? 'nickReserved' : 'nickBad')));
               }}>
                 <span className="k">{t('nickname')}</span>
                 <input autoFocus value={nickEdit} maxLength={16} aria-label={t('nickname')} onChange={(e) => { setNickEdit(e.target.value); setNickMsg(''); }} />

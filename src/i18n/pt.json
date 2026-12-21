@@ -334,7 +334,8 @@
   "nickBad": "O apelido deve ter de 2 a 16 caracteres.",
   "nickTaken": "Esse apelido já está em uso.",
   "nickNone": "Nenhum (anônimo)",
-  "nickEdit": "Alterar"
+  "nickEdit": "Alterar",
+  "nickReserved": "Não é possível usar apelidos que pareçam da equipe."
  },
  "account": {
   "admin": "Admin",
@@ -386,6 +387,7 @@
   "nickTaken": "Esse apelido já está em uso.",
   "nickNone": "Nenhum (anônimo)",
   "nickEdit": "Alterar",
-  "nickCancel": "Cancelar"
+  "nickCancel": "Cancelar",
+  "nickReserved": "Não é possível usar apelidos que pareçam da equipe."
  }
 }

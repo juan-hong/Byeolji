@@ -334,7 +334,8 @@
   "nickBad": "Nickname must be 2–16 characters.",
   "nickTaken": "That nickname is already taken.",
   "nickNone": "None (anonymous)",
-  "nickEdit": "Change"
+  "nickEdit": "Change",
+  "nickReserved": "Names that look like staff can't be used."
  },
  "account": {
   "admin": "Admin",
@@ -386,6 +387,7 @@
   "nickTaken": "That nickname is already taken.",
   "nickNone": "None (anonymous)",
   "nickEdit": "Change",
-  "nickCancel": "Cancel"
+  "nickCancel": "Cancel",
+  "nickReserved": "Names that look like staff can't be used."
  }
 }

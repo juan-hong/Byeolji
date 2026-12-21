@@ -334,7 +334,8 @@
   "nickBad": "El apodo debe tener de 2 a 16 caracteres.",
   "nickTaken": "Ese apodo ya está en uso.",
   "nickNone": "Ninguno (anónimo)",
-  "nickEdit": "Cambiar"
+  "nickEdit": "Cambiar",
+  "nickReserved": "No se pueden usar apodos que parezcan del equipo."
  },
  "account": {
   "admin": "Admin",
@@ -386,6 +387,7 @@
   "nickTaken": "Ese apodo ya está en uso.",
   "nickNone": "Ninguno (anónimo)",
   "nickEdit": "Cambiar",
-  "nickCancel": "Cancelar"
+  "nickCancel": "Cancelar",
+  "nickReserved": "No se pueden usar apodos que parezcan del equipo."
  }
 }

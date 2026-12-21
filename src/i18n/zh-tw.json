@@ -334,7 +334,8 @@
   "nickBad": "暱稱需為2~16個字。",
   "nickTaken": "該暱稱已被他人使用。",
   "nickNone": "無（匿名）",
-  "nickEdit": "變更"
+  "nickEdit": "變更",
+  "nickReserved": "不能使用容易被誤認為官方人員的暱稱。"
  },
  "account": {
   "admin": "管理員",
@@ -386,6 +387,7 @@
   "nickTaken": "該暱稱已被他人使用。",
   "nickNone": "無（匿名）",
   "nickEdit": "變更",
-  "nickCancel": "取消"
+  "nickCancel": "取消",
+  "nickReserved": "不能使用容易被誤認為官方人員的暱稱。"
  }
 }

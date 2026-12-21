@@ -334,7 +334,8 @@
   "nickBad": "Nama panggilan harus 2–16 karakter.",
   "nickTaken": "Nama panggilan itu sudah dipakai.",
   "nickNone": "Tidak ada (anonim)",
-  "nickEdit": "Ubah"
+  "nickEdit": "Ubah",
+  "nickReserved": "Nama yang mirip staf tidak bisa dipakai."
  },
  "account": {
   "admin": "Admin",
@@ -386,6 +387,7 @@
   "nickTaken": "Nama panggilan itu sudah dipakai.",
   "nickNone": "Tidak ada (anonim)",
   "nickEdit": "Ubah",
-  "nickCancel": "Batal"
+  "nickCancel": "Batal",
+  "nickReserved": "Nama yang mirip staf tidak bisa dipakai."
  }
 }
