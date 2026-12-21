@@ -91,7 +91,7 @@
   "privacy.title": "隱私",
   "privacy.text": "遊戲畫面只用於辨識地圖位置，絕不會傳送到你的電腦之外。登入僅用於同步，為選用功能。",
   "privacy.link": "隱私權政策",
-  "footer": "Byeolji 是與 HoYoverse、庫洛遊戲無關的個人粉絲專案，原神、鳴潮及其遊戲資料、圖片的權利分別歸 HoYoverse、庫洛遊戲所有。",
+  "footer": "Byeolji 是與 HoYoverse、庫洛遊戲無關的個人粉絲專案，原神、崩壞：星穹鐵道（HoYoverse）、鳴潮（庫洛遊戲）及其遊戲資料、圖片的權利歸各自的遊戲公司所有。",
   "hub.getapp": "下載應用程式",
   "plat.title": "網頁 · PC · Android，一個帳號通用",
   "plat.sub": "無論在哪裡標記，紀錄都會同步。登入是選擇性的。",
@@ -383,6 +383,9 @@
   "nickSave": "儲存",
   "nickSaved": "已儲存。",
   "nickBad": "暱稱需為2~16個字。",
-  "nickTaken": "該暱稱已被他人使用。"
+  "nickTaken": "該暱稱已被他人使用。",
+  "nickNone": "無（匿名）",
+  "nickEdit": "變更",
+  "nickCancel": "取消"
  }
 }

@@ -72,6 +72,8 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
   // 사진 제보에 보이는 닉네임. null = 아직 모름
   const [nick, setNick] = useState<string | null>(null);
   const [nickMsg, setNickMsg] = useState('');
+  // null = 보기, 문자열 = 고치는 중
+  const [nickEdit, setNickEdit] = useState<string | null>(null);
   const [tick, setTick] = useState(0);
   const [toastText, setToast] = useState<string | null>(null);
   const userRef = useRef<User | null>(null);
@@ -265,6 +267,24 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
             <div className="facts"><span>{t('provider_' + provider)}</span>
               <span>{fmt('joined', { d: fmtDate(user.metadata.creationTime) })}</span>
               <span>{fmt('lastSeen', { d: fmtDate(user.metadata.lastSignInTime) })}</span></div>
+            {nick !== null && (nickEdit === null
+              ? <div className="nick"><span className="k">{t('nickname')}</span><b>{nick || t('nickNone')}</b>
+                <button className="link" type="button" onClick={() => { setNickEdit(nick); setNickMsg(''); }}>{t('nickEdit')}</button>
+                {nickMsg && <span className="nick-msg">{nickMsg}</span>}</div>
+              : <form className="nick" onSubmit={(e) => {
+                e.preventDefault();
+                const v = nickEdit.trim();
+                if (v && (v.length < 2 || v.length > 16)) { setNickMsg(t('nickBad')); return; }
+                setNickMsg('');
+                setNickname(user, v).then((r) => { setNick(r.nickname || ''); setNickEdit(null); setNickMsg(t('nickSaved')); },
+                  (e) => setNickMsg(t(e?.status === 409 ? 'nickTaken' : 'nickBad')));
+              }}>
+                <span className="k">{t('nickname')}</span>
+                <input autoFocus value={nickEdit} maxLength={16} aria-label={t('nickname')} onChange={(e) => { setNickEdit(e.target.value); setNickMsg(''); }} />
+                <button className="btn sm primary" type="submit">{t('nickSave')}</button>
+                <button className="btn sm" type="button" onClick={() => { setNickEdit(null); setNickMsg(''); }}>{t('nickCancel')}</button>
+                <small className="nick-hint">{nickMsg || t('nickHint')}</small>
+              </form>)}
           </div>
           <div className="row">
             <button className="btn" id="acc-out" type="button" onClick={() => run(logOut)}>{t('signOut')}</button>
@@ -273,21 +293,6 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
         </div>
         {msgs}
       </div>
-
-      {nick !== null && <div className="card">
-        <form className="nick" onSubmit={(e) => {
-          e.preventDefault();
-          const v = nick.trim();
-          if (v && (v.length < 2 || v.length > 16)) { setNickMsg(t('nickBad')); return; }
-          setNickMsg('');
-          setNickname(user, v).then((r) => { setNick(r.nickname || ''); setNickMsg(t('nickSaved')); }, (e) => setNickMsg(t(e?.status === 409 ? 'nickTaken' : 'nickBad')));
-        }}>
-          <label><b>{t('nickname')}</b><small>{t('nickHint')}</small>
-            <input value={nick} maxLength={16} onChange={(e) => { setNick(e.target.value); setNickMsg(''); }} /></label>
-          <button className="btn primary" type="submit">{t('nickSave')}</button>
-        </form>
-        {nickMsg && <p className="nick-msg">{nickMsg}</p>}
-      </div>}
 
       <div className="card">
         <div className="stats">

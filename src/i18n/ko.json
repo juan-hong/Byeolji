@@ -2,7 +2,7 @@
  "site": {
   "nav.download": "다운로드",
   "nav.guide": "사용법",
-  "footer": "Byeolji는 HoYoverse, Kuro Games와 관계없는 개인 팬 프로젝트이며, 원신·명조와 게임 데이터·이미지의 권리는 각각 HoYoverse, Kuro Games에 있습니다.",
+  "footer": "Byeolji는 HoYoverse, Kuro Games와 관계없는 개인 팬 프로젝트이며, 원신·붕괴: 스타레일(HoYoverse), 명조(Kuro Games)와 게임 데이터·이미지의 권리는 각 게임사에 있습니다.",
   "nav.about": "소개·자주 묻는 질문",
   "install.title": "설치할 때 뜨는 경고",
   "install.why": "크롬이나 Windows가 \"위험할 수 있다\"고 경고합니다. 바이러스가 있어서가 아니라, 개인이 만든 무료 프로그램이라 아직 코드 서명(제작자 확인 도장)이 없고, 새 버전이 나올 때마다 받은 사람 수가 0부터 다시 세어지기 때문입니다. 설치 파일은 꼭 이 페이지의 내려받기 버튼(GitHub)에서만 받아 주세요.",
@@ -376,6 +376,9 @@
   "nickSave": "저장",
   "nickSaved": "저장했어요.",
   "nickBad": "닉네임은 2~16자로 정해 주세요.",
-  "nickTaken": "이미 다른 사람이 쓰는 닉네임이에요."
+  "nickTaken": "이미 다른 사람이 쓰는 닉네임이에요.",
+  "nickNone": "없음 (익명)",
+  "nickEdit": "바꾸기",
+  "nickCancel": "취소"
  }
 }

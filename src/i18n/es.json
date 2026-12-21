@@ -91,7 +91,7 @@
   "privacy.title": "Privacidad",
   "privacy.text": "La imagen del juego solo se usa para reconocer la posición en el mapa y nunca sale de tu PC. Iniciar sesión solo sirve para sincronizar y es opcional.",
   "privacy.link": "Política de privacidad",
-  "footer": "Byeolji es un proyecto personal de fans sin relación con HoYoverse ni Kuro Games. Los derechos de Genshin Impact, Wuthering Waves y de sus datos e imágenes pertenecen a HoYoverse y Kuro Games respectivamente.",
+  "footer": "Byeolji es un proyecto personal de fans sin relación con HoYoverse ni Kuro Games. Los derechos de Genshin Impact y Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games) y de sus datos e imágenes pertenecen a sus respectivas empresas.",
   "hub.getapp": "Descargar la app",
   "plat.title": "Web · PC · Android, una sola cuenta",
   "plat.sub": "Tus marcas te siguen donde las hagas. Iniciar sesión es opcional.",
@@ -383,6 +383,9 @@
   "nickSave": "Guardar",
   "nickSaved": "Guardado.",
   "nickBad": "El apodo debe tener de 2 a 16 caracteres.",
-  "nickTaken": "Ese apodo ya está en uso."
+  "nickTaken": "Ese apodo ya está en uso.",
+  "nickNone": "Ninguno (anónimo)",
+  "nickEdit": "Cambiar",
+  "nickCancel": "Cancelar"
  }
 }

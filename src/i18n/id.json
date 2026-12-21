@@ -91,7 +91,7 @@
   "privacy.title": "Privasi",
   "privacy.text": "Layar game hanya dipakai untuk mengenali posisi peta dan tidak pernah dikirim keluar dari PC-mu. Login hanya untuk sinkronisasi dan bersifat opsional.",
   "privacy.link": "Kebijakan privasi",
-  "footer": "Byeolji adalah proyek penggemar pribadi yang tidak terkait dengan HoYoverse maupun Kuro Games. Hak atas Genshin Impact, Wuthering Waves, serta data dan gambar game masing-masing milik HoYoverse dan Kuro Games.",
+  "footer": "Byeolji adalah proyek penggemar pribadi yang tidak terkait dengan HoYoverse maupun Kuro Games. Hak atas Genshin Impact dan Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games), serta data dan gambar game milik perusahaan masing-masing.",
   "hub.getapp": "Unduh aplikasi",
   "plat.title": "Web · PC · Android, satu akun",
   "plat.sub": "Tanda yang Anda buat tetap tersimpan di mana pun. Masuk akun bersifat opsional.",
@@ -383,6 +383,9 @@
   "nickSave": "Simpan",
   "nickSaved": "Tersimpan.",
   "nickBad": "Nama panggilan harus 2–16 karakter.",
-  "nickTaken": "Nama panggilan itu sudah dipakai."
+  "nickTaken": "Nama panggilan itu sudah dipakai.",
+  "nickNone": "Tidak ada (anonim)",
+  "nickEdit": "Ubah",
+  "nickCancel": "Batal"
  }
 }

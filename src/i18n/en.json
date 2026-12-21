@@ -91,7 +91,7 @@
   "privacy.title": "Privacy",
   "privacy.text": "Your game screen is only used to recognize the map position and never leaves your PC. Signing in is only for syncing and is optional.",
   "privacy.link": "Privacy policy",
-  "footer": "Byeolji is a personal fan project, not affiliated with HoYoverse or Kuro Games. Genshin Impact, Wuthering Waves and their game data and images belong to HoYoverse and Kuro Games respectively.",
+  "footer": "Byeolji is a personal fan project, not affiliated with HoYoverse or Kuro Games. Genshin Impact and Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games) and their game data and images belong to their respective publishers.",
   "hub.getapp": "Get the app",
   "plat.title": "Web · PC · Android, one account",
   "plat.sub": "Your checks carry over wherever you make them. Signing in is optional.",
@@ -383,6 +383,9 @@
   "nickSave": "Save",
   "nickSaved": "Saved.",
   "nickBad": "Nickname must be 2–16 characters.",
-  "nickTaken": "That nickname is already taken."
+  "nickTaken": "That nickname is already taken.",
+  "nickNone": "None (anonymous)",
+  "nickEdit": "Change",
+  "nickCancel": "Cancel"
  }
 }
