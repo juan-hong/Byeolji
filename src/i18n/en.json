@@ -334,8 +334,7 @@
   "nickBad": "Nickname must be 2–16 characters.",
   "nickTaken": "That nickname is already taken.",
   "nickNone": "None (anonymous)",
-  "nickEdit": "Change",
-  "photoOwnVote": "You can't vote on your own photo."
+  "nickEdit": "Change"
  },
  "account": {
   "admin": "Admin",

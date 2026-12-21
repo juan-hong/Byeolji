@@ -334,8 +334,7 @@
   "nickBad": "O apelido deve ter de 2 a 16 caracteres.",
   "nickTaken": "Esse apelido já está em uso.",
   "nickNone": "Nenhum (anônimo)",
-  "nickEdit": "Alterar",
-  "photoOwnVote": "Você não pode votar na sua própria foto."
+  "nickEdit": "Alterar"
  },
  "account": {
   "admin": "Admin",

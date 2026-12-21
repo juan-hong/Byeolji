@@ -332,8 +332,7 @@
   "nickBad": "昵称需为2~16个字。",
   "nickTaken": "该昵称已被他人使用。",
   "nickNone": "无（匿名）",
-  "nickEdit": "更改",
-  "photoOwnVote": "不能给自己的照片投票。"
+  "nickEdit": "更改"
  },
  "account": {
   "admin": "管理员",

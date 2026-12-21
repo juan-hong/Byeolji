@@ -29,6 +29,8 @@ export default function PhotoDialog({ app, point, title, region, icon, done, onT
   const [err, setErr] = useState('');
   const [pending, setPending] = useState<{ base: string; items: PendingEntry[] } | null>(null);
   const [voted, setVoted] = useState<Record<string, 1 | -1>>({});
+  // 투표 응답의 표 수. 스냅샷 다시 만들어지기 전에도 바로 보임
+  const [counts, setCounts] = useState<Record<string, { u: number; n: number }>>({});
 
   // 다른 마커로 바뀌면 처음부터
   useEffect(() => { setFile(null); setText(''); setMsg(''); setErr(''); }, [point]);
@@ -74,10 +76,12 @@ export default function PhotoDialog({ app, point, title, region, icon, done, onT
   const vote = async (id: string, v: 1 | -1) => {
     if (!account.user) return;
     setErr(''); setMsg('');
-    try { await votePhoto(account.user, id, v); setVoted((o) => ({ ...o, [id]: v })); changed(); } catch (e: any) {
-      // 내 사진엔 투표 못 함
-      setErr(t(e?.status === 403 && e?.data?.detail === 'Own photo' ? 'photoOwnVote' : photoErr(e)));
-    }
+    try {
+      const r = await votePhoto(account.user, id, v);
+      setVoted((o) => ({ ...o, [id]: v }));
+      if (typeof r?.up === 'number') setCounts((o) => ({ ...o, [id]: { u: r.up, n: r.down } }));
+      changed();
+    } catch (e) { setErr(t(photoErr(e))); }
   };
 
   return (
@@ -94,6 +98,7 @@ export default function PhotoDialog({ app, point, title, region, icon, done, onT
 
       {list.length ? list.map(({ e, base: b }) => {
         const open = e.s === 'p';
+        const c = counts[e.id] ?? { u: e.u || 0, n: e.n || 0 };
         return (
           <figure key={e.id} className="ph-view">
             <img src={photoUrl(b, e)} alt="" loading="lazy" />
@@ -102,9 +107,9 @@ export default function PhotoDialog({ app, point, title, region, icon, done, onT
               {open && <span className="ph-badge">{t('photoBadgePending')}</span>}</div>
             <div className="ph-row ph-acts">
               <button className={'ph-vote ' + (voted[e.id] === 1 ? 'on' : '')} type="button" disabled={!account.user || !open}
-                aria-label={t('photoAgree')} title={t('photoAgree')} onClick={() => vote(e.id, 1)}>👍 {e.u || 0}</button>
+                aria-label={t('photoAgree')} title={t('photoAgree')} onClick={() => vote(e.id, 1)}>👍 {c.u}</button>
               <button className={'ph-vote ' + (voted[e.id] === -1 ? 'on' : '')} type="button" disabled={!account.user || !open}
-                aria-label={t('photoDisagree')} title={t('photoDisagree')} onClick={() => vote(e.id, -1)}>👎 {e.n || 0}</button>
+                aria-label={t('photoDisagree')} title={t('photoDisagree')} onClick={() => vote(e.id, -1)}>👎 {c.n}</button>
               {account.user && <button className="link ph-report" type="button" onClick={() => report(e.id)}>{t('photoReport')}</button>}
             </div>
           </figure>

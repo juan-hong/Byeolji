@@ -332,8 +332,7 @@
   "nickBad": "ニックネームは2〜16文字で設定してください。",
   "nickTaken": "そのニックネームはすでに使われています。",
   "nickNone": "なし（匿名）",
-  "nickEdit": "変更",
-  "photoOwnVote": "自分の写真には投票できません。"
+  "nickEdit": "変更"
  },
  "account": {
   "admin": "管理者",
