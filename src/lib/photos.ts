@@ -10,7 +10,9 @@ const MAX_SIDE = 1280;
 // s: a 검증됨 / p 검증 중, u·n: 좋아요·싫어요 수, b: 올린 사람 닉네임 (예전 스냅샷엔 없음)
 export type PhotoEntry = { id: string; f: string; t: string; s?: 'a' | 'p'; u?: number; n?: number; b?: string };
 export type PendingEntry = PhotoEntry & { p: number };
-export type Approved = { base: string; points: Record<string, PhotoEntry[]> };
+// new: 빠진 곳 제보로 생긴 지점 (지점 id -> 분류·지역·캔버스 좌표)
+export type NewPoint = { label: number; area: number; x: number; y: number };
+export type Approved = { base: string; points: Record<string, PhotoEntry[]>; new?: Record<string, NewPoint> };
 export type Pending = { base: string; items: PendingEntry[] };
 
 // fresh: 내가 올리거나 투표한 직후. 브라우저 캐시 건너뜀
@@ -58,8 +60,8 @@ export async function preparePhoto(file: File, maskUid = true): Promise<{ blob: 
 
 type Upload = { id: string; upload_url: string; headers: Record<string, string> };
 
-export async function submitPhoto(u: User, game: Game, point: number, text: string, blob: Blob, type: string) {
-  const up: Upload = await call(u, 'POST', '/v1/photos', { game, point, text: text.slice(0, PHOTO_TEXT_MAX), size: blob.size, type });
+export async function submitPhoto(u: User, game: Game, point: number, text: string, blob: Blob, type: string, nw?: NewPoint) {
+  const up: Upload = await call(u, 'POST', '/v1/photos', { game, point, text: text.slice(0, PHOTO_TEXT_MAX), size: blob.size, type, ...(nw ? { new: nw } : {}) });
   const res = await fetch(up.upload_url, { method: 'PUT', headers: up.headers, body: blob });
   if (!res.ok) throw new Error('upload ' + res.status);
   return call(u, 'POST', `/v1/photos/${up.id}/done`);

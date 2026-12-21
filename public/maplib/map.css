@@ -318,6 +318,8 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .ph-file { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; align-self: flex-start; }
 .ph-file svg { width: 18px; height: 18px; fill: currentColor; }
 .ph-text { width: 100%; box-sizing: border-box; resize: vertical; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: transparent; color: inherit; }
+.np-cat { width: 100%; box-sizing: border-box; font: inherit; padding: 8px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--panel, transparent); color: inherit; margin-bottom: 8px; }
+.picking .leaflet-container { cursor: crosshair; }
 
 /* 마커 정보 창: 오른쪽 고정, 폰은 아래 시트 */
 .mk.sel { outline: 3px solid #F4C150; outline-offset: 2px; }

@@ -65,6 +65,20 @@ export function cardPoints(data: Data, card: Card, region: number | null) {
   return out;
 }
 
+/** 빠진 곳 제보 지점을 데이터에 붙인 사본. 원본은 그대로 */
+export function withNew(d: Data, nw: Record<string, { label: number; area: number; x: number; y: number }>): Data {
+  const points = { ...d.points };
+  const all = [...d.all];
+  const have = new Set(d.all.map((p) => p[0]));
+  for (const [id, n] of Object.entries(nw)) {
+    if (have.has(+id) || !d.points[n.label]) continue;
+    const p: Point = [+id, n.area, n.x, n.y, 0, n.label, undefined];
+    points[n.label] = [...points[n.label], p];
+    all.push(p);
+  }
+  return { ...d, points, all };
+}
+
 export async function loadData(): Promise<Data> {
   const [layout, cats, points] = await Promise.all(['layout', 'categories', 'points'].map((f) => fetch(`data/${f}.json`).then((r) => r.json())));
   const byName = new Map<string, Card>();

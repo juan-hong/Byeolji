@@ -319,7 +319,7 @@
   "photoApprove": "通过",
   "photoReject": "拒绝",
   "photoDelete": "删除",
-  "photoLimit": "今天不能再上传照片了（每天10张）。",
+  "photoLimit": "今天不能再上传照片了（每天100张）。",
   "photoTooNew": "注册3天后才能投票或举报。",
   "photoTooBig": "照片太大，请选择其他照片。",
   "photoFailed": "处理失败，请稍后再试。",
@@ -337,7 +337,12 @@
   "nickEdit": "更改",
   "nickReserved": "不能使用容易被误认为官方人员的昵称。",
   "unofficial_silver": "与 Elementa 无关的非官方粉丝工具。白银之城及其游戏数据、图片的权利归 Elementa 所有。",
-  "guide4_silver": "登录后获取记录会保存到账号，在其他设备上也能继续。"
+  "guide4_silver": "登录后获取记录会保存到账号，在其他设备上也能继续。",
+  "newPoint": "报告缺失地点",
+  "newPointPick": "请在地图上点击要报告的位置",
+  "newPointTitle": "报告缺失地点",
+  "newPointCat": "分类",
+  "newPointGuide": "请只上传地图上没有的地点。选择分类并附上该位置的照片后，会立即显示为“验证中”标记，由其他人投票确认。"
  },
  "account": {
   "admin": "管理员",

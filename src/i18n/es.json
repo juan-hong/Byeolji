@@ -321,7 +321,7 @@
   "photoApprove": "Aprobar",
   "photoReject": "Rechazar",
   "photoDelete": "Borrar",
-  "photoLimit": "Hoy no puedes subir más fotos (10 al día).",
+  "photoLimit": "Hoy no puedes subir más fotos (100 al día).",
   "photoTooNew": "Puedes votar o denunciar 3 días después de registrarte.",
   "photoTooBig": "La foto es demasiado grande. Elige otra.",
   "photoFailed": "No se pudo procesar. Inténtalo más tarde.",
@@ -339,7 +339,12 @@
   "nickEdit": "Cambiar",
   "nickReserved": "No se pueden usar apodos que parezcan del equipo.",
   "unofficial_silver": "Herramienta no oficial hecha por fans, sin relación con Elementa. Los derechos de Silver Palace y sus datos e imágenes pertenecen a Elementa.",
-  "guide4_silver": "Inicia sesión para guardar tu progreso en la cuenta y seguir en otros dispositivos."
+  "guide4_silver": "Inicia sesión para guardar tu progreso en la cuenta y seguir en otros dispositivos.",
+  "newPoint": "Informar de un lugar que falta",
+  "newPointPick": "Toca el lugar en el mapa",
+  "newPointTitle": "Informar de un lugar que falta",
+  "newPointCat": "Categoría",
+  "newPointGuide": "Informa solo de lugares que no están en el mapa. Elige la categoría y adjunta una foto del lugar. Aparece al momento como marcador \"en verificación\" y otros lo confirman votando."
  },
  "account": {
   "admin": "Admin",

@@ -26,6 +26,9 @@ type Props = {
   selected: number | null;
   onArea: (area: number | null) => void;
   onReady: (api: { invalidate: () => void; focus: (p: Point) => void }) => void;
+  // 빠진 곳 제보 자리 고르는 중이면 지도 클릭 = 자리
+  picking: boolean;
+  onPick: (x: number, y: number) => void;
 };
 
 // 최대 확대. 원본 타일(0)보다 4배까지 늘려 봄
@@ -222,6 +225,9 @@ export default function MapView(props: Props) {
       if (keep) m.setView([saved![1], saved![0]], saved![2]);
       showMap(cur, !keep);
       shown.current = cur.key + ':' + p.current.fitKey;
+      m.on('click', (e: Leaflet.LeafletMouseEvent) => {
+        if (p.current.picking) p.current.onPick(Math.round(e.latlng.lng), Math.round(e.latlng.lat));
+      });
       m.on('zoomend moveend', () => {
         const c = m.getCenter();
         p.current.store.set('view', [Math.round(c.lng), Math.round(c.lat), m.getZoom()]);

@@ -314,7 +314,7 @@
   "photoApprove": "승인",
   "photoReject": "거절",
   "photoDelete": "지우기",
-  "photoLimit": "오늘은 사진을 더 올릴 수 없어요 (하루 10장).",
+  "photoLimit": "오늘은 사진을 더 올릴 수 없어요 (하루 100장).",
   "photoTooNew": "가입 후 3일이 지나야 투표·신고할 수 있어요.",
   "photoTooBig": "사진이 너무 커요. 다른 사진을 골라 주세요.",
   "photoFailed": "처리하지 못했어요. 잠시 뒤 다시 해 주세요.",
@@ -332,7 +332,12 @@
   "nickEdit": "바꾸기",
   "nickReserved": "운영진으로 오해할 수 있는 닉네임은 쓸 수 없어요.",
   "unofficial_silver": "Elementa와 관계없는 비공식 팬 도구입니다. 실버 팰리스와 게임 데이터·이미지의 권리는 Elementa에 있습니다.",
-  "guide4_silver": "로그인하면 획득 기록이 계정에 저장되어 다른 기기에서도 이어집니다."
+  "guide4_silver": "로그인하면 획득 기록이 계정에 저장되어 다른 기기에서도 이어집니다.",
+  "newPoint": "빠진 곳 제보",
+  "newPointPick": "지도에서 제보할 자리를 누르세요",
+  "newPointTitle": "빠진 곳 제보",
+  "newPointCat": "분류",
+  "newPointGuide": "지도에 없는 곳만 올려 주세요. 분류를 고르고 그 자리를 찍은 사진을 붙이면 바로 '검증 중' 마커로 보이고, 다른 사람들의 투표로 확인돼요."
  },
  "account": {
   "admin": "관리자",

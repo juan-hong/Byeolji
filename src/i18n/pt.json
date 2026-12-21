@@ -321,7 +321,7 @@
   "photoApprove": "Aprovar",
   "photoReject": "Rejeitar",
   "photoDelete": "Apagar",
-  "photoLimit": "Você não pode enviar mais fotos hoje (10 por dia).",
+  "photoLimit": "Você não pode enviar mais fotos hoje (100 por dia).",
   "photoTooNew": "Você pode votar ou denunciar 3 dias após criar a conta.",
   "photoTooBig": "A foto é grande demais. Escolha outra.",
   "photoFailed": "Algo deu errado. Tente novamente mais tarde.",
@@ -339,7 +339,12 @@
   "nickEdit": "Alterar",
   "nickReserved": "Não é possível usar apelidos que pareçam da equipe.",
   "unofficial_silver": "Ferramenta não oficial de fã, sem vínculo com a Elementa. Silver Palace e seus dados e imagens pertencem à Elementa.",
-  "guide4_silver": "Entre na conta para salvar seu progresso e continuar em outros dispositivos."
+  "guide4_silver": "Entre na conta para salvar seu progresso e continuar em outros dispositivos.",
+  "newPoint": "Informar local faltando",
+  "newPointPick": "Toque no local no mapa",
+  "newPointTitle": "Informar local faltando",
+  "newPointCat": "Categoria",
+  "newPointGuide": "Envie apenas locais que não estão no mapa. Escolha a categoria e anexe uma foto do local. Ele aparece na hora como marcador \"em verificação\" e outras pessoas confirmam votando."
  },
  "account": {
   "admin": "Admin",

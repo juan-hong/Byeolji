@@ -321,7 +321,7 @@
   "photoApprove": "通過",
   "photoReject": "拒絕",
   "photoDelete": "刪除",
-  "photoLimit": "今天不能再上傳照片了（每天10張）。",
+  "photoLimit": "今天不能再上傳照片了（每天100張）。",
   "photoTooNew": "註冊3天後才能投票或檢舉。",
   "photoTooBig": "照片太大，請選擇其他照片。",
   "photoFailed": "處理失敗，請稍後再試。",
@@ -339,7 +339,12 @@
   "nickEdit": "變更",
   "nickReserved": "不能使用容易被誤認為官方人員的暱稱。",
   "unofficial_silver": "與 Elementa 無關的非官方粉絲工具。白銀之城及其遊戲資料、圖片的權利歸 Elementa 所有。",
-  "guide4_silver": "登入後獲取紀錄會儲存到帳號，在其他裝置上也能繼續。"
+  "guide4_silver": "登入後獲取紀錄會儲存到帳號，在其他裝置上也能繼續。",
+  "newPoint": "回報缺少的地點",
+  "newPointPick": "請在地圖上點擊要回報的位置",
+  "newPointTitle": "回報缺少的地點",
+  "newPointCat": "分類",
+  "newPointGuide": "請只上傳地圖上沒有的地點。選擇分類並附上該位置的照片後，會立即顯示為「驗證中」標記，由其他人投票確認。"
  },
  "account": {
   "admin": "管理員",

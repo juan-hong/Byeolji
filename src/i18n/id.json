@@ -321,7 +321,7 @@
   "photoApprove": "Setujui",
   "photoReject": "Tolak",
   "photoDelete": "Hapus",
-  "photoLimit": "Hari ini tidak bisa mengunggah foto lagi (10 per hari).",
+  "photoLimit": "Hari ini tidak bisa mengunggah foto lagi (100 per hari).",
   "photoTooNew": "Bisa memberi suara atau melapor 3 hari setelah mendaftar.",
   "photoTooBig": "Fotonya terlalu besar. Pilih foto lain.",
   "photoFailed": "Gagal diproses. Coba lagi nanti.",
@@ -339,7 +339,12 @@
   "nickEdit": "Ubah",
   "nickReserved": "Nama yang mirip staf tidak bisa dipakai.",
   "unofficial_silver": "Alat penggemar tidak resmi yang tidak terkait dengan Elementa. Hak atas Silver Palace serta data dan gambar game milik Elementa.",
-  "guide4_silver": "Masuk untuk menyimpan progres ke akun dan melanjutkannya di perangkat lain."
+  "guide4_silver": "Masuk untuk menyimpan progres ke akun dan melanjutkannya di perangkat lain.",
+  "newPoint": "Laporkan lokasi yang hilang",
+  "newPointPick": "Ketuk lokasinya di peta",
+  "newPointTitle": "Laporkan lokasi yang hilang",
+  "newPointCat": "Kategori",
+  "newPointGuide": "Laporkan hanya lokasi yang belum ada di peta. Pilih kategori dan lampirkan foto lokasinya. Penanda langsung muncul sebagai \"sedang diverifikasi\" dan orang lain mengonfirmasi lewat voting."
  },
  "account": {
   "admin": "Admin",

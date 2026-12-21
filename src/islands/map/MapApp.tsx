@@ -7,11 +7,12 @@ import type { Game, Notices } from '../../lib/api';
 import { getNotices } from '../../lib/api';
 import { SNAP_DELAY, getApproved, type Approved } from '../../lib/photos';
 import {
-  GENSHIN_THEMES, PANEL_W, cardPoints, inMap, loadData, makeStore, makeT, markerIcon, nameIn, pickLang,
+  GENSHIN_THEMES, PANEL_W, cardPoints, inMap, loadData, withNew, makeStore, makeT, markerIcon, nameIn, pickLang,
   type Card, type Data, type Dict, type MapRect, type Point,
 } from './core';
 import MapView, { type Visible } from './MapView';
 import Panel from './Panel';
+import NewPointDialog from './NewPointDialog';
 import PhotoDialog from './PhotoDialog';
 import VoteDialog from './VoteDialog';
 import { useAccount } from './useAccount';
@@ -37,7 +38,10 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   const [s, setS] = useState<Settings>(DEFAULTS);
   const [lang, setLang] = useState(pageLang);
   const [progress, setProgressState] = useState<Set<number>>(() => new Set());
-  const [data, setData] = useState<Data | null>(null);
+  const [raw, setData] = useState<Data | null>(null);
+  // 빠진 곳 제보: 자리 고르는 중 / 고른 자리
+  const [picking, setPicking] = useState(false);
+  const [newAt, setNewAt] = useState<{ x: number; y: number } | null>(null);
   const [cur, setCur] = useState<MapRect | null>(null);
   const [fitKey, setFitKey] = useState(0);
   const [area, setArea] = useState<number | null>(null);
@@ -146,6 +150,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
 
   // 패널 목록·개수의 지역 (자동이면 지금 보는 지역). 지도 마커는 고정 지역일 때만 거름
   // 스타레일(지도 묶음 있음): 지역 고르기 없음. 지금 지도 = 지역이라 그 지도 자원만
+  const data = useMemo(() => (raw && photos?.new ? withNew(raw, photos.new) : raw), [raw, photos]);
   const byMap = !!data?.layout.groups;
   const panelRegion = byMap ? (cur ? +cur.key : null) : s.regionAuto ? area : s.region;
   const markerRegion = byMap ? null : s.regionAuto ? null : s.region;
@@ -245,6 +250,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     clearCards: () => set('cards', []),
     panelOpen, setPanelOpen, account, invalidate: () => mapApi.current?.invalidate(),
     store, openVotes: () => setVotesOpen(true),
+    startPick: () => { setPicking(true); setPanelOpen(false); setPhotoOf(null); toast(t('newPointPick')); },
   };
 
   // 검증 창 '지도에서 보기': 그 지점 지도로 옮기고 확대
@@ -260,17 +266,21 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   // 스타레일: 같은 지역의 다른 층 (트리 순서 = 위층부터)
   const floors = cur?.area && data ? data.maps.filter((m) => m.area === cur.area) : [];
   return (
-    <div id="app">
+    <div id="app" className={picking ? 'picking' : undefined}>
       <Panel app={app}>{children}</Panel>
       <MapView
         data={data} cur={cur} fitKey={fitKey} visible={visible} progress={progress} mk={s.mk} nameOf={nameOf} store={store}
         onToggle={toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; }}
+        picking={picking} onPick={(x, y) => { setPicking(false); setNewAt({ x, y }); }}
         photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} onMenu={(pt, card) => setPhotoOf({ p: pt, card })} selected={photoOf ? photoOf.p[0] : null}
       />
       {photoOf && <PhotoDialog app={app} point={photoOf.p[0]} title={nameOf(photoOf.card)} photos={photos?.points[photoOf.p[0]] || []}
         region={regionOf(photoOf.p[1])} icon={markerIcon(photoOf.p)} done={progress.has(photoOf.p[0])} onToggle={() => toggle(photoOf.p[0])}
         base={photos?.base || ''} onClose={() => setPhotoOf(null)}
         onChanged={() => setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY)} />}
+      {newAt && <NewPointDialog app={app} at={newAt} area={byMap ? +(cur?.key ?? 0) : area ?? data?.cats.regions[0]?.area_id ?? 0}
+        onClose={() => setNewAt(null)}
+        onSent={() => { setNewAt(null); toast(t('photoSent')); setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY); }} />}
       {votesOpen && <VoteDialog app={app} onClose={() => setVotesOpen(false)} onShow={showPoint} />}
       {floors.length > 1 && (
         <div id="floor-bar" role="group" aria-label={t('floor')}>
@@ -298,5 +308,6 @@ export type App = {
   toggleFav: (name: string) => void; changeLang: (l: string) => void; toggleCard: (name: string) => void; clearCards: () => void;
   panelOpen: boolean; setPanelOpen: (v: boolean) => void; account: ReturnType<typeof useAccount>;
   invalidate: () => void;
+  startPick: () => void;
   store: ReturnType<typeof makeStore>; openVotes: () => void;
 };
