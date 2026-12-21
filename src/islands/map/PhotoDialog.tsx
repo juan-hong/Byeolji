@@ -7,6 +7,7 @@ import {
 } from '../../lib/photos';
 import type { App } from './MapApp';
 import { Ic } from './Panel';
+import PhotoCard from './PhotoCard';
 
 type Props = {
   app: App; point: number; title: string; region: string; icon: string; done: boolean; onToggle: () => void;
@@ -97,23 +98,10 @@ export default function PhotoDialog({ app, point, title, region, icon, done, onT
       </button>
 
       {list.length ? list.map(({ e, base: b }) => {
-        const open = e.s === 'p';
         const c = counts[e.id] ?? { u: e.u || 0, n: e.n || 0 };
-        return (
-          <figure key={e.id} className="ph-view">
-            <img src={photoUrl(b, e)} alt="" loading="lazy" />
-            {e.t && <figcaption>{e.t}</figcaption>}
-            <div className="ph-by">{e.b ? t('photoBy').replace('{n}', e.b) : t('photoByAnon')}
-              {open && <span className="ph-badge">{t('photoBadgePending')}</span>}</div>
-            <div className="ph-row ph-acts">
-              <button className={'ph-vote ' + (voted[e.id] === 1 ? 'on' : '')} type="button" disabled={!account.user || !open}
-                aria-label={t('photoAgree')} title={t('photoAgree')} onClick={() => vote(e.id, 1)}>👍 {c.u}</button>
-              <button className={'ph-vote ' + (voted[e.id] === -1 ? 'on' : '')} type="button" disabled={!account.user || !open}
-                aria-label={t('photoDisagree')} title={t('photoDisagree')} onClick={() => vote(e.id, -1)}>👎 {c.n}</button>
-              {account.user && <button className="link ph-report" type="button" onClick={() => report(e.id)}>{t('photoReport')}</button>}
-            </div>
-          </figure>
-        );
+        return <PhotoCard key={e.id} t={t} src={photoUrl(b, e)} e={e} up={c.u} down={c.n} mine={voted[e.id]}
+          canVote={!!account.user && e.s === 'p'} signedIn={!!account.user}
+          onVote={(v) => vote(e.id, v)} onReport={() => report(e.id)} />;
       }) : <p className="hint">{t('photoNone')}</p>}
 
       <h3>{t('photoSubmit')}</h3>

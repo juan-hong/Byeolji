@@ -6,6 +6,7 @@ import {
 } from '../../lib/photos';
 import type { App } from './MapApp';
 import { Ic } from './Panel';
+import PhotoCard from './PhotoCard';
 import { photoErr } from './PhotoDialog';
 
 const PAGE = 10;
@@ -44,9 +45,13 @@ export default function VoteDialog({ app, onClose, onShow }: { app: App; onClose
   const vote = async (id: string, v: 1 | -1) => {
     if (!account.user) return;
     setErr('');
-    try { await votePhoto(account.user, id, v); mark(id, v); } catch (e: any) {
-      // 판정 끝났거나 내 사진이면 목록에서 치움
-      if (e?.status === 409 || (e?.status === 403 && e?.data?.detail === 'Own photo')) mark(id, 0);
+    // 표 주면 목록에서 바로 빠짐
+    try {
+      await votePhoto(account.user, id, v);
+      mark(id, v);
+    } catch (e: any) {
+      // 판정 끝났으면 목록에서 치움
+      if (e?.status === 409) mark(id, 0);
       else setErr(t(photoErr(e)));
     }
   };
@@ -66,20 +71,13 @@ export default function VoteDialog({ app, onClose, onShow }: { app: App; onClose
         {tab === 'admin' && admin ? <AdminList app={app} nameOfPoint={nameOfPoint} /> : <>
           <p className="hint">{t(account.user ? 'photoVerifyHint' : 'photoLogin')}</p>
           {list && !items.length && <p className="hint">{t('photoVerifyEmpty')}</p>}
-          {items.slice(0, n).map((e) => (
-            <figure key={e.id} className="ph-view">
-              <img src={photoUrl(list!.base, e)} alt="" loading="lazy" />
-              <figcaption><b>{nameOfPoint(e.p)}</b>{e.t && <> · {e.t}</>}<div className="ph-by">{e.b ? t('photoBy').replace('{n}', e.b) : t('photoByAnon')} · 👍 {e.u || 0} · 👎 {e.n || 0}</div></figcaption>
-              <div className="ph-row">
-                <button className="outline" type="button" onClick={() => onShow(e.p)}><Ic id="loc" />{t('photoShowOnMap')}</button>
-                {account.user && <>
-                  <button className="primary" type="button" onClick={() => vote(e.id, 1)}>{t('photoAgree')}</button>
-                  <button className="outline" type="button" onClick={() => vote(e.id, -1)}>{t('photoDisagree')}</button>
-                  <button className="link" type="button" onClick={() => report(e.id)}>{t('photoReport')}</button>
-                </>}
-              </div>
-            </figure>
-          ))}
+          {items.slice(0, n).map((e) => {
+            return <PhotoCard key={e.id} t={t} src={photoUrl(list!.base, e)} e={{ ...e, s: 'p' }} up={e.u || 0} down={e.n || 0}
+              canVote={!!account.user} signedIn={!!account.user} title={<b>{nameOfPoint(e.p)}</b>}
+              onVote={(v) => vote(e.id, v)} onReport={() => report(e.id)}
+              extra={<button className="ph-vote" type="button" title={t('photoShowOnMap')} aria-label={t('photoShowOnMap')}
+                onClick={() => onShow(e.p)}><Ic id="loc" /></button>} />;
+          })}
           {items.length > n && <button className="outline" type="button" onClick={() => setN(n + PAGE)}>{t('photoMore')}</button>}
           {err && <div className="err">{err}</div>}
         </>}
