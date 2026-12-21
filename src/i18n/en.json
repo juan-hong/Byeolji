@@ -91,7 +91,7 @@
   "privacy.title": "Privacy",
   "privacy.text": "Your game screen is only used to recognize the map position and never leaves your PC. Signing in is only for syncing and is optional.",
   "privacy.link": "Privacy policy",
-  "footer": "Byeolji is a personal fan project, not affiliated with HoYoverse or Kuro Games. Genshin Impact and Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games) and their game data and images belong to their respective publishers.",
+  "footer": "Byeolji is a personal fan project, not affiliated with HoYoverse, Kuro Games or Elementa. Genshin Impact and Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games), Silver Palace (Elementa) and their game data and images belong to their respective publishers.",
   "hub.getapp": "Get the app",
   "plat.title": "Web · PC · Android, one account",
   "plat.sub": "Your checks carry over wherever you make them. Signing in is optional.",
@@ -135,7 +135,9 @@
   "hsr": "Honkai: Star Rail",
   "beta": "Beta",
   "wuwaDesc": "Resource map · PC overlay",
-  "hsrDesc": "Resource map"
+  "hsrDesc": "Resource map",
+  "silver": "Silver Palace",
+  "silverDesc": "Resource map"
  },
  "download": {
   "download": "Download",
@@ -335,7 +337,9 @@
   "nickTaken": "That nickname is already taken.",
   "nickNone": "None (anonymous)",
   "nickEdit": "Change",
-  "nickReserved": "Names that look like staff can't be used."
+  "nickReserved": "Names that look like staff can't be used.",
+  "unofficial_silver": "An unofficial fan tool, not affiliated with Elementa. Silver Palace and its game data and images belong to Elementa.",
+  "guide4_silver": "Sign in to save your progress to your account and pick it up on other devices."
  },
  "account": {
   "admin": "Admin",
@@ -388,6 +392,7 @@
   "nickNone": "None (anonymous)",
   "nickEdit": "Change",
   "nickCancel": "Cancel",
-  "nickReserved": "Names that look like staff can't be used."
+  "nickReserved": "Names that look like staff can't be used.",
+  "silver": "Silver Palace"
  }
 }

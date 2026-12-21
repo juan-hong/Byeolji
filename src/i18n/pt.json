@@ -91,7 +91,7 @@
   "privacy.title": "Privacidade",
   "privacy.text": "A tela do jogo é usada só para reconhecer a posição no mapa e nunca sai do seu PC. Entrar na conta serve só para sincronizar e é opcional.",
   "privacy.link": "Política de privacidade",
-  "footer": "O Byeolji é um projeto pessoal de fã, sem vínculo com a HoYoverse nem com a Kuro Games. Genshin Impact e Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games) e seus dados e imagens pertencem às respectivas empresas.",
+  "footer": "O Byeolji é um projeto pessoal de fã, sem vínculo com a HoYoverse, a Kuro Games nem a Elementa. Genshin Impact e Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games), Silver Palace (Elementa) e seus dados e imagens pertencem às respectivas empresas.",
   "hub.getapp": "Baixar o app",
   "plat.title": "Web · PC · Android, uma só conta",
   "plat.sub": "Suas marcações seguem com você em qualquer lugar. Entrar na conta é opcional.",
@@ -135,7 +135,9 @@
   "hsr": "Honkai: Star Rail",
   "beta": "Beta",
   "wuwaDesc": "Mapa de recursos · Overlay para PC",
-  "hsrDesc": "Mapa de recursos"
+  "hsrDesc": "Mapa de recursos",
+  "silver": "Silver Palace",
+  "silverDesc": "Mapa de recursos"
  },
  "download": {
   "download": "Baixar",
@@ -335,7 +337,9 @@
   "nickTaken": "Esse apelido já está em uso.",
   "nickNone": "Nenhum (anônimo)",
   "nickEdit": "Alterar",
-  "nickReserved": "Não é possível usar apelidos que pareçam da equipe."
+  "nickReserved": "Não é possível usar apelidos que pareçam da equipe.",
+  "unofficial_silver": "Ferramenta não oficial de fã, sem vínculo com a Elementa. Silver Palace e seus dados e imagens pertencem à Elementa.",
+  "guide4_silver": "Entre na conta para salvar seu progresso e continuar em outros dispositivos."
  },
  "account": {
   "admin": "Admin",
@@ -388,6 +392,7 @@
   "nickNone": "Nenhum (anônimo)",
   "nickEdit": "Alterar",
   "nickCancel": "Cancelar",
-  "nickReserved": "Não é possível usar apelidos que pareçam da equipe."
+  "nickReserved": "Não é possível usar apelidos que pareçam da equipe.",
+  "silver": "Silver Palace"
  }
 }

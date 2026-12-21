@@ -91,7 +91,7 @@
   "privacy.title": "Конфиденциальность",
   "privacy.text": "Изображение игры используется только для определения позиции на карте и никогда не покидает ваш ПК. Вход нужен только для синхронизации и необязателен.",
   "privacy.link": "Политика конфиденциальности",
-  "footer": "Byeolji — личный фанатский проект, не связанный с HoYoverse и Kuro Games. Права на Genshin Impact и Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games), игровые данные и изображения принадлежат соответствующим компаниям.",
+  "footer": "Byeolji — личный фанатский проект, не связанный с HoYoverse, Kuro Games и Elementa. Права на Genshin Impact и Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games), Silver Palace (Elementa), игровые данные и изображения принадлежат соответствующим компаниям.",
   "hub.getapp": "Скачать приложение",
   "plat.title": "Веб · ПК · Android, один аккаунт",
   "plat.sub": "Отметки сохраняются, где бы вы их ни ставили. Вход в аккаунт необязателен.",
@@ -135,7 +135,9 @@
   "hsr": "Honkai: Star Rail",
   "beta": "Бета",
   "wuwaDesc": "Карта ресурсов · оверлей для ПК",
-  "hsrDesc": "Карта ресурсов"
+  "hsrDesc": "Карта ресурсов",
+  "silver": "Silver Palace",
+  "silverDesc": "Карта ресурсов"
  },
  "download": {
   "download": "Скачать",
@@ -335,7 +337,9 @@
   "nickTaken": "Этот никнейм уже занят.",
   "nickNone": "Нет (аноним)",
   "nickEdit": "Изменить",
-  "nickReserved": "Нельзя использовать ник, похожий на администрацию."
+  "nickReserved": "Нельзя использовать ник, похожий на администрацию.",
+  "unofficial_silver": "Неофициальный фанатский инструмент, не связанный с Elementa. Права на Silver Palace, игровые данные и изображения принадлежат Elementa.",
+  "guide4_silver": "Войдите, чтобы сохранять прогресс в аккаунте и продолжать на других устройствах."
  },
  "account": {
   "admin": "Админ",
@@ -388,6 +392,7 @@
   "nickNone": "Нет (аноним)",
   "nickEdit": "Изменить",
   "nickCancel": "Отмена",
-  "nickReserved": "Нельзя использовать ник, похожий на администрацию."
+  "nickReserved": "Нельзя использовать ник, похожий на администрацию.",
+  "silver": "Silver Palace"
  }
 }

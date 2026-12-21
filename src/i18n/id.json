@@ -91,7 +91,7 @@
   "privacy.title": "Privasi",
   "privacy.text": "Layar game hanya dipakai untuk mengenali posisi peta dan tidak pernah dikirim keluar dari PC-mu. Login hanya untuk sinkronisasi dan bersifat opsional.",
   "privacy.link": "Kebijakan privasi",
-  "footer": "Byeolji adalah proyek penggemar pribadi yang tidak terkait dengan HoYoverse maupun Kuro Games. Hak atas Genshin Impact dan Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games), serta data dan gambar game milik perusahaan masing-masing.",
+  "footer": "Byeolji adalah proyek penggemar pribadi yang tidak terkait dengan HoYoverse, Kuro Games, maupun Elementa. Hak atas Genshin Impact dan Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games), Silver Palace (Elementa), serta data dan gambar game milik perusahaan masing-masing.",
   "hub.getapp": "Unduh aplikasi",
   "plat.title": "Web · PC · Android, satu akun",
   "plat.sub": "Tanda yang Anda buat tetap tersimpan di mana pun. Masuk akun bersifat opsional.",
@@ -135,7 +135,9 @@
   "hsr": "Honkai: Star Rail",
   "beta": "Beta",
   "wuwaDesc": "Peta sumber daya · overlay PC",
-  "hsrDesc": "Peta sumber daya"
+  "hsrDesc": "Peta sumber daya",
+  "silver": "Silver Palace",
+  "silverDesc": "Peta sumber daya"
  },
  "download": {
   "download": "Unduh",
@@ -335,7 +337,9 @@
   "nickTaken": "Nama panggilan itu sudah dipakai.",
   "nickNone": "Tidak ada (anonim)",
   "nickEdit": "Ubah",
-  "nickReserved": "Nama yang mirip staf tidak bisa dipakai."
+  "nickReserved": "Nama yang mirip staf tidak bisa dipakai.",
+  "unofficial_silver": "Alat penggemar tidak resmi yang tidak terkait dengan Elementa. Hak atas Silver Palace serta data dan gambar game milik Elementa.",
+  "guide4_silver": "Masuk untuk menyimpan progres ke akun dan melanjutkannya di perangkat lain."
  },
  "account": {
   "admin": "Admin",
@@ -388,6 +392,7 @@
   "nickNone": "Tidak ada (anonim)",
   "nickEdit": "Ubah",
   "nickCancel": "Batal",
-  "nickReserved": "Nama yang mirip staf tidak bisa dipakai."
+  "nickReserved": "Nama yang mirip staf tidak bisa dipakai.",
+  "silver": "Silver Palace"
  }
 }

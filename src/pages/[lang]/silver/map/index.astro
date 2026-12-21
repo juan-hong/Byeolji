@@ -1,0 +1,8 @@
+---
+import View from '../../../../views/SilverMap.astro';
+import { langPaths } from '../../../../lib/langs';
+
+export const getStaticPaths = () => langPaths('/silver/map/');
+const { lang } = Astro.props;
+---
+<View lang={lang} />

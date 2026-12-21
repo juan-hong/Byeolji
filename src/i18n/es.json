@@ -91,7 +91,7 @@
   "privacy.title": "Privacidad",
   "privacy.text": "La imagen del juego solo se usa para reconocer la posición en el mapa y nunca sale de tu PC. Iniciar sesión solo sirve para sincronizar y es opcional.",
   "privacy.link": "Política de privacidad",
-  "footer": "Byeolji es un proyecto personal de fans sin relación con HoYoverse ni Kuro Games. Los derechos de Genshin Impact y Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games) y de sus datos e imágenes pertenecen a sus respectivas empresas.",
+  "footer": "Byeolji es un proyecto personal de fans sin relación con HoYoverse, Kuro Games ni Elementa. Los derechos de Genshin Impact y Honkai: Star Rail (HoYoverse), Wuthering Waves (Kuro Games), Silver Palace (Elementa) y de sus datos e imágenes pertenecen a sus respectivas empresas.",
   "hub.getapp": "Descargar la app",
   "plat.title": "Web · PC · Android, una sola cuenta",
   "plat.sub": "Tus marcas te siguen donde las hagas. Iniciar sesión es opcional.",
@@ -135,7 +135,9 @@
   "hsr": "Honkai: Star Rail",
   "beta": "Beta",
   "wuwaDesc": "Mapa de recursos · overlay de PC",
-  "hsrDesc": "Mapa de recursos"
+  "hsrDesc": "Mapa de recursos",
+  "silver": "Silver Palace",
+  "silverDesc": "Mapa de recursos"
  },
  "download": {
   "download": "Descargar",
@@ -335,7 +337,9 @@
   "nickTaken": "Ese apodo ya está en uso.",
   "nickNone": "Ninguno (anónimo)",
   "nickEdit": "Cambiar",
-  "nickReserved": "No se pueden usar apodos que parezcan del equipo."
+  "nickReserved": "No se pueden usar apodos que parezcan del equipo.",
+  "unofficial_silver": "Herramienta no oficial hecha por fans, sin relación con Elementa. Los derechos de Silver Palace y sus datos e imágenes pertenecen a Elementa.",
+  "guide4_silver": "Inicia sesión para guardar tu progreso en la cuenta y seguir en otros dispositivos."
  },
  "account": {
   "admin": "Admin",
@@ -388,6 +392,7 @@
   "nickNone": "Ninguno (anónimo)",
   "nickEdit": "Cambiar",
   "nickCancel": "Cancelar",
-  "nickReserved": "No se pueden usar apodos que parezcan del equipo."
+  "nickReserved": "No se pueden usar apodos que parezcan del equipo.",
+  "silver": "Silver Palace"
  }
 }

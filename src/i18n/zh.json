@@ -91,7 +91,7 @@
   "privacy.title": "隐私",
   "privacy.text": "游戏画面只用于识别地图位置，绝不会发送到你的电脑之外。登录仅用于同步，为可选项。",
   "privacy.link": "隐私政策",
-  "footer": "Byeolji 是与 HoYoverse、库洛游戏无关的个人粉丝项目，原神、崩坏：星穹铁道（HoYoverse）、鸣潮（库洛游戏）及其游戏数据、图片的权利归各自的游戏公司所有。",
+  "footer": "Byeolji 是与 HoYoverse、库洛游戏、Elementa 无关的个人粉丝项目，原神、崩坏：星穹铁道（HoYoverse）、鸣潮（库洛游戏）、白银之城（Elementa）及其游戏数据、图片的权利归各自的游戏公司所有。",
   "hub.getapp": "下载应用",
   "plat.title": "网页 · PC · 安卓，一个账号通用",
   "plat.sub": "无论在哪里标记，记录都会同步。登录是可选的。",
@@ -135,7 +135,9 @@
   "hsr": "崩坏：星穹铁道",
   "beta": "测试版",
   "wuwaDesc": "资源地图 · PC 悬浮窗",
-  "hsrDesc": "资源地图"
+  "hsrDesc": "资源地图",
+  "silver": "白银之城",
+  "silverDesc": "资源地图"
  },
  "download": {
   "download": "下载",
@@ -333,7 +335,9 @@
   "nickTaken": "该昵称已被他人使用。",
   "nickNone": "无（匿名）",
   "nickEdit": "更改",
-  "nickReserved": "不能使用容易被误认为官方人员的昵称。"
+  "nickReserved": "不能使用容易被误认为官方人员的昵称。",
+  "unofficial_silver": "与 Elementa 无关的非官方粉丝工具。白银之城及其游戏数据、图片的权利归 Elementa 所有。",
+  "guide4_silver": "登录后获取记录会保存到账号，在其他设备上也能继续。"
  },
  "account": {
   "admin": "管理员",
@@ -386,6 +390,7 @@
   "nickNone": "无（匿名）",
   "nickEdit": "更改",
   "nickCancel": "取消",
-  "nickReserved": "不能使用容易被误认为官方人员的昵称。"
+  "nickReserved": "不能使用容易被误认为官方人员的昵称。",
+  "silver": "白银之城"
  }
 }

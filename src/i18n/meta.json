@@ -314,6 +314,51 @@
    ]
   }
  },
+ "/silver/map/": {
+  "og": false,
+  "ogDescKo": null,
+  "noindex": false,
+  "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
+  "htmlAttrs": " data-theme=\"d\"",
+  "text": {
+   "ko": [
+    "Byeolji 지도 · 실버 팰리스 인터랙티브 맵",
+    "실버 팰리스 자원 위치 지도. 보물 상자·분실 소포·미니 퀴즈·은화·채집물 위치를 보고 획득한 곳을 체크할 수 있습니다."
+   ],
+   "en": [
+    "Byeolji Map · Silver Palace interactive map",
+    "Silver Palace resource map. Find chests, lost packages, mini enigmas, silver coins and gatherables, and check off what you collect."
+   ],
+   "ja": [
+    "Byeolji マップ · シルバーパレス インタラクティブマップ",
+    "シルバーパレスの資源マップ。宝箱・落とし物の小包・ミニクイズ・銀貨・採集物の場所を確認し、獲得したところをチェックできます。"
+   ],
+   "zh": [
+    "Byeolji 地图 · 白银之城互动地图",
+    "白银之城资源地图。查看宝箱、遗失包裹、迷你谜题、银币、采集物的位置，并标记已获取的地点。"
+   ],
+   "zh-tw": [
+    "Byeolji 地圖 · 白銀之城互動地圖",
+    "白銀之城資源地圖。查看寶箱、遺失包裹、迷你謎題、銀幣、採集物的位置，並標記已取得的地點。"
+   ],
+   "pt": [
+    "Mapa Byeolji · Mapa interativo de Silver Palace",
+    "Mapa de recursos de Silver Palace. Encontre baús, pacotes perdidos, mini enigmas, moedas de prata e coletáveis, e marque o que você já coletou."
+   ],
+   "ru": [
+    "Карта Byeolji · интерактивная карта Silver Palace",
+    "Карта ресурсов Silver Palace: сундуки, потерянные посылки, мини-загадки, серебряные монеты и ресурсы. Отмечайте собранное."
+   ],
+   "id": [
+    "Peta Byeolji · Peta interaktif Silver Palace",
+    "Peta sumber daya Silver Palace. Lihat lokasi peti, paket hilang, teka-teki mini, koin perak, dan bahan kumpulan, lalu tandai yang sudah kamu kumpulkan."
+   ],
+   "es": [
+    "Mapa Byeolji · Mapa interactivo de Silver Palace",
+    "Mapa de recursos de Silver Palace. Encuentra cofres, paquetes perdidos, mini enigmas, monedas de plata y recolectables, y marca lo que ya recogiste."
+   ]
+  }
+ },
  "/account/": {
   "og": true,
   "ogDescKo": null,
