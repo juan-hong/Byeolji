@@ -7,7 +7,7 @@
   "guide.title": "Как пользоваться",
   "guide.pc": "ПК (Windows)",
   "guide.android": "Android",
-  "guide.pcLead": "Приложение для Windows, которое работает поверх Genshin Impact и Wuthering Waves на ПК. Установите его, запустите Byeolji и выберите игру — метки ресурсов появятся поверх игры.",
+  "guide.pcLead": "Приложение для Windows, которое работает поверх Genshin Impact, Wuthering Waves и Silver Palace на ПК. Установите его, запустите Byeolji и выберите игру — метки ресурсов появятся поверх игры.",
   "guide.androidLead": "Приложение для Android (бета): карта ресурсов, плавающее окно и режим отслеживания в реальном времени поверх игры.",
   "guide.keys": "Горячие клавиши",
   "guide.dl": "Скачать",
@@ -134,10 +134,10 @@
   "wuwa": "Wuthering Waves",
   "hsr": "Honkai: Star Rail",
   "beta": "Бета",
-  "wuwaDesc": "Карта ресурсов · оверлей для ПК",
+  "wuwaDesc": "Карта ресурсов · оверлей для ПК · Android",
   "hsrDesc": "Карта ресурсов",
   "silver": "Silver Palace",
-  "silverDesc": "Карта ресурсов"
+  "silverDesc": "Карта ресурсов · оверлей для ПК · Android"
  },
  "download": {
   "download": "Скачать",
@@ -151,7 +151,7 @@
   "winRec": "Windows 11 64-бит · 16 ГБ ОЗУ",
   "andMin": "Android 11 · 8 ГБ ОЗУ",
   "andRec": "Android 13 или новее · 12 ГБ ОЗУ",
-  "specNote": "Для устройств, на которых Genshin Impact и Wuthering Waves работают плавно. Бесплатно; фанатский проект, не связанный с HoYoverse и Kuro Games.",
+  "specNote": "Для устройств, на которых Genshin Impact, Wuthering Waves и Silver Palace работают плавно. Бесплатно; фанатский проект, не связанный с HoYoverse, Kuro Games и Elementa.",
   "guide": "Как установить",
   "andGuide": "Установка на Android",
   "a1t": "Скачайте APK",

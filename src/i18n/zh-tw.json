@@ -7,7 +7,7 @@
   "guide.title": "使用方法",
   "guide.pc": "電腦（Windows）",
   "guide.android": "Android",
-  "guide.pcLead": "疊加在原神、鳴潮電腦版上使用的 Windows 應用程式。安裝後啟動 Byeolji 並選擇遊戲，資源標記就會出現在遊戲畫面上。",
+  "guide.pcLead": "疊加在原神、鳴潮、白銀之城電腦版上使用的 Windows 應用程式。安裝後啟動 Byeolji 並選擇遊戲，資源標記就會出現在遊戲畫面上。",
   "guide.androidLead": "Android 應用程式（測試版）提供資源地圖，以及疊加在遊戲上的懸浮窗和即時追蹤模式。",
   "guide.keys": "快捷鍵",
   "guide.dl": "下載",
@@ -134,10 +134,10 @@
   "wuwa": "鳴潮",
   "hsr": "崩壞：星穹鐵道",
   "beta": "測試版",
-  "wuwaDesc": "資源地圖 · PC 懸浮窗",
+  "wuwaDesc": "資源地圖 · PC 懸浮窗 · Android",
   "hsrDesc": "資源地圖",
   "silver": "白銀之城",
-  "silverDesc": "資源地圖"
+  "silverDesc": "資源地圖 · PC 懸浮窗 · Android"
  },
  "download": {
   "download": "下載",
@@ -151,7 +151,7 @@
   "winRec": "Windows 11 64 位元 · 16GB 記憶體",
   "andMin": "Android 11 · 8GB 記憶體",
   "andRec": "Android 13 以上 · 12GB 記憶體",
-  "specNote": "以能流暢執行原神、鳴潮的裝置為準。免費，與 HoYoverse、庫洛遊戲無關的粉絲專案。",
+  "specNote": "以能流暢執行原神、鳴潮、白銀之城的裝置為準。免費，與 HoYoverse、庫洛遊戲、Elementa 無關的粉絲專案。",
   "guide": "安裝指南",
   "andGuide": "在 Android 上安裝",
   "a1t": "下載 APK",

@@ -7,7 +7,7 @@
   "guide.title": "How to use",
   "guide.pc": "PC (Windows)",
   "guide.android": "Android",
-  "guide.pcLead": "A Windows app that sits on top of Genshin Impact and Wuthering Waves on PC. Install it, start Byeolji and pick your game, and resource markers appear over your game screen.",
+  "guide.pcLead": "A Windows app that sits on top of Genshin Impact, Wuthering Waves and Silver Palace on PC. Install it, start Byeolji and pick your game, and resource markers appear over your game screen.",
   "guide.androidLead": "The Android app (beta) has the resource map plus floating and live tracking modes that sit on top of the game.",
   "guide.keys": "Hotkeys",
   "guide.dl": "Download",
@@ -134,10 +134,10 @@
   "wuwa": "Wuthering Waves",
   "hsr": "Honkai: Star Rail",
   "beta": "Beta",
-  "wuwaDesc": "Resource map · PC overlay",
+  "wuwaDesc": "Resource map · PC overlay · Android",
   "hsrDesc": "Resource map",
   "silver": "Silver Palace",
-  "silverDesc": "Resource map"
+  "silverDesc": "Resource map · PC overlay · Android"
  },
  "download": {
   "download": "Download",
@@ -151,7 +151,7 @@
   "winRec": "Windows 11 64-bit · 16 GB RAM",
   "andMin": "Android 11 · 8 GB RAM",
   "andRec": "Android 13 or later · 12 GB RAM",
-  "specNote": "Based on devices that run Genshin Impact and Wuthering Waves smoothly. Free, and a fan project not affiliated with HoYoverse or Kuro Games.",
+  "specNote": "Based on devices that run Genshin Impact, Wuthering Waves and Silver Palace smoothly. Free, and a fan project not affiliated with HoYoverse, Kuro Games or Elementa.",
   "guide": "Installation guide",
   "andGuide": "Installing on Android",
   "a1t": "Download the APK",

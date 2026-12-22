@@ -7,7 +7,7 @@
   "guide.title": "使い方",
   "guide.pc": "PC (Windows)",
   "guide.android": "Android",
-  "guide.pcLead": "原神・鳴潮のPC版の上に重ねて使うWindowsアプリです。インストールしてByeoljiを起動し、ゲームを選ぶとゲーム画面の上に素材マーカーが表示されます。",
+  "guide.pcLead": "原神・鳴潮・シルバーパレスのPC版の上に重ねて使うWindowsアプリです。インストールしてByeoljiを起動し、ゲームを選ぶとゲーム画面の上に素材マーカーが表示されます。",
   "guide.androidLead": "Androidアプリ(ベータ)は資源マップと、ゲームの上に重ねるフローティング・リアルタイム追跡モードに対応しています。",
   "guide.keys": "ショートカット",
   "guide.dl": "ダウンロード",
@@ -134,10 +134,10 @@
   "wuwa": "鳴潮",
   "hsr": "崩壊：スターレイル",
   "beta": "ベータ",
-  "wuwaDesc": "資源マップ · PCオーバーレイ",
+  "wuwaDesc": "資源マップ · PCオーバーレイ · Android",
   "hsrDesc": "資源マップ",
   "silver": "シルバーパレス",
-  "silverDesc": "資源マップ"
+  "silverDesc": "資源マップ · PCオーバーレイ · Android"
  },
  "download": {
   "download": "ダウンロード",
@@ -151,7 +151,7 @@
   "winRec": "Windows 11 64ビット · RAM 16GB",
   "andMin": "Android 11 · RAM 8GB",
   "andRec": "Android 13以降 · RAM 12GB",
-  "specNote": "原神・鳴潮が快適に動く端末が基準です。無料で、HoYoverse・Kuro Gamesとは無関係のファンプロジェクトです。",
+  "specNote": "原神・鳴潮・シルバーパレスが快適に動く端末が基準です。無料で、HoYoverse・Kuro Games・Elementaとは無関係のファンプロジェクトです。",
   "guide": "インストールガイド",
   "andGuide": "Androidへのインストール",
   "a1t": "APKをダウンロード",
