@@ -247,6 +247,7 @@
   "dismiss": "Descartar",
   "syncing": "Sincronizando…",
   "syncError": "No se pudo sincronizar con el servidor.",
+  "mapLoadError": "No se pudieron cargar los datos del mapa.",
   "retry": "Reintentar",
   "noMatch": "No hay recursos llamados «{q}»",
   "noMatchHint": "Prueba con un nombre más corto o revisa el filtro de región.",

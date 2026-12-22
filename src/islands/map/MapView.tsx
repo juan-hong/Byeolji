@@ -99,6 +99,8 @@ export default function MapView(props: Props) {
     const m = map.current, Lf = L.current;
     if (!m || !Lf) return;
     const { progress, mk, nameOf, onToggle, photos, photoHint, photoBadge, onMenu, selected } = p.current;
+    // 다시 그려도 키보드로 고른 마커는 그대로
+    const focused = (document.activeElement as HTMLElement | null)?.closest?.('.leaflet-marker-icon')?.querySelector<HTMLElement>('.mk')?.dataset.id;
     layer.current!.clearLayers();
     const b = m.getBounds().pad(0.15);
     for (const c of clusters()) {
@@ -113,10 +115,10 @@ export default function MapView(props: Props) {
       const ic = Lf.divIcon({
         className: '', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2],
         // 긁어 온 데이터가 html 로 들어가니 형식 검사
-        html: `<div class="${cls}" style="background:${safeColor(first.card.color)}"><img src="icons/${safeIcon(markerIcon(first.p))}.png" alt="">${n}</div>`,
+        html: `<div class="${cls}" data-id="${Number(first.p[0])}" style="background:${safeColor(first.card.color)}"><img src="icons/${safeIcon(markerIcon(first.p))}.png" alt="">${n}</div>`,
       });
       // 사진 있는 마커는 겹쳐도 맨 위. 안 그러면 호버가 옆 마커에 먹힘
-      const mm = Lf.marker([c.y, c.x], { icon: ic, keyboard: false, title: nameOf(first.card), zIndexOffset: ph.length ? 1000 : 0 });
+      const mm = Lf.marker([c.y, c.x], { icon: ic, title: nameOf(first.card), zIndexOffset: ph.length ? 1000 : 0 });
       mm.on('click', (e: Leaflet.LeafletMouseEvent) => {
         const ev = e.originalEvent;
         if (!single) m.setView([c.y, c.x], Math.min(m.getZoom() + 2, MAX_ZOOM));
@@ -131,7 +133,14 @@ export default function MapView(props: Props) {
             { direction: 'top', offset: [0, -sz / 2], opacity: 1, className: 'ph-tt' });
         }
       }
+      // Tab 으로 고르고 Enter·Space = 클릭 (Leaflet 마커는 Enter 를 클릭으로 안 바꿔 줌)
+      mm.on('keydown', (e: Leaflet.LeafletKeyboardEvent) => {
+        if (e.originalEvent.key !== 'Enter' && e.originalEvent.key !== ' ') return;
+        e.originalEvent.preventDefault();
+        mm.fire('click', { originalEvent: e.originalEvent });
+      });
       layer.current!.addLayer(mm);
+      if (focused === String(first.p[0])) mm.getElement()?.focus({ preventScroll: true });
     }
   };
 
@@ -199,7 +208,8 @@ export default function MapView(props: Props) {
       m.attributionControl.setPrefix('').addAttribution(`${esc(data.layout.attribution || 'Map © HoYoverse')} · <a href="/">Byeolji</a>`);
       // 밑그림 전용 층: 타일(200) 아래. 기본 오버레이 층(400)에 두면 선명한 타일을 덮어 버림
       m.createPane('base').style.zIndex = '150';
-      Lf.imageOverlay('tiles/base.webp', bounds, { interactive: false, pane: 'base' }).addTo(m);
+      // 스타레일은 지도 수백 장을 붙인 캔버스라 밑그림이 뭉개져 쓸모없는데 메모리만 138MB
+      if (!data.layout.groups) Lf.imageOverlay('tiles/base.webp', bounds, { interactive: false, pane: 'base' }).addTo(m);
       // 바다뿐인 칸은 파일이 없음: 요청 안 하고 투명
       const have = Object.fromEntries(Object.entries(data.layout.have).map(([lv, list]) => [lv, new Set(list)]));
       const EMPTY = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
@@ -228,7 +238,8 @@ export default function MapView(props: Props) {
       m.on('click', (e: Leaflet.LeafletMouseEvent) => {
         if (p.current.picking) p.current.onPick(Math.round(e.latlng.lng), Math.round(e.latlng.lat));
       });
-      m.on('zoomend moveend', () => {
+      // 확대도 끝나면 moveend 가 옴. zoomend 까지 들으면 두 번 그림
+      m.on('moveend', () => {
         const c = m.getCenter();
         p.current.store.set('view', [Math.round(c.lng), Math.round(c.lat), m.getZoom()]);
         draw();

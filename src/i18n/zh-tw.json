@@ -246,6 +246,7 @@
   "guideDone": "知道了",
   "dismiss": "關閉",
   "syncing": "同步中…",
+  "mapLoadError": "無法載入地圖資料。",
   "retry": "重試",
   "noMatch": "沒有名為「{q}」的資源",
   "noMatchHint": "請嘗試縮短名稱，或檢查地區篩選。",

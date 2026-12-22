@@ -27,9 +27,15 @@ export type Data = { layout: Layout; cats: { sections: Section[]; regions: Regio
 // 원신은 예전 키 그대로 (이미 쓰던 사람 기록), 다른 게임은 byeolji.<게임>.map.
 export const makeStore = (game: Game) => {
   const prefix = game === 'genshin' ? 'byeolji.map.' : `byeolji.${game}.map.`;
+  // 저장이 막힌 브라우저(용량 참·쿠키 차단): 이 탭 안에서만 기억
+  const mem = new Map<string, string>();
   return {
-    get<T>(k: string, d: T): T { try { const v = localStorage.getItem(prefix + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
-    set(k: string, v: unknown) { try { localStorage.setItem(prefix + k, JSON.stringify(v)); } catch {} },
+    prefix,
+    get<T>(k: string, d: T): T { try { const v = mem.get(k) ?? localStorage.getItem(prefix + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+    set(k: string, v: unknown) {
+      const text = JSON.stringify(v);
+      try { localStorage.setItem(prefix + k, text); mem.delete(k); } catch { mem.set(k, text); }
+    },
   };
 };
 export type Store = ReturnType<typeof makeStore>;
@@ -65,22 +71,39 @@ export function cardPoints(data: Data, card: Card, region: number | null) {
   return out;
 }
 
-/** 빠진 곳 제보 지점을 데이터에 붙인 사본. 원본은 그대로 */
-export function withNew(d: Data, nw: Record<string, { label: number; area: number; x: number; y: number }>): Data {
+/** 빠진 곳 제보 지점을 데이터에 붙인 사본. 원본은 그대로.
+ * map 이 있으면 좌표는 그 지도 안 기준 (캔버스 배치는 데이터 갱신 때 바뀜). 없으면 옛 제보라 캔버스 좌표 그대로 */
+export function withNew(d: Data, nw: Record<string, { label: number; area: number; x: number; y: number; map?: string }>): Data {
   const points = { ...d.points };
   const all = [...d.all];
   const have = new Set(d.all.map((p) => p[0]));
   for (const [id, n] of Object.entries(nw)) {
     if (have.has(+id) || !d.points[n.label]) continue;
-    const p: Point = [+id, n.area, n.x, n.y, 0, n.label, undefined];
+    const m = n.map ? d.maps.find((x) => x.key === n.map) : null;
+    if (n.map && !m) continue;
+    const p: Point = [+id, n.area, n.x + (m?.rect[0] ?? 0), n.y + (m?.rect[1] ?? 0), 0, n.label, undefined];
     points[n.label] = [...points[n.label], p];
     all.push(p);
   }
   return { ...d, points, all };
 }
 
+// 데이터 파일 하나. 잠깐 끊긴 것이면 몇 번 다시
+async function fetchJson(f: string) {
+  for (let i = 0; ; i++) {
+    try {
+      const r = await fetch(`data/${f}.json`);
+      if (!r.ok) throw new Error(`${f} ${r.status}`);
+      return await r.json();
+    } catch (e) {
+      if (i >= 2) throw e;
+      await new Promise((ok) => setTimeout(ok, 1000 * 2 ** i));
+    }
+  }
+}
+
 export async function loadData(): Promise<Data> {
-  const [layout, cats, points] = await Promise.all(['layout', 'categories', 'points'].map((f) => fetch(`data/${f}.json`).then((r) => r.json())));
+  const [layout, cats, points] = await Promise.all(['layout', 'categories', 'points'].map(fetchJson));
   const byName = new Map<string, Card>();
   for (const sec of cats.sections) for (const c of sec.cards) byName.set(c.name, c);
   const all: Point[] = [];

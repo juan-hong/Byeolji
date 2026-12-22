@@ -246,6 +246,7 @@
   "guideDone": "Entendi",
   "dismiss": "Fechar",
   "syncing": "Sincronizando…",
+  "mapLoadError": "Não foi possível carregar os dados do mapa.",
   "retry": "Tentar de novo",
   "noMatch": "Nenhum recurso chamado “{q}”",
   "noMatchHint": "Tente um nome mais curto ou confira o filtro de região.",

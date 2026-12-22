@@ -246,6 +246,7 @@
   "guideDone": "Got it",
   "dismiss": "Dismiss",
   "syncing": "Syncing…",
+  "mapLoadError": "Couldn't load the map data.",
   "retry": "Try again",
   "noMatch": "No resources named “{q}”",
   "noMatchHint": "Try a shorter name, or check the region filter.",

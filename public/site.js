@@ -51,8 +51,8 @@
     drawMarkers(g.data);
   };
   tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.game)));
-  // 다른 게임 그림은 첫 화면 뜬 뒤 미리 받아 둠 (탭 누를 때 깜빡임 없게)
-  addEventListener('load', () => { for (const g of Object.values(GAMES)) new Image().src = g.img; });
+  // 다른 게임 그림은 탭에 손이 갈 때 미리 받음 (누를 때 깜빡임 없게. 안 볼 사람한테는 안 받음)
+  tabs.forEach((b) => b.addEventListener('pointerenter', () => { const g = GAMES[b.dataset.game]; if (g) new Image().src = g.img; }, { once: true }));
 
   let cut = 40;
   const set = (v) => {

@@ -247,6 +247,7 @@
   "dismiss": "Tutup",
   "syncing": "Menyinkronkan…",
   "syncError": "Gagal menyinkronkan dengan server.",
+  "mapLoadError": "Gagal memuat data peta.",
   "retry": "Coba lagi",
   "noMatch": "Tidak ada sumber daya bernama “{q}”",
   "noMatchHint": "Coba nama yang lebih pendek, atau periksa filter wilayah.",

@@ -8,7 +8,7 @@ import { photoErr } from './PhotoDialog';
 type Props = { app: App; at: { x: number; y: number }; area: number; onClose: () => void; onSent: () => void };
 
 export default function NewPointDialog({ app, at, area, onClose, onSent }: Props) {
-  const { t, account, game, data, nameOf } = app;
+  const { t, account, game, data, cur, nameOf } = app;
   const cards = data ? data.cats.sections.flatMap((s) => s.cards) : [];
   const [label, setLabel] = useState<number>(cards[0]?.label_ids[0] ?? 0);
   const [file, setFile] = useState<{ blob: Blob; type: string; url: string } | null>(null);
@@ -31,7 +31,9 @@ export default function NewPointDialog({ app, at, area, onClose, onSent }: Props
     if (!account.user || !file) return;
     setBusy(true); setErr('');
     try {
-      await submitPhoto(account.user, game, 0, text.trim(), file.blob, file.type, { label, area, x: at.x, y: at.y });
+      // 지도 안 좌표로 보냄. 캔버스 배치가 바뀌어도 자리가 안 밀림
+      const where = cur ? { map: cur.key, x: Math.round(at.x - cur.rect[0]), y: Math.round(at.y - cur.rect[1]) } : at;
+      await submitPhoto(account.user, game, 0, text.trim(), file.blob, file.type, { label, area, ...where });
       onSent();
     } catch (e) { setErr(t(photoErr(e))); setBusy(false); }
   };

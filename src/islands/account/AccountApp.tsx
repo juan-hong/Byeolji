@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { getFavorites, getMe, getProgress, setNickname, type Game } from '../../lib/api';
 import { errKey, logOut, resetPassword, signIn, signInGoogle, signUp, watchUser, type User } from '../../lib/auth';
 import { makeStore } from '../map/core';
+import { makeRecord } from '../map/record';
 import GoogleG from '../GoogleG';
 
 type Dict = Record<string, Record<string, string>>;
@@ -109,8 +110,11 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
       }));
       const got = res.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
       if (!got.length) throw (res[0] as PromiseRejectedResult).reason;
+      // 받는 사이 계정이 바뀜
+      if (userRef.current?.uid !== u.uid) return;
       setRemote(Object.fromEntries(got));
       const me = await getMe(u).catch(() => null);
+      if (userRef.current?.uid !== u.uid) return;
       setIsAdmin(!!me?.is_admin);
       if (me) setNick(me.nickname || '');
       setLastSync(new Date());
@@ -136,6 +140,11 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
     const onVis = () => { if (!document.hidden) fetchRef.current(); };
     document.addEventListener('visibilitychange', onVis);
     const off = watchUser(async (u) => {
+      if (userRef.current?.uid !== u?.uid) {
+        // 다른 계정: 앞 사람 기록·닉네임이 잠깐이라도 안 보이게
+        setRemote({}); setNick(null); setNickEdit(null); setNickMsg(''); setLastSync(null); setLoadFailed(false);
+        seenAch.current = null;
+      }
       userRef.current = u;
       setUser(u);
       setIsAdmin(false);
@@ -175,9 +184,15 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
       if (!d) continue;
       const st = stores[g];
       const got = new Set(remote[g]?.collected || []);
-      for (const id of st.get<number[]>('progress', [])) got.add(id);
-      const local = st.get<string[] | null>('favorites', null);
-      const dirty = st.get('favDirty', false);
+      // 이 브라우저 기록: 이 계정 것이면 아직 안 올린 변경만 얹고, 맞춘 적 없으면 합침. 다른 계정 것이면 안 봄
+      const sync = makeRecord(st).sync();
+      const mine = !sync.uid || sync.uid === user?.uid;
+      if (sync.uid && mine && remote[g]) {
+        for (const id of sync.removed) got.delete(id);
+        for (const id of sync.added) got.add(id);
+      } else if (mine) for (const id of st.get<number[]>('progress', [])) got.add(id);
+      const local = mine ? st.get<string[] | null>('favorites', null) : null;
+      const dirty = mine && st.get('favDirty', false);
       const favorites = (dirty && local) || remote[g]?.favorites || local || [];
       let done = 0;
       for (const id of d.all.keys()) if (got.has(id)) done++;
@@ -202,7 +217,7 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
       out[g] = { total: d.all.size, done, regions, sections, cards, favorites };
     }
     return out;
-  }, [data, remote, tick]);
+  }, [data, remote, tick, user]);
 
   // 업적 (게임별). [키, 제목, 설명, 지금 값, 목표]
   const achievements = (g: Game, s: Summary): Ach[] => {

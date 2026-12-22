@@ -240,6 +240,7 @@
   "dismiss": "닫기",
   "syncing": "동기화 중…",
   "syncError": "서버와 동기화하지 못했습니다.",
+  "mapLoadError": "지도 데이터를 불러오지 못했어요.",
   "retry": "다시 시도",
   "noMatch": "“{q}” 이름의 자원이 없습니다",
   "noMatchHint": "이름을 짧게 줄이거나 지역 필터를 확인해 주십시오.",

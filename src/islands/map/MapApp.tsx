@@ -15,6 +15,7 @@ import Panel from './Panel';
 import NewPointDialog from './NewPointDialog';
 import PhotoDialog from './PhotoDialog';
 import VoteDialog from './VoteDialog';
+import { makeRecord } from './record';
 import { useAccount } from './useAccount';
 
 export type Settings = {
@@ -34,11 +35,13 @@ type Links = { home: string; guide: string; download: string };
 
 export default function MapApp({ game, lang: pageLang, str, unofficialKey, links, children }: Props) {
   const store = useMemo(() => makeStore(game), [game]);
+  const record = useMemo(() => makeRecord(store), [store]);
   // 서버 렌더는 기본값, 브라우저에서 저장값으로 바꿈 (하이드레이션 어긋나지 않게)
   const [s, setS] = useState<Settings>(DEFAULTS);
   const [lang, setLang] = useState(pageLang);
   const [progress, setProgressState] = useState<Set<number>>(() => new Set());
   const [raw, setData] = useState<Data | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   // 빠진 곳 제보: 자리 고르는 중 / 고른 자리
   const [picking, setPicking] = useState(false);
   const [newAt, setNewAt] = useState<{ x: number; y: number } | null>(null);
@@ -69,21 +72,21 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   }, [store]);
   const flip = (list: string[], x: string) => (list.includes(x) ? list.filter((y) => y !== x) : [...list, x]);
 
-  // 획득 기록 (point id). 로그인하면 useAccount 가 서버와 합침
+  // 획득 기록 (point id). 진짜 값은 저장소(record)고 여기 있는 건 화면용 사본
   const progressRef = useRef(progress);
   progressRef.current = progress;
-  const setProgress = useCallback((next: Set<number>) => {
-    store.set('progress', [...next]);
-    progressRef.current = next;
-    setProgressState(next);
+  const readProgress = useCallback(() => {
+    progressRef.current = record.ids();
+    setProgressState(progressRef.current);
+  }, [record]);
+  const readFavorites = useCallback(() => {
+    setS((o) => ({ ...o, favorites: store.get('favorites', []), favAt: store.get('favAt', 0), favDirty: store.get('favDirty', false) }));
   }, [store]);
-  const favRef = useRef(s);
-  favRef.current = s;
 
   const account = useAccount(game, t, {
-    progress: () => [...progressRef.current],
-    setProgress: (ids) => setProgress(new Set(ids)),
-    favorites: () => ({ cards: [...favRef.current.favorites], at: favRef.current.favAt, dirty: favRef.current.favDirty }),
+    record,
+    reload: () => { readProgress(); readFavorites(); },
+    favorites: () => ({ cards: store.get('favorites', []), at: store.get('favAt', 0), dirty: store.get('favDirty', false) }),
     setFavorites: (cards, at) => { set('favorites', [...cards]); set('favAt', at); set('favDirty', false); },
     favoritesPushed: () => set('favDirty', false),
   });
@@ -94,10 +97,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     for (const k of Object.keys(DEFAULTS) as (keyof Settings)[]) (loaded as any)[k] = store.get(k, DEFAULTS[k]);
     const l = pickLang(game, pageLang);
     setLang(l);
-    // ref도 바로 채움. 로그인 합치기가 렌더 전에 와도 빈 기록으로 안 덮게
-    const p0 = new Set(store.get<number[]>('progress', []));
-    progressRef.current = p0;
-    setProgressState(p0);
+    readProgress();
     // 저장된 패널 폭은 허용 범위로 자름
     if (loaded.panelW != null) loaded.panelW = Math.min(PANEL_W[1], Math.max(PANEL_W[0], loaded.panelW));
     loadData().then((d) => {
@@ -131,9 +131,19 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       if (!loaded.cards.length && innerWidth <= 720) setPanelOpen(true);
       getNotices().then(setNotices).catch((e) => console.warn('notices', e));
       getApproved(game).then(setPhotos);
-    });
+    }).catch((e) => { console.warn(e); setLoadFailed(true); });
     setS(loaded);
   }, []);
+
+  // 다른 탭이 바꾼 기록·즐겨찾기를 바로 보여 줌
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === store.prefix + 'progress') readProgress();
+      else if (e.key === store.prefix + 'favorites' || e.key === store.prefix + 'favDirty') readFavorites();
+    };
+    addEventListener('storage', onStorage);
+    return () => removeEventListener('storage', onStorage);
+  }, [store, readProgress, readFavorites]);
 
   // 겉모양: html 언어·테마·배율 (예전 applyLook)
   useEffect(() => {
@@ -182,8 +192,9 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     toastTimer.current = setTimeout(() => setToast(null), 1200);
   };
 
-  const changedProgress = (next: Set<number>) => {
-    setProgress(next);
+  const changeProgress = (add: number[], remove: number[]) => {
+    record.change(add, remove);
+    readProgress();
     account.localChanged();
   };
   // 지역 id -> 이름 (정보 창)
@@ -193,10 +204,9 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   };
 
   const toggle = (id: number) => {
-    const next = new Set(progressRef.current);
-    next.has(id) ? next.delete(id) : next.add(id);
-    toast(next.has(id) ? t('collected') : t('uncollected'));
-    changedProgress(next);
+    const on = !progressRef.current.has(id);
+    changeProgress(on ? [id] : [], on ? [] : [id]);
+    toast(on ? t('collected') : t('uncollected'));
   };
 
   const showMap = (m: MapRect) => {
@@ -224,13 +234,14 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     const pts = cardPoints(data!, c, panelRegion);
     const msg = t(collected ? 'confirmCollectAll' : 'confirmUncollectAll').replace('{name}', nameOf(c)).replace('{n}', String(pts.length));
     if (!confirm(msg)) return;
-    const next = new Set(progressRef.current);
-    for (const p of pts) collected ? next.add(p[0]) : next.delete(p[0]);
-    changedProgress(next);
+    // 이미 그 상태인 것은 바꾼 것으로 안 침
+    const list = pts.map((p) => p[0]).filter((id) => progressRef.current.has(id) !== collected);
+    changeProgress(collected ? list : [], collected ? [] : list);
   };
 
   const toggleFav = (name: string) => {
-    update('favorites', (f) => flip(f, name));
+    // 다른 탭이 바꾼 것 위에 얹음
+    set('favorites', flip(store.get<string[]>('favorites', []), name));
     set('favAt', Date.now());
     set('favDirty', true);
     account.favoritesChanged();
@@ -259,6 +270,10 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     if (!pt || !data) return;
     const m = data.maps.find((x) => inMap(pt, x));
     if (m && m !== cur) showMap(m);
+    // 그 자원이 꺼져 있으면 마커가 안 보임
+    const card = data.cats.sections.flatMap((x) => x.cards).find((c) => c.label_ids.includes(pt[5]) && (c.area_id == null || c.area_id === pt[1]));
+    if (card && !s.cards.includes(card.name)) update('cards', (c) => (c.includes(card.name) ? c : [...c, card.name]));
+    if (!byMap && !s.regionAuto && s.region != null && s.region !== pt[1]) set('regionAuto', true);
     setVotesOpen(false);
     setTimeout(() => mapApi.current?.focus(pt), 50);
   };
@@ -271,7 +286,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       <MapView
         data={data} cur={cur} fitKey={fitKey} visible={visible} progress={progress} mk={s.mk} nameOf={nameOf} store={store}
         onToggle={toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; }}
-        picking={picking} onPick={(x, y) => { setPicking(false); setNewAt({ x, y }); }}
+        picking={picking} onPick={(x, y) => { if (!cur || !inMap([0, 0, x, y], cur)) return; setPicking(false); setNewAt({ x, y }); }}
         photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} onMenu={(pt, card) => setPhotoOf({ p: pt, card })} selected={photoOf ? photoOf.p[0] : null}
       />
       {photoOf && <PhotoDialog app={app} point={photoOf.p[0]} title={nameOf(photoOf.card)} photos={photos?.points[photoOf.p[0]] || []}
@@ -291,6 +306,8 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
           ))}
         </div>
       )}
+      {loadFailed && <div id="load-failed" role="alert"><p>{t('mapLoadError')}</p>
+        <button className="primary" type="button" onClick={() => location.reload()}>{t('retry')}</button></div>}
       <button id="open-panel" className="fab only-narrow" type="button" aria-label="Byeolji" onClick={() => setPanelOpen(true)}><img src="/icon.png" alt="" /></button>
       <div id="toast" role="status" hidden={toastText == null}>{toastText}</div>
     </div>
