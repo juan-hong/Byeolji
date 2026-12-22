@@ -24,6 +24,11 @@
 [data-theme="lahai"] { --panel: rgba(21,23,42,0.95); --card: rgba(31,34,56,0.72); --card-hover: #2A2E48; --chip: #1C1F33; --sel: #E8E6FF; --on-sel: #2C2A52; --on-sel-dim: #4C4A70; --accent: #B0A8FF; --text: #E6E6F2; --heading: #F6F5FF; --dim: #9C9CB8; --err: #F2A28F; }
 [data-theme="blackshores"] { --panel: rgba(13,20,32,0.95); --card: rgba(20,30,46,0.72); --card-hover: #1C2A3E; --chip: #121B29; --sel: #DDF8FB; --on-sel: #12323A; --on-sel-dim: #2F5058; --accent: #5FE0E8; --text: #E0ECF0; --heading: #F2FCFF; --dim: #8EA5AE; --err: #F2A28F; }
 [data-theme="resonance"] { --panel: rgba(24,27,28,0.95); --card: rgba(35,40,41,0.72); --card-hover: #2E3536; --chip: #202526; --sel: #E4F5F0; --on-sel: #253634; --on-sel-dim: #475754; --accent: #8FE3CF; --text: #E6ECEA; --heading: #F5FBF9; --dim: #9DABA8; --err: #F2A28F; }
+[data-theme="silvernight"] { --panel: rgba(14,21,38,0.95); --card: rgba(22,32,54,0.72); --card-hover: #1F2C48; --chip: #131C30; --sel: #DDEBFF; --on-sel: #1B2C4A; --on-sel-dim: #40516F; --accent: #96BEFF; --text: #E2E9F4; --heading: #F3F8FF; --dim: #93A3BD; --err: #F2A28F; }
+[data-theme="bluestudy"] { --panel: rgba(18,18,51,0.95); --card: rgba(27,28,72,0.72); --card-hover: #26285E; --chip: #17183E; --sel: #E2E3FF; --on-sel: #25265C; --on-sel-dim: #484A80; --accent: #9AA3FF; --text: #E5E6F7; --heading: #F5F5FF; --dim: #9B9DC2; --err: #F2A28F; }
+[data-theme="casefile"] { --panel: rgba(28,23,20,0.95); --card: rgba(42,35,32,0.72); --card-hover: #372E29; --chip: #241E1A; --sel: #F0E0CE; --on-sel: #3A2A1E; --on-sel-dim: #5F4B3C; --accent: #DDA571; --text: #EBE4DC; --heading: #FAF3EA; --dim: #ABA096; --err: #F2A28F; }
+[data-theme="goldfountain"] { --panel: rgba(30,25,13,0.95); --card: rgba(45,38,21,0.72); --card-hover: #3B321D; --chip: #261F11; --sel: #FBEBB4; --on-sel: #3E3110; --on-sel-dim: #635328; --accent: #F0CB62; --text: #F0EAD8; --heading: #FFF8E2; --dim: #B3A98C; --err: #F2A28F; }
+[data-theme="churchdusk"] { --panel: rgba(37,19,20,0.95); --card: rgba(54,30,30,0.72); --card-hover: #452828; --chip: #2E1919; --sel: #FFDCCB; --on-sel: #4C221B; --on-sel-dim: #714438; --accent: #F29A70; --text: #F2E2DD; --heading: #FFF1EB; --dim: #BCA09A; --err: #FF9C9C; }
 :lang(ja) { --font: "Noto Serif JP", serif; }
 :lang(zh-CN) { --font: "Noto Serif SC", serif; }
 :lang(ru) { --font: "Noto Serif", serif; }
