@@ -338,6 +338,7 @@
   "nickNone": "無（匿名）",
   "nickEdit": "變更",
   "nickReserved": "不能使用容易被誤認為官方人員的暱稱。",
+  "nickLimit": "暱稱每天最多可修改 5 次。",
   "unofficial_silver": "與 Elementa 無關的非官方粉絲工具。白銀之城及其遊戲資料、圖片的權利歸 Elementa 所有。",
   "guide4_silver": "登入後獲取紀錄會儲存到帳號，在其他裝置上也能繼續。",
   "newPoint": "回報缺少的地點",
@@ -398,6 +399,7 @@
   "nickEdit": "變更",
   "nickCancel": "取消",
   "nickReserved": "不能使用容易被誤認為官方人員的暱稱。",
+  "nickLimit": "暱稱每天最多可修改 5 次。",
   "silver": "白銀之城"
  }
 }

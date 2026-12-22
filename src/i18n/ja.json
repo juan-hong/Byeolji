@@ -336,6 +336,7 @@
   "nickNone": "なし（匿名）",
   "nickEdit": "変更",
   "nickReserved": "運営と誤解されるニックネームは使えません。",
+  "nickLimit": "ニックネームの変更は1日5回までです。",
   "unofficial_silver": "Elementaとは関係のない非公式ファンツールです。シルバーパレスおよびゲームデータ・画像の権利はElementaに帰属します。",
   "guide4_silver": "ログインすると獲得記録がアカウントに保存され、ほかの端末でも続きから使えます。",
   "newPoint": "未掲載の場所を報告",
@@ -396,6 +397,7 @@
   "nickEdit": "変更",
   "nickCancel": "キャンセル",
   "nickReserved": "運営と誤解されるニックネームは使えません。",
+  "nickLimit": "ニックネームの変更は1日5回までです。",
   "silver": "シルバーパレス"
  }
 }

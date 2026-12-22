@@ -72,7 +72,7 @@ function NickRow({ app, user }: { app: App; user: User }) {
       const r = await setNickname(user, v);
       setNick(r.nickname || '');
       setOpen(false);
-    } catch (e: any) { setErr(t(e?.status === 409 ? 'nickTaken' : e?.data?.detail === 'Nickname reserved' ? 'nickReserved' : 'nickBad')); }
+    } catch (e: any) { setErr(t(e?.status === 409 ? 'nickTaken' : e?.data?.detail === 'Daily nickname limit' ? 'nickLimit' : e?.data?.detail === 'Nickname reserved' ? 'nickReserved' : 'nickBad')); }
     setBusy(false);
   };
 

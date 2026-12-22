@@ -338,6 +338,7 @@
   "nickNone": "Nenhum (anônimo)",
   "nickEdit": "Alterar",
   "nickReserved": "Não é possível usar apelidos que pareçam da equipe.",
+  "nickLimit": "Você pode mudar o apelido até 5 vezes por dia.",
   "unofficial_silver": "Ferramenta não oficial de fã, sem vínculo com a Elementa. Silver Palace e seus dados e imagens pertencem à Elementa.",
   "guide4_silver": "Entre na conta para salvar seu progresso e continuar em outros dispositivos.",
   "newPoint": "Informar local faltando",
@@ -398,6 +399,7 @@
   "nickEdit": "Alterar",
   "nickCancel": "Cancelar",
   "nickReserved": "Não é possível usar apelidos que pareçam da equipe.",
+  "nickLimit": "Você pode mudar o apelido até 5 vezes por dia.",
   "silver": "Silver Palace"
  }
 }

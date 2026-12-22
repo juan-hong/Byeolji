@@ -338,6 +338,7 @@
   "nickNone": "None (anonymous)",
   "nickEdit": "Change",
   "nickReserved": "Names that look like staff can't be used.",
+  "nickLimit": "You can change your nickname up to 5 times a day.",
   "unofficial_silver": "An unofficial fan tool, not affiliated with Elementa. Silver Palace and its game data and images belong to Elementa.",
   "guide4_silver": "Sign in to save your progress to your account and pick it up on other devices.",
   "newPoint": "Report a missing spot",
@@ -398,6 +399,7 @@
   "nickEdit": "Change",
   "nickCancel": "Cancel",
   "nickReserved": "Names that look like staff can't be used.",
+  "nickLimit": "You can change your nickname up to 5 times a day.",
   "silver": "Silver Palace"
  }
 }

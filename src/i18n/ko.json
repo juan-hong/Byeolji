@@ -331,6 +331,7 @@
   "nickNone": "없음 (익명)",
   "nickEdit": "바꾸기",
   "nickReserved": "운영진으로 오해할 수 있는 닉네임은 쓸 수 없어요.",
+  "nickLimit": "닉네임은 하루에 5번까지 바꿀 수 있어요.",
   "unofficial_silver": "Elementa와 관계없는 비공식 팬 도구입니다. 실버 팰리스와 게임 데이터·이미지의 권리는 Elementa에 있습니다.",
   "guide4_silver": "로그인하면 획득 기록이 계정에 저장되어 다른 기기에서도 이어집니다.",
   "newPoint": "빠진 곳 제보",
@@ -391,6 +392,7 @@
   "nickEdit": "바꾸기",
   "nickCancel": "취소",
   "nickReserved": "운영진으로 오해할 수 있는 닉네임은 쓸 수 없어요.",
+  "nickLimit": "닉네임은 하루에 5번까지 바꿀 수 있어요.",
   "silver": "실버 팰리스"
  }
 }

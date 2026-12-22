@@ -338,6 +338,7 @@
   "nickNone": "Tidak ada (anonim)",
   "nickEdit": "Ubah",
   "nickReserved": "Nama yang mirip staf tidak bisa dipakai.",
+  "nickLimit": "Nama panggilan bisa diganti maksimal 5 kali sehari.",
   "unofficial_silver": "Alat penggemar tidak resmi yang tidak terkait dengan Elementa. Hak atas Silver Palace serta data dan gambar game milik Elementa.",
   "guide4_silver": "Masuk untuk menyimpan progres ke akun dan melanjutkannya di perangkat lain.",
   "newPoint": "Laporkan lokasi yang hilang",
@@ -398,6 +399,7 @@
   "nickEdit": "Ubah",
   "nickCancel": "Batal",
   "nickReserved": "Nama yang mirip staf tidak bisa dipakai.",
+  "nickLimit": "Nama panggilan bisa diganti maksimal 5 kali sehari.",
   "silver": "Silver Palace"
  }
 }
