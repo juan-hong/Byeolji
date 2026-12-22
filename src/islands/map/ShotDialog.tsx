@@ -1,0 +1,91 @@
+// 다른 지도 사이트 캡처에서 획득 기록 가져오기. 찾은 것은 지도에 먼저 보여 주고, 저장을 눌러야 기록에 더함.
+// 획득은 더하기만 하고 기존 기록은 안 지움
+import { useEffect, useRef, useState } from 'react';
+import { SITES, readShot, type Shot, type Site } from '../../lib/shotImport';
+import type { App } from './MapApp';
+import { Ic } from './Panel';
+
+// 한 번에 이만큼. 한 장에 몇 초씩 걸림
+const MAX_SHOTS = 10;
+// 이보다 큰 사진은 줄여서 읽음 (메모리)
+const MAX_SIDE = 4096;
+
+export const sitesOf = (game: string): Site[] => Object.values(SITES).filter((x) => x.game === game);
+
+async function pixels(f: File) {
+  const bmp = await createImageBitmap(f);
+  const k = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+  const g = c.getContext('2d', { willReadFrequently: true })!;
+  g.drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close();
+  return g.getImageData(0, 0, c.width, c.height);
+}
+
+type Props = {
+  app: App;
+  // 새로 저장할 지점
+  picks: Set<number>;
+  onFound: (shot: Shot) => void;
+  // 저장하고, 실제로 새로 더한 지점을 돌려줌
+  onSave: () => number[];
+  onUndo: (ids: number[]) => void;
+  onClose: () => void;
+};
+
+export default function ShotDialog({ app, picks, onFound, onSave, onUndo, onClose }: Props) {
+  const { t, data, game, nameOf } = app;
+  const sites = sitesOf(game);
+  const [site, setSite] = useState(sites[0]);
+  const [busy, setBusy] = useState<[number, number] | null>(null);
+  const [ok, setOk] = useState(0);
+  const [missed, setMissed] = useState<string[]>([]);
+  const [saved, setSaved] = useState<number[] | null>(null);
+  const dead = useRef(false);
+  useEffect(() => { dead.current = false; return () => { dead.current = true; }; }, []);
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    addEventListener('keydown', k);
+    return () => removeEventListener('keydown', k);
+  }, [onClose]);
+
+  const read = async (list: File[]) => {
+    if (!data || !list.length) return;
+    setSaved(null); setMissed([]);
+    const spots = site.labels.flatMap((l) => data.points[l] || []).map((p) => ({ id: p[0], area: p[1], x: p[2], y: p[3] }));
+    for (let i = 0; i < list.length; i++) {
+      setBusy([i + 1, list.length]);
+      // 글자가 먼저 바뀌게
+      await new Promise((r) => setTimeout(r, 30));
+      const shot = await pixels(list[i]).then((im) => readShot(im, spots, site)).catch((e) => { console.warn(e); return null; });
+      if (dead.current) return;
+      if (shot) { setOk((n) => n + 1); onFound(shot); } else setMissed((m) => [...m, list[i].name]);
+    }
+    setBusy(null);
+  };
+
+  return (
+    <aside className="mk-panel" role="dialog" aria-label={t('shotImport')}>
+      <header>
+        <div className="mk-tt"><b>{t('shotImport')}</b><small>{nameOf(site)}</small></div>
+        <button className="ib" type="button" aria-label={t('close')} onClick={onClose}><Ic id="close" /></button>
+      </header>
+      {sites.length > 1 && <div className="chips">{sites.map((x) => (
+        <button key={x.key} type="button" disabled={!!busy} className={'chip' + (x === site ? ' on' : '')} onClick={() => setSite(x)}>{nameOf(x)}</button>))}</div>}
+      <p className="hint">{t('shotHint').replace('{site}', nameOf(site)).replace('{n}', String(MAX_SHOTS))}</p>
+      {!busy && <label className="ph-file outline"><Ic id="cam" /><span>{t('shotPick')}</span>
+        <input id="shot-files" type="file" accept="image/*" multiple hidden
+          onChange={(e) => { const l = [...(e.target.files || [])].slice(0, MAX_SHOTS); e.target.value = ''; read(l); }} /></label>}
+      {busy && <p className="hint" role="status">{t('shotBusy').replace('{i}', String(busy[0])).replace('{n}', String(busy[1]))}</p>}
+      {missed.length > 0 && <div className="err">{t('shotMiss').replace('{list}', missed.join(', '))}</div>}
+      {saved ? <>
+        <p className="hint" role="status">{t('shotSaved').replace('{n}', String(saved.length))}</p>
+        {saved.length > 0 && <button id="shot-undo" className="outline" type="button" onClick={() => { onUndo(saved); setSaved(null); }}>{t('shotUndo')}</button>}
+      </> : ok > 0 && !busy && <>
+        <p className="hint">{t('shotCheck')}</p>
+        <button id="shot-save" className="primary" type="button" disabled={!picks.size} onClick={() => setSaved(onSave())}>{t('shotSave').replace('{n}', String(picks.size))}</button>
+      </>}
+    </aside>
+  );
+}

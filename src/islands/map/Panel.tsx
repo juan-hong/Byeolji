@@ -71,6 +71,7 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
         <div className="scroll">
           <TopCards app={app} />
           <div id="sections">{data && <Sections app={app} query={query} />}</div>
+          {app.startShot && <button id="open-shot" className="about-link" type="button" onClick={app.startShot}>{t('shotImport')}</button>}
           <button className="about-link" type="button" onClick={app.startPick}>{t('newPoint')}</button>
           <button id="open-about" className="about-link" type="button" onClick={() => setView('about')}>{t('mapAbout')}</button>
           <AdSlot name="map" />

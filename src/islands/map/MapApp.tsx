@@ -14,8 +14,10 @@ import MapView, { type Visible } from './MapView';
 import Panel from './Panel';
 import NewPointDialog from './NewPointDialog';
 import PhotoDialog from './PhotoDialog';
+import ShotDialog, { sitesOf } from './ShotDialog';
 import VoteDialog from './VoteDialog';
 import { makeRecord } from './record';
+import type { Shot } from '../../lib/shotImport';
 import { useAccount } from './useAccount';
 
 export type Settings = {
@@ -56,6 +58,8 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   const [photos, setPhotos] = useState<Approved | null>(null);
   const [photoOf, setPhotoOf] = useState<{ p: Point; card: Card } | null>(null);
   const [votesOpen, setVotesOpen] = useState(false);
+  // 캡처로 가져오기: 캡처에 보인 지점과 획득으로 저장할 지점. null 이면 닫힘
+  const [shot, setShot] = useState<{ seen: Set<number>; picks: Set<number> } | null>(null);
 
   // strings.js 가 있으면 9개 언어 다 (설정에서 언어 바꿈), 없으면 서버 렌더용으로 받은 것
   const S = (typeof window !== 'undefined' && (window as any).BYEOLJI_STR) || str;
@@ -129,6 +133,8 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       setData(d);
       // 처음 온 사람: 패널부터 (좁은 화면)
       if (!loaded.cards.length && innerWidth <= 720) setPanelOpen(true);
+      // 앱의 '캡처로 가져오기' 버튼이 여는 주소
+      if (new URLSearchParams(location.search).has('import') && sitesOf(game).length) { setPanelOpen(false); setShot({ seen: new Set(), picks: new Set() }); }
       getNotices().then(setNotices).catch((e) => console.warn('notices', e));
       getApproved(game).then(setPhotos);
     }).catch((e) => { console.warn(e); setLoadFailed(true); });
@@ -185,6 +191,19 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   // 획득 숨기기일 때만 획득 기록에 따라 바뀜
   }, [data, cur, s.cards, markerRegion, s.hideDone, s.hideDone ? progress : null]);
 
+  // 가져오기 확인 중에는 캡처에 보인 지점만, 저장될 모습으로
+  const shotView = useMemo<Visible[] | null>(() => {
+    if (!data || !cur || !shot?.seen.size) return null;
+    const out: Visible[] = [], seen = new Set<number>();
+    for (const sec of data.cats.sections) for (const card of sec.cards) for (const p of cardPoints(data, card, null)) {
+      if (!shot.seen.has(p[0]) || seen.has(p[0]) || !inMap(p, cur)) continue;
+      seen.add(p[0]);
+      out.push({ p, card, group: card.name + (p[4] ? '|u' : '') + '|' + markerIcon(p) });
+    }
+    return out;
+  }, [data, cur, shot?.seen]);
+  const shotDone = useMemo(() => (shot ? new Set([...progress, ...shot.picks]) : progress), [progress, shot]);
+
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const toast = (text: string) => {
     setToast(text);
@@ -196,6 +215,24 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     record.change(add, remove);
     readProgress();
     account.localChanged();
+  };
+  const shotFound = (r: Shot) => {
+    setShot((o) => o && {
+      seen: new Set([...o.seen, ...r.seen]),
+      picks: new Set([...o.picks, ...r.found.filter((id) => !progressRef.current.has(id))]),
+    });
+    // 찾은 곳을 보여 줌. 획득한 게 없으면 캡처 가운데쯤
+    const id = r.found[0] ?? r.seen[r.seen.length >> 1];
+    const pt = data?.all.find((x) => x[0] === id);
+    const m = pt && data!.maps.find((x) => inMap(pt, x));
+    if (!pt || !m) return;
+    if (m !== cur) showMap(m);
+    setTimeout(() => mapApi.current?.focus(pt), 50);
+  };
+  const shotToggle = (id: number) => {
+    // 이미 기록에 있는 건 여기서 안 건드림
+    if (progressRef.current.has(id)) { toast(t('collected')); return; }
+    setShot((o) => { if (!o) return o; const picks = new Set(o.picks); if (!picks.delete(id)) picks.add(id); return { ...o, picks }; });
   };
   // 지역 id -> 이름 (정보 창)
   const regionOf = (area: number) => {
@@ -261,7 +298,8 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     clearCards: () => set('cards', []),
     panelOpen, setPanelOpen, account, invalidate: () => mapApi.current?.invalidate(),
     store, openVotes: () => setVotesOpen(true),
-    startPick: () => { setPicking(true); setPanelOpen(false); setPhotoOf(null); toast(t('newPointPick')); },
+    startShot: sitesOf(game).length ? () => { setShot({ seen: new Set(), picks: new Set() }); setPicking(false); setNewAt(null); setPanelOpen(false); setPhotoOf(null); } : null,
+    startPick: () => { setShot(null); setPicking(true); setPanelOpen(false); setPhotoOf(null); toast(t('newPointPick')); },
   };
 
   // 검증 창 '지도에서 보기': 그 지점 지도로 옮기고 확대
@@ -284,10 +322,10 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     <div id="app" className={picking ? 'picking' : undefined}>
       <Panel app={app}>{children}</Panel>
       <MapView
-        data={data} cur={cur} fitKey={fitKey} visible={visible} progress={progress} mk={s.mk} nameOf={nameOf} store={store}
-        onToggle={toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; }}
+        data={data} cur={cur} fitKey={fitKey} visible={shotView ?? visible} progress={shotDone} mk={s.mk} nameOf={nameOf} store={store}
+        onToggle={shotView ? shotToggle : toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; }}
         picking={picking} onPick={(x, y) => { if (!cur || !inMap([0, 0, x, y], cur)) return; setPicking(false); setNewAt({ x, y }); }}
-        photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} onMenu={(pt, card) => setPhotoOf({ p: pt, card })} selected={photoOf ? photoOf.p[0] : null}
+        photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} onMenu={(pt, card) => (shotView ? shotToggle(pt[0]) : setPhotoOf({ p: pt, card }))} selected={photoOf ? photoOf.p[0] : null}
       />
       {photoOf && <PhotoDialog app={app} point={photoOf.p[0]} title={nameOf(photoOf.card)} photos={photos?.points[photoOf.p[0]] || []}
         region={regionOf(photoOf.p[1])} icon={markerIcon(photoOf.p)} done={progress.has(photoOf.p[0])} onToggle={() => toggle(photoOf.p[0])}
@@ -296,6 +334,13 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       {newAt && <NewPointDialog app={app} at={newAt} area={byMap ? +(cur?.key ?? 0) : area ?? data?.cats.regions[0]?.area_id ?? 0}
         onClose={() => setNewAt(null)}
         onSent={() => { setNewAt(null); toast(t('photoSent')); setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY); }} />}
+      {shot && !photoOf && <ShotDialog app={app} picks={shot.picks} onFound={shotFound} onClose={() => setShot(null)}
+        onSave={() => {
+          const add = [...shot.picks].filter((id) => !progressRef.current.has(id));
+          if (add.length) changeProgress(add, []);
+          return add;
+        }}
+        onUndo={(ids) => changeProgress([], ids)} />}
       {votesOpen && <VoteDialog app={app} onClose={() => setVotesOpen(false)} onShow={showPoint} />}
       {floors.length > 1 && (
         <div id="floor-bar" role="group" aria-label={t('floor')}>
@@ -325,6 +370,6 @@ export type App = {
   toggleFav: (name: string) => void; changeLang: (l: string) => void; toggleCard: (name: string) => void; clearCards: () => void;
   panelOpen: boolean; setPanelOpen: (v: boolean) => void; account: ReturnType<typeof useAccount>;
   invalidate: () => void;
-  startPick: () => void;
+  startPick: () => void; startShot: (() => void) | null;
   store: ReturnType<typeof makeStore>; openVotes: () => void;
 };
