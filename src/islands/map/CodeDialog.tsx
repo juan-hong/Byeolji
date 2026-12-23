@@ -5,11 +5,10 @@ import type { App } from './MapApp';
 import { Ic } from './Panel';
 import { SaveBar } from './ShotDialog';
 
-export const codeSiteOf = (game: string): CodeSite | undefined => Object.values(CODE_SITES).find((x) => x.game === game);
+export const codeSitesOf = (game: string): CodeSite[] => Object.values(CODE_SITES).filter((x) => x.game === game);
 
 type Props = {
   app: App;
-  site: CodeSite;
   picks: Set<number>;
   onFound: (r: { found: number[]; seen: number[] }) => void;
   onSave: () => number[];
@@ -17,8 +16,11 @@ type Props = {
   onClose: () => void;
 };
 
-export default function CodeDialog({ app, site, picks, onFound, onSave, onUndo, onClose }: Props) {
-  const { t, data, nameOf } = app;
+export default function CodeDialog({ app, picks, onFound, onSave, onUndo, onClose }: Props) {
+  const { t, data, game, nameOf } = app;
+  const sites = codeSitesOf(game);
+  const [site, setSite] = useState(sites[0]);
+  const [copied, setCopied] = useState(false);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
   const [bad, setBad] = useState<'codeBad' | 'codeNet' | null>(null);
@@ -52,7 +54,15 @@ export default function CodeDialog({ app, site, picks, onFound, onSave, onUndo, 
         <div className="mk-tt"><b>{t('codeImport')}</b><small>{nameOf(site)}</small></div>
         <button className="ib" type="button" aria-label={t('close')} onClick={onClose}><Ic id="close" /></button>
       </header>
-      <p className="hint">{t('codeHint').replaceAll('{site}', nameOf(site))}</p>
+      {sites.length > 1 && <div className="chips">{sites.map((x) => (
+        <button key={x.key} type="button" disabled={busy} className={'chip' + (x === site ? ' on' : '')}
+          onClick={() => { setSite(x); setText(''); setBad(null); setRes(null); setCopied(false); }}>{nameOf(x)}</button>))}</div>}
+      <p className="hint">{t(site.cmd ? 'codeCmdHint' : 'codeHint').replaceAll('{site}', nameOf(site))}</p>
+      {site.cmd && <>
+        <a className="outline" href={site.url} target="_blank" rel="noopener noreferrer">{nameOf(site)} ↗</a>
+        <code id="code-cmd" className="code-in">{site.cmd}</code>
+        <button id="code-copy" className="outline" type="button" onClick={() => navigator.clipboard.writeText(site.cmd!).then(() => setCopied(true), () => setCopied(false))}>{t(copied ? 'codeCopied' : 'codeCopy')}</button>
+      </>}
       <textarea id="code-text" className="code-in" rows={4} spellCheck={false} autoComplete="off" aria-label={t('codeImport')} placeholder={site.head + '…'}
         value={text} onChange={(e) => setText(e.target.value)} />
       <button id="code-read" className="outline" type="button" disabled={busy || !text.trim()} onClick={read}>{t('codeRead')}</button>

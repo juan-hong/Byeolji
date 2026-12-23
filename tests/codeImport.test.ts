@@ -18,6 +18,14 @@ test('코드가 아니거나 잘렸으면 null', async () => {
   for (const x of ['', 'hello', site.head, c.slice(0, c.length >> 1), code({ v: 1 }), code(null)]) assert.equal(await openCode(x, site), null);
 });
 
+test('브라우저에 저장된 값에서 목록을 꺼냄', async () => {
+  const { incin, wutheringgg } = CODE_SITES;
+  assert.deepEqual(await openCode(' {"134750471":true,"5":false} ', incin), ['entity:134750471']);
+  assert.deepEqual(await openCode('{"1":{"MarkTitle":"a","Locations":[39783257,-172279]},"2":{"Locations":[]}}', wutheringgg), ['spot:39783257', 'spot:-172279']);
+  for (const x of ['', 'undefined', 'null', '{}', '[1]', '{"a":true}']) for (const s of [incin, wutheringgg]) assert.equal(await openCode(x, s), null);
+  assert.deepEqual(matchCode(['spot:-172279', 'spot:7'], { spot: { '-172279': 9 } }, new Set([9])), { found: [9], miss: 1 });
+});
+
 test('종류가 다르면 번호가 같아도 안 이음', () => {
   const table = { collectibles: { 100101001: 13000001 }, tasks: { 5: 13000002 } };
   const r = matchCode(['sp:live:collectibles:100101001', 'sp:collectibles:109010', 'sp:tasks:5', 'sp:tasks:109010', 'sp:live:talk:109010', 'sp:toString:1'], table, new Set([13000001, 13000002, 109010]));

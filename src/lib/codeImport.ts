@@ -1,11 +1,16 @@
 // 다른 지도 사이트의 기록 코드 -> 별지 지점 번호. 브라우저 안에서만 풀고 코드는 어디에도 안 보냄.
-// 번호표(data/<key>.json)는 별지 저장소의 build_web_map.py 가 만듦
+// 번호표(data/<key>.json)는 별지 저장소의 실버 팰리스 build_web_map.py, 명조 build_import_ids.py 가 만듦
 
-export type CodeSite = { key: string; game: string; name: string; names?: Record<string, string>; head: string };
+export type CodeSite = { key: string; game: string; name: string; names?: Record<string, string>; head: string; url?: string; cmd?: string; list?: (o: any) => string[] };
 
 export const CODE_SITES: Record<string, CodeSite> = {
   // 알카파: 지도 설정 > 진행 기록 백업 > 내보내기. 머리말 뒤가 zlib 으로 줄인 JSON
   alkapa: { key: 'alkapa', game: 'silver', name: '알카파', names: { en: 'ALKAPA' }, head: 'ALKAPA-SP-MAP1:' },
+  // 아래 둘은 내보내기가 없어서 브라우저에 저장된 값(JSON)을 콘솔 한 줄로 복사해 옴
+  incin: { key: 'incin', game: 'wuwa', name: 'wuwa.incin.net', head: '{', url: 'https://wuwa.incin.net/map', cmd: 'copy(localStorage.map_trackedMarkers)',
+    list: (o) => Object.keys(o).filter((k) => o[k] === true).map((k) => 'entity:' + k) },
+  wutheringgg: { key: 'wutheringgg', game: 'wuwa', name: 'Wuthering.gg', head: '{', url: 'https://wuthering.gg/map', cmd: 'copy(localStorage["marked-locations"])',
+    list: (o) => Object.values<any>(o).flatMap((v) => v.Locations.map((n: number) => 'spot:' + n)) },
 };
 
 // 종류 -> 그쪽 번호 -> 별지 번호
@@ -16,6 +21,13 @@ const MAX_TEXT = 4_000_000;
 
 /** 코드에서 체크한 항목 목록. 코드가 아니거나 깨졌으면 null */
 export async function openCode(text: string, site: CodeSite): Promise<string[] | null> {
+  if (site.list) {
+    if (text.length > MAX_TEXT) return null;
+    try {
+      const got = site.list(JSON.parse(text.trim()));
+      return got.length && got.every((x) => /^\w+:-?\d+$/.test(x)) ? got : null;
+    } catch { return null; }
+  }
   // 메신저를 거치면 줄이 나뉨
   const all = text.replace(/\s+/g, ''), at = all.indexOf(site.head);
   if (at < 0) return null;
