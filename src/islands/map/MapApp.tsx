@@ -15,6 +15,7 @@ import Panel from './Panel';
 import NewPointDialog from './NewPointDialog';
 import PhotoDialog from './PhotoDialog';
 import Tour, { STEPS, pickMarker, type Step } from './Tour';
+import CodeDialog, { codeSiteOf } from './CodeDialog';
 import ShotDialog, { sitesOf } from './ShotDialog';
 import VoteDialog from './VoteDialog';
 import { makeRecord } from './record';
@@ -141,7 +142,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       // 처음 온 사람: 패널부터 (좁은 화면)
       if (!loaded.cards.length && innerWidth <= 720) setPanelOpen(true);
       // 앱의 '캡처로 가져오기' 버튼이 여는 주소
-      if (new URLSearchParams(location.search).has('import') && sitesOf(game).length) { setPanelOpen(false); setShot({ seen: new Set(), picks: new Set() }); }
+      if (new URLSearchParams(location.search).has('import') && (sitesOf(game).length || codeSiteOf(game))) { setPanelOpen(false); setShot({ seen: new Set(), picks: new Set() }); }
       getNotices().then(setNotices).catch((e) => console.warn('notices', e));
       getApproved(game).then(setPhotos);
     }).catch((e) => { console.warn(e); setLoadFailed(true); });
@@ -226,7 +227,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     readProgress();
     account.localChanged();
   };
-  const shotFound = (r: Shot) => {
+  const shotFound = (r: Pick<Shot, 'found' | 'seen'>) => {
     setShot((o) => o && {
       seen: new Set([...o.seen, ...r.seen]),
       picks: new Set([...o.picks, ...r.found.filter((id) => !progressRef.current.has(id))]),
@@ -238,6 +239,13 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     if (!pt || !m) return;
     if (m !== cur) showMap(m);
     setTimeout(() => mapApi.current?.focus(pt), 50);
+  };
+  const codeSite = codeSiteOf(game);
+  // 캡처·코드 가져오기 창 공통
+  const shotSave = () => {
+    const add = [...(shot?.picks ?? [])].filter((id) => !progressRef.current.has(id));
+    if (add.length) changeProgress(add, []);
+    return add;
   };
   const shotToggle = (id: number) => {
     // 이미 기록에 있는 건 여기서 안 건드림
@@ -351,7 +359,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     clearCards: () => set('cards', []),
     panelOpen, setPanelOpen, account, invalidate: () => mapApi.current?.invalidate(),
     store, openVotes: () => setVotesOpen(true),
-    startShot: sitesOf(game).length ? () => { setShot({ seen: new Set(), picks: new Set() }); setPicking(false); setNewAt(null); setPanelOpen(false); setPhotoOf(null); } : null,
+    startShot: sitesOf(game).length || codeSite ? () => { setShot({ seen: new Set(), picks: new Set() }); setPicking(false); setNewAt(null); setPanelOpen(false); setPhotoOf(null); } : null,
     toggleRecord: (id: number) => { const on = !progressRef.current.has(id); changeProgress(on ? [id] : [], on ? [] : [id]); },
     startTour: () => startTour(STEPS), touring: !!tour,
     startPick: () => { setShot(null); setPicking(true); setPanelOpen(false); setPhotoOf(null); toast(t('newPointPick')); },
@@ -390,13 +398,9 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       {newAt && <NewPointDialog app={app} at={newAt} area={byMap ? +(cur?.key ?? 0) : area ?? data?.cats.regions[0]?.area_id ?? 0}
         onClose={() => setNewAt(null)}
         onSent={() => { setNewAt(null); toast(t('photoSent')); setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY); }} />}
-      {shot && !photoOf && <ShotDialog app={app} picks={shot.picks} onFound={shotFound} onClose={() => setShot(null)}
-        onSave={() => {
-          const add = [...shot.picks].filter((id) => !progressRef.current.has(id));
-          if (add.length) changeProgress(add, []);
-          return add;
-        }}
-        onUndo={(ids) => changeProgress([], ids)} />}
+      {shot && !photoOf && (codeSite
+        ? <CodeDialog app={app} site={codeSite} picks={shot.picks} onFound={shotFound} onSave={shotSave} onUndo={(ids) => changeProgress([], ids)} onClose={() => setShot(null)} />
+        : <ShotDialog app={app} picks={shot.picks} onFound={shotFound} onSave={shotSave} onUndo={(ids) => changeProgress([], ids)} onClose={() => setShot(null)} />)}
       {votesOpen && <VoteDialog app={app} onClose={() => setVotesOpen(false)} onShow={showPoint} />}
       {tour && <Tour t={t} steps={tour.steps} at={tour.at} go={(at) => setTour({ ...tour, at })} onClose={closeTour} />}
       {floors.length > 1 && (

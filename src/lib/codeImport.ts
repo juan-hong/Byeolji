@@ -1,0 +1,52 @@
+// 다른 지도 사이트의 기록 코드 -> 별지 지점 번호. 브라우저 안에서만 풀고 코드는 어디에도 안 보냄.
+// 번호표(data/<key>.json)는 별지 저장소의 build_web_map.py 가 만듦
+
+export type CodeSite = { key: string; game: string; name: string; names?: Record<string, string>; head: string };
+
+export const CODE_SITES: Record<string, CodeSite> = {
+  // 알카파: 지도 설정 > 진행 기록 백업 > 내보내기. 머리말 뒤가 zlib 으로 줄인 JSON
+  alkapa: { key: 'alkapa', game: 'silver', name: '알카파', names: { en: 'ALKAPA' }, head: 'ALKAPA-SP-MAP1:' },
+};
+
+// 종류 -> 그쪽 번호 -> 별지 번호
+export type IdTable = Record<string, Record<string, number>>;
+
+// 풀었을 때 이보다 크면 기록 코드가 아님
+const MAX_TEXT = 4_000_000;
+
+/** 코드에서 체크한 항목 목록. 코드가 아니거나 깨졌으면 null */
+export async function openCode(text: string, site: CodeSite): Promise<string[] | null> {
+  // 메신저를 거치면 줄이 나뉨
+  const all = text.replace(/\s+/g, ''), at = all.indexOf(site.head);
+  if (at < 0) return null;
+  const body = all.slice(at + site.head.length).match(/^[\w-]+/)?.[0];
+  if (!body) return null;
+  try {
+    const raw = Uint8Array.from(atob(body.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    const rd = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate')).getReader();
+    const dec = new TextDecoder();
+    let out = '';
+    for (;;) {
+      const { done, value } = await rd.read();
+      if (done) break;
+      out += dec.decode(value, { stream: true });
+      if (out.length > MAX_TEXT) { rd.cancel().catch(() => {}); return null; }
+    }
+    const list = JSON.parse(out).c;
+    return Array.isArray(list) ? list.filter((x) => typeof x === 'string') : null;
+  } catch { return null; }
+}
+
+/** 'sp:live:collectibles:109010' 꼴 -> 별지 번호. miss = 별지에 없는 것 */
+export function matchCode(list: string[], table: IdTable, ours: Set<number>): { found: number[]; miss: number } {
+  const found = new Set<number>();
+  let miss = 0;
+  for (const x of new Set(list)) {
+    const [raw, kind] = x.split(':').reverse();
+    const same = Object.hasOwn(table, kind) ? table[kind] : undefined;
+    // 수집품은 번호가 같으면 표에 없음
+    const id = same && Object.hasOwn(same, raw) ? same[raw] : kind === 'collectibles' && /^\d+$/.test(raw) ? +raw : NaN;
+    if (ours.has(id)) found.add(id); else miss++;
+  }
+  return { found: [...found], miss };
+}

@@ -208,6 +208,7 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .field { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 8px; padding: 0 14px; height: 46px; margin-bottom: 10px; color: var(--dim); font-size: 18px; }
 .field input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: calc(14px * var(--txt)); color: var(--text); }
 .field:focus-within { box-shadow: inset 0 0 0 1.2px var(--line-strong); }
+.code-in { width: 100%; box-sizing: border-box; padding: 10px 12px; margin-bottom: 10px; border: 1.2px solid var(--line-strong); border-radius: 8px; background: var(--card); color: var(--text); font: 12px/1.4 monospace; resize: vertical; }
 .primary { width: 100%; height: 44px; border: 0; border-radius: 22px; background: var(--accent); color: var(--on-sel); font-weight: 700; margin-top: 4px; }
 .primary:hover { filter: brightness(1.08); }
 .primary:disabled { opacity: .6; cursor: default; }

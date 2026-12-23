@@ -34,6 +34,18 @@ type Props = {
   onClose: () => void;
 };
 
+/** 저장·되돌리기 (CodeDialog 도 씀) */
+export function SaveBar({ t, n, hint, onSave, onUndo }: { t: App['t']; n: number; hint: string; onSave: () => number[]; onUndo: (ids: number[]) => void }) {
+  const [saved, setSaved] = useState<number[] | null>(null);
+  return saved ? <>
+    <p className="hint" role="status">{t('shotSaved').replace('{n}', String(saved.length))}</p>
+    {saved.length > 0 && <button id="shot-undo" className="outline" type="button" onClick={() => { onUndo(saved); setSaved(null); }}>{t('shotUndo')}</button>}
+  </> : <>
+    <p className="hint">{t(hint)}</p>
+    <button id="shot-save" className="primary" type="button" disabled={!n} onClick={() => setSaved(onSave())}>{t('shotSave').replace('{n}', String(n))}</button>
+  </>;
+}
+
 export default function ShotDialog({ app, picks, onFound, onSave, onUndo, onClose }: Props) {
   const { t, data, game, nameOf } = app;
   const sites = sitesOf(game);
@@ -41,7 +53,8 @@ export default function ShotDialog({ app, picks, onFound, onSave, onUndo, onClos
   const [busy, setBusy] = useState<[number, number] | null>(null);
   const [ok, setOk] = useState(0);
   const [missed, setMissed] = useState<string[]>([]);
-  const [saved, setSaved] = useState<number[] | null>(null);
+  // 새로 읽을 때마다 저장 칸을 처음으로
+  const [round, setRound] = useState(0);
   const dead = useRef(false);
   useEffect(() => { dead.current = false; return () => { dead.current = true; }; }, []);
   useEffect(() => {
@@ -52,7 +65,7 @@ export default function ShotDialog({ app, picks, onFound, onSave, onUndo, onClos
 
   const read = async (list: File[]) => {
     if (!data || !list.length) return;
-    setSaved(null); setMissed([]);
+    setRound((n) => n + 1); setMissed([]);
     const spots = site.labels.flatMap((l) => data.points[l] || []).map((p) => ({ id: p[0], area: p[1], x: p[2], y: p[3] }));
     for (let i = 0; i < list.length; i++) {
       setBusy([i + 1, list.length]);
@@ -79,13 +92,7 @@ export default function ShotDialog({ app, picks, onFound, onSave, onUndo, onClos
           onChange={(e) => { const l = [...(e.target.files || [])].slice(0, MAX_SHOTS); e.target.value = ''; read(l); }} /></label>}
       {busy && <p className="hint" role="status">{t('shotBusy').replace('{i}', String(busy[0])).replace('{n}', String(busy[1]))}</p>}
       {missed.length > 0 && <div className="err">{t('shotMiss').replace('{list}', missed.join(', '))}</div>}
-      {saved ? <>
-        <p className="hint" role="status">{t('shotSaved').replace('{n}', String(saved.length))}</p>
-        {saved.length > 0 && <button id="shot-undo" className="outline" type="button" onClick={() => { onUndo(saved); setSaved(null); }}>{t('shotUndo')}</button>}
-      </> : ok > 0 && !busy && <>
-        <p className="hint">{t('shotCheck')}</p>
-        <button id="shot-save" className="primary" type="button" disabled={!picks.size} onClick={() => setSaved(onSave())}>{t('shotSave').replace('{n}', String(picks.size))}</button>
-      </>}
+      {ok > 0 && !busy && <SaveBar key={round} t={t} n={picks.size} hint="shotCheck" onSave={onSave} onUndo={onUndo} />}
     </aside>
   );
 }
