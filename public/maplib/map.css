@@ -110,16 +110,12 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .divider::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
 .divider i { position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; background: var(--accent); transform: translate(-50%, -50%) rotate(45deg); }
 
-/* --- 사용법·공지 카드 --- */
+/* --- 공지 카드 --- */
 .box { position: relative; margin: 10px 0 4px; padding: 14px 16px; border: 1.2px solid var(--line-strong); border-radius: 10px; background: var(--card); }
 .box h3 { margin: 0 0 6px; font-size: 1em; color: var(--heading); display: flex; align-items: center; gap: 8px; }
 .box h3 svg { color: var(--accent); font-size: 18px; }
 .box p { margin: 0; color: var(--text); font-size: .9em; white-space: pre-line; }
 .box .x { position: absolute; right: 8px; top: 8px; width: 28px; height: 28px; font-size: 16px; }
-.box ol { margin: 4px 0 0; padding: 0; list-style: none; counter-reset: g; display: grid; gap: 6px; }
-.box li { counter-increment: g; display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: .9em; }
-.box li::before { content: counter(g); display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--sel); color: var(--on-sel); font-size: 12px; font-weight: 700; margin-top: 2px; }
-.box .ok { display: block; margin: 10px 0 0 auto; background: none; border: 0; color: var(--accent); font-weight: 700; }
 
 /* --- 섹션 --- */
 .sec-h { display: flex; align-items: center; gap: 10px; padding: 16px 0 8px; cursor: pointer; user-select: none; }
@@ -360,3 +356,39 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .nick-btn:hover { border-color: var(--accent); color: var(--accent); }
 .nick-in { width: 100%; min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong); background: rgba(0,0,0,.2); color: inherit; font: inherit; }
 .nick-in:focus { outline: none; border-color: var(--gold, #d8b15a); }
+
+/* 제보 버튼 두 개 (빠진 곳 제보·사진 검증) */
+.contrib { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.contrib button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 5px 8px; border: 1.2px solid var(--line); border-radius: 8px; background: none; color: var(--heading); font-size: .86em; line-height: 1.25; }
+.contrib button:hover { background: var(--card-hover); border-color: var(--line-strong); }
+.contrib svg { color: var(--accent); font-size: 16px; }
+
+/* 지도·업적 탭 */
+.tabs { display: grid; grid-template-columns: 1fr 1fr; margin: 0 16px 10px; border-bottom: 1px solid var(--edge); }
+.tabs button { padding: 7px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; color: var(--dim); font-weight: 700; }
+.tabs button:hover { color: var(--text); }
+.tabs button.on { color: var(--heading); border-color: var(--accent); }
+.ach-sum { display: flex; align-items: center; gap: 10px; padding: 0 4px; color: var(--accent); font-size: .93em; font-variant-numeric: tabular-nums; }
+.ach-sum i { flex: 1; height: 4px; border-radius: 2px; background: var(--chip); overflow: hidden; }
+.ach-sum span { display: block; height: 100%; background: var(--accent); }
+button.sec-h { width: 100%; border: 0; background: none; text-align: left; }
+.ach { display: flex; gap: 10px; margin-bottom: 6px; padding: 9px 10px; border: 1.2px solid var(--edge); border-radius: 8px; background: var(--card); cursor: pointer; }
+.ach:hover { background: var(--card-hover); }
+.ach input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); color-scheme: dark; cursor: pointer; }
+.ach > span { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.ach b { color: var(--heading); font-size: .93em; }
+.ach small { color: var(--dim); font-size: .85em; line-height: 1.4; }
+.ach em { margin-left: 6px; padding: 1px 6px; border: 1px solid var(--line-strong); border-radius: 8px; color: var(--accent); font-size: .76em; font-style: normal; font-weight: 400; white-space: nowrap; }
+.ach.done { border-color: var(--line); }
+.ach.done b { color: var(--dim); }
+
+/* 처음 온 사람 안내: 비출 곳만 남기고 어둡게. 뒤는 못 누름 */
+.tour { position: fixed; inset: 0; z-index: 1300; overflow: hidden; }
+.tour.dim { background: rgba(0, 0, 0, .6); }
+.tour-spot { position: fixed; border-radius: 12px; outline: 2px solid var(--accent); box-shadow: 0 0 0 200vmax rgba(0, 0, 0, .6); transition: left .2s, top .2s, width .2s, height .2s; }
+.tour-card { position: fixed; width: min(320px, calc(100vw - 16px)); padding: 10px 16px 16px; border: 1px solid var(--line-strong); border-radius: 12px; background: var(--card-hover); box-shadow: 0 10px 30px rgba(0, 0, 0, .5); }
+.tour-card header { display: flex; align-items: center; justify-content: space-between; margin-right: -8px; color: var(--dim); }
+.tour-card h3 { margin: 0 0 6px; color: var(--heading); font-size: 16px; }
+.tour-card p { margin: 0 0 14px; line-height: 1.55; }
+.tour-btns { display: flex; gap: 8px; }
+.tour-btns button { flex: 1; width: auto; min-height: 40px; height: auto; margin: 0; padding: 6px 10px; line-height: 1.25; }

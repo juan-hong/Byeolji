@@ -14,6 +14,7 @@ import MapView, { type Visible } from './MapView';
 import Panel from './Panel';
 import NewPointDialog from './NewPointDialog';
 import PhotoDialog from './PhotoDialog';
+import Tour, { STEPS, pickMarker, type Step } from './Tour';
 import ShotDialog, { sitesOf } from './ShotDialog';
 import VoteDialog from './VoteDialog';
 import { makeRecord } from './record';
@@ -30,6 +31,9 @@ const DEFAULTS: Settings = {
   cards: [], regionAuto: true, region: null, hideDone: false, folded: [], layout: 'list', ui: 1, txt: 1, mk: 1, theme: 'd',
   guideDone: false, dismissed: [], favorites: [], favAt: 0, favDirty: false, mapKey: null, panelW: null,
 };
+
+// 안내 봤음 표시. 게임 4개 공용이라 게임별 store 말고 따로
+const TOUR_KEY = 'byeolji.tourDone';
 
 type Props = { game: Game; lang: string; str: Dict; unofficialKey: string; links: Links; children?: ReactNode };
 // 안쪽 페이지 주소 (언어별)
@@ -60,6 +64,9 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   const [votesOpen, setVotesOpen] = useState(false);
   // 캡처로 가져오기: 캡처에 보인 지점과 획득으로 저장할 지점. null 이면 닫힘
   const [shot, setShot] = useState<{ seen: Set<number>; picks: Set<number> } | null>(null);
+
+  // 안내 (Tour.tsx). null 이면 안 떠 있음
+  const [tour, setTour] = useState<{ steps: Step[]; at: number } | null>(null);
 
   // strings.js 가 있으면 9개 언어 다 (설정에서 언어 바꿈), 없으면 서버 렌더용으로 받은 것
   const S = (typeof window !== 'undefined' && (window as any).BYEOLJI_STR) || str;
@@ -208,10 +215,10 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   const shotDone = useMemo(() => (shot ? new Set([...progress, ...shot.picks]) : progress), [progress, shot]);
 
   const toastTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const toast = (text: string) => {
+  const toast = (text: string, ms = 1200) => {
     setToast(text);
     clearTimeout(toastTimer.current);
-    toastTimer.current = setTimeout(() => setToast(null), 1200);
+    toastTimer.current = setTimeout(() => setToast(null), ms);
   };
 
   const changeProgress = (add: number[], remove: number[]) => {
@@ -298,6 +305,43 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     try { localStorage.setItem('lang', l); } catch {}
   };
 
+  const startTour = (steps: Step[]) => {
+    setPicking(false); setNewAt(null); setShot(null); setVotesOpen(false); setPhotoOf(null);
+    // 켠 자원이 없으면 빈 지도라 비출 마커가 없음. 이 지도의 첫 자원을 켜 둠
+    if (!s.cards.length && data && cur) {
+      const first = data.cats.sections.flatMap((x) => x.cards).find((c) => cardPoints(data, c, null).some((p) => inMap(p, cur)));
+      if (first) set('cards', [first.name]);
+    }
+    setTour({ steps, at: 0 });
+  };
+  // 첫 방문은 5단계 전부, 쓰던 사람은 제보 쪽 3단계만. 어느 게임에서든 한 번만
+  const tourTried = useRef(false);
+  useEffect(() => {
+    if (!data || !cur || tourTried.current) return;
+    tourTried.current = true;
+    const q = new URLSearchParams(location.search);
+    // 볼 것이 정해진 주소로 왔으면 다음에
+    if (q.has('import') || q.has('card')) return;
+    try { if (localStorage.getItem(TOUR_KEY)) return; } catch { return; }
+    startTour(s.guideDone || s.cards.length || progress.size ? STEPS.slice(2) : STEPS);
+  }, [data, cur]);
+  // 단계마다 비출 것이 보이게. 좁은 화면은 패널이 지도를 덮어서 열고 닫음
+  const tourStep = tour?.steps[tour.at];
+  const hasMarkers = visible.length > 0;
+  useEffect(() => {
+    if (!tourStep) return;
+    setPanelOpen(tourStep !== 'marker' && tourStep !== 'photo');
+    if (tourStep !== 'photo') { setPhotoOf(null); return; }
+    const id = Number(pickMarker()?.dataset.id);
+    const v = visible.find((x) => x.p[0] === id) ?? visible[0];
+    if (v) setPhotoOf({ p: v.p, card: v.card });
+  }, [tourStep, hasMarkers]);
+  const closeTour = useCallback((upload: boolean) => {
+    try { localStorage.setItem(TOUR_KEY, '1'); } catch {}
+    setTour(null); setPhotoOf(null); setPanelOpen(false);
+    if (upload) toast(t('tourUploadHint'), 5000);
+  }, [t]);
+
   const app = {
     game, lang, t, nameOf, s, set, data, cur, progress, area, panelRegion, districts, notices, themes, unofficialKey,
     homeHref: links.home, guideHref: links.guide, downloadHref: links.download,
@@ -308,6 +352,8 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     panelOpen, setPanelOpen, account, invalidate: () => mapApi.current?.invalidate(),
     store, openVotes: () => setVotesOpen(true),
     startShot: sitesOf(game).length ? () => { setShot({ seen: new Set(), picks: new Set() }); setPicking(false); setNewAt(null); setPanelOpen(false); setPhotoOf(null); } : null,
+    toggleRecord: (id: number) => { const on = !progressRef.current.has(id); changeProgress(on ? [id] : [], on ? [] : [id]); },
+    startTour: () => startTour(STEPS), touring: !!tour,
     startPick: () => { setShot(null); setPicking(true); setPanelOpen(false); setPhotoOf(null); toast(t('newPointPick')); },
   };
 
@@ -352,6 +398,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
         }}
         onUndo={(ids) => changeProgress([], ids)} />}
       {votesOpen && <VoteDialog app={app} onClose={() => setVotesOpen(false)} onShow={showPoint} />}
+      {tour && <Tour t={t} steps={tour.steps} at={tour.at} go={(at) => setTour({ ...tour, at })} onClose={closeTour} />}
       {floors.length > 1 && (
         <div id="floor-bar" role="group" aria-label={t('floor')}>
           {floors.map((m) => (
@@ -380,6 +427,7 @@ export type App = {
   toggleFav: (name: string) => void; changeLang: (l: string) => void; toggleCard: (name: string) => void; clearCards: () => void;
   panelOpen: boolean; setPanelOpen: (v: boolean) => void; account: ReturnType<typeof useAccount>;
   invalidate: () => void;
+  toggleRecord: (id: number) => void; startTour: () => void; touring: boolean;
   startPick: () => void; startShot: (() => void) | null;
   store: ReturnType<typeof makeStore>; openVotes: () => void;
 };

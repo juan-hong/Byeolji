@@ -2,15 +2,16 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { PRIVACY_URL } from '../../lib/api';
 import AccountBox from './AccountBox';
+import Achievements from './Achievements';
 import type { App } from './MapApp';
 import { FAV_SEC, LANG_NAMES, MARKER_SCALES, PANEL_W, SCALES, cardPoints, langsOf, type Card, type MapRect, type Section } from './core';
 
 export const Ic = ({ id }: { id: string }) => <svg><use href={`#i-${id}`} /></svg>;
 
-type View = 'main' | 'settings' | 'account' | 'about';
+type View = 'main' | 'ach' | 'settings' | 'account' | 'about';
 
 export default function Panel({ app, children }: { app: App; children?: ReactNode }) {
-  const { t, s, set, data, lang, nameOf } = app;
+  const { t, s, data } = app;
   const [view, setView] = useState<View>('main');
   const [query, setQuery] = useState('');
   const [regionOpen, setRegionOpen] = useState(false);
@@ -27,6 +28,9 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
     document.addEventListener('click', close);
     return () => document.removeEventListener('click', close);
   }, []);
+
+  // 안내가 목록·버튼을 비추니 목록 화면으로
+  useEffect(() => { if (app.touring) { setView('main'); setQuery(''); } }, [app.touring]);
 
   const go = (v: View) => setView((cur) => (cur === v && v !== 'main' ? 'main' : v));
   const back = <button className="back" type="button" onClick={() => setView('main')}><Ic id="back" /><span>{t('back')}</span></button>;
@@ -48,11 +52,14 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
         <a className="brand" href={app.homeHref}>Byeolji</a>
         <a id="btn-guide" className="ib" href={app.guideHref} title={t('guide')} aria-label={t('guide')}><Ic id="help" /></a>
         <a id="btn-home" className="ib" href={app.homeHref} title={t('home')} aria-label={t('home')}><Ic id="home" /></a>
-        <button id="btn-photos" className="ib" type="button" title={t('photoVerify')} aria-label={t('photoVerify')} onClick={app.openVotes}><Ic id="cam" /></button>
         <button id="btn-settings" className={'ib' + (view === 'settings' ? ' on' : '')} type="button" title={t('settings')} onClick={() => go('settings')}><Ic id="gear" /></button>
         <button id="btn-account" className={'ib' + (view === 'account' ? ' on' : '')} type="button" title={t('account')} onClick={() => go('account')}><Ic id="user" /><i className="dot" hidden={!app.account.user}></i></button>
         <button id="close-panel" className="ib only-narrow" type="button" title={t('closePanel')} onClick={() => app.setPanelOpen(false)}><Ic id="min" /></button>
       </header>
+
+      {!!data?.layout.achievements && (view === 'main' || view === 'ach') && <div className="tabs">
+        {(['main', 'ach'] as const).map((v) => <button key={v} type="button" className={view === v ? 'on' : ''} aria-pressed={view === v} onClick={() => setView(v)}>{t(v === 'main' ? 'tabMap' : 'tabAch')}</button>)}
+      </div>}
 
       {/* 목록 */}
       <div id="view-main" className="view" hidden={view !== 'main'}>
@@ -65,6 +72,10 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
               {data && <RegionMenu app={app} pick={(v) => { setRegionOpen(false); app.setRegion(v); }} />}
             </div>
           </div>}
+          <div className="contrib">
+            <button id="btn-new" type="button" onClick={app.startPick}><Ic id="pin" /><span>{t('newPoint')}</span></button>
+            <button id="btn-photos" type="button" onClick={app.openVotes}><Ic id="cam" /><span>{t('photoVerify')}</span></button>
+          </div>
           <div className="sel-bar"><span id="sel-count">{t('showing').replace('{n}', String(s.cards.length))}</span><button id="clear" className="link" type="button" onClick={app.clearCards}>{t('clearAll')}</button></div>
           <div className="divider"><i></i></div>
         </div>
@@ -72,18 +83,19 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
           <TopCards app={app} />
           <div id="sections">{data && <Sections app={app} query={query} />}</div>
           {app.startShot && <button id="open-shot" className="about-link" type="button" onClick={app.startShot}>{t('shotImport')}</button>}
-          <button className="about-link" type="button" onClick={app.startPick}>{t('newPoint')}</button>
           <button id="open-about" className="about-link" type="button" onClick={() => setView('about')}>{t('mapAbout')}</button>
           <AdSlot name="map" />
         </div>
       </div>
+
+      {view === 'ach' && <div className="view"><Achievements app={app} /></div>}
 
       {/* 설정 */}
       <div id="view-settings" className="view" hidden={view !== 'settings'}>
         <div className="scroll pad">
           {back}
           <h2>{t('settings')}</h2>
-          <Settings app={app} showGuide={() => { set('guideDone', false); setView('main'); }} />
+          <Settings app={app} />
         </div>
       </div>
 
@@ -199,17 +211,12 @@ function RegionMenu({ app, pick }: { app: App; pick: (v: string) => void }) {
   </>;
 }
 
-// 사용법·공지
+// 공지
 function TopCards({ app }: { app: App }) {
-  const { s, t, set, lang, game } = app;
+  const { s, t, lang } = app;
   const pick = (m?: Record<string, string>) => (m && (m[lang] || m.en || m.ko)) || '';
   return (
     <div id="top-cards">
-      {app.data && !s.guideDone && (
-        <div className="box"><h3>{t('guideTitle')}</h3><ol>
-          {[1, 2, 3, 4].map((i) => <li key={i}>{t(i === 4 && game !== 'genshin' ? 'guide4_' + game : 'guide' + i)}</li>)}</ol>
-          <button type="button" className="ok" onClick={() => set('guideDone', true)}>{t('guideDone')}</button></div>
-      )}
       {(app.notices?.notices || []).filter((n) => !(n.min_version || n.max_version || n.apps_only || s.dismissed.includes(n.id))).map((n) => (
         // 버전을 정해 둔 공지(앱 전용)와 웹에서 볼 필요 없는 공지는 뺌
         <div className="box" key={n.id}><h3><Ic id="mega" />{pick(n.title)}</h3><p>{pick(n.body)}</p>
@@ -287,7 +294,7 @@ function Item({ app, c, region, tile }: { app: App; c: Card; region: number | nu
     <span className="bar" style={{ width: `${total ? (done / total) * 100 : 0}%` }}></span></div>;
 }
 
-function Settings({ app, showGuide }: { app: App; showGuide: () => void }) {
+function Settings({ app }: { app: App }) {
   const { s, t, set, lang, game } = app;
   const chip = (key: string, on: boolean, label: string, fn: () => void) => <button key={key} type="button" className={'chip' + (on ? ' on' : '')} onClick={fn}>{label}</button>;
   const n = app.notices;
@@ -307,7 +314,7 @@ function Settings({ app, showGuide }: { app: App; showGuide: () => void }) {
     <label className="row-switch"><span>{t('hideCollected')}</span><input id="hide-done" type="checkbox" className="sw" checked={s.hideDone} onChange={(e) => set('hideDone', e.target.checked)} /></label>
     <h4>{t('about')}</h4>
     <p className="note">{t(app.unofficialKey)}</p>
-    <p className="links"><button className="link" type="button" id="show-guide" onClick={showGuide}>{t('showGuide')}</button> · <a id="privacy" href={PRIVACY_URL} target="_blank" rel="noopener">{t('privacy')}</a> · <a href={app.downloadHref}>{t('getApp')}</a></p>
+    <p className="links"><button className="link" type="button" id="show-guide" onClick={app.startTour}>{t('showGuide')}</button> · <a id="privacy" href={PRIVACY_URL} target="_blank" rel="noopener">{t('privacy')}</a> · <a href={app.downloadHref}>{t('getApp')}</a></p>
     <div id="donate">{(kofi || kakao) && <>
       <p>{t('donateHint')}</p>
       {kakao && <a href={kakao} target="_blank" rel="noopener">{t('donateKakao')}</a>}
