@@ -8,7 +8,7 @@ import { getNotices } from '../../lib/api';
 import { SNAP_DELAY, getApproved, type Approved } from '../../lib/photos';
 import {
   GENSHIN_THEMES, PANEL_W, cardPoints, inMap, loadData, withNew, makeStore, makeT, markerIcon, nameIn, pickLang,
-  type Card, type Data, type Dict, type MapRect, type Point,
+  type Card, type Data, type District, type Dict, type MapRect, type Point,
 } from './core';
 import MapView, { type Visible } from './MapView';
 import Panel from './Panel';
@@ -54,7 +54,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   const [themes, setThemes] = useState(GENSHIN_THEMES);
   const [toastText, setToast] = useState<string | null>(null);
   const [panelOpen, setPanelOpen] = useState(false);
-  const mapApi = useRef<{ invalidate: () => void; focus: (p: Point) => void } | null>(null);
+  const mapApi = useRef<{ invalidate: () => void; focus: (p: Point) => void; fit: (r: MapRect['rect']) => void } | null>(null);
   const [photos, setPhotos] = useState<Approved | null>(null);
   const [photoOf, setPhotoOf] = useState<{ p: Point; card: Card } | null>(null);
   const [votesOpen, setVotesOpen] = useState(false);
@@ -168,8 +168,11 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   // 스타레일(지도 묶음 있음): 지역 고르기 없음. 지금 지도 = 지역이라 그 지도 자원만
   const data = useMemo(() => (raw && photos?.new ? withNew(raw, photos.new) : raw), [raw, photos]);
   const byMap = !!data?.layout.groups;
-  const panelRegion = byMap ? (cur ? +cur.key : null) : s.regionAuto ? area : s.region;
-  const markerRegion = byMap ? null : s.regionAuto ? null : s.region;
+  // 실팰: 지상 지도에서만 도시 구역을 고름. 자동은 없고 안 고르면 전체
+  const districts = byMap && cur?.key === data?.layout.default_map ? data?.cats.districts : undefined;
+  const district = s.regionAuto ? undefined : districts?.find((x) => x.area_id === s.region);
+  const panelRegion = byMap ? (district?.area_id ?? (cur ? +cur.key : null)) : s.regionAuto ? area : s.region;
+  const markerRegion = byMap ? district?.area_id ?? null : s.regionAuto ? null : s.region;
 
   const visible = useMemo<Visible[]>(() => {
     if (!data || !cur) return [];
@@ -236,7 +239,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   };
   // 지역 id -> 이름 (정보 창)
   const regionOf = (area: number) => {
-    const r = data?.cats.regions.find((x) => x.area_id === area);
+    const r = [...(data?.cats.districts ?? []), ...(data?.cats.regions ?? [])].find((x) => x.area_id === area);
     return r ? nameOf(r) : '';
   };
 
@@ -258,6 +261,12 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     const region = auto || v === 'all' ? null : Number(v);
     set('regionAuto', auto);
     set('region', region);
+    if (byMap) {
+      const d = districts?.find((x) => x.area_id === region);
+      if (d) mapApi.current?.fit(d.rect);
+      else setFitKey((k) => k + 1);
+      return;
+    }
     // 다른 지도에 있는 지역을 고르면 그 지도로
     if (region != null && data) {
       const p = data.all.find((x) => x[1] === region);
@@ -290,7 +299,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   };
 
   const app = {
-    game, lang, t, nameOf, s, set, data, cur, progress, area, panelRegion, notices, themes, unofficialKey,
+    game, lang, t, nameOf, s, set, data, cur, progress, area, panelRegion, districts, notices, themes, unofficialKey,
     homeHref: links.home, guideHref: links.guide, downloadHref: links.download,
     setRegion, showMap, bulk, toggleFav, changeLang,
     update, flip,
@@ -312,6 +321,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     const card = data.cats.sections.flatMap((x) => x.cards).find((c) => c.label_ids.includes(pt[5]) && (c.area_id == null || c.area_id === pt[1]));
     if (card && !s.cards.includes(card.name)) update('cards', (c) => (c.includes(card.name) ? c : [...c, card.name]));
     if (!byMap && !s.regionAuto && s.region != null && s.region !== pt[1]) set('regionAuto', true);
+    if (byMap && s.region != null && s.region !== pt[7]) set('region', null);
     setVotesOpen(false);
     setTimeout(() => mapApi.current?.focus(pt), 50);
   };
@@ -328,7 +338,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
         photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} onMenu={(pt, card) => (shotView ? shotToggle(pt[0]) : setPhotoOf({ p: pt, card }))} selected={photoOf ? photoOf.p[0] : null}
       />
       {photoOf && <PhotoDialog app={app} point={photoOf.p[0]} title={nameOf(photoOf.card)} photos={photos?.points[photoOf.p[0]] || []}
-        region={regionOf(photoOf.p[1])} icon={markerIcon(photoOf.p)} done={progress.has(photoOf.p[0])} onToggle={() => toggle(photoOf.p[0])}
+        region={regionOf(photoOf.p[7] ?? photoOf.p[1]!)} icon={markerIcon(photoOf.p)} done={progress.has(photoOf.p[0])} onToggle={() => toggle(photoOf.p[0])}
         base={photos?.base || ''} onClose={() => setPhotoOf(null)}
         onChanged={() => setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY)} />}
       {newAt && <NewPointDialog app={app} at={newAt} area={byMap ? +(cur?.key ?? 0) : area ?? data?.cats.regions[0]?.area_id ?? 0}
@@ -364,7 +374,7 @@ export type App = {
   game: Game; lang: string; t: (k: string) => string; nameOf: (o: { name: string; names?: Record<string, string> }) => string;
   s: Settings; set: <K extends keyof Settings>(k: K, v: Settings[K]) => void;
   update: <K extends keyof Settings>(k: K, fn: (v: Settings[K]) => Settings[K]) => void; flip: (list: string[], x: string) => string[]; data: Data | null; cur: MapRect | null;
-  progress: Set<number>; area: number | null; panelRegion: number | null; notices: Notices | null; themes: string[]; unofficialKey: string;
+  progress: Set<number>; area: number | null; panelRegion: number | null; districts?: District[]; notices: Notices | null; themes: string[]; unofficialKey: string;
   homeHref: string; guideHref: string; downloadHref: string;
   setRegion: (v: string) => void; showMap: (m: MapRect) => void; bulk: (name: string, collected: boolean) => void;
   toggleFav: (name: string) => void; changeLang: (l: string) => void; toggleCard: (name: string) => void; clearCards: () => void;

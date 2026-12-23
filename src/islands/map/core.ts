@@ -12,17 +12,19 @@ export const MK = 30;
 export const FAV_SEC = '__favorites__';
 export const PANEL_W = [260, 720];
 
-// 지점: [id, 지역, x, y, 지하, 종류(label), 변형]
-export type Point = [number, number | null, number, number, number | undefined, number, any];
-export type Card = { name: string; names?: Record<string, string>; label_ids: number[]; area_id?: number | null; color: string; icon: string; count_by_area?: Record<string, number> };
+// 지점: [id, 지역, x, y, 지하, 종류(label), 변형, 도시 구역(실팰 지상만)]
+export type Point = [number, number | null, number, number, number | undefined, number, any, (number | null)?];
+export type Card = { name: string; names?: Record<string, string>; label_ids: number[]; area_id?: number | null; color: string; icon: string; count_by_area?: Record<string, number>; count_by_district?: Record<string, number> };
 export type Section = { name: string; names?: Record<string, string>; cards: Card[] };
 export type Region = { area_id: number; name: string; names?: Record<string, string> };
+// 지상 지도 한 장 안의 도시 구역 (실팰). rect = 지점이 있는 범위
+export type District = Region & { rect: [number, number, number, number] };
 // 스타레일: group = 행성, area = 지역, floor = 층. 있으면 지도 고르기를 인게임처럼 행성 -> 지역 -> 층 버튼
 export type MapRect = { key: string; name: string; names?: Record<string, string>; rect: [number, number, number, number];
   group?: string; group_names?: Record<string, string>; area?: string; area_names?: Record<string, string>; floor_names?: Record<string, string> };
 export type MapGroup = { key: string; names: Record<string, string> };
 export type Layout = { width: number; height: number; tile: number; levels: number; have: Record<string, string[]>; attribution?: string; maps?: MapRect[]; themes?: string[]; theme_opacity?: number; groups?: MapGroup[]; default_map?: string };
-export type Data = { layout: Layout; cats: { sections: Section[]; regions: Region[] }; points: Record<string, Point[]>; all: Point[]; byName: Map<string, Card>; maps: MapRect[] };
+export type Data = { layout: Layout; cats: { sections: Section[]; regions: Region[]; districts?: District[] }; points: Record<string, Point[]>; all: Point[]; byName: Map<string, Card>; maps: MapRect[] };
 
 // 원신은 예전 키 그대로 (이미 쓰던 사람 기록), 다른 게임은 byeolji.<게임>.map.
 export const makeStore = (game: Game) => {
@@ -64,7 +66,7 @@ export function cardPoints(data: Data, card: Card, region: number | null) {
   for (const label of card.label_ids) {
     for (const p of data.points[label] || []) {
       if (card.area_id != null && p[1] !== card.area_id) continue;
-      if (region != null && p[1] !== region) continue;
+      if (region != null && p[1] !== region && p[7] !== region) continue;
       out.push(p);
     }
   }
@@ -82,6 +84,14 @@ export function withNew(d: Data, nw: Record<string, { label: number; area: numbe
     const m = n.map ? d.maps.find((x) => x.key === n.map) : null;
     if (n.map && !m) continue;
     const p: Point = [+id, n.area, n.x + (m?.rect[0] ?? 0), n.y + (m?.rect[1] ?? 0), 0, n.label, undefined];
+    // 제보 지점은 구역이 없어서 가장 가까운 지점의 구역으로
+    if (d.cats.districts) {
+      let best = Infinity;
+      for (const q of d.all) {
+        const r = (q[2] - p[2]) ** 2 + (q[3] - p[3]) ** 2;
+        if (q[1] === p[1] && r < best) { best = r; p[7] = q[7]; }
+      }
+    }
     points[n.label] = [...points[n.label], p];
     all.push(p);
   }
@@ -109,7 +119,11 @@ export async function loadData(): Promise<Data> {
   const all: Point[] = [];
   // p[5] = 지점 종류, p[6] = 같은 종류 안 변형(노부시 무리 등). 마커 아이콘은 앱처럼 <종류>(_<변형>).png
   for (const [label, list] of Object.entries(points as Record<string, Point[]>)) {
-    for (const p of list) { p[6] = p[5]; p[5] = +label; }
+    for (const p of list) {
+      // 실내·하수도 지점의 구역은 앱만 씀 (웹은 지도마다 따로 세서)
+      p[7] = p[1] === Number(layout.default_map) ? p[6] : null;
+      p[6] = p[5]; p[5] = +label;
+    }
     all.push(...list);
   }
   // maps 없는 예전 데이터는 캔버스 전체 한 장

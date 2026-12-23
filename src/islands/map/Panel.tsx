@@ -59,7 +59,7 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
         <div className="tools">
           <label className="search"><Ic id="search" /><input id="search" type="search" autoComplete="off" placeholder={t('search')} value={query} onChange={(e) => setQuery(e.target.value)} /></label>
           <MapPick app={app} open={pickOpen} setOpen={setPickOpen} />
-          {!data?.layout.groups && <div className="region-wrap">
+          {(!data?.layout.groups || app.districts) && <div className="region-wrap">
             <RegionBar app={app} onClick={(e) => { e.stopPropagation(); setRegionOpen((o) => !o); }} />
             <div id="region-menu" className="menu" hidden={!regionOpen}>
               {data && <RegionMenu app={app} pick={(v) => { setRegionOpen(false); app.setRegion(v); }} />}
@@ -165,19 +165,20 @@ function MapPick({ app, open, setOpen }: { app: App; open: boolean; setOpen: (f:
 
 function regionName(app: App, area: number | null) {
   if (area == null || !app.data) return app.t('allRegions');
-  const r = app.data.cats.regions.find((x) => x.area_id === area);
+  const r = (app.districts ?? app.data.cats.regions).find((x) => x.area_id === area);
   return r ? app.nameOf(r) : app.t('allRegions');
 }
 
 function RegionBar({ app, onClick }: { app: App; onClick: (e: React.MouseEvent) => void }) {
   const { s, t } = app;
-  const auto = s.regionAuto;
+  // 구역 고르기(실팰)에는 자동이 없음
+  const auto = s.regionAuto && !app.districts;
   // 자동인데 근처에 지점이 없으면(전체를 보거나 바다) 전체 목록
   return (
     <button id="region-btn" className="region-bar" type="button" onClick={onClick}>
       {app.data && <>
         <span className="ico"><Ic id={auto ? 'loc' : 'pin'} /></span>
-        <span className="lb">{auto ? t('here') : t('region')}</span><span className="val">{regionName(app, auto ? app.area : s.region)}</span>
+        <span className="lb">{auto ? t('here') : t('region')}</span><span className="val">{regionName(app, auto ? app.area : s.regionAuto ? null : s.region)}</span>
         <span className="mode">{auto ? t('autoRegion') : t('fixedRegion')}</span><span className="chev"><Ic id="down" /></span>
       </>}
     </button>
@@ -186,14 +187,15 @@ function RegionBar({ app, onClick }: { app: App; onClick: (e: React.MouseEvent) 
 
 function RegionMenu({ app, pick }: { app: App; pick: (v: string) => void }) {
   const { s, t } = app;
-  const auto = s.regionAuto;
+  const byDistrict = !!app.districts;
+  const auto = s.regionAuto && !byDistrict;
   const item = (v: string, label: string, on: boolean) => (
     <button key={v} type="button" data-region={v} className={on ? 'on' : ''} onClick={() => pick(v)}><span className="ck"><Ic id="check" /></span>{label}</button>
   );
   return <>
-    {item('auto', t('autoRegion'), auto)}<hr />
-    {item('all', t('allRegions'), !auto && s.region == null)}
-    {app.data!.cats.regions.map((r) => item(String(r.area_id), app.nameOf(r), !auto && s.region === r.area_id))}
+    {!byDistrict && <>{item('auto', t('autoRegion'), auto)}<hr /></>}
+    {item('all', t('allRegions'), !auto && (s.regionAuto || s.region == null))}
+    {(app.districts ?? app.data!.cats.regions).map((r) => item(String(r.area_id), app.nameOf(r), !auto && s.region === r.area_id))}
   </>;
 }
 
@@ -226,7 +228,7 @@ function Sections({ app, query }: { app: App; query: string }) {
   const favSec: Section = { name: FAV_SEC, names: { [lang]: t('favorites') }, cards: s.favorites.map((n) => data!.byName.get(n)).filter(Boolean) as Card[] };
   for (const sec of favSec.cards.length ? [favSec, ...data!.cats.sections] : data!.cats.sections) {
     const cards = sec.cards.filter((c) => {
-      if (region != null && c.count_by_area && !c.count_by_area[region]) return false;
+      if (region != null && c.count_by_area && !(c.count_by_area[region] ?? c.count_by_district?.[region])) return false;
       if (!q) return true;
       return nameOf(c).toLowerCase().includes(q) || c.name.toLowerCase().includes(q);
     });

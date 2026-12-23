@@ -25,7 +25,7 @@ type Props = {
   // 정보 창 열린 지점 (테두리 강조)
   selected: number | null;
   onArea: (area: number | null) => void;
-  onReady: (api: { invalidate: () => void; focus: (p: Point) => void }) => void;
+  onReady: (api: { invalidate: () => void; focus: (p: Point) => void; fit: (r: MapRect['rect']) => void }) => void;
   // 빠진 곳 제보 자리 고르는 중이면 지도 클릭 = 자리
   picking: boolean;
   onPick: (x: number, y: number) => void;
@@ -170,12 +170,12 @@ export default function MapView(props: Props) {
     onArea(area);
   };
 
-  const rectBounds = (m: MapRect) => L.current!.latLngBounds([m.rect[1], m.rect[0]], [m.rect[1] + m.rect[3], m.rect[0] + m.rect[2]]);
+  const rectBounds = ([x, y, w, h]: MapRect['rect']) => L.current!.latLngBounds([y, x], [y + h, x + w]);
 
   // 지도 고르기: 그 영역만 보이게 가리고 움직일 수 있는 범위·최소 줌도 그 영역으로
   const showMap = (cur: MapRect, fit: boolean) => {
     const m = map.current!;
-    const b = rectBounds(cur);
+    const b = rectBounds(cur.rect);
     const far = 1e6;
     mask.current!.setLatLngs([
       [[-far, -far], [-far, far], [far, far], [far, -far]],
@@ -248,7 +248,8 @@ export default function MapView(props: Props) {
       cache.current.key = null;
       draw();
       updateArea();
-      props.onReady({ invalidate: () => m.invalidateSize({ pan: false }), focus: (pt) => m.setView([pt[3], pt[2]], 0) });
+      props.onReady({ invalidate: () => m.invalidateSize({ pan: false }), focus: (pt) => m.setView([pt[3], pt[2]], 0),
+        fit: (r) => m.fitBounds(rectBounds(r)) });
     });
     return () => { dead = true; };
   }, [props.data, props.cur]);
