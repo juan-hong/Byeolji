@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro';
 import { siteT, pageT } from '../lib/i18n';
 import { pageHref } from '../lib/langs';
+import IMPORT from '../i18n/import_text.json';
 
 const { lang } = Astro.props;
 const page = '/guide/';
 const L = (p: string) => pageHref(lang, p);
 const t = siteT(lang);
+const importTitle = (IMPORT as Record<string, Record<string, string>>)[lang].title;
 // 단계마다 제목 키, 본문 키들. 앱 안 튜토리얼(launcher_page.dart, panel_notices.dart)과 같은 순서
 const LAUNCHER = [['tl1t', 'tl1'], ['tl2t', 'tl2'], ['tl3t', 'tl3']];
 const REPORT = [['tp1t', 'tp1'], ['tp2t', 'tp2'], ['tp3t', 'tp3']];
@@ -115,6 +117,7 @@ const ANDROID = [...LAUNCHER, ['tm1t', 'tm1'], ['tm2t', 'tm2'], ...REPORT,
           <li><kbd>F10</kbd><span data-i18n="keys.f10" set:html={t('keys.f10')}></span></li>
         </ul>
         <a class="cta" href={L('/download/')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg><span data-i18n="guide.dl" set:html={t('guide.dl')}></span></a>
+        <a class="cta-2 line" href={L('/import/')}>{importTitle}</a>
       </aside>
     </section>
 
@@ -131,6 +134,7 @@ const ANDROID = [...LAUNCHER, ['tm1t', 'tm1'], ['tm2t', 'tm2'], ...REPORT,
       <aside class="side">
         <a class="cta" href={L('/download/')}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg><span data-i18n="guide.dl" set:html={t('guide.dl')}></span></a>
         <a class="cta-2 line" href={L('/genshin/map/')} data-i18n="guide.map" set:html={t('guide.map')}></a>
+        <a class="cta-2 line" href={L('/import/')}>{importTitle}</a>
       </aside>
     </section>
     <div class="ad-slot" data-ad="guide"></div>

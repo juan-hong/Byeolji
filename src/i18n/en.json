@@ -407,7 +407,8 @@
   "tour6T": "Pick a map",
   "tour6": "Switch to the map or area you want to see here.",
   "tour7T": "Keep your progress",
-  "tour7": "Sign in to sync your found spots and favorites with the PC and Android apps. Without signing in, they are still saved in this browser."
+  "tour7": "Sign in to sync your found spots and favorites with the PC and Android apps. Without signing in, they are still saved in this browser.",
+  "moveRecord": "Bring progress from another map"
  },
  "account": {
   "admin": "Admin",

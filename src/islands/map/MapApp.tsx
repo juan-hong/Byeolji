@@ -38,7 +38,7 @@ const TOUR_KEY = 'byeolji.tourDone';
 
 type Props = { game: Game; lang: string; str: Dict; unofficialKey: string; links: Links; children?: ReactNode };
 // 안쪽 페이지 주소 (언어별)
-type Links = { home: string; guide: string; download: string };
+type Links = { home: string; guide: string; import: string; download: string };
 
 export default function MapApp({ game, lang: pageLang, str, unofficialKey, links, children }: Props) {
   const store = useMemo(() => makeStore(game), [game]);
@@ -141,7 +141,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       setData(d);
       // 처음 온 사람: 패널부터 (좁은 화면)
       if (!loaded.cards.length && innerWidth <= 720) setPanelOpen(true);
-      // 앱의 '캡처로 가져오기' 버튼이 여는 주소
+      // 앱의 가져오기 버튼과 /import/ 안내 페이지가 여는 주소
       if (new URLSearchParams(location.search).has('import') && (sitesOf(game).length || codeSitesOf(game).length)) { setPanelOpen(false); setShot({ seen: new Set(), picks: new Set() }); }
       // 앱 사용법의 '웹 지도에서 추가하기' 버튼이 여는 주소
       if (new URLSearchParams(location.search).has('new')) { setPanelOpen(false); setPicking(true); toast(t('newPointPick'), 5000); }
@@ -355,14 +355,13 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
 
   const app = {
     game, lang, t, nameOf, s, set, data, cur, progress, area, panelRegion, districts, notices, themes, unofficialKey,
-    homeHref: links.home, guideHref: links.guide, downloadHref: links.download,
+    homeHref: links.home, guideHref: links.guide, importHref: links.import, downloadHref: links.download,
     setRegion, showMap, bulk, toggleFav, changeLang,
     update, flip,
     toggleCard: (name: string) => update('cards', (c) => flip(c, name)),
     clearCards: () => set('cards', []),
     panelOpen, setPanelOpen, account, invalidate: () => mapApi.current?.invalidate(),
     store, openVotes: () => setVotesOpen(true),
-    startShot: sitesOf(game).length || byCode ? () => { setShot({ seen: new Set(), picks: new Set() }); setPicking(false); setNewAt(null); setPanelOpen(false); setPhotoOf(null); } : null,
     toggleRecord: (id: number) => { const on = !progressRef.current.has(id); changeProgress(on ? [id] : [], on ? [] : [id]); },
     startTour: () => startTour(STEPS), touring: !!tour,
     startPick: () => { setShot(null); setPicking(true); setPanelOpen(false); setPhotoOf(null); toast(t('newPointPick')); },
@@ -431,12 +430,12 @@ export type App = {
   s: Settings; set: <K extends keyof Settings>(k: K, v: Settings[K]) => void;
   update: <K extends keyof Settings>(k: K, fn: (v: Settings[K]) => Settings[K]) => void; flip: (list: string[], x: string) => string[]; data: Data | null; cur: MapRect | null;
   progress: Set<number>; area: number | null; panelRegion: number | null; districts?: District[]; notices: Notices | null; themes: string[]; unofficialKey: string;
-  homeHref: string; guideHref: string; downloadHref: string;
+  homeHref: string; guideHref: string; importHref: string; downloadHref: string;
   setRegion: (v: string) => void; showMap: (m: MapRect) => void; bulk: (name: string, collected: boolean) => void;
   toggleFav: (name: string) => void; changeLang: (l: string) => void; toggleCard: (name: string) => void; clearCards: () => void;
   panelOpen: boolean; setPanelOpen: (v: boolean) => void; account: ReturnType<typeof useAccount>;
   invalidate: () => void;
   toggleRecord: (id: number) => void; startTour: () => void; touring: boolean;
-  startPick: () => void; startShot: (() => void) | null;
+  startPick: () => void;
   store: ReturnType<typeof makeStore>; openVotes: () => void;
 };

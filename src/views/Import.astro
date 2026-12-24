@@ -1,0 +1,112 @@
+---
+// 다른 지도 기록 옮겨오기 안내. 실제로 읽고 저장하는 건 지도 페이지의 가져오기 창 (?import=<사이트 key>)
+import Base from '../layouts/Base.astro';
+import { siteT, pageT } from '../lib/i18n';
+import { pageHref } from '../lib/langs';
+import { CODE_SITES } from '../lib/codeImport';
+import { SITES } from '../lib/shotImport';
+import TEXT from '../i18n/import_text.json';
+
+const { lang } = Astro.props;
+const page = '/import/';
+const L = (p: string) => pageHref(lang, p);
+const t = siteT(lang);
+const gameT = pageT(lang, 'account');
+const mapT = pageT(lang, 'map');
+const x = (TEXT as Record<string, Record<string, string>>)[lang];
+const nameOf = (s: { name: string; names?: Record<string, string> }) => (lang === 'ko' ? s.name : s.names?.[lang] ?? s.names?.en ?? s.name);
+const all = [
+  ...Object.values(CODE_SITES).map((s) => ({ ...s, steps: s.cmd ? ['c1', 'c2', 'c3', 'check'] : ['a1', 'a2', 'check'], need: s.cmd ? 'pc' : 'any', what: 'marks' })),
+  ...Object.values(SITES).map((s) => ({ ...s, cmd: undefined, url: undefined, steps: ['s1', 's2', 'check'], need: 'pc', what: 'chests' })),
+];
+const games = ['genshin', 'wuwa', 'silver'].map((g) => ({ g, sites: all.filter((s) => s.game === g) })).filter((o) => o.sites.length);
+const step = (k: string, name: string) => x[k].replaceAll('{site}', name).replaceAll('{read}', mapT('codeRead')).replaceAll('{pick}', mapT('shotPick'));
+---
+<Base lang={lang} page={page}>
+<Fragment slot="head">
+<link rel="stylesheet" href="/site.css">
+<style is:inline>
+  .hub { padding-bottom: 60px; }
+  .g-head { padding: clamp(40px, 8vh, 80px) 0 12px; }
+  .g-head h1 { font-size: clamp(34px, 5.6vw, 56px); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 20px; text-wrap: balance; }
+  .lead { margin: 0 0 18px; color: var(--text); font-size: 18px; max-width: 60ch; }
+  .notes { margin: 0; padding: 0 0 0 20px; color: var(--dim); max-width: 66ch; }
+  .notes li { margin: 0 0 6px; }
+
+  .from { padding-top: 44px; scroll-margin-top: 12px; }
+  .from > h2 { margin: 0 0 16px; font-size: 28px; }
+  .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 540px)); gap: 24px; }
+  .site { display: flex; flex-direction: column; min-width: 0; padding: 24px; background: rgba(11, 37, 46, .72); border: 1.5px solid var(--edge); }
+  .site h3 { margin: 0 0 6px; font-size: 22px; overflow-wrap: anywhere; }
+  .site h3 a { color: inherit; }
+  .facts { margin: 0 0 20px; color: var(--dim); font-size: 15px; }
+  .facts span { display: block; }
+  .g-steps { list-style: none; counter-reset: s; margin: 0 0 22px; padding: 0; flex: 1; }
+  .g-steps li { counter-increment: s; position: relative; padding: 0 0 18px 46px; }
+  .g-steps li::before { content: counter(s); position: absolute; left: 0; top: -1px; width: 30px; height: 30px; display: grid; place-items: center;
+    border-radius: 50%; border: 2px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 15px; }
+  .g-steps p { margin: 0; }
+  .cmd { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .cmd code { flex: 1 1 220px; min-width: 0; padding: 10px 12px; border-radius: 6px; background: #143C48; font: 14px/1.5 Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
+  .cmd button { min-height: 44px; padding: 0 16px; border: 1.5px solid rgba(234, 227, 204, .35); border-radius: 6px; background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .cmd button:hover { border-color: var(--gold); }
+  .cta { display: flex; align-items: center; justify-content: center; min-height: 52px; background: var(--gold); color: var(--gold-ink); text-decoration: none; font-weight: 700; font-size: 18px; border-radius: 4px; transition: background .2s; }
+  .cta:hover { background: #F7CD6C; }
+  .not-yet { margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--edge); max-width: 66ch; }
+  .not-yet h2 { margin: 0 0 8px; font-size: 21px; }
+  .not-yet p { margin: 0 0 8px; color: var(--dim); }
+  .not-yet a { color: var(--text); }
+  @media (max-width: 480px) { .site { padding: 20px 16px; } }
+</style>
+</Fragment>
+<div class="hub">
+  <header class="hub-top">
+    <a class="brand" href={L('/')}><img src="/icon.png" alt="" width="30" height="30">Byeolji</a>
+    <a class="nav-dl" href={L('/download/')} data-i18n="nav.download" set:html={t('nav.download')}></a>
+    <a class="nav-dl nav-end" href={L('/guide/')} data-i18n="nav.guide" set:html={t('nav.guide')}></a>
+    <label class="lang-label" for="lang">Language :</label>
+    <select id="lang" aria-label="Language">
+      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh">简体中文</option><option value="zh-tw">繁體中文</option><option value="pt">Português</option>
+      <option value="ru">Русский</option><option value="id">Bahasa Indonesia</option><option value="es">Español</option>
+    </select>
+    <a class="nav-dl nav-acc" id="nav-account" href={L('/account/')}>로그인</a>
+  </header>
+
+  <main>
+    <div class="g-head">
+      <h1>{x.title}</h1>
+      <p class="lead">{x.lead}</p>
+      <ul class="notes"><li>{x.note1}</li><li>{x.note2}</li><li>{x.note3}</li></ul>
+    </div>
+    {games.map(({ g, sites }) => <div class="from" id={g}>
+      <h2>{gameT(g)}</h2>
+      <div class="sites">
+        {sites.map((s) => <article class="site">
+          <h3>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{nameOf(s)} ↗</a> : nameOf(s)}</h3>
+          <p class="facts"><span>{x[s.what]}</span><span>{x[s.need]}</span></p>
+          <ol class="g-steps">
+            {s.steps.map((k) => <li><p>{step(k, nameOf(s))}</p>
+              {k === 'c2' && <div class="cmd"><code>{s.cmd}</code><button type="button" data-copy={s.cmd} data-done={x.copied}>{x.copy}</button></div>}
+            </li>)}
+          </ol>
+          <a class="cta" href={`${L(`/${g}/map/`)}?import=${s.key}`}>{x.start}</a>
+        </article>)}
+      </div>
+    </div>)}
+    <div class="not-yet">
+      <h2>{x.notTitle}</h2>
+      <p>{x.notText}</p>
+      <p>{x.ask} <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
+    </div>
+  </main>
+</div>
+
+<footer>
+  <p data-i18n="footer" set:html={t('footer')}></p>
+<p class="foot-links"><a href={L('/about/')} data-i18n="nav.about" set:html={t('nav.about')}></a> · <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
+</footer>
+
+<script is:inline src="/i18n.js"></script>
+<script is:inline src="/account/nav.js"></script>
+<script is:inline src="/import/copy.js"></script>
+</Base>

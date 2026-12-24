@@ -19,7 +19,7 @@ type Props = {
 export default function CodeDialog({ app, picks, onFound, onSave, onUndo, onClose }: Props) {
   const { t, data, game, nameOf } = app;
   const sites = codeSitesOf(game);
-  const [site, setSite] = useState(sites[0]);
+  const [site, setSite] = useState(sites.find((x) => x.key === new URLSearchParams(location.search).get('import')) ?? sites[0]);
   const [copied, setCopied] = useState(false);
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);

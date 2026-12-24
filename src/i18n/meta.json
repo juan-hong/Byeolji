@@ -179,6 +179,51 @@
    ]
   }
  },
+ "/import/": {
+  "og": true,
+  "ogDescKo": "원신·명조·실버 팰리스의 다른 웹 지도에서 획득 기록을 별지로 옮겨오는 방법: 지원하는 사이트와 순서.",
+  "noindex": false,
+  "viewport": "width=device-width, initial-scale=1",
+  "htmlAttrs": "",
+  "text": {
+   "ko": [
+    "Byeolji · 다른 지도 정보 옮겨오기",
+    "원신·명조·실버 팰리스의 다른 웹 지도에서 획득 기록을 별지로 옮겨오는 방법: 지원하는 사이트와 순서."
+   ],
+   "en": [
+    "Byeolji · Bring progress from another map",
+    "How to move your collected marks from other Genshin Impact, Wuthering Waves and Silver Palace web maps to Byeolji: supported sites and steps."
+   ],
+   "ja": [
+    "Byeolji · 他のマップから記録を移す",
+    "原神・鳴潮・シルバーパレスの他のWebマップから取得記録をByeoljiに移す方法。対応サイトと手順。"
+   ],
+   "zh": [
+    "Byeolji · 从其他地图转移记录",
+    "如何把原神、鸣潮、白银之城其他网页地图的获取记录转移到 Byeolji：支持的网站和步骤。"
+   ],
+   "zh-tw": [
+    "Byeolji · 從其他地圖轉移紀錄",
+    "如何把原神、鳴潮、白銀之城其他網頁地圖的收集紀錄轉移到 Byeolji：支援的網站與步驟。"
+   ],
+   "pt": [
+    "Byeolji · Trazer progresso de outro mapa",
+    "Como levar suas marcas de coleta de outros mapas web de Genshin Impact, Wuthering Waves e Silver Palace para o Byeolji: sites compatíveis e passos."
+   ],
+   "ru": [
+    "Byeolji · Перенести прогресс с другой карты",
+    "Как перенести отметки о сборе с других веб-карт Genshin Impact, Wuthering Waves и Silver Palace в Byeolji: поддерживаемые сайты и шаги."
+   ],
+   "id": [
+    "Byeolji · Pindahkan progres dari peta lain",
+    "Cara memindahkan tanda koleksi dari peta web Genshin Impact, Wuthering Waves, dan Silver Palace lain ke Byeolji: situs yang didukung dan langkahnya."
+   ],
+   "es": [
+    "Byeolji · Traer progreso de otro mapa",
+    "Cómo pasar tus marcas de recogido de otros mapas web de Genshin Impact, Wuthering Waves y Silver Palace a Byeolji: sitios compatibles y pasos."
+   ]
+  }
+ },
  "/genshin/map/": {
   "og": false,
   "ogDescKo": null,

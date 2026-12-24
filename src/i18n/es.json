@@ -407,7 +407,8 @@
   "tour6T": "Elige un mapa",
   "tour6": "Cambia aquí al mapa o la zona que quieras ver.",
   "tour7T": "Conserva tu progreso",
-  "tour7": "Inicia sesión para sincronizar lo recogido y tus favoritos con las apps de PC y Android. Sin iniciar sesión, se guarda en este navegador."
+  "tour7": "Inicia sesión para sincronizar lo recogido y tus favoritos con las apps de PC y Android. Sin iniciar sesión, se guarda en este navegador.",
+  "moveRecord": "Traer progreso de otro mapa"
  },
  "account": {
   "admin": "Admin",

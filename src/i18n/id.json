@@ -407,7 +407,8 @@
   "tour6T": "Pilih peta",
   "tour6": "Ganti ke peta atau area yang ingin dilihat di sini.",
   "tour7T": "Simpan progres",
-  "tour7": "Masuk untuk menyinkronkan tempat yang ditemukan dan favorit dengan aplikasi PC dan Android. Tanpa masuk pun tetap tersimpan di browser ini."
+  "tour7": "Masuk untuk menyinkronkan tempat yang ditemukan dan favorit dengan aplikasi PC dan Android. Tanpa masuk pun tetap tersimpan di browser ini.",
+  "moveRecord": "Pindahkan progres dari peta lain"
  },
  "account": {
   "admin": "Admin",
