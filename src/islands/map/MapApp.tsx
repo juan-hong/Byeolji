@@ -14,7 +14,7 @@ import MapView, { type Visible } from './MapView';
 import Panel from './Panel';
 import NewPointDialog from './NewPointDialog';
 import PhotoDialog from './PhotoDialog';
-import Tour, { STEPS, pickMarker, type Step } from './Tour';
+import Tour, { REPORT_STEPS, STEPS, pickMarker, type Step } from './Tour';
 import CodeDialog, { codeSitesOf } from './CodeDialog';
 import ShotDialog, { sitesOf } from './ShotDialog';
 import VoteDialog from './VoteDialog';
@@ -143,6 +143,8 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       if (!loaded.cards.length && innerWidth <= 720) setPanelOpen(true);
       // 앱의 '캡처로 가져오기' 버튼이 여는 주소
       if (new URLSearchParams(location.search).has('import') && (sitesOf(game).length || codeSitesOf(game).length)) { setPanelOpen(false); setShot({ seen: new Set(), picks: new Set() }); }
+      // 앱 사용법의 '웹 지도에서 추가하기' 버튼이 여는 주소
+      if (new URLSearchParams(location.search).has('new')) { setPanelOpen(false); setPicking(true); toast(t('newPointPick'), 5000); }
       getNotices().then(setNotices).catch((e) => console.warn('notices', e));
       getApproved(game).then(setPhotos);
     }).catch((e) => { console.warn(e); setLoadFailed(true); });
@@ -323,16 +325,16 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     }
     setTour({ steps, at: 0 });
   };
-  // 첫 방문은 5단계 전부, 쓰던 사람은 제보 쪽 3단계만. 어느 게임에서든 한 번만
+  // 첫 방문은 7단계 전부, 쓰던 사람은 제보 쪽 3단계만. 어느 게임에서든 한 번만
   const tourTried = useRef(false);
   useEffect(() => {
     if (!data || !cur || tourTried.current) return;
     tourTried.current = true;
     const q = new URLSearchParams(location.search);
     // 볼 것이 정해진 주소로 왔으면 다음에
-    if (q.has('import') || q.has('card')) return;
+    if (q.has('import') || q.has('card') || q.has('new')) return;
     try { if (localStorage.getItem(TOUR_KEY)) return; } catch { return; }
-    startTour(s.guideDone || s.cards.length || progress.size ? STEPS.slice(2) : STEPS);
+    startTour(s.guideDone || s.cards.length || progress.size ? REPORT_STEPS : STEPS);
   }, [data, cur]);
   // 단계마다 비출 것이 보이게. 좁은 화면은 패널이 지도를 덮어서 열고 닫음
   const tourStep = tour?.steps[tour.at];

@@ -1,10 +1,12 @@
 // 처음 온 사람용 안내: 실제 버튼을 하나씩 비추고 설명. 화면 준비(패널 열기 등)는 MapApp 이 함
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { Ic } from './Panel';
 
-export type Step = 'list' | 'marker' | 'photo' | 'new' | 'vote';
-export const STEPS: Step[] = ['list', 'marker', 'photo', 'new', 'vote'];
-const NO: Record<Step, number> = { list: 1, marker: 2, photo: 3, new: 4, vote: 5 };
+export type Step = 'map' | 'list' | 'marker' | 'photo' | 'new' | 'vote' | 'sync';
+export const STEPS: Step[] = ['map', 'list', 'marker', 'photo', 'new', 'vote', 'sync'];
+// 쓰던 사람한테는 제보 쪽만
+export const REPORT_STEPS: Step[] = ['photo', 'new', 'vote'];
+// 문구 번호 (tour<n>). 순서와 상관없음
+const NO: Record<Step, number> = { list: 1, marker: 2, photo: 3, new: 4, vote: 5, map: 6, sync: 7 };
 const PAD = 6, GAP = 12;
 
 /** 패널에 안 가린 마커 중 지도 가운데와 가장 가까운 것 */
@@ -22,11 +24,14 @@ export function pickMarker(): HTMLElement | null {
   return best;
 }
 const FIND: Record<Step, () => Element | null> = {
+  // 지도가 하나뿐인 게임이면 지역 고르기
+  map: () => document.querySelector('#map-pick:not([hidden]) .map-pick-btn') ?? document.querySelector('.region-wrap'),
   list: () => document.querySelector('#sections [data-card]'),
   marker: pickMarker,
   photo: () => document.querySelector('.mk-panel'),
   new: () => document.querySelector('#btn-new'),
   vote: () => document.querySelector('#btn-photos'),
+  sync: () => document.querySelector('#btn-account'),
 };
 
 type Rect = { x: number; y: number; w: number; h: number };
@@ -88,7 +93,7 @@ export default function Tour({ t, steps, at, go, onClose }: Props) {
       <div className="tour-card" role="dialog" aria-modal="true" aria-labelledby="tour-t" aria-describedby="tour-d" ref={card}
         style={{ left: clamp(left, vw - w), top: clamp(top, vh - h) }}>
         <header><small>{at + 1} / {steps.length}</small>
-          <button className="ib" type="button" title={t('tourSkip')} aria-label={t('tourSkip')} onClick={() => onClose(false)}><Ic id="close" /></button></header>
+          <button className="link" type="button" onClick={() => onClose(false)}>{t('tourSkip')}</button></header>
         <h3 id="tour-t">{t(`tour${n}T`)}</h3>
         <p id="tour-d">{t(`tour${n}`).replace('{badge}', t('photoBadgePending'))}</p>
         <div className="tour-btns">

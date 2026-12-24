@@ -7,6 +7,13 @@ const { lang } = Astro.props;
 const page = '/guide/';
 const L = (p: string) => pageHref(lang, p);
 const t = siteT(lang);
+// 단계마다 제목 키, 본문 키들. 앱 안 튜토리얼(launcher_page.dart, panel_notices.dart)과 같은 순서
+const LAUNCHER = [['tl1t', 'tl1'], ['tl2t', 'tl2'], ['tl3t', 'tl3']];
+const REPORT = [['tp1t', 'tp1'], ['tp2t', 'tp2'], ['tp3t', 'tp3']];
+const PC = [...LAUNCHER, ['tw1t', 'tw1'], ['tw2t', 'tw2'], ['tw3t', 'tw3'],
+  ['tp1t', 'tp1w', 'tp1'], ...REPORT.slice(1), ['tw4t', 'tw4'], ['tw5t', 'tw5'], ['tw6t', 'tw6'], ['tw7t', 'tw7']];
+const ANDROID = [...LAUNCHER, ['tm1t', 'tm1'], ['tm2t', 'tm2'], ...REPORT,
+  ['tmpt', 'tmp'], ['tm4t', 'tm4'], ['tmst', 'tms'], ['tm5t', 'tm5'], ['tm3t', 'tm3'], ['tm6t', 'tm6']];
 ---
 <Base lang={lang} page={page}>
 <Fragment slot="head">
@@ -93,34 +100,10 @@ const t = siteT(lang);
       <div>
         <p class="lead" data-i18n="guide.pcLead" set:html={t('guide.pcLead')}></p>
         <ol class="g-steps">
-        <li>
-          <h3 data-i18n="guide.tw1t" set:html={t('guide.tw1t')}></h3>
-          <p data-i18n="guide.tw1" set:html={t('guide.tw1')}></p>
-        </li>
-        <li>
-          <h3 data-i18n="guide.tw2t" set:html={t('guide.tw2t')}></h3>
-          <p data-i18n="guide.tw2" set:html={t('guide.tw2')}></p>
-        </li>
-        <li>
-          <h3 data-i18n="guide.tw3t" set:html={t('guide.tw3t')}></h3>
-          <p data-i18n="guide.tw3" set:html={t('guide.tw3')}></p>
-        </li>
-        <li>
-          <h3 data-i18n="guide.tw4t" set:html={t('guide.tw4t')}></h3>
-          <p data-i18n="guide.tw4" set:html={t('guide.tw4')}></p>
-        </li>
-        <li>
-          <h3 data-i18n="guide.tw5t" set:html={t('guide.tw5t')}></h3>
-          <p data-i18n="guide.tw5" set:html={t('guide.tw5')}></p>
-        </li>
-        <li>
-          <h3 data-i18n="guide.tw6t" set:html={t('guide.tw6t')}></h3>
-          <p data-i18n="guide.tw6" set:html={t('guide.tw6')}></p>
-        </li>
-        <li>
-          <h3 data-i18n="guide.tw7t" set:html={t('guide.tw7t')}></h3>
-          <p data-i18n="guide.tw7" set:html={t('guide.tw7')}></p>
-        </li>
+        {PC.map(([title, ...body]) => <li>
+          <h3 data-i18n={`guide.${title}`} set:html={t(`guide.${title}`)}></h3>
+          {body.map((k) => <p data-i18n={`guide.${k}`} set:html={t(`guide.${k}`)}></p>)}
+        </li>)}
         </ol>
       </div>
       <aside class="side">
@@ -139,30 +122,10 @@ const t = siteT(lang);
       <div>
         <p class="lead" data-i18n="guide.androidLead" set:html={t('guide.androidLead')}></p>
         <ol class="g-steps">
-        <li>
-          <h3 data-i18n="guide.tm1t" set:html={t('guide.tm1t')}></h3>
-          <p data-i18n="guide.tm1" set:html={t('guide.tm1')}></p>
-        </li>
-        <li>
-          <h3 data-i18n="guide.tm2t" set:html={t('guide.tm2t')}></h3>
-          <p data-i18n="guide.tm2" set:html={t('guide.tm2')}></p>
-        </li>
-        <li>
-          <h3 data-i18n="guide.tm3t" set:html={t('guide.tm3t')}></h3>
-          <p data-i18n="guide.tm3" set:html={t('guide.tm3')}></p>
-        </li>
-        <li>
-          <h3 data-i18n="guide.tm4t" set:html={t('guide.tm4t')}></h3>
-          <p data-i18n="guide.tm4" set:html={t('guide.tm4')}></p>
-        </li>
-        <li>
-          <h3 data-i18n="guide.tm5t" set:html={t('guide.tm5t')}></h3>
-          <p data-i18n="guide.tm5" set:html={t('guide.tm5')}></p>
-        </li>
-        <li>
-          <h3 data-i18n="guide.tm6t" set:html={t('guide.tm6t')}></h3>
-          <p data-i18n="guide.tm6" set:html={t('guide.tm6')}></p>
-        </li>
+        {ANDROID.map(([title, ...body]) => <li>
+          <h3 data-i18n={`guide.${title}`} set:html={t(`guide.${title}`)}></h3>
+          {body.map((k) => <p data-i18n={`guide.${k}`} set:html={t(`guide.${k}`)}></p>)}
+        </li>)}
         </ol>
       </div>
       <aside class="side">
