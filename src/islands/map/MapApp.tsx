@@ -380,6 +380,8 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     if (!byMap && !s.regionAuto && s.region != null && s.region !== pt[1]) set('regionAuto', true);
     if (byMap && s.region != null && s.region !== pt[7]) set('region', null);
     setVotesOpen(false);
+    // 좁은 화면은 패널이 지도를 다 덮음
+    if (innerWidth <= 720) setPanelOpen(false);
     setTimeout(() => mapApi.current?.focus(pt), 50);
   };
 
