@@ -218,6 +218,8 @@
   "spots": "{n}か所",
   "progress": "{done} / {total}か所 入手済み",
   "hideCollected": "入手済みを非表示",
+  "hideOnce": "1回限りの場所を非表示",
+  "onceNote": "1回限り：一度入手・討伐すると復活しません",
   "settings": "設定",
   "account": "アカウント",
   "accountHint": "ログインすると、どのPCでも入手記録を引き継げます。",

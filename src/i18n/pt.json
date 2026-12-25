@@ -218,6 +218,8 @@
   "spots": "{n} locais",
   "progress": "{done} / {total} encontrados",
   "hideCollected": "Ocultar locais encontrados",
+  "hideOnce": "Ocultar locais únicos",
+  "onceNote": "Único: não reaparece depois de coletado ou derrotado",
   "settings": "Configurações",
   "account": "Conta",
   "accountHint": "Entre na conta para manter seus locais encontrados em qualquer PC.",

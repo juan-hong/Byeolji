@@ -218,6 +218,8 @@
   "spots": "{n} 处",
   "progress": "已获得 {done} / {total} 处",
   "hideCollected": "隐藏已获得",
+  "hideOnce": "隐藏一次性资源",
+  "onceNote": "一次性：获得或击败后不再刷新",
   "settings": "设置",
   "account": "账号",
   "accountHint": "登录后，在任何电脑上都能保留已获得记录。",

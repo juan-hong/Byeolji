@@ -218,6 +218,8 @@
   "spots": "{n} puntos",
   "progress": "{done} / {total} encontrados",
   "hideCollected": "Ocultar puntos encontrados",
+  "hideOnce": "Ocultar puntos únicos",
+  "onceNote": "Único: no reaparece tras recogerlo o derrotarlo",
   "settings": "Ajustes",
   "account": "Cuenta",
   "accountHint": "Inicia sesión para conservar tus puntos encontrados en cualquier PC.",

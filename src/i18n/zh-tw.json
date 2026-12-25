@@ -218,6 +218,8 @@
   "spots": "{n} 處",
   "progress": "已收集 {done} / {total} 處",
   "hideCollected": "隱藏已收集",
+  "hideOnce": "隱藏一次性資源",
+  "onceNote": "一次性：取得或擊敗後不再重生",
   "settings": "設定",
   "account": "帳號",
   "accountHint": "登入後，在任何電腦上都能保留已收集紀錄。",

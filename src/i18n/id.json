@@ -218,6 +218,8 @@
   "spots": "{n} titik",
   "progress": "{done} / {total} ditemukan",
   "hideCollected": "Sembunyikan titik yang sudah ditemukan",
+  "hideOnce": "Sembunyikan titik sekali ambil",
+  "onceNote": "Sekali saja: tidak muncul lagi setelah diambil atau dikalahkan",
   "settings": "Pengaturan",
   "account": "Akun",
   "accountHint": "Masuk agar titik yang sudah ditemukan tersimpan di PC mana pun.",

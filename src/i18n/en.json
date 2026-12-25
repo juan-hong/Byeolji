@@ -218,6 +218,8 @@
   "spots": "{n} spots",
   "progress": "{done} / {total} found",
   "hideCollected": "Hide found spots",
+  "hideOnce": "Hide one-time spots",
+  "onceNote": "One-time: does not respawn once collected or defeated",
   "settings": "Settings",
   "account": "Account",
   "accountHint": "Sign in to keep your found spots on any PC.",

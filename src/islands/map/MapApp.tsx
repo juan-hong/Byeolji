@@ -23,13 +23,13 @@ import type { Shot } from '../../lib/shotImport';
 import { useAccount } from './useAccount';
 
 export type Settings = {
-  cards: string[]; regionAuto: boolean; region: number | null; hideDone: boolean; folded: string[];
+  cards: string[]; regionAuto: boolean; region: number | null; hideDone: boolean; hideOnce: boolean; folded: string[];
   layout: 'list' | 'card'; ui: number; txt: number; mk: number; theme: string; guideDone: boolean; dismissed: string[];
   // 즐겨찾기 카드 이름 (넣은 순서). favAt = 마지막으로 바꾼 시각(ms), favDirty = 아직 안 올림
   favorites: string[]; favAt: number; favDirty: boolean; mapKey: string | null; panelW: number | null;
 };
 const DEFAULTS: Settings = {
-  cards: [], regionAuto: true, region: null, hideDone: false, folded: [], layout: 'list', ui: 1, txt: 1, mk: 1, theme: 'd',
+  cards: [], regionAuto: true, region: null, hideDone: false, hideOnce: false, folded: [], layout: 'list', ui: 1, txt: 1, mk: 1, theme: 'd',
   guideDone: false, dismissed: [], favorites: [], favAt: 0, favDirty: false, mapKey: null, panelW: null,
 };
 
@@ -196,13 +196,14 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
           if (seen.has(p[0]) || !inMap(p, cur)) continue;
           seen.add(p[0]);
           if (s.hideDone && progress.has(p[0])) continue;
+          if (s.hideOnce && p[8]) continue;
           out.push({ p, card, group: card.name + (p[4] ? '|u' : '') + '|' + markerIcon(p) });
         }
       }
     }
     return out;
   // 획득 숨기기일 때만 획득 기록에 따라 바뀜
-  }, [data, cur, s.cards, markerRegion, s.hideDone, s.hideDone ? progress : null]);
+  }, [data, cur, s.cards, markerRegion, s.hideOnce, s.hideDone, s.hideDone ? progress : null]);
 
   // 가져오기 확인 중에는 캡처에 보인 지점만, 저장될 모습으로
   const shotView = useMemo<Visible[] | null>(() => {
@@ -395,7 +396,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
         picking={picking} onPick={(x, y) => { if (!cur || !inMap([0, 0, x, y], cur)) return; setPicking(false); setNewAt({ x, y }); }}
         photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} onMenu={(pt, card) => (shotView ? shotToggle(pt[0]) : setPhotoOf({ p: pt, card }))} selected={photoOf ? photoOf.p[0] : null}
       />
-      {photoOf && <PhotoDialog app={app} point={photoOf.p[0]} title={nameOf(photoOf.card)} photos={photos?.points[photoOf.p[0]] || []}
+      {photoOf && <PhotoDialog app={app} point={photoOf.p[0]} title={nameOf(photoOf.card)} once={!!photoOf.p[8]} photos={photos?.points[photoOf.p[0]] || []}
         region={regionOf(photoOf.p[7] ?? photoOf.p[1]!)} icon={markerIcon(photoOf.p)} done={progress.has(photoOf.p[0])} onToggle={() => toggle(photoOf.p[0])}
         base={photos?.base || ''} onClose={() => setPhotoOf(null)}
         onChanged={() => setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY)} />}

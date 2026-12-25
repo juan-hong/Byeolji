@@ -312,6 +312,7 @@ function Settings({ app }: { app: App }) {
     </div>
     <h4>{t('mapOptions')}</h4>
     <label className="row-switch"><span>{t('hideCollected')}</span><input id="hide-done" type="checkbox" className="sw" checked={s.hideDone} onChange={(e) => set('hideDone', e.target.checked)} /></label>
+    {app.data?.hasOnce && <label className="row-switch"><span>{t('hideOnce')}</span><input id="hide-once" type="checkbox" className="sw" checked={s.hideOnce} onChange={(e) => set('hideOnce', e.target.checked)} /></label>}
     <h4>{t('about')}</h4>
     <p className="note">{t(app.unofficialKey)}</p>
     <p className="links"><button className="link" type="button" id="show-guide" onClick={app.startTour}>{t('showGuide')}</button> · <a id="privacy" href={PRIVACY_URL} target="_blank" rel="noopener">{t('privacy')}</a> · <a href={app.downloadHref}>{t('getApp')}</a></p>

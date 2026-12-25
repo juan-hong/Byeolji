@@ -10,7 +10,7 @@ import { Ic } from './Panel';
 import PhotoCard from './PhotoCard';
 
 type Props = {
-  app: App; point: number; title: string; region: string; icon: string; done: boolean; onToggle: () => void;
+  app: App; point: number; title: string; once: boolean; region: string; icon: string; done: boolean; onToggle: () => void;
   photos: PhotoEntry[]; base: string; onClose: () => void; onChanged: () => void;
 };
 
@@ -21,7 +21,7 @@ export const photoErr = (e: any) =>
 // 아이콘 이름은 파일 경로에 들어가니 형식 검사
 const safeIcon = (x: string) => (/^[\w-]+$/.test(x) ? x : '0');
 
-export default function PhotoDialog({ app, point, title, region, icon, done, onToggle, photos, base, onClose, onChanged }: Props) {
+export default function PhotoDialog({ app, point, title, once, region, icon, done, onToggle, photos, base, onClose, onChanged }: Props) {
   const { t, account, game } = app;
   const [file, setFile] = useState<{ blob: Blob; type: string; url: string } | null>(null);
   const [text, setText] = useState('');
@@ -93,6 +93,7 @@ export default function PhotoDialog({ app, point, title, region, icon, done, onT
         <button className="ib" type="button" aria-label={t('close')} onClick={onClose}><Ic id="close" /></button>
       </header>
 
+      {once && <p className="hint">{t('onceNote')}</p>}
       <button className={'mk-done ' + (done ? 'outline' : 'primary')} type="button" onClick={onToggle}>
         <Ic id="check" />{t(done ? 'markUncollect' : 'markCollect')}
       </button>

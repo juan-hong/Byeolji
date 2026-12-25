@@ -115,7 +115,7 @@ export default function MapView(props: Props) {
       const ic = Lf.divIcon({
         className: '', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2],
         // 긁어 온 데이터가 html 로 들어가니 형식 검사
-        html: `<div class="${cls}" data-id="${Number(first.p[0])}" style="background:${safeColor(first.card.color)}"><img src="icons/${safeIcon(markerIcon(first.p))}.png" alt="">${n}</div>`,
+        html: `<div class="${cls}" data-id="${Number(first.p[0])}" style="background:${safeColor(first.card.color)}"><img src="icons/${safeIcon(markerIcon(first.p))}.png" alt="">${single && first.p[8] ? '<i class="once">1</i>' : ''}${n}</div>`,
       });
       // 사진 있는 마커는 겹쳐도 맨 위. 안 그러면 호버가 옆 마커에 먹힘
       const mm = Lf.marker([c.y, c.x], { icon: ic, title: nameOf(first.card), zIndexOffset: ph.length ? 1000 : 0 });

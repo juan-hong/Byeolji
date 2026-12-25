@@ -13,7 +13,7 @@ export const FAV_SEC = '__favorites__';
 export const PANEL_W = [260, 720];
 
 // 지점: [id, 지역, x, y, 지하, 종류(label), 변형, 도시 구역(실팰 지상만)]
-export type Point = [number, number | null, number, number, number | undefined, number, any, (number | null)?];
+export type Point = [number, number | null, number, number, number | undefined, number, any, (number | null)?, boolean?];
 export type Card = { name: string; names?: Record<string, string>; label_ids: number[]; area_id?: number | null; color: string; icon: string; count_by_area?: Record<string, number>; count_by_district?: Record<string, number> };
 export type Section = { name: string; names?: Record<string, string>; cards: Card[] };
 export type Region = { area_id: number; name: string; names?: Record<string, string> };
@@ -24,7 +24,7 @@ export type MapRect = { key: string; name: string; names?: Record<string, string
   group?: string; group_names?: Record<string, string>; area?: string; area_names?: Record<string, string>; floor_names?: Record<string, string> };
 export type MapGroup = { key: string; names: Record<string, string> };
 export type Layout = { width: number; height: number; tile: number; levels: number; have: Record<string, string[]>; attribution?: string; maps?: MapRect[]; themes?: string[]; theme_opacity?: number; groups?: MapGroup[]; default_map?: string; achievements?: number };
-export type Data = { layout: Layout; cats: { sections: Section[]; regions: Region[]; districts?: District[] }; points: Record<string, Point[]>; all: Point[]; byName: Map<string, Card>; maps: MapRect[] };
+export type Data = { layout: Layout; cats: { sections: Section[]; regions: Region[]; districts?: District[] }; points: Record<string, Point[]>; all: Point[]; byName: Map<string, Card>; maps: MapRect[]; hasOnce: boolean };
 
 // 원신은 예전 키 그대로 (이미 쓰던 사람 기록), 다른 게임은 byeolji.<게임>.map.
 export const makeStore = (game: Game) => {
@@ -120,6 +120,8 @@ export async function loadData(): Promise<Data> {
   // p[5] = 지점 종류, p[6] = 같은 종류 안 변형(노부시 무리 등). 마커 아이콘은 앱처럼 <종류>(_<변형>).png
   for (const [label, list] of Object.entries(points as Record<string, Point[]>)) {
     for (const p of list) {
+      // 원본 8번째 칸 = 일회성. 아래에서 7번을 덮어쓰니 먼저 옮김
+      p[8] = !!p[7];
       // 실내·하수도 지점의 구역은 앱만 씀 (웹은 지도마다 따로 세서)
       p[7] = p[1] === Number(layout.default_map) ? p[6] : null;
       p[6] = p[5]; p[5] = +label;
@@ -128,5 +130,5 @@ export async function loadData(): Promise<Data> {
   }
   // maps 없는 예전 데이터는 캔버스 전체 한 장
   const maps: MapRect[] = layout.maps?.length ? layout.maps : [{ key: 'all', name: '', rect: [0, 0, layout.width, layout.height] }];
-  return { layout, cats, points, all, byName, maps };
+  return { layout, cats, points, all, byName, maps, hasOnce: all.some((p) => p[8]) };
 }

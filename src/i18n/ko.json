@@ -211,6 +211,8 @@
   "spots": "{n}곳",
   "progress": "{done} / {total}곳 획득",
   "hideCollected": "획득한 곳 숨기기",
+  "hideOnce": "일회성 자원 숨기기",
+  "onceNote": "일회성: 한 번 얻으면 다시 안 나와요",
   "settings": "설정",
   "account": "계정",
   "accountHint": "로그인하면 어느 PC에서든 획득 기록이 유지됩니다.",
