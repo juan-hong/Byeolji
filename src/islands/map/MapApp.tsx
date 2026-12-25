@@ -103,6 +103,13 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     favoritesPushed: () => set('favDirty', false),
   });
 
+  // 예전 /genshin/ -> 지도 301 이 브라우저에 남아 있으면 게임 소개로 못 감. 새로 받아 덮어씀
+  useEffect(() => {
+    fetch(links.game, { cache: 'force-cache', redirect: 'manual' })
+      .then((r) => (r.type === 'opaqueredirect' ? fetch(links.game, { cache: 'reload', redirect: 'manual' }) : null))
+      .catch(() => {});
+  }, []);
+
   // 처음: 저장값·언어 읽고 데이터·공지 받음
   useEffect(() => {
     const loaded = { ...DEFAULTS };

@@ -23,6 +23,13 @@
     apply(e.target.value);
   });
   apply(pick());
+  // 예전에 /genshin/ 등을 지도로 넘기던 301 이 브라우저에 남아 있으면 새로 받아 덮어씀
+  document.querySelectorAll('.game .cover').forEach(async (a) => {
+    try {
+      const r = await fetch(a.href, { cache: 'force-cache', redirect: 'manual' });
+      if (r.type === 'opaqueredirect') await fetch(a.href, { cache: 'reload', redirect: 'manual' });
+    } catch {}
+  });
   // FAQ 펼침·접힘: 답 칸 높이를 Web Animations 로 밀어서 부드럽게. 움직임 줄이기 켜져 있으면 그냥 토글
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('.faq details').forEach((d) => {
