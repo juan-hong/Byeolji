@@ -285,6 +285,7 @@ footer .foot-links a { color: inherit; }
 .nav-dl:hover, .hub-top select:hover, .nav-dl[aria-current="page"] { border-color: var(--gold); color: var(--gold); }
 .hub-top option { background: var(--ink); color: var(--text); }
 .lang-label { color: var(--dim); font-size: 14px; margin-right: -4px; white-space: nowrap; }
+@media (max-width: 860px) { .lang-label { display: none; } }
 /* 좁은 화면: 1줄 = 이름 · 로그인, 2줄 = 메뉴 · 언어 (2줄은 칸 나눠 꽉 채움) */
 @media (max-width: 640px) {
   .hub-top { display: grid; grid-template-columns: 1fr 1fr minmax(0, auto); gap: 8px; padding: 12px 0 14px; }
