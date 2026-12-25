@@ -198,11 +198,10 @@ const d = pageT(lang, 'home');
 <main class="intro">
   <!-- 첫 화면: 측량도(실제 게임 큰 지도) 위에 투명 별지 한 장 -->
   <section class="survey" aria-labelledby="title">
-    <!-- 게임 탭: 누른 게임의 지도·마커·문구로 (site.js). 준비 중 게임은 못 누름 -->
+    <!-- 게임 탭: 누른 게임의 지도·마커·문구로 (site.js). -->
     <div class="hero-tabs" role="tablist" data-i18n-attr="aria-label:hero.games" aria-label={t('hero.games')}>
       <button type="button" role="tab" aria-selected="true" data-game="genshin"><span data-t="genshin">{d('genshin')}</span></button>
       <button type="button" role="tab" aria-selected="false" data-game="wuwa"><span data-t="wuwa">{d('wuwa')}</span></button>
-      <button type="button" role="tab" aria-selected="false" disabled><span data-t="hsr">{d('hsr')}</span><span class="tag" data-t="soon">{d('soon')}</span></button>
     </div>
     <!-- 명조 탭 한국어 원문 (i18n.js 가 여기서 읽음) -->
     <div hidden>

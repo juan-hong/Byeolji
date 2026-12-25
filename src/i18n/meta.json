@@ -53,129 +53,129 @@
   "text": {
    "ko": [
     "Byeolji · 다운로드",
-    "별지(Byeolji) 내려받기: Windows용 원신·명조 지도 오버레이와 원신 Android 앱, 권장 사양과 설치 가이드."
+    "별지(Byeolji) 내려받기: Windows용 원신·명조·스타레일·실버 팰리스 지도 오버레이와 Android 앱, 권장 사양과 설치 가이드."
    ],
    "en": [
     "Byeolji · Download",
-    "Download Byeolji: the Genshin Impact and Wuthering Waves map overlay for Windows and the Genshin Android app (beta), with requirements and install guides."
+    "Download Byeolji: the Genshin Impact, Wuthering Waves, Honkai: Star Rail and Silver Palace map overlay for Windows and the Android app (beta), with requirements and install guides."
    ],
    "ja": [
     "Byeolji · ダウンロード",
-    "Byeolji のダウンロード: Windows 用の原神・鳴潮マップオーバーレイと原神 Android アプリ(ベータ)、推奨スペックとインストールガイド。"
+    "Byeolji のダウンロード: Windows 用の原神・鳴潮・スターレイル・シルバーパレスマップオーバーレイとAndroid アプリ(ベータ)、推奨スペックとインストールガイド。"
    ],
    "zh": [
     "Byeolji · 下载",
-    "下载 Byeolji: Windows 版原神、鸣潮地图叠加工具和原神安卓应用(测试版)，以及配置要求和安装指南。"
+    "下载 Byeolji: Windows 版原神、鸣潮、星穹铁道、白银之城地图叠加工具和安卓应用(测试版)，以及配置要求和安装指南。"
    ],
    "zh-tw": [
     "Byeolji · 下載",
-    "下載 Byeolji：Windows 版原神、鳴潮地圖疊加工具和原神 Android 應用程式（測試版），以及配備需求和安裝指南。"
+    "下載 Byeolji：Windows 版原神、鳴潮、星穹鐵道、白銀之城地圖疊加工具和Android 應用程式（測試版），以及配備需求和安裝指南。"
    ],
    "pt": [
     "Byeolji · Baixar",
-    "Baixe o Byeolji: o overlay de mapa de Genshin Impact e Wuthering Waves para Windows e o app de Genshin para Android (beta), com requisitos e guias de instalação."
+    "Baixe o Byeolji: o overlay de mapa de Genshin Impact, Wuthering Waves, Honkai: Star Rail e Silver Palace para Windows e o app para Android (beta), com requisitos e guias de instalação."
    ],
    "ru": [
     "Byeolji · Скачать",
-    "Скачать Byeolji: оверлей карты Genshin Impact и Wuthering Waves для Windows и приложение Genshin для Android (бета), требования и инструкции по установке."
+    "Скачать Byeolji: оверлей карты Genshin Impact, Wuthering Waves, Honkai: Star Rail и Silver Palace для Windows и приложение для Android (бета), требования и инструкции по установке."
    ],
    "id": [
     "Byeolji · Unduh",
-    "Unduh Byeolji: overlay peta Genshin Impact dan Wuthering Waves untuk Windows dan aplikasi Android Genshin (beta), dengan spesifikasi dan panduan instalasi."
+    "Unduh Byeolji: overlay peta Genshin Impact, Wuthering Waves, Honkai: Star Rail, dan Silver Palace untuk Windows dan aplikasi Android (beta), dengan spesifikasi dan panduan instalasi."
    ],
    "es": [
     "Byeolji · Descargar",
-    "Descarga Byeolji: la superposición del mapa de Genshin Impact y Wuthering Waves para Windows y la app de Genshin para Android (beta), con requisitos y guías de instalación."
+    "Descarga Byeolji: la superposición del mapa de Genshin Impact, Wuthering Waves, Honkai: Star Rail y Silver Palace para Windows y la app para Android (beta), con requisitos y guías de instalación."
    ]
   }
  },
  "/guide/": {
   "og": true,
-  "ogDescKo": "Byeolji 사용법: 원신·명조 PC 오버레이(Windows)와 안드로이드 앱의 지도 열기, 자원 고르기, 획득 표시, 단축키, 플로팅·실시간 추적 모드, 계정 동기화.",
+  "ogDescKo": "Byeolji 사용법: 원신·명조·스타레일·실버 팰리스 PC 오버레이(Windows)와 안드로이드 앱의 지도 열기, 자원 고르기, 획득 표시, 단축키, 플로팅·실시간 추적 모드, 계정 동기화.",
   "noindex": false,
   "viewport": "width=device-width, initial-scale=1",
   "htmlAttrs": "",
   "text": {
    "ko": [
     "Byeolji · 사용법",
-    "Byeolji 사용법: 원신·명조 PC 오버레이(Windows)와 안드로이드 앱의 지도 열기, 자원 고르기, 획득 표시, 단축키, 플로팅·실시간 추적 모드, 계정 동기화."
+    "Byeolji 사용법: 원신·명조·스타레일·실버 팰리스 PC 오버레이(Windows)와 안드로이드 앱의 지도 열기, 자원 고르기, 획득 표시, 단축키, 플로팅·실시간 추적 모드, 계정 동기화."
    ],
    "en": [
     "Byeolji · How to use",
-    "How to use Byeolji: the Genshin Impact and Wuthering Waves PC overlay (Windows) and the Android app. Open the map, pick resources, mark spots collected, hotkeys, floating and live tracking modes, account sync."
+    "How to use Byeolji: the Genshin Impact, Wuthering Waves, Honkai: Star Rail and Silver Palace PC overlay (Windows) and the Android app. Open the map, pick resources, mark spots collected, hotkeys, floating and live tracking modes, account sync."
    ],
    "ja": [
     "Byeolji · 使い方",
-    "Byeolji の使い方: 原神・鳴潮PCオーバーレイ(Windows)とAndroidアプリ。地図を開く、素材を選ぶ、入手済みにする、ショートカット、フローティング・リアルタイム追跡、アカウント同期。"
+    "Byeolji の使い方: 原神・鳴潮・スターレイル・シルバーパレスPCオーバーレイ(Windows)とAndroidアプリ。地図を開く、素材を選ぶ、入手済みにする、ショートカット、フローティング・リアルタイム追跡、アカウント同期。"
    ],
    "zh": [
     "Byeolji · 使用方法",
-    "Byeolji 使用方法：原神、鸣潮电脑叠加工具(Windows)和安卓应用。打开地图、选择资源、标记已获得、快捷键、悬浮窗与实时追踪、账号同步。"
+    "Byeolji 使用方法：原神、鸣潮、星穹铁道、白银之城电脑叠加工具(Windows)和安卓应用。打开地图、选择资源、标记已获得、快捷键、悬浮窗与实时追踪、账号同步。"
    ],
    "zh-tw": [
     "Byeolji · 使用方法",
-    "Byeolji 使用方法：原神、鳴潮電腦疊加工具（Windows）和 Android 應用程式。開啟地圖、選擇資源、標記已取得、快捷鍵、懸浮窗與即時追蹤、帳號同步。"
+    "Byeolji 使用方法：原神、鳴潮、星穹鐵道、白銀之城電腦疊加工具（Windows）和 Android 應用程式。開啟地圖、選擇資源、標記已取得、快捷鍵、懸浮窗與即時追蹤、帳號同步。"
    ],
    "pt": [
     "Byeolji · Como usar",
-    "Como usar o Byeolji: o overlay de Genshin Impact e Wuthering Waves para PC (Windows) e o app para Android. Abrir o mapa, escolher recursos, marcar o que coletou, atalhos, modos flutuante e ao vivo, sincronização."
+    "Como usar o Byeolji: o overlay de Genshin Impact, Wuthering Waves, Honkai: Star Rail e Silver Palace para PC (Windows) e o app para Android. Abrir o mapa, escolher recursos, marcar o que coletou, atalhos, modos flutuante e ao vivo, sincronização."
    ],
    "ru": [
     "Byeolji · Как пользоваться",
-    "Как пользоваться Byeolji: оверлей Genshin Impact и Wuthering Waves для ПК (Windows) и приложение для Android. Карта, выбор ресурсов, отметки, горячие клавиши, плавающее окно и отслеживание, синхронизация."
+    "Как пользоваться Byeolji: оверлей Genshin Impact, Wuthering Waves, Honkai: Star Rail и Silver Palace для ПК (Windows) и приложение для Android. Карта, выбор ресурсов, отметки, горячие клавиши, плавающее окно и отслеживание, синхронизация."
    ],
    "id": [
     "Byeolji · Cara pakai",
-    "Cara pakai Byeolji: overlay Genshin Impact dan Wuthering Waves untuk PC (Windows) dan aplikasi Android. Buka peta, pilih sumber daya, tandai yang diambil, pintasan, mode mengambang dan pelacakan langsung, sinkron akun."
+    "Cara pakai Byeolji: overlay Genshin Impact, Wuthering Waves, Honkai: Star Rail, dan Silver Palace untuk PC (Windows) dan aplikasi Android. Buka peta, pilih sumber daya, tandai yang diambil, pintasan, mode mengambang dan pelacakan langsung, sinkron akun."
    ],
    "es": [
     "Byeolji · Cómo se usa",
-    "Cómo usar Byeolji: el overlay de Genshin Impact y Wuthering Waves para PC (Windows) y la app de Android. Abrir el mapa, elegir recursos, marcar lo recogido, atajos, modos flotante y en vivo, sincronización."
+    "Cómo usar Byeolji: el overlay de Genshin Impact, Wuthering Waves, Honkai: Star Rail y Silver Palace para PC (Windows) y la app de Android. Abrir el mapa, elegir recursos, marcar lo recogido, atajos, modos flotante y en vivo, sincronización."
    ]
   }
  },
  "/about/": {
   "og": true,
-  "ogDescKo": "별지(Byeolji) 소개와 자주 묻는 질문: 원신·명조 자원 지도와 Windows·안드로이드 오버레이 앱, 무료 여부, 계정 안전, 기록 동기화, 문의처.",
+  "ogDescKo": "별지(Byeolji) 소개와 자주 묻는 질문: 원신·명조·스타레일·실버 팰리스 자원 지도와 Windows·안드로이드 오버레이 앱, 무료 여부, 계정 안전, 기록 동기화, 문의처.",
   "noindex": false,
   "viewport": "width=device-width, initial-scale=1",
   "htmlAttrs": "",
   "text": {
    "ko": [
     "Byeolji · 소개·자주 묻는 질문",
-    "별지(Byeolji) 소개와 자주 묻는 질문: 원신·명조 자원 지도와 Windows·안드로이드 오버레이 앱, 무료 여부, 계정 안전, 기록 동기화, 문의처."
+    "별지(Byeolji) 소개와 자주 묻는 질문: 원신·명조·스타레일·실버 팰리스 자원 지도와 Windows·안드로이드 오버레이 앱, 무료 여부, 계정 안전, 기록 동기화, 문의처."
    ],
    "en": [
     "Byeolji · About & FAQ",
-    "About Byeolji and FAQ: resource maps for Genshin Impact and Wuthering Waves, the Windows and Android overlay apps, cost, account safety, progress sync and contact."
+    "About Byeolji and FAQ: resource maps for Genshin Impact, Wuthering Waves, Honkai: Star Rail and Silver Palace, the Windows and Android overlay apps, cost, account safety, progress sync and contact."
    ],
    "ja": [
     "Byeolji · 紹介・よくある質問",
-    "Byeolji の紹介とよくある質問：原神・鳴潮の素材マップ、Windows・Android オーバーレイアプリ、料金、アカウントの安全、記録の同期、お問い合わせ。"
+    "Byeolji の紹介とよくある質問：原神・鳴潮・スターレイル・シルバーパレスの素材マップ、Windows・Android オーバーレイアプリ、料金、アカウントの安全、記録の同期、お問い合わせ。"
    ],
    "zh": [
     "Byeolji · 介绍与常见问题",
-    "Byeolji 介绍与常见问题：原神、鸣潮资源地图，Windows 与安卓悬浮窗应用，费用、账号安全、记录同步和联系方式。"
+    "Byeolji 介绍与常见问题：原神、鸣潮、星穹铁道、白银之城资源地图，Windows 与安卓悬浮窗应用，费用、账号安全、记录同步和联系方式。"
    ],
    "zh-tw": [
     "Byeolji · 介紹與常見問題",
-    "Byeolji 介紹與常見問題：原神、鳴潮資源地圖，Windows 與 Android 懸浮窗應用程式，費用、帳號安全、紀錄同步和聯絡方式。"
+    "Byeolji 介紹與常見問題：原神、鳴潮、星穹鐵道、白銀之城資源地圖，Windows 與 Android 懸浮窗應用程式，費用、帳號安全、紀錄同步和聯絡方式。"
    ],
    "pt": [
     "Byeolji · Sobre e perguntas frequentes",
-    "Sobre o Byeolji e perguntas frequentes: mapas de recursos de Genshin Impact e Wuthering Waves, apps de sobreposição para Windows e Android, custo, segurança da conta, sincronização e contato."
+    "Sobre o Byeolji e perguntas frequentes: mapas de recursos de Genshin Impact, Wuthering Waves, Honkai: Star Rail e Silver Palace, apps de sobreposição para Windows e Android, custo, segurança da conta, sincronização e contato."
    ],
    "ru": [
     "Byeolji · О проекте и FAQ",
-    "О Byeolji и частые вопросы: карты ресурсов Genshin Impact и Wuthering Waves, оверлей для Windows и Android, стоимость, безопасность аккаунта, синхронизация и контакты."
+    "О Byeolji и частые вопросы: карты ресурсов Genshin Impact, Wuthering Waves, Honkai: Star Rail и Silver Palace, оверлей для Windows и Android, стоимость, безопасность аккаунта, синхронизация и контакты."
    ],
    "id": [
     "Byeolji · Tentang & FAQ",
-    "Tentang Byeolji dan FAQ: peta sumber daya Genshin Impact dan Wuthering Waves, aplikasi overlay Windows dan Android, biaya, keamanan akun, sinkronisasi progres, dan kontak."
+    "Tentang Byeolji dan FAQ: peta sumber daya Genshin Impact, Wuthering Waves, Honkai: Star Rail, dan Silver Palace, aplikasi overlay Windows dan Android, biaya, keamanan akun, sinkronisasi progres, dan kontak."
    ],
    "es": [
     "Byeolji · Acerca de y preguntas frecuentes",
-    "Acerca de Byeolji y preguntas frecuentes: mapas de recursos de Genshin Impact y Wuthering Waves, apps superpuestas para Windows y Android, coste, seguridad de la cuenta, sincronización y contacto."
+    "Acerca de Byeolji y preguntas frecuentes: mapas de recursos de Genshin Impact, Wuthering Waves, Honkai: Star Rail y Silver Palace, apps superpuestas para Windows y Android, coste, seguridad de la cuenta, sincronización y contacto."
    ]
   }
  },
@@ -413,39 +413,39 @@
   "text": {
    "ko": [
     "Byeolji · 마이페이지",
-    "별지(Byeolji) 마이페이지: 로그인하고 원신·명조 게임별 획득 진행 현황, 지역별·분류별 진행률, 업적, 즐겨찾기를 한눈에 확인하세요. 웹·PC·안드로이드 기록이 이어집니다."
+    "별지(Byeolji) 마이페이지: 로그인하고 원신·명조·스타레일·실버 팰리스 게임별 획득 진행 현황, 지역별·분류별 진행률, 업적, 즐겨찾기를 한눈에 확인하세요. 웹·PC·안드로이드 기록이 이어집니다."
    ],
    "en": [
     "Byeolji · My page",
-    "Byeolji my page: sign in to see your collection progress for Genshin Impact and Wuthering Waves by region and category, achievements and favorites. Your records follow you across web, PC and Android."
+    "Byeolji my page: sign in to see your collection progress for Genshin Impact, Wuthering Waves, Honkai: Star Rail and Silver Palace by region and category, achievements and favorites. Your records follow you across web, PC and Android."
    ],
    "ja": [
     "Byeolji · マイページ",
-    "Byeolji マイページ: ログインして原神・鳴潮の獲得の進行状況を地域別・分類別に、実績とお気に入りまでひと目で確認。Web・PC・Android の記録がつながります。"
+    "Byeolji マイページ: ログインして原神・鳴潮・スターレイル・シルバーパレスの獲得の進行状況を地域別・分類別に、実績とお気に入りまでひと目で確認。Web・PC・Android の記録がつながります。"
    ],
    "zh": [
     "Byeolji · 个人主页",
-    "Byeolji 个人主页：登录后可一眼查看原神、鸣潮按地区和分类的获取进度、成就和收藏。网页、电脑、安卓的记录互通。"
+    "Byeolji 个人主页：登录后可一眼查看原神、鸣潮、星穹铁道、白银之城按地区和分类的获取进度、成就和收藏。网页、电脑、安卓的记录互通。"
    ],
    "zh-tw": [
     "Byeolji · 個人頁面",
-    "Byeolji 個人頁面：登入後可一眼查看原神、鳴潮依地區和分類的收集進度、成就和收藏。網頁、電腦、Android 的紀錄互通。"
+    "Byeolji 個人頁面：登入後可一眼查看原神、鳴潮、星穹鐵道、白銀之城依地區和分類的收集進度、成就和收藏。網頁、電腦、Android 的紀錄互通。"
    ],
    "pt": [
     "Byeolji · Minha página",
-    "Minha página do Byeolji: entre na conta para ver seu progresso de Genshin Impact e Wuthering Waves por região e categoria, conquistas e favoritos. Seus registros te acompanham na web, no PC e no Android."
+    "Minha página do Byeolji: entre na conta para ver seu progresso de Genshin Impact, Wuthering Waves, Honkai: Star Rail e Silver Palace por região e categoria, conquistas e favoritos. Seus registros te acompanham na web, no PC e no Android."
    ],
    "ru": [
     "Byeolji · Мой профиль",
-    "Профиль Byeolji: войдите, чтобы видеть прогресс сбора в Genshin Impact и Wuthering Waves по регионам и категориям, достижения и избранное. Записи синхронизируются между вебом, ПК и Android."
+    "Профиль Byeolji: войдите, чтобы видеть прогресс сбора в Genshin Impact, Wuthering Waves, Honkai: Star Rail и Silver Palace по регионам и категориям, достижения и избранное. Записи синхронизируются между вебом, ПК и Android."
    ],
    "id": [
     "Byeolji · Halaman saya",
-    "Halaman saya Byeolji: masuk untuk melihat progres pengumpulan Genshin Impact dan Wuthering Waves per wilayah dan kategori, pencapaian, dan favorit. Catatan tersambung di web, PC, dan Android."
+    "Halaman saya Byeolji: masuk untuk melihat progres pengumpulan Genshin Impact, Wuthering Waves, Honkai: Star Rail, dan Silver Palace per wilayah dan kategori, pencapaian, dan favorit. Catatan tersambung di web, PC, dan Android."
    ],
    "es": [
     "Byeolji · Mi página",
-    "Mi página de Byeolji: inicia sesión para ver tu progreso de Genshin Impact y Wuthering Waves por región y categoría, logros y favoritos. Tus registros te siguen en web, PC y Android."
+    "Mi página de Byeolji: inicia sesión para ver tu progreso de Genshin Impact, Wuthering Waves, Honkai: Star Rail y Silver Palace por región y categoría, logros y favoritos. Tus registros te siguen en web, PC y Android."
    ]
   }
  }
