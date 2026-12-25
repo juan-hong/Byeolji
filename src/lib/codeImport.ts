@@ -1,7 +1,7 @@
 // 다른 지도 사이트의 기록 코드 -> 별지 지점 번호. 브라우저 안에서만 풀고 코드는 어디에도 안 보냄.
 // 번호표(data/<key>.json)는 별지 저장소의 실버 팰리스 build_web_map.py, 명조 build_import_ids.py 가 만듦
 
-export type CodeSite = { key: string; game: string; name: string; names?: Record<string, string>; head: string; url?: string; cmd?: string; list?: (o: any) => string[] };
+export type CodeSite = { key: string; game: string; name: string; names?: Record<string, string>; head: string; url?: string; cmd?: string; login?: boolean; list?: (o: any) => string[] };
 
 export const CODE_SITES: Record<string, CodeSite> = {
   // 알카파: 지도 설정 > 진행 기록 백업 > 내보내기. 머리말 뒤가 zlib 으로 줄인 JSON
@@ -11,6 +11,10 @@ export const CODE_SITES: Record<string, CodeSite> = {
     list: (o) => Object.keys(o).filter((k) => o[k] === true).map((k) => 'entity:' + k) },
   wutheringgg: { key: 'wutheringgg', game: 'wuwa', name: 'Wuthering.gg', head: '{', url: 'https://wuthering.gg/map', cmd: 'copy(localStorage["marked-locations"])',
     list: (o) => Object.values<any>(o).flatMap((v) => v.Locations.map((n: number) => 'spot:' + n)) },
+  // 기록이 그쪽 계정에만 있어서, 그 페이지가 쓰는 읽기 함수를 찾아 자기 기록(번호 목록)만 읽음. 사이트가 바뀌면 깨질 수 있음
+  appsample: { key: 'appsample', game: 'wuwa', name: 'AppSample', head: '[', url: 'https://wuthering-waves-map.appsample.com/', login: true,
+    cmd: 'copy(await(async()=>{let r;webpackChunk_N_E.push([[Symbol()],{},x=>r=x]);for(const i in r.m)if(/addToList/.test(r.m[i]))for(const v of Object.values(r(i)))if(v?.uid&&v.get)return(await v.get("users",v.uid))?.markerIds})())',
+    list: (o) => (Array.isArray(o) ? o.map((n) => 'as:' + n) : []) },
 };
 
 // 종류 -> 그쪽 번호 -> 별지 번호

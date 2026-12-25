@@ -16,8 +16,8 @@ const mapT = pageT(lang, 'map');
 const x = (TEXT as Record<string, Record<string, string>>)[lang];
 const nameOf = (s: { name: string; names?: Record<string, string> }) => (lang === 'ko' ? s.name : s.names?.[lang] ?? s.names?.en ?? s.name);
 const all = [
-  ...Object.values(CODE_SITES).map((s) => ({ ...s, steps: s.cmd ? ['c1', 'c2', 'c3', 'check'] : ['a1', 'a2', 'check'], need: s.cmd ? 'pc' : 'any', what: 'marks' })),
-  ...Object.values(SITES).map((s) => ({ ...s, cmd: undefined, url: undefined, steps: ['s1', 's2', 'check'], need: 'pc', what: 'chests' })),
+  ...Object.values(CODE_SITES).map((s) => ({ ...s, steps: s.cmd ? ['c1', ...(s.login ? ['in'] : []), 'c2', 'c3', 'check'] : ['a1', 'a2', 'check'], need: s.cmd ? 'pc' : 'any', what: 'marks' })),
+  ...Object.values(SITES).map((s) => ({ ...s, cmd: undefined, url: undefined, login: undefined, steps: ['s1', 's2', 'check'], need: 'pc', what: 'chests' })),
 ];
 const games = ['genshin', 'wuwa', 'silver'].map((g) => ({ g, sites: all.filter((s) => s.game === g) })).filter((o) => o.sites.length);
 const step = (k: string, name: string) => x[k].replaceAll('{site}', name).replaceAll('{read}', mapT('codeRead')).replaceAll('{pick}', mapT('shotPick'));

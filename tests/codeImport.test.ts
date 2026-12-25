@@ -26,6 +26,14 @@ test('브라우저에 저장된 값에서 목록을 꺼냄', async () => {
   assert.deepEqual(matchCode(['spot:-172279', 'spot:7'], { spot: { '-172279': 9 } }, new Set([9])), { found: [9], miss: 1 });
 });
 
+test('AppSample: 번호 목록을 표로 이음. 표에 없는 번호는 같은 번호가 있어도 안 이음', async () => {
+  const { appsample } = CODE_SITES;
+  const list = await openCode('[\n  "1301",\n  "50093",\n  "77"\n]', appsample);
+  assert.deepEqual(list, ['as:1301', 'as:50093', 'as:77']);
+  assert.deepEqual(matchCode(list!, { as: { 1301: 1301, 50093: 1000222 } }, new Set([1301, 1000222, 77])), { found: [1301, 1000222], miss: 1 });
+  for (const x of ['', 'undefined', '[]', '{"a":1}', '["a"]', '5']) assert.equal(await openCode(x, appsample), null);
+});
+
 test('종류가 다르면 번호가 같아도 안 이음', () => {
   const table = { collectibles: { 100101001: 13000001 }, tasks: { 5: 13000002 } };
   const r = matchCode(['sp:live:collectibles:100101001', 'sp:collectibles:109010', 'sp:tasks:5', 'sp:tasks:109010', 'sp:live:talk:109010', 'sp:toString:1'], table, new Set([13000001, 13000002, 109010]));

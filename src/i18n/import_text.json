@@ -12,6 +12,7 @@
   "marks": "옮겨지는 것: 획득 표시",
   "chests": "옮겨지는 것: 보물상자 획득 표시",
   "c1": "획득 표시를 해 둔 PC 브라우저에서 {site} 지도를 여세요.",
+  "in": "먼저 {site}에 로그인하고, 프로필 탭에 획득 수가 보이는지 확인하세요.",
   "c2": "F12를 누르고 Console(콘솔)에 아래 한 줄을 붙여 넣은 뒤 Enter를 누르세요. 획득 표시만 복사하는 줄이에요. 붙여넣기가 막히면 allow pasting을 직접 입력하세요.",
   "c3": "아래 '시작하기'를 누르고, 열린 칸에 붙여 넣은 뒤 '{read}'를 누르세요.",
   "a1": "{site} 지도의 설정 → '진행 기록 백업' → '내보내기'에서 코드를 복사하세요.",
@@ -23,7 +24,7 @@
   "copy": "한 줄 복사",
   "copied": "복사했어요",
   "notTitle": "아직 안 되는 곳",
-  "notText": "HoYoLAB 지도, AppSample, 명조맵스는 아직 옮길 수 없어요. 스타레일은 지원하는 사이트가 아직 없어요.",
+  "notText": "HoYoLAB 지도, AppSample 원신 지도, 명조맵스는 아직 옮길 수 없어요. 스타레일은 지원하는 사이트가 아직 없어요.",
   "ask": "쓰는 사이트가 여기 없으면 알려 주세요."
  },
  "en": {
@@ -39,6 +40,7 @@
   "marks": "What moves: collected marks",
   "chests": "What moves: collected chests",
   "c1": "Open the {site} map in the desktop browser where you marked your progress.",
+  "in": "First sign in to {site} and check that its profile tab shows your found count.",
   "c2": "Press F12, paste the line below into the Console and press Enter. It only copies your collected marks. If pasting is blocked, type allow pasting first.",
   "c3": "Press 'Start' below, paste into the box that opens and press '{read}'.",
   "a1": "On the {site} map, open Settings → 'Progress backup' (진행 기록 백업) → 'Export' (내보내기) and copy the code.",
@@ -50,7 +52,7 @@
   "copy": "Copy the line",
   "copied": "Copied",
   "notTitle": "Not supported yet",
-  "notText": "The HoYoLAB map, AppSample and Wuwa Maps (명조맵스) can't be moved yet. There is no supported site for Honkai: Star Rail yet.",
+  "notText": "The HoYoLAB map, AppSample's Genshin Impact map and Wuwa Maps (명조맵스) can't be moved yet. There is no supported site for Honkai: Star Rail yet.",
   "ask": "If the site you use isn't here, let us know."
  },
  "ja": {
@@ -66,6 +68,7 @@
   "marks": "移せるもの:取得済みの印",
   "chests": "移せるもの:宝箱の取得済みの印",
   "c1": "取得済みの印を付けたPCのブラウザで{site}のマップを開きます。",
+  "in": "先に {site} にログインし、プロフィールのタブに取得数が表示されるか確認してください。",
   "c2": "F12を押し、Console(コンソール)に下の1行を貼り付けてEnterを押します。取得済みの印だけをコピーする行です。貼り付けがブロックされたら、先に allow pasting と入力してください。",
   "c3": "下の「始める」を押し、開いた欄に貼り付けて「{read}」を押します。",
   "a1": "{site}のマップの設定 →「進行記録バックアップ」(진행 기록 백업) →「書き出し」(내보내기) でコードをコピーします。",
@@ -77,7 +80,7 @@
   "copy": "1行をコピー",
   "copied": "コピーしました",
   "notTitle": "まだ対応していないサイト",
-  "notText": "HoYoLABのマップ、AppSample、鳴潮マップス(명조맵스)はまだ移せません。スターレイルは対応サイトがまだありません。",
+  "notText": "HoYoLABのマップ、AppSampleの原神マップ、鳴潮マップス(명조맵스)はまだ移せません。スターレイルは対応サイトがまだありません。",
   "ask": "使っているサイトがここになければ、お知らせください。"
  },
  "zh": {
@@ -93,6 +96,7 @@
   "marks": "可转移：已获取标记",
   "chests": "可转移：宝箱的已获取标记",
   "c1": "在标记过记录的电脑浏览器中打开 {site} 地图。",
+  "in": "请先登录 {site}，并确认个人资料标签页里显示了已找到的数量。",
   "c2": "按 F12，在 Console（控制台）中粘贴下面这一行并按 Enter。这一行只复制已获取标记。如果无法粘贴，请先手动输入 allow pasting。",
   "c3": "点击下面的“开始”，粘贴到打开的输入框中，然后点击“{read}”。",
   "a1": "在 {site} 地图的设置 →“进度备份”(진행 기록 백업) →“导出”(내보내기) 中复制代码。",
@@ -104,7 +108,7 @@
   "copy": "复制这一行",
   "copied": "已复制",
   "notTitle": "暂不支持的网站",
-  "notText": "HoYoLAB 地图、AppSample 和鸣潮 Maps(명조맵스) 暂时无法转移。星穹铁道目前还没有支持的网站。",
+  "notText": "HoYoLAB 地图、AppSample 的原神地图和鸣潮 Maps(명조맵스) 暂时无法转移。星穹铁道目前还没有支持的网站。",
   "ask": "如果这里没有你用的网站，请告诉我们。"
  },
  "zh-tw": {
@@ -120,6 +124,7 @@
   "marks": "可轉移：已取得標記",
   "chests": "可轉移：寶箱的已取得標記",
   "c1": "在標記過紀錄的電腦瀏覽器中開啟 {site} 地圖。",
+  "in": "請先登入 {site}，並確認個人資料分頁顯示了已找到的數量。",
   "c2": "按 F12，在 Console（主控台）中貼上下面這一行並按 Enter。這一行只複製已取得標記。如果無法貼上，請先手動輸入 allow pasting。",
   "c3": "點選下面的「開始」，貼到開啟的輸入框中，然後點選「{read}」。",
   "a1": "在 {site} 地圖的設定 →「進度備份」(진행 기록 백업) →「匯出」(내보내기) 複製代碼。",
@@ -131,7 +136,7 @@
   "copy": "複製這一行",
   "copied": "已複製",
   "notTitle": "尚未支援的網站",
-  "notText": "HoYoLAB 地圖、AppSample 和鳴潮 Maps(명조맵스) 目前還無法轉移。星穹鐵道目前還沒有支援的網站。",
+  "notText": "HoYoLAB 地圖、AppSample 的原神地圖和鳴潮 Maps(명조맵스) 目前還無法轉移。星穹鐵道目前還沒有支援的網站。",
   "ask": "如果這裡沒有你用的網站，請告訴我們。"
  },
  "pt": {
@@ -147,6 +152,7 @@
   "marks": "O que é levado: marcas de coletado",
   "chests": "O que é levado: baús coletados",
   "c1": "Abra o mapa {site} no navegador do PC em que você marcou seu progresso.",
+  "in": "Primeiro entre na sua conta do {site} e veja se a aba de perfil mostra quantos itens você encontrou.",
   "c2": "Pressione F12, cole a linha abaixo no Console e pressione Enter. Ela só copia suas marcas de coletado. Se colar estiver bloqueado, digite allow pasting antes.",
   "c3": "Clique em 'Começar' abaixo, cole no campo que abrir e clique em '{read}'.",
   "a1": "No mapa {site}, abra as configurações → 'Backup do progresso' (진행 기록 백업) → 'Exportar' (내보내기) e copie o código.",
@@ -158,7 +164,7 @@
   "copy": "Copiar a linha",
   "copied": "Copiado",
   "notTitle": "Ainda sem suporte",
-  "notText": "O mapa do HoYoLAB, o AppSample e o Wuwa Maps (명조맵스) ainda não podem ser importados. Ainda não há site compatível para Honkai: Star Rail.",
+  "notText": "O mapa do HoYoLAB, o mapa de Genshin Impact do AppSample e o Wuwa Maps (명조맵스) ainda não podem ser importados. Ainda não há site compatível para Honkai: Star Rail.",
   "ask": "Se o site que você usa não está aqui, avise a gente."
  },
  "ru": {
@@ -174,6 +180,7 @@
   "marks": "Что переносится: отметки о сборе",
   "chests": "Что переносится: собранные сундуки",
   "c1": "Откройте карту {site} в том браузере на ПК, где вы ставили отметки.",
+  "in": "Сначала войдите в аккаунт {site} и проверьте, что на вкладке профиля показано число найденных отметок.",
   "c2": "Нажмите F12, вставьте строку ниже в Console и нажмите Enter. Она копирует только отметки о сборе. Если вставка заблокирована, сначала введите allow pasting.",
   "c3": "Нажмите «Начать» ниже, вставьте скопированное в открывшееся поле и нажмите «{read}».",
   "a1": "На карте {site} откройте настройки → «Резервная копия» (진행 기록 백업) → «Экспорт» (내보내기) и скопируйте код.",
@@ -185,7 +192,7 @@
   "copy": "Скопировать строку",
   "copied": "Скопировано",
   "notTitle": "Пока не поддерживается",
-  "notText": "Карту HoYoLAB, AppSample и Wuwa Maps (명조맵스) пока перенести нельзя. Для Honkai: Star Rail поддерживаемых сайтов пока нет.",
+  "notText": "Карту HoYoLAB, карту Genshin Impact на AppSample и Wuwa Maps (명조맵스) пока перенести нельзя. Для Honkai: Star Rail поддерживаемых сайтов пока нет.",
   "ask": "Если вашего сайта здесь нет, напишите нам."
  },
  "id": {
@@ -201,6 +208,7 @@
   "marks": "Yang dipindahkan: tanda terkumpul",
   "chests": "Yang dipindahkan: peti yang terkumpul",
   "c1": "Buka peta {site} di browser PC tempat kamu menandai progres.",
+  "in": "Masuk dulu ke {site} dan pastikan tab profil menampilkan jumlah yang sudah ditemukan.",
   "c2": "Tekan F12, tempel baris di bawah ke Console, lalu tekan Enter. Baris ini hanya menyalin tanda terkumpul. Jika tempel diblokir, ketik allow pasting dulu.",
   "c3": "Tekan 'Mulai' di bawah, tempel ke kotak yang terbuka, lalu tekan '{read}'.",
   "a1": "Di peta {site}, buka pengaturan → 'Cadangan progres' (진행 기록 백업) → 'Ekspor' (내보내기), lalu salin kodenya.",
@@ -212,7 +220,7 @@
   "copy": "Salin baris",
   "copied": "Tersalin",
   "notTitle": "Belum didukung",
-  "notText": "Peta HoYoLAB, AppSample, dan Wuwa Maps (명조맵스) belum bisa dipindahkan. Belum ada situs yang didukung untuk Honkai: Star Rail.",
+  "notText": "Peta HoYoLAB, peta Genshin Impact di AppSample, dan Wuwa Maps (명조맵스) belum bisa dipindahkan. Belum ada situs yang didukung untuk Honkai: Star Rail.",
   "ask": "Jika situs yang kamu pakai tidak ada di sini, beri tahu kami."
  },
  "es": {
@@ -228,6 +236,7 @@
   "marks": "Qué se pasa: marcas de recogido",
   "chests": "Qué se pasa: cofres recogidos",
   "c1": "Abre el mapa de {site} en el navegador de PC donde marcaste tu progreso.",
+  "in": "Primero inicia sesión en {site} y comprueba que la pestaña de perfil muestre cuántos has encontrado.",
   "c2": "Pulsa F12, pega la línea de abajo en la Console y pulsa Enter. Solo copia tus marcas de recogido. Si no te deja pegar, escribe antes allow pasting.",
   "c3": "Pulsa 'Empezar' abajo, pega en el cuadro que se abre y pulsa '{read}'.",
   "a1": "En el mapa de {site}, abre los ajustes → 'Copia del progreso' (진행 기록 백업) → 'Exportar' (내보내기) y copia el código.",
@@ -239,7 +248,7 @@
   "copy": "Copiar la línea",
   "copied": "Copiado",
   "notTitle": "Aún no compatible",
-  "notText": "El mapa de HoYoLAB, AppSample y Wuwa Maps (명조맵스) todavía no se pueden pasar. Aún no hay ningún sitio compatible para Honkai: Star Rail.",
+  "notText": "El mapa de HoYoLAB, el mapa de Genshin Impact de AppSample y Wuwa Maps (명조맵스) todavía no se pueden pasar. Aún no hay ningún sitio compatible para Honkai: Star Rail.",
   "ask": "Si el sitio que usas no está aquí, avísanos."
  }
 }

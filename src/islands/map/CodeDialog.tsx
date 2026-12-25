@@ -58,6 +58,7 @@ export default function CodeDialog({ app, picks, onFound, onSave, onUndo, onClos
         <button key={x.key} type="button" disabled={busy} className={'chip' + (x === site ? ' on' : '')}
           onClick={() => { setSite(x); setText(''); setBad(null); setRes(null); setCopied(false); }}>{nameOf(x)}</button>))}</div>}
       <p className="hint">{t(site.cmd ? 'codeCmdHint' : 'codeHint').replaceAll('{site}', nameOf(site))}</p>
+      {site.login && <p className="hint">{t('codeLogin').replace('{site}', nameOf(site))}</p>}
       {site.cmd && <>
         <a className="outline" href={site.url} target="_blank" rel="noopener noreferrer">{nameOf(site)} ↗</a>
         <code id="code-cmd" className="code-in">{site.cmd}</code>
