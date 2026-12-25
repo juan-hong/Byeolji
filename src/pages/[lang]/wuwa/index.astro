@@ -1,0 +1,8 @@
+---
+import View from '../../../views/Game.astro';
+import { langPaths } from '../../../lib/langs';
+
+export const getStaticPaths = () => langPaths('/wuwa/');
+const { lang } = Astro.props;
+---
+<View lang={lang} game="wuwa" />

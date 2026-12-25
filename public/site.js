@@ -1,22 +1,12 @@
-// 첫 화면: 실제 지도 위 투명 시트. 시트를 끌면 덮인 쪽에만 마커가 보임 (앱의 마커 켜기/끄기와 같은 느낌)
+// 게임 소개 페이지: 실제 지도 위 투명 시트. 시트를 끌면 덮인 쪽에만 마커가 보임 (앱의 마커 켜기/끄기와 같은 느낌)
 (() => {
   const plate = document.getElementById('plate');
   const film = document.getElementById('film');
   const edge = document.getElementById('edge');
   const box = document.getElementById('markers');
-  if (!plate || !window.MOND) return;
+  const data = window.MOND || window.HUANGLONG;
+  if (!plate || !data) return;
 
-  // 게임별 첫 화면: 지도 그림 + 마커(shots/<이름>.js) + 문구 키 (i18n.js)
-  const GAMES = {
-    genshin: {
-      img: '/shots/mond.webp', data: window.MOND,
-      keys: { alt: 'hero.alt', lede: 'hero.lede', fine: 'hero.fine', caption: 'hero.caption' },
-    },
-    wuwa: {
-      img: '/shots/huanglong.webp', data: window.HUANGLONG,
-      keys: { alt: 'hero.wuwa.alt', lede: 'hero.wuwa.lede', fine: 'hero.wuwa.fine', caption: 'hero.wuwa.caption' },
-    },
-  };
   const drawMarkers = (data) => {
     box.textContent = '';
     for (const [x, y, k] of data.m) {
@@ -30,29 +20,7 @@
       box.appendChild(el);
     }
   };
-  drawMarkers(window.MOND);
-
-  const tabs = document.querySelectorAll('.hero-tabs [data-game]');
-  const show = (id) => {
-    const g = GAMES[id];
-    if (!g?.data) return;
-    tabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.game === id)));
-    const img = document.getElementById('hero-map');
-    img.src = g.img;
-    // 언어 바꿀 때도 이 키로 다시 번역 (i18n.js 가 data-i18n 을 다시 읽음)
-    img.dataset.i18nAttr = 'alt:' + g.keys.alt;
-    img.alt = window.t?.(g.keys.alt) || img.alt;
-    for (const k of ['lede', 'fine', 'caption']) {
-      const el = document.getElementById('hero-' + k);
-      if (!el) continue;
-      el.dataset.i18n = g.keys[k];
-      el.innerHTML = window.t?.(g.keys[k]) || el.innerHTML;
-    }
-    drawMarkers(g.data);
-  };
-  tabs.forEach((b) => b.addEventListener('click', () => show(b.dataset.game)));
-  // 다른 게임 그림은 탭에 손이 갈 때 미리 받음 (누를 때 깜빡임 없게. 안 볼 사람한테는 안 받음)
-  tabs.forEach((b) => b.addEventListener('pointerenter', () => { const g = GAMES[b.dataset.game]; if (g) new Image().src = g.img; }, { once: true }));
+  drawMarkers(data);
 
   let cut = 40;
   const set = (v) => {
@@ -91,25 +59,4 @@
     touch();
     set(cut + d);
   });
-})();
-
-// 내려받기 버튼: 최신 릴리스의 설치 파일로 바로 (못 읽으면 릴리스 페이지 그대로)
-(() => {
-  const dl = document.getElementById('dl');
-  const fine = document.getElementById('fine');
-  if (!dl || !fine) return;
-  fetch('https://api.github.com/repos/juan-hong/Byeolji/releases/latest')
-    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-    .then((rel) => {
-      const asset = (rel.assets || []).find((a) => /\.exe$/i.test(a.name));
-      if (!asset) return;
-      dl.href = asset.browser_download_url;
-      const v = String(rel.tag_name || '').replace(/^v/i, '');
-      const mb = Math.round(asset.size / 1048576);
-      // 버전·크기 + 그 언어의 안내 문장 (언어를 바꾸면 다시)
-      const render = () => { fine.textContent = `${v} · ${mb}MB · ${window.t ? window.t('hero.fine') : ''}`; };
-      render();
-      document.addEventListener('langchange', render);
-    })
-    .catch(() => {});
 })();

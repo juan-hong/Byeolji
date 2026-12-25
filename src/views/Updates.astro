@@ -1,0 +1,32 @@
+---
+// 버전별 바뀐 점. 글은 tools/add_update.py 가 릴리스 본문에서 뽑아 updates.json 에 넣음
+import Article from '../components/Article.astro';
+import { HTML_LANG } from '../lib/langs';
+import { textOf } from '../lib/pages';
+import DATA from '../i18n/updates.json';
+
+type Group = [string, string[]];
+const { lang } = Astro.props;
+const x = textOf(lang).updates;
+const all = Object.entries(DATA as unknown as Record<string, { date: string; text: Record<string, Group[]> }>).reverse();
+const day = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString(HTML_LANG[lang] ?? lang, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Article lang={lang} page="/updates/" title={x.title} desc={x.desc}>
+  <Fragment slot="head">
+  <style is:inline>
+    .ver { padding-top: 26px; margin-top: 30px; border-top: 1px solid rgba(234, 227, 204, .16); }
+    .about-page .ver h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 12px; }
+    .ver time { font-size: 15px; font-weight: 400; color: var(--dim); }
+    .ver li { margin: 0 0 6px; }
+  </style>
+  </Fragment>
+  <p>{x.lead} <Fragment set:html={x.all} /></p>
+  {all.map(([v, r]) => <div class="ver" id={'v' + v}>
+    <h2>{v} <time datetime={r.date}>{day(r.date)}</time></h2>
+    {r.text[lang].map(([h, items]) => <>{h && <h3 set:html={h}></h3>}<ul>{items.map((i) => <li set:html={i}></li>)}</ul></>)}
+  </div>)}
+  <div class="ver" id="v1.0.0">
+    <h2>1.0.0 <time datetime="2026-11-04">{day('2026-11-04')}</time></h2>
+    <p>{x.first}</p>
+  </div>
+</Article>

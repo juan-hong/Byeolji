@@ -1,0 +1,96 @@
+{
+ "common": {
+  "metaTitle": "Mapa y guía de {g} · Byeolji",
+  "hAbout": "Qué hay en el mapa",
+  "hUse": "Cómo usarlo",
+  "hWeb": "Mapa web",
+  "hPc": "PC",
+  "hAnd": "Android",
+  "more": "Si quieres verlo paso a paso, visita la <a href=\"/guide/\">página de la guía</a>.",
+  "hReport": "Cómo informar de un lugar",
+  "reportLead": "Quienes usan el mapa ayudan a corregirlo. Hay que iniciar sesión para subir fotos y votar.",
+  "report": [
+   "<b>Un lugar que no está en el mapa:</b> en el mapa web, pulsa «Informar de un lugar que falta», elige el punto y la categoría y adjunta una foto hecha allí. Aparece al momento como marcador «En revisión».",
+   "<b>Un lugar difícil de encontrar:</b> abre el marcador y deja una foto con una nota breve. Ayudará a la próxima persona que se atasque ahí.",
+   "<b>Verificar fotos:</b> vota si las fotos de otras personas muestran el sitio correcto. Puedes votar cuando tu cuenta cumple 3 días.",
+   "<b>Fuiste y no había nada:</b> envía una captura en la que se vea el mapa del juego a <a href=\"mailto:support@byeolji.app\">support@byeolji.app</a>."
+  ],
+  "hProg": "Marcar lugares y guardar el progreso",
+  "prog": "Marca lo que ya tienes, activa «Ocultar puntos encontrados» y en el mapa solo quedará lo que falta. Sin iniciar sesión, el progreso se queda en ese dispositivo. Con tu cuenta, la web, el PC y Android comparten el mismo progreso.",
+  "imp": "También puedes traer el progreso que marcaste en otro mapa. Los sitios compatibles y los pasos están en la <a href=\"/import/\">página de importación</a>.",
+  "hRegion": "Lugares por región",
+  "hPlanet": "Lugares por mundo",
+  "hDistrict": "Lugares por distrito"
+ },
+ "games": {
+  "genshin": {
+   "lead": "Encuentra cofres, óculus, especialidades locales y enemigos de Teyvat directamente sobre el mapa del juego.",
+   "about": "El mapa tiene {n} lugares en {k} categorías y {r} regiones. Las zonas separadas, como Enkanomiya, la Sima y la Luna Escarchada, están en el selector de mapas del panel. Los sitios con varios pisos, como las cuevas, se dibujan piso por piso, así que los cofres de arriba y de abajo no se mezclan.",
+   "list": ["Estatuas de Los Siete, puntos de teletransporte y dominios", "Cofres, óculus y cofres que requieren un acertijo", "Especialidades locales, minerales, ingredientes, madera y peces", "Dónde aparecen enemigos comunes y de élite", "Miradores, animales y lugares de misiones"],
+   "web": "Activa las tarjetas de recursos en el panel izquierdo y pulsa un marcador para darlo por encontrado. Un marcador con número agrupa varios lugares, y al pulsarlo el mapa se acerca. Si vas a recolectar una especialidad, pulsa la estrella de su tarjeta para tenerla en favoritos.",
+   "pc": "Elige Genshin Impact en Byeolji y abre el mapa grande (M) en el juego. Los marcadores aparecen sobre el mapa grande y el minimapa, y se mueven cuando arrastras o haces zoom. Mantén <kbd>Ctrl</kbd> y haz clic en un marcador para darlo por encontrado. El mapa también se reconoce si juegas con mando.",
+   "and": "El seguimiento en vivo reconoce el mapa del juego y coloca los marcadores encima. El modo flotante deja una ventanita de mapa sobre el juego que mueves tú. Al compartir la pantalla, elige compartir una sola aplicación y selecciona Genshin Impact.",
+   "xt": "Marcadores con la insignia «1»",
+   "x": ["La mayoría de los enemigos y recolectables de Genshin Impact vuelven al cabo de un tiempo. Pero algunos del mismo tipo no: una vez derrotados o recogidos, se acabaron. Byeolji pone la insignia «1» solo en esos.", "Lo que siempre se consigue una única vez, como los cofres y los óculus, no la lleva. Si planeas una ruta diaria, activa «Ocultar puntos únicos» en los ajustes y solo quedarán los que reaparecen."]
+  },
+  "wuwa": {
+   "lead": "Encuentra cofres de suministros, Legados de la Marea, materiales de ascensión y enemigos de Solaris-3 directamente sobre el mapa del juego.",
+   "about": "El mapa tiene {n} lugares en {k} categorías y {r} regiones, incluida la zona nueva, la Nueva Federación. Las zonas separadas, como el Fondo de Tetis y Avinoleum, están en el selector de mapas del panel.",
+   "list": ["Nexos y balizas de resonancia", "Cofres de suministros y Legados de la Marea, separados por nivel", "Materiales de ascensión de resonadores, minerales y plantas", "Enemigos y lugares de combate", "Acertijos, Ataúdes de Sonancia y otros elementos de exploración"],
+   "web": "Activa las tarjetas en el panel izquierdo y pulsa un marcador para darlo por encontrado. Los cofres y los Legados tienen color, icono y tarjeta propios para cada nivel, así que puedes ir primero a por los mejores.",
+   "pc": "Elige Wuthering Waves en Byeolji y abre el mapa grande en el juego. Los marcadores aparecen en el mapa grande y el minimapa, y los pisos subterráneos se distinguen. Mantén <kbd>Ctrl</kbd> y haz clic en un marcador para darlo por encontrado. También hay temas de Jinzhou, Rinascita, Lahai-Roi, Costas Negras y Resonancia.",
+   "and": "Funcionan el seguimiento en vivo y el modo flotante. Para marcar lugares con un toque durante el seguimiento, activa el Modo marcar en el panel. Al desactivarlo, los toques vuelven al juego.",
+   "xt": "Logros y cofres",
+   "x": ["El mapa de Wuthering Waves tiene una pestaña de Logros. Puedes verlos por grupos y marcar los que ya tienes. Se cuentan aparte de los lugares encontrados.", "Si en un mismo sitio coinciden cofres de distinto nivel, solo se muestra el más alto. Se quitaron los cofres que solo existen en eventos y no aparecen fuera de ellos. Por eso la cantidad puede variar un poco respecto a otros mapas."]
+  },
+  "hsr": {
+   "lead": "Encuentra tesoros, lecturas y enemigos, del Expreso Astral a Amphoreus, en mapas separados por zona y piso.",
+   "about": "Hay {n} lugares en {k} categorías, en {m} mapas repartidos en {r} grupos, entre mundos y el Expreso Astral. Star Rail tiene un mapa para cada zona y cada piso, y Byeolji sigue la misma división que el juego.",
+   "list": ["Tesoros visibles, ocultos y con acertijo", "Libros y otras lecturas", "Enemigos y Ecos de la guerra", "Puntos como anclas del espacio y tiendas", "Cálices y otros desafíos que dan materiales"],
+   "web": "Pulsa el nombre del mapa en la parte superior del panel, elige el mundo y luego la zona. También puedes buscar por nombre. Si hay varios pisos, cámbialos con los botones a la derecha del mapa.",
+   "pc": "Elige Star Rail en Byeolji y abre el mapa en el juego. Reconoce la zona que estás viendo y coloca los marcadores encima. Cuando cambias de piso en el juego, los marcadores cambian también.",
+   "and": "El seguimiento en vivo reconoce el mapa del juego y sigue también el piso. En el modo flotante eliges la zona en una ventanita de mapa. Los dos están en beta.",
+   "xt": "Terminar una zona cada vez",
+   "x": ["La mayoría de los tesoros de Star Rail solo se abren una vez. En lugar de ir saltando, resulta más cómodo elegir una zona, activar todas las tarjetas de tesoros y marcar cada uno hasta que no quede ninguno.", "Hay tantos mapas que quien hace Byeolji no ha podido visitar todas las zonas. Si ves un marcador en otro piso o en un sitio raro, avisa."]
+  },
+  "silver": {
+   "lead": "Encuentra Reciclaje de recursos, paquetes perdidos, figuras peligrosas y recolectables de Silver Palace por calles, interiores y alcantarillas.",
+   "about": "El mapa tiene {n} lugares en {k} categorías y {r} distritos de la ciudad. Además del mapa de las calles, hay {m} mapas aparte de interiores y alcantarillas. También puedes elegir un distrito y ver solo sus lugares.",
+   "list": ["Reciclaje de recursos y paquetes perdidos", "Minienigmas, incursiones en el distrito y figuras públicas peligrosas", "Pines de Cognito para viajar rápido", "Gotas de silverio, cajas de madera y lecturas", "Conductos y recolectables"],
+   "web": "Activa las tarjetas en el panel izquierdo y pulsa un marcador para darlo por encontrado. Con el selector de mapas cambias entre superficie, interiores y alcantarillas. Si no encuentras un lugar en la calle, puede estar dentro de un edificio o en las alcantarillas.",
+   "pc": "Elige Silver Palace en Byeolji y abre el mapa grande en el juego. El minimapa de este juego gira con la cámara, y Byeolji gira los marcadores a la vez para que sigan en su sitio.",
+   "and": "El seguimiento en vivo funciona en calles, interiores y alcantarillas. También funciona el modo flotante, una ventanita de mapa sobre el juego. Los dos están en beta.",
+   "xt": "Distrito a distrito",
+   "x": ["La ciudad es densa y los marcadores se amontonan si activas todo a la vez. Elige un distrito y empieza por Reciclaje de recursos y los paquetes perdidos. Desbloquea antes los Pines de Cognito y te será fácil volver.", "La versión 1.1.1 quitó 370 lugares erróneos. Si un sitio que marcaste ya no está, puede ser uno de ellos. El progreso de los demás no ha cambiado."]
+  }
+ },
+ "updates": {
+  "title": "Historial de cambios",
+  "desc": "Qué ha cambiado en cada versión de Byeolji desde la 1.0.0: juegos compatibles, datos del mapa y apps de PC y Android.",
+  "lead": "Aquí tienes los cambios de cada versión. Los datos del mapa se actualizan aparte, y más a menudo que la app.",
+  "all": "Los instaladores y las notas completas están en <a href=\"https://github.com/juan-hong/Byeolji/releases\">GitHub Releases</a>.",
+  "first": "Primera versión. Muestra marcadores de recursos sobre el mapa grande y el minimapa de Genshin Impact en PC."
+ },
+ "making": {
+  "title": "Cómo se hace Byeolji",
+  "desc": "Cómo se reúnen y revisan los lugares del mapa de Byeolji, cómo la app encuentra la posición a partir de la pantalla y cómo llegan los avisos al mapa.",
+  "lead": "Byeolji lo hace una sola persona, estudiante universitaria y amante de los juegos. Empezó porque salir del juego cada vez que buscaba un recurso era un fastidio. En esta página cuento cómo entran los lugares en el mapa y cómo se corrigen.",
+  "s": [
+   ["Cómo entran los lugares", "Cuando un juego se actualiza, reúno los mapas y lugares de la zona nueva y los paso a las coordenadas de Byeolji. Cada juego guarda las posiciones a su manera, así que primero hago coincidir varios lugares ya conocidos y luego traslado el resto.", "Antes de añadir nada, comparo las cantidades con los datos anteriores. Si una categoría baja o sube mucho de golpe, paro y busco el motivo. Cada lugar tiene su propio número, y ese número no cambia. Por eso tu progreso no acaba en otro sitio cuando se actualiza el mapa."],
+   ["Cuando los datos estaban mal", "Que un lugar esté en los datos no significa que sea correcto. Al preparar la 1.1.1 vi que ningún Pin de Cognito de Silver Palace coincidía con el juego: se había leído otra tabla como si fueran pines. Revisé todas las categorías por si había más errores iguales y quité 370 lugares, contando duplicados y sitios que no aparecen en el juego. Los 35 pines reales ya estaban con otro nombre, que quedó corregido.", "En Wuthering Waves quité 155 cofres que solo existen en eventos. En sentido contrario, la 1.0.8 completó los cofres de suministros que faltaban, de 2293 a 2969. La 1.0.9 arregló dos mapas que estaban intercambiados."],
+   ["Cómo aparecen los marcadores sobre el juego", "La app compara el mapa de la pantalla del juego con el de Byeolji. Busca muchos detalles llamativos, como curvas de caminos y esquinas de edificios, y los empareja. Así sabe qué parte del mapa estás viendo y con cuánto zoom, y dibuja los marcadores en su sitio.", "Todo esto ocurre en tu dispositivo. La pantalla del juego no se envía a ninguna parte. Byeolji no lee archivos ni memoria del juego, y nunca tendrá una función que juegue por ti."],
+   ["Cómo llega un aviso al mapa", "Cuando alguien informa en el mapa web de un lugar que falta, aparece al momento con su foto como marcador «En revisión». En la app lleva un punto amarillo. Otras personas miran la foto y votan si la posición es correcta.", "Una foto añadida a un marcador pasa a ser la suya con 5 votos a favor, y se retira con 5 en contra. Para evitar abusos, solo votan las cuentas con más de 3 días. Antes de subir una foto se tapa la zona donde se ve tu UID y se borran la ubicación y el nombre del dispositivo del archivo."],
+   ["Lo que aún falta", "Al trabajar en solitario, no he podido visitar todas las regiones de los cuatro juegos. Justo después de salir una zona nueva pueden faltar lugares, y en resoluciones o dispositivos que no he visto los marcadores pueden quedar desplazados.", "Si ves algo raro, escribe a <a href=\"mailto:support@byeolji.app\">support@byeolji.app</a>. Con el juego, la región y una captura se arregla mucho antes. Las correcciones quedan en el <a href=\"/updates/\">historial de cambios</a>."]
+  ]
+ },
+ "faq": [
+  ["Al instalar sale un aviso de seguridad.", "Byeolji es un programa gratuito hecho por una persona y no tiene firma de código, por eso Windows muestra un aviso. Descarga el instalador solo de este sitio o del GitHub oficial. En la <a href=\"/download/\">página de descarga</a> se explica cómo continuar."],
+  ["No veo marcadores en el PC.", "Comprueba que el mapa grande esté abierto en el juego y que haya al menos una tarjeta de recursos activa en el panel. <kbd>F6</kbd> muestra u oculta los marcadores y <kbd>F7</kbd> abre y cierra el panel."],
+  ["Los marcadores están algo desplazados.", "Pulsa <kbd>F8</kbd> para volver a buscar la posición. Si siguen mal, usa «Comprueba los archivos» en la tarjeta del juego de la primera pantalla. Si solo pasa en una región, envía una captura por correo."],
+  ["Byeolji no sale en mis grabaciones ni capturas.", "Por defecto queda oculto. Activa «Mostrar en grabaciones y capturas» en los ajustes."],
+  ["Byeolji se cierra solo en el móvil.", "En dispositivos con poca memoria, Android puede cerrar otras apps mientras hay un juego abierto. Cierra las que no uses y vuelve a abrir Byeolji."],
+  ["No puedo pulsar los marcadores durante el seguimiento en vivo.", "Normalmente los toques van al juego. Activa el Modo marcar en el panel y podrás pulsar los marcadores para darlos por encontrados."],
+  ["Mi progreso no aparece en otro dispositivo.", "Comprueba que los dos usen la misma cuenta. Lo que marcaste sin iniciar sesión solo está en ese dispositivo."],
+  ["¿Funciona en iPhone?", "La app es solo para Windows y Android. En iPhone y iPad puedes usar el mapa web en el navegador."]
+ ]
+}

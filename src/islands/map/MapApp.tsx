@@ -38,7 +38,7 @@ const TOUR_KEY = 'byeolji.tourDone';
 
 type Props = { game: Game; lang: string; str: Dict; unofficialKey: string; links: Links; children?: ReactNode };
 // 안쪽 페이지 주소 (언어별)
-type Links = { home: string; guide: string; import: string; download: string };
+type Links = { home: string; guide: string; import: string; game: string; download: string };
 
 export default function MapApp({ game, lang: pageLang, str, unofficialKey, links, children }: Props) {
   const store = useMemo(() => makeStore(game), [game]);
@@ -356,7 +356,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
 
   const app = {
     game, lang, t, nameOf, s, set, data, cur, progress, area, panelRegion, districts, notices, themes, unofficialKey,
-    homeHref: links.home, guideHref: links.guide, importHref: links.import, downloadHref: links.download,
+    homeHref: links.home, guideHref: links.guide, importHref: links.import, gameHref: links.game, downloadHref: links.download,
     setRegion, showMap, bulk, toggleFav, changeLang,
     update, flip,
     toggleCard: (name: string) => update('cards', (c) => flip(c, name)),
@@ -431,7 +431,7 @@ export type App = {
   s: Settings; set: <K extends keyof Settings>(k: K, v: Settings[K]) => void;
   update: <K extends keyof Settings>(k: K, fn: (v: Settings[K]) => Settings[K]) => void; flip: (list: string[], x: string) => string[]; data: Data | null; cur: MapRect | null;
   progress: Set<number>; area: number | null; panelRegion: number | null; districts?: District[]; notices: Notices | null; themes: string[]; unofficialKey: string;
-  homeHref: string; guideHref: string; importHref: string; downloadHref: string;
+  homeHref: string; guideHref: string; importHref: string; gameHref: string; downloadHref: string;
   setRegion: (v: string) => void; showMap: (m: MapRect) => void; bulk: (name: string, collected: boolean) => void;
   toggleFav: (name: string) => void; changeLang: (l: string) => void; toggleCard: (name: string) => void; clearCards: () => void;
   panelOpen: boolean; setPanelOpen: (v: boolean) => void; account: ReturnType<typeof useAccount>;

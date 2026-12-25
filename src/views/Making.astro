@@ -1,0 +1,12 @@
+---
+import Article from '../components/Article.astro';
+import { localizeLinks } from '../lib/langs';
+import { textOf } from '../lib/pages';
+
+const { lang } = Astro.props;
+const x = textOf(lang).making;
+---
+<Article lang={lang} page="/making/" title={x.title} desc={x.desc}>
+  <p>{x.lead}</p>
+  {x.s.map(([h, ...ps]) => <><h2>{h}</h2>{ps.map((p) => <p set:html={localizeLinks(lang, p)}></p>)}</>)}
+</Article>

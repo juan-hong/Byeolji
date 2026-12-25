@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import FootLinks from '../components/FootLinks.astro';
 import { siteT, pageT } from '../lib/i18n';
 import { pageHref } from '../lib/langs';
 
@@ -161,7 +162,7 @@ const d = pageT(lang, 'download');
 
 <footer>
   <p data-i18n="footer" set:html={t('footer')}></p>
-<p class="foot-links"><a href={L('/about/')} data-i18n="nav.about" set:html={t('nav.about')}></a> · <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
+<FootLinks lang={lang} />
 </footer>
 
 <script is:inline src="/i18n.js"></script>

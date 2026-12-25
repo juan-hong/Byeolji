@@ -1,0 +1,8 @@
+---
+import View from '../../../views/Game.astro';
+import { langPaths } from '../../../lib/langs';
+
+export const getStaticPaths = () => langPaths('/hsr/');
+const { lang } = Astro.props;
+---
+<View lang={lang} game="hsr" />

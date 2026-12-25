@@ -1,0 +1,29 @@
+---
+// 글 페이지 껍데기 (업데이트 기록·만드는 법)
+import Base from '../layouts/Base.astro';
+import Top from './Top.astro';
+import FootLinks from './FootLinks.astro';
+import { siteT } from '../lib/i18n';
+
+const { lang, page, title, desc } = Astro.props;
+const t = siteT(lang);
+---
+<Base lang={lang} page={page} title={`${title} · Byeolji`} desc={desc}>
+<Fragment slot="head">
+<link rel="stylesheet" href="/site.css">
+<slot name="head" />
+</Fragment>
+<div class="hub">
+  <Top lang={lang} />
+  <main class="about-page">
+    <h1 class="page-h">{title}</h1>
+    <slot />
+  </main>
+</div>
+<footer>
+  <p data-i18n="footer" set:html={t('footer')}></p>
+  <FootLinks lang={lang} />
+</footer>
+<script is:inline src="/i18n.js"></script>
+<script is:inline src="/account/nav.js"></script>
+</Base>

@@ -1,6 +1,7 @@
 ---
 // 다른 지도 기록 옮겨오기 안내. 실제로 읽고 저장하는 건 지도 페이지의 가져오기 창 (?import=<사이트 key>)
 import Base from '../layouts/Base.astro';
+import FootLinks from '../components/FootLinks.astro';
 import { siteT, pageT } from '../lib/i18n';
 import { pageHref } from '../lib/langs';
 import { CODE_SITES } from '../lib/codeImport';
@@ -103,7 +104,7 @@ const step = (k: string, name: string) => x[k].replaceAll('{site}', name).replac
 
 <footer>
   <p data-i18n="footer" set:html={t('footer')}></p>
-<p class="foot-links"><a href={L('/about/')} data-i18n="nav.about" set:html={t('nav.about')}></a> · <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
+<FootLinks lang={lang} />
 </footer>
 
 <script is:inline src="/i18n.js"></script>

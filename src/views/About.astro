@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import FootLinks from '../components/FootLinks.astro';
 import { siteT, pageT } from '../lib/i18n';
 import { localizeLinks, pageHref } from '../lib/langs';
+import { textOf } from '../lib/pages';
 import TEXT from '../i18n/page_text.json';
 
 const { lang } = Astro.props;
@@ -9,6 +11,9 @@ const page = '/about/';
 const L = (p: string) => pageHref(lang, p);
 const t = siteT(lang);
 const pageText = localizeLinks(lang, (TEXT as Record<string, Record<string, string>>)[page][lang]);
+// 질문은 문의(마지막 h2) 앞에 더 붙임
+const cut = pageText.lastIndexOf('<h2>');
+const faq = textOf(lang).faq;
 ---
 <Base lang={lang} page={page}>
 <Fragment slot="head">
@@ -16,52 +21,6 @@ const pageText = localizeLinks(lang, (TEXT as Record<string, Record<string, stri
 <style is:inline>
   /* 폭·머리 줄은 site.css 공통 */
   .hub { padding-bottom: 40px; }
-
-  /* 제목 + 갈래 고르기 (PC / 안드로이드) */
-  .g-head { padding: clamp(40px, 8vh, 80px) 0 28px; }
-  .g-head h1 { font-size: clamp(44px, 8vw, 72px); line-height: 1; letter-spacing: -.02em; margin: 0 0 30px; }
-  .tabs { display: inline-flex; padding: 4px; gap: 4px; border: 1.5px solid rgba(234, 227, 204, .35); border-radius: 8px; background: rgba(11, 37, 46, .6); }
-  .tabs button { min-height: 46px; padding: 0 22px; border: 0; border-radius: 5px; background: transparent; color: var(--dim); font: inherit; font-size: 17px; font-weight: 700; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 10px; transition: background .2s, color .2s; }
-  .tabs button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .tabs button:hover { color: var(--text); }
-  .tabs button[aria-selected="true"] { background: var(--gold); color: var(--gold-ink); }
-
-  /* 단계: 왼쪽 금색 번호 + 세로 길 (지도 위 경로처럼 점선) */
-  .panel { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; padding-top: 18px; }
-  .panel[hidden] { display: none; }
-  .lead { margin: 0 0 30px; color: var(--text); font-size: 18px; max-width: 60ch; }
-  .g-steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
-  .g-steps li { counter-increment: s; position: relative; padding: 0 0 34px 68px; }
-  .g-steps li::before { content: counter(s); position: absolute; left: 0; top: -4px; width: 44px; height: 44px; display: grid; place-items: center;
-    border-radius: 50%; background: var(--ink); border: 2px solid var(--gold); color: var(--gold); font-weight: 700; font-size: 19px; }
-  .g-steps li::after { content: ""; position: absolute; left: 21px; top: 46px; bottom: 4px; border-left: 2px dashed rgba(234, 227, 204, .22); }
-  .g-steps li:last-child { padding-bottom: 0; }
-  .g-steps li:last-child::after { display: none; }
-  .g-steps h3 { margin: 4px 0 6px; font-size: 21px; line-height: 1.35; }
-  .g-steps p { margin: 0; color: var(--dim); max-width: 58ch; }
-
-  /* 옆 상자: 단축키·내려받기 */
-  .side { position: sticky; top: 24px; padding: 26px 24px; background: rgba(11, 37, 46, .72); border: 1.5px solid var(--edge); }
-  .side::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(234, 227, 204, .22); pointer-events: none; }
-  .side h2 { font-size: 18px; margin: 0 0 14px; }
-  .side ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 12px; }
-  .side li { display: flex; align-items: center; gap: 12px; color: var(--dim); font-size: 15px; line-height: 1.4; }
-  .side kbd { min-width: 2.6em; text-align: center; color: var(--text); background: #143C48; font-size: 16px; font-weight: 700; padding: 2px .4em 4px; border-radius: 6px; }
-  .cta { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; background: var(--gold); color: var(--gold-ink);
-    text-decoration: none; font-weight: 700; font-size: 18px; border-radius: 4px; transition: background .2s; }
-  .cta:hover { background: #F7CD6C; }
-  .cta svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-  .cta-2 { position: relative; z-index: 1; display: block; margin-top: 12px; text-align: center; color: var(--text); }
-  @media (max-width: 860px) {
-    .panel { grid-template-columns: 1fr; gap: 36px; }
-    .side { position: static; }
-  }
-  @media (max-width: 480px) {
-    .tabs { display: flex; }
-    .tabs button { flex: 1; justify-content: center; padding: 0 10px; font-size: 16px; }
-    .g-steps li { padding-left: 58px; }
-  }
 </style>
 </Fragment>
 <div class="hub">
@@ -78,13 +37,15 @@ const pageText = localizeLinks(lang, (TEXT as Record<string, Record<string, stri
   </header>
 
   <main class="about-page">
-<Fragment set:html={pageText} />
+<Fragment set:html={pageText.slice(0, cut)} />
+{faq.map(([q, a]) => <><h3>{q}</h3><p set:html={localizeLinks(lang, a)}></p></>)}
+<Fragment set:html={pageText.slice(cut)} />
   </main>
 </div>
 
 <footer>
   <p data-i18n="footer" set:html={t('footer')}></p>
-<p class="foot-links"><a href={L('/about/')} data-i18n="nav.about" set:html={t('nav.about')}></a> · <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
+<FootLinks lang={lang} />
 </footer>
 
 <script is:inline src="/i18n.js"></script>

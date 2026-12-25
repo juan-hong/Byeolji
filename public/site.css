@@ -296,3 +296,5 @@ footer .foot-links a { color: inherit; }
   .nav-dl, .hub-top select { min-height: 44px; padding: 0 12px; }
 }
 
+.about-page .page-h { margin: 28px 0 18px; }
+.about-page kbd { padding: 1px .45em 2px; border-radius: 5px; background: #143C48; font: inherit; font-weight: 700; }

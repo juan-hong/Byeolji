@@ -1,0 +1,86 @@
+{
+ "common": {
+  "metaTitle": "Peta dan panduan {g} · Byeolji",
+  "hAbout": "Isi peta",
+  "hUse": "Cara pakai",
+  "hWeb": "Peta web",
+  "hPc": "PC",
+  "hAnd": "Android",
+  "more": "Untuk langkah demi langkah, lihat <a href=\"/guide/\">halaman panduan</a>.",
+  "hReport": "Cara melaporkan lokasi",
+  "reportLead": "Peta ini diperbaiki bersama oleh para pemakainya. Kamu perlu masuk untuk mengunggah foto dan memberi suara.",
+  "report": [
+   "<b>Lokasi yang belum ada di peta:</b> di peta web, tekan “Laporkan lokasi yang hilang”, pilih titik dan kategorinya, lalu lampirkan foto dari sana. Lokasi langsung muncul sebagai penanda “Ditinjau”.",
+   "<b>Lokasi yang sulit ditemukan:</b> buka penandanya, lalu tinggalkan foto dan catatan singkat. Ini membantu orang lain yang tersesat di tempat yang sama.",
+   "<b>Verifikasi foto:</b> beri suara apakah foto orang lain menunjukkan tempat yang benar. Kamu bisa memberi suara setelah akun berumur 3 hari.",
+   "<b>Sudah didatangi tetapi kosong:</b> kirim tangkapan layar yang memperlihatkan peta di game ke <a href=\"mailto:support@byeolji.app\">support@byeolji.app</a>."
+  ],
+  "hProg": "Menandai lokasi dan menyimpan progres",
+  "prog": "Tandai yang sudah kamu temukan, nyalakan “Sembunyikan titik yang sudah ditemukan”, dan hanya sisanya yang tampil. Tanpa masuk akun, progres hanya tersimpan di perangkat itu. Setelah masuk, web, PC, dan Android memakai progres yang sama.",
+  "imp": "Progres dari situs peta lain juga bisa dipindahkan. Situs yang didukung dan caranya ada di <a href=\"/import/\">halaman impor</a>.",
+  "hRegion": "Jumlah lokasi per wilayah",
+  "hPlanet": "Jumlah lokasi per dunia",
+  "hDistrict": "Jumlah lokasi per distrik"
+ },
+ "games": {
+  "genshin": {
+   "lead": "Temukan peti, Oculus, spesialti lokal, dan musuh di Teyvat langsung di atas peta game.",
+   "about": "Peta ini memuat {n} lokasi dalam {k} kategori di {r} wilayah. Area terpisah seperti Enkanomiya, The Chasm, dan Frost Moon ada di pemilih peta pada panel. Tempat yang bertingkat, seperti gua, digambar per lantai, jadi peti di atas dan di bawah tidak tercampur.",
+   "list": ["Patung The Seven, Teleport Waypoint, dan Domain", "Peti, Oculus, dan peti yang terkunci teka-teki", "Spesialti lokal, bijih, bahan masakan, kayu, dan ikan", "Tempat munculnya musuh biasa dan elite", "Titik pemandangan, hewan, dan lokasi quest"],
+   "web": "Nyalakan kartu sumber daya di panel kiri, lalu klik penanda untuk menandainya sebagai ditemukan. Penanda berangka adalah kumpulan beberapa lokasi, dan mengkliknya akan memperbesar peta. Saat mengumpulkan spesialti, tekan bintang pada kartunya agar masuk favorit.",
+   "pc": "Pilih Genshin Impact di Byeolji, lalu buka peta besar (M) di game. Penanda muncul di atas peta besar dan minimap, dan ikut bergerak saat peta digeser atau diperbesar. Tahan <kbd>Ctrl</kbd> dan klik penanda untuk menandainya. Peta besar juga dikenali saat bermain dengan controller.",
+   "and": "Pelacakan langsung mengenali peta game dan menampilkan penanda di atasnya. Mode mengambang menaruh jendela peta kecil di atas game yang kamu geser sendiri. Saat berbagi layar, pilih berbagi satu aplikasi, lalu pilih Genshin Impact.",
+   "xt": "Penanda dengan lencana “1”",
+   "x": ["Sebagian besar musuh dan bahan di Genshin Impact muncul lagi setelah beberapa waktu. Namun ada titik dari jenis yang sama yang hanya sekali: setelah dikalahkan atau diambil, habis. Byeolji memberi lencana “1” hanya pada titik seperti itu.", "Yang memang selalu hanya sekali, seperti peti dan Oculus, tidak diberi lencana. Untuk menyusun rute harian, nyalakan “Sembunyikan titik sekali ambil” di pengaturan, dan hanya titik yang muncul lagi yang tersisa."]
+  },
+  "hsr": {
+   "lead": "Temukan harta, bacaan, dan musuh dari Astral Express sampai Amphoreus, di peta yang dibagi per area dan lantai.",
+   "about": "Ada {n} lokasi dalam {k} kategori pada {m} peta, terbagi dalam {r} kelompok termasuk Astral Express dan berbagai dunia. Di Star Rail setiap area dan lantai punya peta sendiri, jadi Byeolji dibagi dengan cara yang sama seperti game.",
+   "list": ["Peti harta yang terlihat, tersembunyi, dan teka-teki", "Buku dan bacaan lain", "Musuh dan Echo of War", "Penanda tempat seperti Space Anchor dan toko", "Calyx dan tantangan lain yang memberi bahan"],
+   "web": "Tekan nama peta di bagian atas panel, pilih dunia, lalu pilih area. Kamu juga bisa mencari nama area. Jika ada beberapa lantai, ganti dengan tombol di sisi kanan peta.",
+   "pc": "Pilih Star Rail di Byeolji, lalu buka peta di game. Byeolji mengenali area yang sedang kamu lihat dan menampilkan penanda di atasnya. Saat kamu ganti lantai di game, penandanya ikut berganti.",
+   "and": "Pelacakan langsung mengenali peta game dan mengikuti lantainya. Di mode mengambang, kamu memilih area sendiri di jendela peta kecil. Keduanya masih beta.",
+   "xt": "Selesaikan satu area dulu",
+   "x": ["Sebagian besar harta di Star Rail hanya bisa diambil sekali. Daripada berpindah-pindah, lebih mudah memilih satu area, menyalakan semua kartu harta, dan menandai satu per satu sampai penandanya habis.", "Petanya sangat banyak, sehingga pembuatnya belum bisa mendatangi semua area sendiri. Jika ada penanda di lantai yang salah atau tempat yang aneh, beri tahu kami."]
+  },
+  "silver": {
+   "lead": "Temukan Daur Ulang Sumber Daya, paket hilang, Personel Berbahaya, dan bahan di Silver Palace, dari jalanan sampai dalam ruangan dan selokan.",
+   "about": "Peta ini memuat {n} lokasi dalam {k} kategori di {r} distrik kota. Selain peta jalanan, ada {m} peta terpisah untuk dalam ruangan dan selokan. Kamu juga bisa memilih satu distrik dan hanya melihat lokasi di dalamnya.",
+   "list": ["Daur Ulang Sumber Daya dan Package Locator", "Teka-teki Mini, Borough Blitz, dan Personel Berbahaya", "Cognito Pin untuk perjalanan cepat", "Silverdrip, Peti Kayu, dan Bacaan", "Saluran Udara dan bahan yang bisa diambil"],
+   "web": "Nyalakan kartu di panel kiri dan klik penanda untuk menandainya sebagai ditemukan. Gunakan pemilih peta untuk berganti antara permukaan, dalam ruangan, dan selokan. Jika lokasi tidak terlihat di jalan, mungkin ada di dalam bangunan atau selokan.",
+   "pc": "Pilih Silver Palace di Byeolji, lalu buka peta besar di game. Minimap game ini berputar mengikuti arah pandang, dan Byeolji ikut memutar penandanya agar tetap pas.",
+   "and": "Pelacakan langsung berfungsi di jalanan, dalam ruangan, dan selokan. Mode mengambang, yaitu jendela peta kecil di atas game, juga bisa dipakai. Keduanya masih beta.",
+   "xt": "Jelajahi per distrik",
+   "x": ["Kotanya padat, jadi penanda akan bertumpuk jika semua kategori dinyalakan. Pilih satu distrik dan mulai dari Daur Ulang Sumber Daya dan Package Locator. Buka Cognito Pin lebih dulu supaya mudah kembali.", "Versi 1.1.1 menghapus 370 lokasi yang salah. Jika tempat yang pernah kamu tandai hilang, mungkin itu salah satunya. Progres di lokasi lain tidak berubah."]
+  }
+ },
+ "updates": {
+  "title": "Riwayat pembaruan",
+  "desc": "Perubahan di setiap versi Byeolji sejak 1.0.0: game yang didukung, data peta, serta aplikasi PC dan Android.",
+  "lead": "Berikut perubahan di setiap versi. Data peta diperbarui terpisah dan lebih sering daripada aplikasinya.",
+  "all": "File instalasi dan catatan lengkap ada di <a href=\"https://github.com/juan-hong/Byeolji/releases\">GitHub Releases</a>.",
+  "first": "Rilis pertama. Menampilkan penanda sumber daya di atas peta besar dan minimap Genshin Impact versi PC."
+ },
+ "making": {
+  "title": "Cara Byeolji dibuat",
+  "desc": "Cara lokasi di peta Byeolji dikumpulkan dan diperiksa, cara aplikasi menemukan posisi dari layar game, dan cara laporan masuk ke peta.",
+  "lead": "Byeolji dibuat oleh satu orang mahasiswa yang suka game. Awalnya karena repot harus keluar dari game setiap kali mencari sumber daya. Halaman ini menjelaskan bagaimana lokasi masuk ke peta dan bagaimana kesalahannya diperbaiki.",
+  "s": [
+   ["Cara lokasi ditambahkan", "Saat game diperbarui, saya mengumpulkan peta dan lokasi area baru, lalu mengubahnya ke koordinat Byeolji. Tiap game menyimpan posisi dengan cara berbeda, jadi saya mencocokkan dulu beberapa lokasi yang sudah diketahui, baru memindahkan sisanya.", "Sebelum ditambahkan, jumlahnya dibandingkan dengan data sebelumnya. Jika satu kategori tiba-tiba turun atau naik drastis, saya berhenti dan mencari sebabnya. Setiap lokasi punya nomor sendiri yang tidak pernah berubah. Karena itu progresmu tidak pindah ke tempat lain saat peta diperbarui."],
+   ["Saat datanya ternyata salah", "Ada di data belum tentu benar. Saat menyiapkan 1.1.1, saya menemukan bahwa tidak ada satu pun Cognito Pin di Silver Palace yang cocok dengan game, karena tabel lain terbaca sebagai pin. Saya memeriksa ulang semua kategori dan menghapus 370 lokasi, termasuk yang ganda dan yang tidak muncul di game. 35 pin yang asli sudah ada dengan nama lain, jadi namanya saya perbaiki.", "Di Wuthering Waves, 155 peti khusus event dihapus. Sebaliknya, 1.0.8 melengkapi peti suplai yang kurang, dari 2.293 menjadi 2.969. Versi 1.0.9 memperbaiki dua peta yang tertukar."],
+   ["Cara penanda muncul di atas game", "Aplikasi membandingkan peta di layar game dengan peta milik Byeolji. Aplikasi mencari banyak pola yang menonjol, seperti tikungan jalan dan sudut bangunan, lalu memasangkannya. Dari situ diketahui bagian peta mana yang kamu lihat dan seberapa besar zoom-nya, lalu penanda digambar sesuai posisinya.", "Semua ini dihitung di perangkatmu. Layar game tidak dikirim ke mana pun. Byeolji tidak membaca file atau memori game, dan tidak akan punya fitur yang bermain untukmu."],
+   ["Cara laporan masuk ke peta", "Saat seseorang melaporkan lokasi yang hilang di peta web, lokasi itu langsung muncul bersama fotonya sebagai penanda “Ditinjau”. Di aplikasi ada titik kuningnya. Orang lain melihat fotonya dan memberi suara apakah posisinya benar.", "Foto pada sebuah penanda menjadi foto tetapnya setelah 5 suara setuju, dan diturunkan setelah 5 suara menolak. Untuk mencegah penyalahgunaan, hanya akun berumur lebih dari 3 hari yang bisa memberi suara. Sebelum foto diunggah, bagian yang menampilkan UID ditutup, dan data lokasi serta nama perangkat di dalam file dihapus."],
+   ["Yang masih kurang", "Karena dikerjakan sendirian, saya belum bisa mendatangi semua wilayah di keempat game. Tepat setelah area baru keluar, mungkin ada lokasi yang belum masuk. Penanda juga bisa meleset pada resolusi atau perangkat yang belum pernah saya lihat.", "Jika ada yang aneh, kirim surel ke <a href=\"mailto:support@byeolji.app\">support@byeolji.app</a>. Nama game, wilayah, dan satu tangkapan layar membuat perbaikan jauh lebih cepat. Perbaikannya dicatat di <a href=\"/updates/\">riwayat pembaruan</a>."]
+  ]
+ },
+ "faq": [
+  ["Muncul peringatan saat instalasi.", "Byeolji adalah program gratis buatan satu orang dan tidak punya tanda tangan kode, jadi Windows menampilkan peringatan. Unduh file instalasi hanya dari situs ini atau GitHub resmi. Cara melewati peringatannya ada di <a href=\"/download/\">halaman unduhan</a>."],
+  ["Penanda tidak muncul di PC.", "Pastikan peta besar di game sudah terbuka dan minimal satu kartu sumber daya di panel menyala. <kbd>F6</kbd> menyalakan dan mematikan penanda, <kbd>F7</kbd> membuka dan menutup panel."],
+  ["Penandanya sedikit meleset.", "Tekan <kbd>F8</kbd> untuk mencari posisi lagi. Jika masih meleset, jalankan “Periksa file” dari kartu game di layar pertama. Jika hanya terjadi di satu wilayah, kirim tangkapan layarnya lewat surel."],
+  ["Byeolji tidak ikut terekam.", "Secara bawaan memang disembunyikan. Nyalakan “Tampilkan di rekaman dan tangkapan layar” di pengaturan."],
+  ["Byeolji tertutup sendiri di ponsel.", "Pada perangkat dengan memori terbatas, Android bisa menutup aplikasi lain saat game berjalan. Tutup aplikasi yang tidak dipakai, lalu buka Byeolji lagi."],
+  ["Penanda tidak bisa disentuh saat pelacakan langsung.", "Biasanya sentuhan diteruskan ke game. Nyalakan Mode centang di panel, dan penanda bisa disentuh untuk ditandai."],
+  ["Progres saya tidak muncul di perangkat lain.", "Pastikan kedua perangkat masuk dengan akun yang sama. Tanda yang dibuat tanpa masuk akun hanya ada di perangkat itu."],
+  ["Apakah bisa di iPhone?", "Aplikasinya hanya untuk Windows dan Android. Di iPhone dan iPad, kamu bisa memakai peta web di browser."]
+ ]
+}

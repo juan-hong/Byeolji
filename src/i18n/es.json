@@ -141,7 +141,9 @@
   "guide.tp2t": "Informa de un lugar que falta",
   "guide.tp2": "¿Has encontrado un cofre o recurso que no está en el mapa? Elige el lugar, adjunta una foto y añádelo tú mismo.",
   "guide.tp3t": "Aprobación por votos",
-  "guide.tp3": "Comprueba si las fotos de otros jugadores muestran el lugar correcto. Con 5 votos a favor pasa a ser la foto del marcador; con 5 en contra se retira. Puedes votar 3 días después de registrarte."
+  "guide.tp3": "Comprueba si las fotos de otros jugadores muestran el lugar correcto. Con 5 votos a favor pasa a ser la foto del marcador; con 5 en contra se retira. Puedes votar 3 días después de registrarte.",
+  "nav.updates": "Historial de cambios",
+  "nav.making": "Cómo se hace Byeolji"
  },
  "home": {
   "download": "Descargar",
@@ -411,7 +413,8 @@
   "tour6": "Cambia aquí al mapa o la zona que quieras ver.",
   "tour7T": "Conserva tu progreso",
   "tour7": "Inicia sesión para sincronizar lo recogido y tus favoritos con las apps de PC y Android. Sin iniciar sesión, se guarda en este navegador.",
-  "moveRecord": "Traer progreso de otro mapa"
+  "moveRecord": "Traer progreso de otro mapa",
+  "gameGuide": "Guía completa: cómo usarlo e informar de lugares"
  },
  "account": {
   "admin": "Admin",

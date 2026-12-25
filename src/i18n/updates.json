@@ -1,0 +1,2603 @@
+{
+ "1.0.1": {
+  "date": "2026-11-04",
+  "text": {
+   "en": [
+    [
+     "",
+     [
+      "Minimap markers no longer keep blinking out in busy places like Mondstadt city.",
+      "Fixed the mouse and screen stuttering for a few seconds after closing Byeolji.",
+      "Starting up is lighter on your PC."
+     ]
+    ]
+   ],
+   "ko": [
+    [
+     "",
+     [
+      "몬드 시내 같은 곳에서 미니맵 마커가 자꾸 깜빡이며 사라지던 걸 고쳤어요. 이제 훨씬 덜 끊겨요.",
+      "끄고 나서 몇 초 동안 마우스랑 화면이 버벅이던 문제를 고쳤어요.",
+      "켜지는 동안 PC가 덜 무거워지게 했어요."
+     ]
+    ]
+   ],
+   "ja": [
+    [
+     "",
+     [
+      "モンド城のような場所で、ミニマップのマーカーが何度も消えてしまう問題を直しました。",
+      "終了したあと数秒間、マウスや画面がカクつく問題を直しました。",
+      "起動中の PC の負荷を軽くしました。"
+     ]
+    ]
+   ],
+   "zh": [
+    [
+     "",
+     [
+      "修复了在蒙德城等地方小地图标记频繁消失的问题。",
+      "修复了关闭后几秒内鼠标和画面卡顿的问题。",
+      "启动时对电脑的负担更小了。"
+     ]
+    ]
+   ],
+   "ru": [
+    [
+     "",
+     [
+      "Метки на мини-карте больше не пропадают то и дело в местах вроде города Мондштадт.",
+      "Исправлены подтормаживания мыши и экрана в течение нескольких секунд после закрытия Byeolji.",
+      "Запуск меньше нагружает ПК."
+     ]
+    ]
+   ],
+   "id": [
+    [
+     "",
+     [
+      "Penanda di minimap tidak lagi sering hilang di tempat ramai seperti kota Mondstadt.",
+      "Memperbaiki mouse dan layar yang patah-patah beberapa detik setelah Byeolji ditutup.",
+      "Saat dijalankan, Byeolji jadi lebih ringan untuk PC."
+     ]
+    ]
+   ],
+   "es": [
+    [
+     "",
+     [
+      "Los marcadores del minimapa ya no desaparecen a cada rato en sitios como la ciudad de Mondstadt.",
+      "Arreglado el tirón del ratón y la pantalla durante unos segundos al cerrar Byeolji.",
+      "Al arrancar, Byeolji pesa menos en tu PC."
+     ]
+    ]
+   ],
+   "zh-tw": [
+    [
+     "",
+     [
+      "修正了在蒙德城等地方小地圖標記頻繁消失的問題。",
+      "修正了關閉後幾秒內滑鼠和畫面卡頓的問題。",
+      "啟動時對電腦的負擔更小了。"
+     ]
+    ]
+   ],
+   "pt": [
+    [
+     "",
+     [
+      "Os marcadores do minimapa não ficam mais sumindo em lugares movimentados, como a cidade de Mondstadt.",
+      "Corrigido o travamento do mouse e da tela por alguns segundos depois de fechar o Byeolji.",
+      "A inicialização pesa menos no PC."
+     ]
+    ]
+   ]
+  }
+ },
+ "1.0.3": {
+  "date": "2026-11-05",
+  "text": {
+   "en": [
+    [
+     "",
+     [
+      "Added the new Snezhnaya area from Version 7.2, with its official map and all its new resources (Fairy Wormwood, Kristallfold and more).",
+      "The big map finds your spot 3 to 5 times faster.",
+      "Minimap markers stick better, with better recognition and accuracy.",
+      "Now works on 16:10, 4:3, ultrawide (21:9, 32:9) and 4K screens too.",
+      "The big map is now recognized when you play with a controller, too."
+     ]
+    ]
+   ],
+   "ko": [
+    [
+     "",
+     [
+      "7.2 스네즈나야 새 지역을 공식 지도로 바꾸고, 새 자원(요정쑥, 수정 우산 버섯 등)을 모두 넣었습니다.",
+      "큰 지도에서 위치를 찾는 속도가 3~5배 빨라졌어요.",
+      "미니맵 마커가 더 잘 붙고 인식률과 정확도를 높였습니다.",
+      "16:10, 4:3, 울트라와이드(21:9, 32:9), 4K 화면에서도 되도록 만들었습니다.",
+      "패드(컨트롤러)로 조작할 때도 큰 지도를 인식합니다."
+     ]
+    ]
+   ],
+   "ja": [
+    [
+     "",
+     [
+      "7.2 のスネージナヤ新エリアを公式マップに差し替え、新しい素材（フェイヨモギ、晶石カサキノコなど）をすべて追加しました。",
+      "大きな地図で位置を見つける速さが 3〜5 倍になりました。",
+      "ミニマップのマーカーがずれにくくなり、認識率と精度を上げました。",
+      "16:10、4:3、ウルトラワイド（21:9、32:9）、4K の画面でも使えるようにしました。",
+      "コントローラーで操作しているときも大きな地図を認識するようになりました。"
+     ]
+    ]
+   ],
+   "zh": [
+    [
+     "",
+     [
+      "7.2 至冬新区域换成了官方地图，并加入了所有新资源（妖精绿艾、析晶褶伞等）。",
+      "大地图定位速度快了 3～5 倍。",
+      "小地图标记贴得更准，识别率和精度都提高了。",
+      "现在 16:10、4:3、带鱼屏（21:9、32:9）和 4K 屏幕也能用了。",
+      "用手柄操作时也能识别大地图了。"
+     ]
+    ]
+   ],
+   "ru": [
+    [
+     "",
+     [
+      "Новая область Снежной из версии 7.2 теперь на официальной карте, и добавлены все её новые ресурсы (полынь альвов, кристаллический гриб-зонтик и другие).",
+      "Большая карта находит ваше место в 3–5 раз быстрее.",
+      "Метки на мини-карте держатся точнее: улучшены распознавание и точность.",
+      "Теперь работает и на экранах 16:10, 4:3, ультрашироких (21:9, 32:9) и 4K.",
+      "Большая карта теперь распознаётся и при игре с геймпадом."
+     ]
+    ]
+   ],
+   "id": [
+    [
+     "",
+     [
+      "Area baru Snezhnaya dari versi 7.2 kini memakai peta resmi, dan semua sumber daya barunya (Fairy Wormwood, Kristallfold, dan lainnya) sudah masuk.",
+      "Peta besar menemukan posisimu 3–5 kali lebih cepat.",
+      "Penanda minimap lebih pas, dengan pengenalan dan akurasi yang lebih baik.",
+      "Sekarang bisa dipakai juga di layar 16:10, 4:3, ultrawide (21:9, 32:9), dan 4K.",
+      "Peta besar kini juga dikenali saat bermain pakai controller."
+     ]
+    ]
+   ],
+   "es": [
+    [
+     "",
+     [
+      "La nueva zona de Snezhnaya de la versión 7.2 ya usa el mapa oficial, con todos sus recursos nuevos (Artemisia feérica, Sombrillarrugada cristalina y más).",
+      "El mapa grande encuentra tu posición de 3 a 5 veces más rápido.",
+      "Los marcadores del minimapa se ajustan mejor, con mejor reconocimiento y precisión.",
+      "Ahora también funciona en pantallas 16:10, 4:3, ultrapanorámicas (21:9, 32:9) y 4K.",
+      "El mapa grande ahora también se reconoce cuando juegas con mando."
+     ]
+    ]
+   ],
+   "zh-tw": [
+    [
+     "",
+     [
+      "7.2 至冬新區域換成了官方地圖，並加入了所有新資源（妖精綠艾、析晶褶傘等）。",
+      "大地圖定位速度快了 3～5 倍。",
+      "小地圖標記貼得更準，辨識率和精度都提高了。",
+      "現在 16:10、4:3、超寬螢幕（21:9、32:9）和 4K 螢幕也能用了。",
+      "用手把操作時也能辨識大地圖了。"
+     ]
+    ]
+   ],
+   "pt": [
+    [
+     "",
+     [
+      "A nova área de Snezhnaya da versão 7.2 agora usa o mapa oficial e tem todos os recursos novos.",
+      "O mapa grande encontra a sua posição de 3 a 5 vezes mais rápido.",
+      "Os marcadores do minimapa acompanham melhor, com mais reconhecimento e precisão.",
+      "Agora funciona em telas 16:10, 4:3, ultrawide (21:9, 32:9) e 4K.",
+      "O mapa grande também é reconhecido quando você joga com controle."
+     ]
+    ]
+   ]
+  }
+ },
+ "1.0.4": {
+  "date": "2026-11-10",
+  "text": {
+   "en": [
+    [
+     "",
+     [
+      "Press <b>F6</b> to show or hide the map markers. There's a switch in Settings too. While they're off, the minimap markers take a break as well.",
+      "You can change the key for marking spots as found (Ctrl by default) in Settings &gt; Map display &gt; Mark-found key.",
+      "Resource groups in the panel can now be folded and unfolded, and you can drag a group's title to reorder them. Your layout is saved.",
+      "Fixed markers getting pulled toward the cursor when you move the big map with a controller.",
+      "Nobushi spots now show their own Nobushi or Kairagi icon.",
+      "Fixed the panel scrollbar going out of sync.",
+      "Byeolji now has an official site: <a href=\"https://byeolji.app\">https://byeolji.app</a>"
+     ]
+    ]
+   ],
+   "ko": [
+    [
+     "",
+     [
+      "<b>F6</b>으로 지도 마커를 켜고 끌 수 있어요. 설정에도 스위치가 있어요. 끄면 미니맵 마커도 같이 쉬어요.",
+      "획득 표시 키(기본 Ctrl)를 원하는 키로 바꿀 수 있어요. 설정 &gt; 지도 표시 &gt; 획득 표시 키.",
+      "패널의 자원 묶음을 접고 펼 수 있고, 묶음 제목을 끌어서 순서를 바꿀 수 있어요. 바꾼 상태는 저장돼요.",
+      "패드로 큰 지도를 움직일 때 마커가 커서 쪽으로 끌려가던 문제를 고쳤어요.",
+      "노부시패 지점마다 노부시·해란귀 아이콘을 따로 보여 줘요.",
+      "패널 스크롤바가 어긋나던 문제를 고쳤어요.",
+      "공식 사이트가 생겼어요: <a href=\"https://byeolji.app\">https://byeolji.app</a>"
+     ]
+    ]
+   ],
+   "ja": [
+    [
+     "",
+     [
+      "<b>F6</b> で地図のマーカーを表示・非表示にできます。設定にもスイッチがあります。オフの間はミニマップのマーカーもお休みします。",
+      "入手済みにするキー（初期設定は Ctrl）を好きなキーに変えられます。設定 &gt; マップ表示 &gt; 入手済みにするキー。",
+      "パネルの素材グループを折りたたみ・展開できるようになり、グループの見出しをドラッグして並べ替えられます。変えた状態は保存されます。",
+      "コントローラーで大きな地図を動かしたとき、マーカーがカーソルのほうへ引っぱられる問題を直しました。",
+      "野伏衆の地点ごとに、野伏衆・海乱鬼のアイコンを分けて表示します。",
+      "パネルのスクロールバーがずれる問題を直しました。",
+      "公式サイトができました：<a href=\"https://byeolji.app\">https://byeolji.app</a>"
+     ]
+    ]
+   ],
+   "zh": [
+    [
+     "",
+     [
+      "按 <b>F6</b> 可以显示/隐藏地图标记，设置里也有开关。关闭时小地图标记也会一起暂停。",
+      "标记已获得的按键（默认 Ctrl）可以改成你想要的键：设置 &gt; 地图显示 &gt; 标记已获得的按键。",
+      "面板里的资源分组可以折叠/展开，拖动分组标题还能调整顺序，改动会被保存。",
+      "修复了用手柄移动大地图时，标记被拉向光标的问题。",
+      "野伏众的每个点位现在会分别显示野伏众或海乱鬼图标。",
+      "修复了面板滚动条错位的问题。",
+      "官网上线了：<a href=\"https://byeolji.app\">https://byeolji.app</a>"
+     ]
+    ]
+   ],
+   "ru": [
+    [
+     "",
+     [
+      "Клавиша <b>F6</b> показывает и скрывает метки на карте. В настройках тоже есть переключатель. Пока метки выключены, метки на мини-карте тоже отдыхают.",
+      "Клавишу отметки найденного (по умолчанию Ctrl) теперь можно сменить: Настройки &gt; Отображение на карте &gt; Клавиша отметки.",
+      "Группы ресурсов в панели можно сворачивать и разворачивать, а перетаскиванием заголовка — менять их порядок. Всё сохраняется.",
+      "Исправлено: при движении большой карты геймпадом метки тянуло к курсору.",
+      "Для каждой точки нобуси теперь показывается своя иконка: нобуси или кайраги.",
+      "Исправлена полоса прокрутки панели, которая сбивалась.",
+      "У Byeolji появился официальный сайт: <a href=\"https://byeolji.app\">https://byeolji.app</a>"
+     ]
+    ]
+   ],
+   "id": [
+    [
+     "",
+     [
+      "Tekan <b>F6</b> untuk menampilkan atau menyembunyikan penanda peta. Ada juga tombolnya di Pengaturan. Selama dimatikan, penanda minimap ikut istirahat.",
+      "Tombol untuk menandai sudah ditemukan (bawaan Ctrl) kini bisa diganti: Pengaturan &gt; Tampilan peta &gt; Tombol tandai ditemukan.",
+      "Kelompok sumber daya di panel kini bisa dilipat dan dibuka, dan judul kelompok bisa diseret untuk mengubah urutannya. Semuanya tersimpan.",
+      "Memperbaiki penanda yang tertarik ke arah kursor saat peta besar digeser pakai controller.",
+      "Setiap titik Nobushi kini menampilkan ikon Nobushi atau Kairagi masing-masing.",
+      "Memperbaiki scrollbar panel yang tidak pas.",
+      "Byeolji sekarang punya situs resmi: <a href=\"https://byeolji.app\">https://byeolji.app</a>"
+     ]
+    ]
+   ],
+   "es": [
+    [
+     "",
+     [
+      "Pulsa <b>F6</b> para mostrar u ocultar los marcadores del mapa. También hay un interruptor en Ajustes. Mientras están apagados, los marcadores del minimapa también descansan.",
+      "Ya puedes cambiar la tecla para marcar como encontrado (Ctrl por defecto) en Ajustes &gt; Visualización del mapa &gt; Tecla para marcar encontrado.",
+      "Los grupos de recursos del panel ahora se pueden plegar y desplegar, y puedes arrastrar el título de un grupo para cambiar su orden. Todo se guarda.",
+      "Corregido: al mover el mapa grande con mando, los marcadores se iban hacia el cursor.",
+      "Cada punto de Nobushi muestra ahora su propio icono de Nobushi o Kairagi.",
+      "Corregida la barra de desplazamiento del panel, que se desajustaba.",
+      "Byeolji ya tiene web oficial: <a href=\"https://byeolji.app\">https://byeolji.app</a>"
+     ]
+    ]
+   ],
+   "zh-tw": [
+    [
+     "",
+     [
+      "按 <b>F6</b> 可以顯示/隱藏地圖標記，設定裡也有開關。關閉時小地圖標記也會一起暫停。",
+      "標記已收集的按鍵（預設 Ctrl）可以改成你想要的鍵：設定 &gt; 地圖顯示 &gt; 標記已收集的按鍵。",
+      "面板裡的資源分組可以摺疊/展開，拖動分組標題還能調整順序，改動會被儲存。",
+      "修正了用手把移動大地圖時，標記被拉向游標的問題。",
+      "野伏眾的每個點位現在會分別顯示野伏眾或海亂鬼圖示。",
+      "修正了面板捲軸錯位的問題。",
+      "官方網站上線了：<a href=\"https://byeolji.app\">https://byeolji.app</a>"
+     ]
+    ]
+   ],
+   "pt": [
+    [
+     "",
+     [
+      "Aperte <b>F6</b> para mostrar ou ocultar os marcadores do mapa. Há também um botão nas configurações. Desligados, os marcadores do minimapa também descansam.",
+      "Dá para trocar a tecla que marca locais como encontrados (Ctrl por padrão) nas configurações de exibição do mapa.",
+      "Os grupos de recursos do painel podem ser recolhidos e abertos, e você pode arrastar o título para mudar a ordem. Tudo fica salvo.",
+      "Corrigidos os marcadores que eram puxados para o cursor ao mover o mapa grande com o controle.",
+      "Os pontos de Nobushi agora mostram o ícone certo, de Nobushi ou de Kairagi.",
+      "Corrigida a barra de rolagem do painel, que ficava desalinhada.",
+      "O Byeolji agora tem site oficial: <a href=\"https://byeolji.app\">https://byeolji.app</a>"
+     ]
+    ]
+   ]
+  }
+ },
+ "1.0.5": {
+  "date": "2026-11-17",
+  "text": {
+   "en": [
+    [
+     "",
+     [
+      "Way more chests!! I filled in 4,300+ chests that were missing from the official map, so chest counts per region now match. (Snezhnaya 273 → 568, Sumeru 646 → 1,468)",
+      "Added 4,400+ spots for 31 kinds of ingredients, wood and enemies. (Raw Meat, Berry, Fungi, Treasure Hoarders and more) Farming ascension and weapon materials gets a lot easier!",
+      "New in the panel: <b>Frost Moon Chests</b>, Snezhnaya and Frost Moon <b>Viewpoints</b>, and <b>Thunderbird Statues</b>.",
+      "Underground, chests now show on the right floor more accurately. Where floors overlap, a chest shows on every floor it could be on.",
+      "You can now set <b>Panel size</b> and <b>Text size</b> separately in Settings! (Small / Normal / Large / Extra large) Text size makes only the text bigger and keeps the panel as is.",
+      "Fixed minimap markers shaking or sticking to the wrong spot in towns with multiple floors.",
+      "Fixed resource names in card view showing in a different font."
+     ]
+    ]
+   ],
+   "ko": [
+    [
+     "",
+     [
+      "보물상자가 대폭 늘었습니다!! 공식 지도에 빠져 있던 상자 4,300여 곳을 채워서 지역별 상자 수를 맞췄습니다. (스네즈나야 273개 → 568개, 수메르 646개 → 1,468개)",
+      "식자재, 목재, 몬스터도 31종 4,400여 곳 추가했습니다. (짐승고기, 라즈베리, 버섯몬, 보물 사냥단 등) 렙작, 무기작 재료 파밍이 훨씬 편해집니다!",
+      "<b>서리달 보물상자</b>, 스네즈나야·서리달 <b>전망 포인트</b>, <b>뇌조 조각상</b>이 새로 들어갔어요.",
+      "지하에서 상자가 몇 층에 있는지 더 정확하게 보여 줍니다. 층이 겹치는 곳은 해당하는 층마다 전부 띄워 줘요.",
+      "설정에서 <b>패널 크기</b>와 <b>글자 크기</b>를 따로 바꿀 수 있습니다! (작게 / 보통 / 크게 / 아주 크게) 글자 크기는 패널은 그대로 두고 글자만 키워요.",
+      "신 키테시성처럼 층으로 된 마을에서 미니맵 마커가 흔들리거나 엉뚱한 곳에 붙던 문제를 고쳤습니다.",
+      "카드형 보기에서 자원 이름 글꼴만 다르게 나오던 문제를 고쳤습니다."
+     ]
+    ]
+   ],
+   "ja": [
+    [
+     "",
+     [
+      "宝箱が大幅に増えました!! 公式マップに載っていなかった宝箱4,300か所以上を追加して、地域ごとの宝箱の数をそろえました。(スネージナヤ 273 → 568、スメール 646 → 1,468)",
+      "食材・木材・敵も31種類、4,400か所以上追加しました。(獣肉、ラズベリー、キノコン、宝盗団など) 突破素材や武器素材の収集がぐっと楽になります!",
+      "<b>霜月の宝箱</b>、スネージナヤ・霜月の<b>展望ポイント</b>、<b>雷鳥の像</b>が新しく入りました。",
+      "地下で宝箱が何階にあるかを、より正確に表示します。階が重なる場所では、当てはまる階すべてに表示します。",
+      "設定で<b>パネルサイズ</b>と<b>文字サイズ</b>を別々に変えられます!(小 / 標準 / 大 / 特大) 文字サイズはパネルはそのままで、文字だけ大きくなります。",
+      "階層のある町で、ミニマップのマーカーが揺れたり違う場所にくっついたりする問題を直しました。",
+      "カード表示で資源名のフォントだけ違っていた問題を直しました。"
+     ]
+    ]
+   ],
+   "zh": [
+    [
+     "",
+     [
+      "宝箱大幅增加!! 补上了官方地图上缺少的 4,300 多个宝箱，各地区的宝箱数量现在对得上了。(至冬 273 → 568，须弥 646 → 1,468)",
+      "食材、木材、敌人也新增了 31 种、4,400 多个位置。(兽肉、树莓、蕈兽、盗宝团等) 刷突破材料和武器材料轻松多了!",
+      "面板新增 <b>霜月宝箱</b>、至冬和霜月的 <b>观景点</b>，以及 <b>雷鸟雕像</b>。",
+      "在地下，宝箱所在的楼层显示得更准确了。楼层重叠的地方，会在所有可能的楼层都显示出来。",
+      "设置里可以分别调整 <b>面板大小</b> 和 <b>文字大小</b>!(小 / 标准 / 大 / 特大) 文字大小只放大文字，面板保持不变。",
+      "修复了在有多层的城镇里，小地图标记晃动或贴到错误位置的问题。",
+      "修复了卡片视图中资源名称字体不一致的问题。"
+     ]
+    ]
+   ],
+   "ru": [
+    [
+     "",
+     [
+      "Сундуков стало намного больше!! Я добавил 4300+ сундуков, которых не было на официальной карте, и теперь число сундуков по регионам совпадает. (Снежная 273 → 568, Сумеру 646 → 1468)",
+      "Добавил 4400+ точек для 31 вида ингредиентов, древесины и врагов. (Сырое мясо, Ягода, Плесенники, «Похитители сокровищ» и другие) Фармить материалы для возвышения персонажей и оружия стало гораздо проще!",
+      "Новое в панели: <b>Сокровища (Морозная Луна)</b>, <b>смотровые точки</b> Снежной и Морозной Луны и <b>Статуи Громовой птицы</b>.",
+      "Под землёй сундуки теперь точнее показываются на своём этаже. Там, где этажи накладываются, сундук показывается на каждом этаже, где он может быть.",
+      "В настройках теперь можно отдельно выбрать <b>размер панели</b> и <b>размер текста</b>! (Мелкий / Обычный / Крупный / Очень крупный) Размер текста увеличивает только текст, панель остаётся прежней.",
+      "Исправил дрожание меток на миникарте и их прилипание не к тому месту в многоэтажных городах.",
+      "Исправил другой шрифт у названий ресурсов в виде карточек."
+     ]
+    ]
+   ],
+   "id": [
+    [
+     "",
+     [
+      "Peti jauh lebih banyak!! Aku menambahkan 4.300+ peti yang belum ada di peta resmi, jadi jumlah peti per wilayah sekarang sudah cocok. (Snezhnaya 273 → 568, Sumeru 646 → 1.468)",
+      "Menambahkan 4.400+ titik untuk 31 jenis bahan makanan, kayu, dan musuh. (Raw Meat, Berry, Floating Fungus, Treasure Hoarder, dan lainnya) Farming bahan ascension dan senjata jadi jauh lebih gampang!",
+      "Baru di panel: <b>Peti Harta Karun Frost Moon</b>, <b>Titik Panorama</b> Snezhnaya dan Frost Moon, dan <b>Patung Thunderbird</b>.",
+      "Di bawah tanah, peti sekarang tampil di lantai yang benar dengan lebih akurat. Di tempat yang lantainya bertumpuk, peti tampil di semua lantai yang mungkin.",
+      "Sekarang kamu bisa atur <b>Ukuran panel</b> dan <b>Ukuran teks</b> secara terpisah di Pengaturan! (Kecil / Normal / Besar / Sangat besar) Ukuran teks hanya memperbesar teks, panelnya tetap.",
+      "Memperbaiki marker minimap yang goyang atau menempel di tempat yang salah di kota bertingkat.",
+      "Memperbaiki nama sumber daya di tampilan kartu yang memakai font berbeda."
+     ]
+    ]
+   ],
+   "es": [
+    [
+     "",
+     [
+      "¡¡Muchos más cofres!! Añadí más de 4300 cofres que faltaban en el mapa oficial, y ahora el número de cofres por región coincide. (Snezhnaya 273 → 568, Sumeru 646 → 1468)",
+      "Añadí más de 4400 puntos de 31 tipos de ingredientes, madera y enemigos. (Carne cruda, Baya, Flotihongos, Ladrones de Tesoros y más) ¡Farmear materiales de ascensión y de armas es mucho más fácil!",
+      "Nuevo en el panel: <b>Cofres de Luna Escarchada</b>, <b>Miradores</b> de Snezhnaya y Luna Escarchada, y <b>Estatuas del Pájaro del Trueno</b>.",
+      "Bajo tierra, los cofres ahora aparecen en el piso correcto con más precisión. Donde los pisos se superponen, el cofre aparece en todos los pisos donde podría estar.",
+      "¡Ahora puedes elegir por separado el <b>Tamaño del panel</b> y el <b>Tamaño del texto</b> en Ajustes! (Pequeño / Normal / Grande / Muy grande) El tamaño del texto agranda solo el texto y deja el panel igual.",
+      "Arreglé los marcadores del minimapa que temblaban o se pegaban en el lugar equivocado en pueblos con varios pisos.",
+      "Arreglé los nombres de recursos en la vista de tarjetas que salían con otra fuente."
+     ]
+    ]
+   ],
+   "zh-tw": [
+    [
+     "",
+     [
+      "寶箱大幅增加!! 補上了官方地圖上缺少的 4,300 多個寶箱，各地區的寶箱數量現在對得上了。(至冬 273 → 568，須彌 646 → 1,468)",
+      "食材、木材、敵人也新增了 31 種、4,400 多個位置。(獸肉、樹莓、蕈獸、盜寶團等) 刷突破材料和武器材料輕鬆多了!",
+      "面板新增 <b>霜月寶箱</b>、至冬和霜月的 <b>觀景點</b>，以及 <b>雷鳥雕像</b>。",
+      "在地下，寶箱所在的樓層顯示得更準確了。樓層重疊的地方，會在所有可能的樓層都顯示出來。",
+      "設定裡可以分別調整 <b>面板大小</b> 和 <b>文字大小</b>!(小 / 標準 / 大 / 特大) 文字大小只放大文字，面板保持不變。",
+      "修正了在有多層的城鎮裡，小地圖標記晃動或貼到錯誤位置的問題。",
+      "修正了卡片檢視中資源名稱字型不一致的問題。"
+     ]
+    ]
+   ],
+   "pt": [
+    [
+     "",
+     [
+      "Muito mais baús!! Incluí mais de 4.300 baús que faltavam no mapa oficial, e agora as quantidades por região batem. (Snezhnaya 273 → 568, Sumeru 646 → 1.468)",
+      "Mais de 4.400 pontos de 31 tipos de ingredientes, madeira e inimigos. (Carne Crua, Fungos, Ladrões de Tesouros e outros) Ficou bem mais fácil juntar materiais de ascensão e de armas!",
+      "Novidades no painel: <b>baús da Lua Gelada</b>, <b>mirantes</b> de Snezhnaya e da Lua Gelada e <b>estátuas do Pássaro-Trovão</b>.",
+      "No subsolo, os baús aparecem no andar certo com mais precisão. Onde os andares se sobrepõem, o baú aparece em todos os andares possíveis.",
+      "Agora dá para ajustar o <b>tamanho do painel</b> e o <b>tamanho do texto</b> separadamente nas configurações! O tamanho do texto aumenta só as letras e mantém o painel.",
+      "Corrigidos os marcadores do minimapa que tremiam ou grudavam no lugar errado em cidades com vários andares.",
+      "Corrigida a fonte diferente nos nomes dos recursos na visão de cartões."
+     ]
+    ]
+   ]
+  }
+ },
+ "1.0.6": {
+  "date": "2026-11-24",
+  "text": {
+   "en": [
+    [
+     "The Android app (beta) is here!! (Android 11 or later)",
+     [
+      "<b>Live tracking</b>: markers appear right on the in-game map. In the screen sharing window, pick <b>Share one app → Genshin Impact</b>.",
+      "<b>Floating mode</b>: keep a small map window on top of the game while you play.",
+      "You can also just open the app to browse the map, and if you sign in, your collected spots sync with your PC!",
+      "The game screen is processed only on your phone and never sent anywhere.",
+      "You can change the marker size in Settings. (Phones start on small)",
+      "On phones without much memory, running it next to Genshin can get Byeolji closed ㅠ If that happens you'll get a notification, so please close apps you aren't using!"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Live tracking is much smoother! It keeps following while you zoom with the mouse wheel.",
+      "Screen capture now uses a faster method.",
+      "If you run Genshin on a second monitor, Byeolji follows it there.",
+      "Byeolji no longer shows up in recordings and screenshots by default. Turn on <b>Show in recordings and screenshots</b> in Settings if you want it. (Windows 10 2004 or later)",
+      "You can now change the <b>Markers on/off</b> and <b>Open/close panel</b> hotkeys in Settings, and adjust marker and panel <b>opacity</b> with sliders!",
+      "Underground floor detection is more accurate.",
+      "Fixed Byeolji not starting when another program was using port 8765.",
+      "Fixed key presses not registering when changing hotkeys or the collect key.",
+      "The data folder is renamed from <code>genshin_overlay</code> to <code>Byeolji</code>. It moves automatically the first time you start it, so your settings and progress stay.",
+      "Reordering panel sections is gone. Collapsing sections still works.",
+      "Added a contact email button (support@byeolji.app) in Settings."
+     ]
+    ]
+   ],
+   "ko": [
+    [
+     "안드로이드 앱(베타)이 나왔습니다!! (Android 11 이상)",
+     [
+      "<b>실시간 추적</b>: 게임 큰 지도 위에 바로 마커를 띄워요. 화면 공유 창에서 <b>앱 하나 공유 → 원신</b>을 골라 주세요.",
+      "<b>플로팅 모드</b>: 게임 위에 작은 지도 창을 띄워 두고 보면서 플레이할 수 있어요.",
+      "앱만 켜서 지도를 볼 수도 있고, 로그인하면 PC랑 획득 기록이 같이 맞춰집니다!",
+      "게임 화면은 폰 안에서만 처리하고 어디로도 안 보냅니다.",
+      "설정에서 마커 크기를 바꿀 수 있어요. (폰은 기본이 작게)",
+      "메모리가 넉넉하지 않은 폰은 원신이랑 같이 켜 두면 별지가 꺼질 수 있어요ㅠ 꺼지면 알림으로 알려 드리니까, 안 쓰는 앱은 닫고 써 주세요!"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "실시간 추적이 훨씬 매끄러워졌습니다! 마우스 휠로 확대·축소하는 중에도 따라가요.",
+      "화면 캡처를 더 빠른 방식으로 바꿨습니다.",
+      "원신을 보조 모니터에서 켜도 그 모니터를 따라갑니다.",
+      "별지 화면이 녹화·스크린샷에 기본으로 안 찍혀요. 설정의 <b>녹화·스크린샷에 보이기</b>로 켤 수 있습니다. (Windows 10 2004 이상)",
+      "설정에서 <b>마커 켜기/끄기</b>, <b>패널 열기/닫기</b> 단축키를 바꿀 수 있고, 마커·패널 <b>투명도</b>도 슬라이더로 조절돼요!",
+      "지하 층 판정이 더 정확해졌습니다.",
+      "다른 프로그램이 8765 포트를 쓰고 있으면 별지가 안 켜지던 문제를 고쳤습니다.",
+      "단축키나 획득 표시 키를 바꿀 때 키 입력이 안 먹던 문제를 고쳤습니다.",
+      "데이터 폴더 이름이 <code>genshin_overlay</code>에서 <code>Byeolji</code>로 바뀌어요. 처음 켤 때 알아서 옮기니까 설정이랑 기록은 그대로입니다.",
+      "패널 섹션 순서 옮기기는 뺐어요. 섹션 접기는 그대로 됩니다.",
+      "설정에 문의 메일(support@byeolji.app) 버튼을 넣었어요."
+     ]
+    ]
+   ],
+   "ja": [
+    [
+     "Android アプリ(ベータ)が出ました!! (Android 11 以降)",
+     [
+      "<b>リアルタイム追跡</b>: ゲームの大きい地図の上に直接マーカーを表示します。画面共有の画面で <b>1 つのアプリを共有 → 原神</b> を選んでください。",
+      "<b>フローティングモード</b>: ゲームの上に小さな地図ウィンドウを出して、見ながらプレイできます。",
+      "アプリだけ開いて地図を見ることもでき、ログインすれば PC と獲得記録が同期されます!",
+      "ゲーム画面はスマホの中だけで処理し、どこにも送りません。",
+      "設定でマーカーの大きさを変えられます。(スマホは最初から小さめ)",
+      "メモリに余裕のないスマホでは、原神と一緒に動かすと Byeolji が終了することがあります(泣) 終了したら通知でお知らせするので、使っていないアプリは閉じてから使ってください!"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "リアルタイム追跡がずっとなめらかになりました! マウスホイールで拡大・縮小している間も追いかけます。",
+      "画面キャプチャをより速い方式に変えました。",
+      "原神をサブモニターで起動しても、そのモニターについていきます。",
+      "Byeolji の画面が録画やスクリーンショットに標準では映らなくなりました。設定の <b>録画・スクリーンショットに表示</b> でオンにできます。(Windows 10 2004 以降)",
+      "設定で <b>マーカーのオン/オフ</b> と <b>パネルの開閉</b> のショートカットを変えられ、マーカーとパネルの <b>透明度</b> もスライダーで調整できます!",
+      "地下の階の判定がより正確になりました。",
+      "ほかのプログラムが 8765 ポートを使っていると Byeolji が起動しなかった問題を直しました。",
+      "ショートカットや獲得キーを変えるときにキー入力が効かなかった問題を直しました。",
+      "データフォルダ名が <code>genshin_overlay</code> から <code>Byeolji</code> に変わります。初回起動時に自動で移すので、設定と記録はそのままです。",
+      "パネルのセクション並べ替えはなくしました。セクションの折りたたみはそのまま使えます。",
+      "設定にお問い合わせメール(support@byeolji.app)のボタンを追加しました。"
+     ]
+    ]
+   ],
+   "zh": [
+    [
+     "安卓应用(测试版)上线了!! (Android 11 及以上)",
+     [
+      "<b>实时追踪</b>: 直接在游戏大地图上显示标记。在屏幕共享窗口中选择 <b>共享单个应用 → 原神</b>。",
+      "<b>悬浮模式</b>: 在游戏上方放一个小地图窗口，边看边玩。",
+      "也可以只打开应用看地图，登录后获取记录会和电脑同步!",
+      "游戏画面只在手机内处理，不会发送到任何地方。",
+      "可以在设置中调整标记大小。(手机默认较小)",
+      "内存不太够的手机和原神一起运行时，Byeolji 可能会被关闭(呜呜) 被关闭时会发通知提醒，请关掉不用的应用再使用!"
+     ]
+    ],
+    [
+     "电脑",
+     [
+      "实时追踪顺滑多了! 用鼠标滚轮放大缩小时也会跟着走。",
+      "屏幕截取改成了更快的方式。",
+      "原神在副显示器上运行时，Byeolji 也会跟到那台显示器。",
+      "Byeolji 的画面默认不会出现在录屏和截图里。可在设置中打开 <b>在录屏和截图中显示</b>。(Windows 10 2004 及以上)",
+      "可以在设置中修改 <b>标记开/关</b> 和 <b>面板开/关</b> 的快捷键，标记和面板的 <b>透明度</b> 也能用滑块调整!",
+      "地下楼层判定更准确了。",
+      "修复了其他程序占用 8765 端口时 Byeolji 无法启动的问题。",
+      "修复了修改快捷键或获取键时按键没有反应的问题。",
+      "数据文件夹名从 <code>genshin_overlay</code> 改为 <code>Byeolji</code>。第一次启动时会自动搬过去，设置和记录都保留。",
+      "去掉了面板分区的拖动排序。分区折叠照常可用。",
+      "在设置中加入了联系邮箱(support@byeolji.app)按钮。"
+     ]
+    ]
+   ],
+   "ru": [
+    [
+     "Вышло приложение для Android (бета)!! (Android 11 или новее)",
+     [
+      "<b>Отслеживание в реальном времени</b>: метки появляются прямо на большой карте в игре. В окне показа экрана выберите <b>Показать одно приложение → Genshin Impact</b>.",
+      "<b>Плавающий режим</b>: держите маленькое окно карты поверх игры и смотрите на него во время игры.",
+      "Можно просто открыть приложение и смотреть карту, а после входа собранные точки синхронизируются с ПК!",
+      "Экран игры обрабатывается только на телефоне и никуда не отправляется.",
+      "Размер меток можно изменить в настройках. (На телефонах по умолчанию маленький)",
+      "На телефонах с небольшим объёмом памяти Byeolji может закрыться, если работает вместе с Genshin ㅠ В этом случае придёт уведомление, так что закрывайте ненужные приложения!"
+     ]
+    ],
+    [
+     "ПК",
+     [
+      "Отслеживание стало гораздо плавнее! Оно продолжает работать, пока вы масштабируете колёсиком мыши.",
+      "Захват экрана теперь работает быстрее.",
+      "Если Genshin запущен на втором мониторе, Byeolji переходит туда же.",
+      "По умолчанию Byeolji больше не видно в записях и скриншотах. Включить можно в настройках: <b>Показывать на записи и скриншотах</b>. (Windows 10 2004 или новее)",
+      "В настройках можно сменить клавиши <b>Вкл./выкл. метки</b> и <b>Открыть/закрыть панель</b>, а <b>прозрачность</b> меток и панели настраивается ползунками!",
+      "Подземные этажи определяются точнее.",
+      "Исправлено: Byeolji не запускался, если порт 8765 занят другой программой.",
+      "Исправлено: нажатия не срабатывали при смене горячих клавиш или клавиши отметки.",
+      "Папка данных переименована из <code>genshin_overlay</code> в <code>Byeolji</code>. При первом запуске она переносится сама, настройки и прогресс сохраняются.",
+      "Перестановка разделов панели убрана. Сворачивание разделов работает как раньше.",
+      "В настройки добавлена кнопка почты для связи (support@byeolji.app)."
+     ]
+    ]
+   ],
+   "id": [
+    [
+     "Aplikasi Android (beta) sudah rilis!! (Android 11 atau lebih baru)",
+     [
+      "<b>Pelacakan langsung</b>: penanda muncul langsung di peta besar dalam game. Di jendela berbagi layar, pilih <b>Bagikan satu aplikasi → Genshin Impact</b>.",
+      "<b>Mode mengambang</b>: taruh jendela peta kecil di atas game dan lihat sambil main.",
+      "Kamu juga bisa buka aplikasinya saja untuk lihat peta, dan kalau login, titik yang sudah dikumpulkan tersinkron dengan PC!",
+      "Layar game hanya diproses di HP dan tidak dikirim ke mana pun.",
+      "Ukuran penanda bisa diubah di Setelan. (Di HP awalnya kecil)",
+      "Di HP dengan memori pas-pasan, Byeolji bisa tertutup kalau jalan bareng Genshin ㅠ Kalau itu terjadi kamu akan dapat notifikasi, jadi tutup aplikasi yang tidak dipakai ya!"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Pelacakan langsung jauh lebih mulus! Tetap mengikuti saat kamu zoom dengan roda mouse.",
+      "Tangkapan layar sekarang pakai cara yang lebih cepat.",
+      "Kalau Genshin dijalankan di monitor kedua, Byeolji ikut pindah ke sana.",
+      "Secara bawaan Byeolji tidak lagi muncul di rekaman dan tangkapan layar. Nyalakan <b>Tampilkan di rekaman dan tangkapan layar</b> di Setelan kalau mau. (Windows 10 2004 atau lebih baru)",
+      "Tombol pintas <b>Penanda nyala/mati</b> dan <b>Buka/tutup panel</b> sekarang bisa diubah di Setelan, dan <b>keburaman</b> penanda serta panel bisa diatur dengan slider!",
+      "Deteksi lantai bawah tanah lebih akurat.",
+      "Memperbaiki Byeolji yang tidak mau jalan saat port 8765 dipakai program lain.",
+      "Memperbaiki tombol yang tidak terbaca saat mengganti tombol pintas atau tombol tandai.",
+      "Nama folder data berganti dari <code>genshin_overlay</code> menjadi <code>Byeolji</code>. Saat pertama dibuka folder dipindah otomatis, jadi setelan dan progres tetap aman.",
+      "Fitur mengurutkan bagian panel dihapus. Melipat bagian tetap bisa.",
+      "Menambahkan tombol email kontak (support@byeolji.app) di Setelan."
+     ]
+    ]
+   ],
+   "es": [
+    [
+     "¡¡Ya salió la app para Android (beta)!! (Android 11 o posterior)",
+     [
+      "<b>Seguimiento en vivo</b>: los marcadores aparecen directamente sobre el mapa grande del juego. En la ventana de compartir pantalla, elige <b>Compartir una app → Genshin Impact</b>.",
+      "<b>Modo flotante</b>: deja una ventanita de mapa encima del juego y mírala mientras juegas.",
+      "También puedes abrir solo la app para ver el mapa, y si inicias sesión, ¡tus puntos recogidos se sincronizan con el PC!",
+      "La pantalla del juego se procesa solo en tu teléfono y nunca se envía a ningún lado.",
+      "Puedes cambiar el tamaño de los marcadores en Ajustes. (En teléfonos empieza en pequeño)",
+      "En teléfonos con poca memoria, Byeolji puede cerrarse si va junto a Genshin ㅠ Si pasa, te llegará una notificación, ¡así que cierra las apps que no uses!"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "¡El seguimiento en vivo es mucho más fluido! Sigue funcionando mientras haces zoom con la rueda del ratón.",
+      "La captura de pantalla ahora usa un método más rápido.",
+      "Si abres Genshin en un segundo monitor, Byeolji lo sigue allí.",
+      "Por defecto, Byeolji ya no aparece en grabaciones ni capturas de pantalla. Activa <b>Mostrar en grabaciones y capturas</b> en Ajustes si lo quieres. (Windows 10 2004 o posterior)",
+      "¡Ahora puedes cambiar los atajos de <b>Marcadores sí/no</b> y <b>Abrir/cerrar panel</b> en Ajustes, y ajustar la <b>opacidad</b> de marcadores y panel con deslizadores!",
+      "La detección de pisos subterráneos es más precisa.",
+      "Arreglado: Byeolji no se abría si otro programa usaba el puerto 8765.",
+      "Arreglado: las teclas no se registraban al cambiar los atajos o la tecla de marcar.",
+      "La carpeta de datos cambia de <code>genshin_overlay</code> a <code>Byeolji</code>. Se mueve sola la primera vez que lo abres, así que tus ajustes y progreso se mantienen.",
+      "Se quitó reordenar las secciones del panel. Plegar secciones sigue funcionando.",
+      "Se añadió en Ajustes un botón de correo de contacto (support@byeolji.app)."
+     ]
+    ]
+   ],
+   "zh-tw": [
+    [
+     "Android 應用程式(測試版)上線了!! (Android 11 以上)",
+     [
+      "<b>即時追蹤</b>: 直接在遊戲大地圖上顯示標記。在螢幕分享視窗中選擇 <b>分享單一應用程式 → 原神</b>。",
+      "<b>懸浮模式</b>: 在遊戲上方放一個小地圖視窗，邊看邊玩。",
+      "也可以只開啟應用程式看地圖，登入後收集紀錄會和電腦同步!",
+      "遊戲畫面只在手機內處理，不會傳送到任何地方。",
+      "可以在設定中調整標記大小。(手機預設較小)",
+      "記憶體不太夠的手機和原神一起執行時，Byeolji 可能會被關閉(嗚嗚) 被關閉時會發通知提醒，請關掉不用的應用程式再使用!"
+     ]
+    ],
+    [
+     "電腦",
+     [
+      "即時追蹤順暢多了! 用滑鼠滾輪放大縮小時也會跟著走。",
+      "螢幕擷取改成了更快的方式。",
+      "原神在副螢幕上執行時，Byeolji 也會跟到那台螢幕。",
+      "Byeolji 的畫面預設不會出現在錄影和截圖裡。可在設定中開啟 <b>在錄影和截圖中顯示</b>。(Windows 10 2004 以上)",
+      "可以在設定中修改 <b>標記開/關</b> 和 <b>面板開/關</b> 的快速鍵，標記和面板的 <b>透明度</b> 也能用滑桿調整!",
+      "地下樓層判定更準確了。",
+      "修正了其他程式占用 8765 連接埠時 Byeolji 無法啟動的問題。",
+      "修正了修改快速鍵或收集鍵時按鍵沒有反應的問題。",
+      "資料夾名稱從 <code>genshin_overlay</code> 改為 <code>Byeolji</code>。第一次啟動時會自動搬過去，設定和紀錄都保留。",
+      "移除了面板分區的拖動排序。分區摺疊照常可用。",
+      "在設定中加入了聯絡信箱(support@byeolji.app)按鈕。"
+     ]
+    ]
+   ],
+   "pt": [
+    [
+     "O app para Android (beta) chegou!! (Android 11 ou superior)",
+     [
+      "<b>Rastreamento ao vivo</b>: os marcadores aparecem direto no mapa do jogo. Na janela de compartilhamento de tela, escolha <b>Compartilhar um app → Genshin Impact</b>.",
+      "<b>Modo flutuante</b>: mantenha uma pequena janela de mapa sobre o jogo enquanto joga.",
+      "Também dá para abrir só o app e ver o mapa. Ao entrar na conta, os locais encontrados sincronizam com o PC!",
+      "A tela do jogo é processada só no celular e nunca é enviada para lugar nenhum.",
+      "O tamanho dos marcadores pode ser mudado nas configurações. (No celular, começa pequeno)",
+      "Em celulares com pouca memória, o Byeolji pode ser fechado enquanto o Genshin está aberto. Se isso acontecer, você recebe uma notificação. Feche os apps que não estiver usando!"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "O rastreamento ao vivo está muito mais suave! Ele acompanha até o zoom com a roda do mouse.",
+      "A captura de tela agora usa um método mais rápido.",
+      "Se o Genshin estiver no segundo monitor, o Byeolji vai para lá também.",
+      "Por padrão, o Byeolji não aparece mais em gravações e capturas. Se quiser, ative <b>Mostrar em gravações e capturas de tela</b> nas configurações. (Windows 10 2004 ou superior)",
+      "Agora dá para mudar os atalhos de <b>ligar/desligar marcadores</b> e <b>abrir/fechar painel</b> e ajustar a <b>opacidade</b> dos dois!",
+      "A detecção de andares subterrâneos está mais precisa.",
+      "Corrigido o Byeolji não abrir quando outro programa usava a porta 8765.",
+      "Corrigidas as teclas que não respondiam ao trocar atalhos ou a tecla de marcar.",
+      "A pasta de dados mudou de <code>genshin_overlay</code> para <code>Byeolji</code>. A mudança é automática na primeira vez, e suas configurações e seu progresso continuam.",
+      "Reordenar as seções do painel foi retirado. Recolher seções continua funcionando.",
+      "Adicionado um botão de e-mail de contato (support@byeolji.app) nas configurações."
+     ]
+    ]
+   ]
+  }
+ },
+ "1.0.7": {
+  "date": "2026-11-30",
+  "text": {
+   "en": [
+    [
+     "Wuthering Waves support is here!! (beta)",
+     [
+      "When you start Byeolji, a game picker opens. Choose <b>Genshin Impact</b> or <b>Wuthering Waves</b>. (Honkai: Star Rail is coming soon)",
+      "Resource markers appear right on the Wuthering Waves map and minimap too. Underground floors are shown separately!",
+      "Supply Chests and Tidal Heritages get their own color and icon per tier, so you can go after just the precious ones.",
+      "The Wuthering Waves map data (about 86 MB) is downloaded once, the first time you pick it. Interrupted downloads resume, and you can check, re-download or delete it from the game picker.",
+      "Added 5 Wuthering Waves themes (Jinzhou, Rinascita, Lahai-Roi, Black Shores, Resonance)!",
+      "Settings and collected spots are saved separately per game. Your Genshin progress stays exactly as it was.",
+      "It's still a beta, so I haven't been through every region myself yet ㅠ If a marker sits in the wrong place or is missing, please let me know!! I'll fix it right away."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Resource <b>favorites</b> are here! Tap the star on a card and it's collected at the top of the panel, and it syncs with your other devices when you sign in.",
+      "Added a step-by-step guide for first-time users at the top of the panel.",
+      "The home button at the top of the panel takes you straight to the game picker.",
+      "The marker size setting now works on PC too.",
+      "Byeolji starts in about half the time (5.7 s → 2.7 s), and finds your position faster when you open the map!",
+      "The installer is much smaller. Map data is now downloaded per game. (If you used 1.0.6, you don't need to download the Genshin data again)",
+      "Fixed markers being off on screens with black bars, like 21:9 inside a 16:9 window.",
+      "Fixed the Temple of Space surface being mistaken for underground while <b>Show in recordings and screenshots</b> was on.",
+      "Hiding markers now turns off check mode too."
+     ]
+    ],
+    [
+     "Android (beta, Genshin Impact)",
+     [
+      "You can now tap a marker to mark it collected during live tracking! Turn on the <b>Check mode</b> switch at the top of the panel to tap markers; turn it off and your taps go straight to the game.",
+      "Favorites and the step-by-step guide are in the app too.",
+      "Notifications now follow your device language.",
+      "Your sign-in is stored encrypted on the device."
+     ]
+    ],
+    [
+     "Web map (byeolji.app)",
+     [
+      "The Wuthering Waves map is on the web too! Sign in, like with Genshin, and your collected spots carry over to the PC app.",
+      "Separate maps like Enkanomiya, The Chasm and Frost Moon can now be picked at the top right."
+     ]
+    ]
+   ],
+   "ko": [
+    [
+     "명조: 워더링 웨이브 지원 시작합니다!! (베타)",
+     [
+      "별지를 켜면 게임 고르는 창이 떠요. <b>원신</b>이나 <b>명조</b>를 골라 주세요. (붕괴: 스타레일은 준비 중이에요)",
+      "명조도 큰 지도와 미니맵 위에 자원 마커가 바로 떠요. 지하 층도 따로 구분해서 보여 줍니다!",
+      "보물 상자랑 조석의 유산은 등급별로 색과 아이콘을 나눠 놨어요. 귀중한 상자만 골라서 챙길 수 있습니다.",
+      "명조 지도 데이터(약 86MB)는 처음 고를 때 한 번만 받아요. 받다가 끊겨도 이어받고, 게임 고르는 창에서 점검·다시 받기·삭제도 됩니다.",
+      "명조 전용 테마 5개(금주, 리나시타, 라하이 로이, 검은 해안, 공명)도 넣었어요!",
+      "설정과 획득 기록은 게임마다 따로 저장돼요. 원신 기록은 그대로 있으니 걱정 안 하셔도 됩니다.",
+      "아직 베타라서 제가 모든 지역을 다 돌아보진 못했어요ㅠ 마커가 이상하게 붙거나 빠진 곳이 있으면 꼭 알려 주세요!! 바로 고쳐서 반영하겠습니다."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "자원 <b>즐겨찾기</b>가 생겼어요! 카드의 별 버튼을 누르면 패널 맨 위에 모아서 보여 주고, 로그인하면 다른 기기랑 같이 맞춰집니다.",
+      "처음 쓰는 분을 위한 단계별 사용법을 패널 맨 위에 넣었습니다.",
+      "패널 위쪽 홈 버튼으로 게임 고르는 창에 바로 갈 수 있어요.",
+      "마커 크기 설정을 PC에서도 쓸 수 있어요.",
+      "별지가 켜지는 시간이 절반 정도로 빨라졌고(5.7초 → 2.7초), 큰 지도를 열 때 위치도 더 빨리 찾습니다!",
+      "설치 파일이 훨씬 가벼워졌어요. 지도 데이터는 게임별로 따로 받습니다. (1.0.6을 쓰던 분은 원신 데이터를 다시 받을 필요 없어요)",
+      "16:9 창 안에 21:9처럼 검은 띠가 생기는 화면에서 마커가 어긋나던 문제를 고쳤습니다.",
+      "<b>녹화·스크린샷에 보이기</b>를 켜 두면 공간의 신전 지상을 지하로 잘못 알아보던 문제를 고쳤습니다.",
+      "마커를 숨기면 체크 모드도 같이 꺼지게 했어요."
+     ]
+    ],
+    [
+     "안드로이드 (베타, 원신)",
+     [
+      "실시간 추적 중에 마커를 눌러서 바로 획득 체크할 수 있어요! 패널 위쪽 <b>체크 모드</b> 스위치를 켜면 마커가 눌리고, 끄면 터치가 그대로 게임으로 갑니다.",
+      "즐겨찾기와 단계별 사용법도 똑같이 들어갔어요.",
+      "알림 문구가 기기 언어를 따라가요.",
+      "로그인 정보를 기기 안에 암호화해서 저장합니다."
+     ]
+    ],
+    [
+     "웹 지도 (byeolji.app)",
+     [
+      "웹에서도 명조 지도를 볼 수 있어요! 원신처럼 로그인하면 PC 앱이랑 획득 기록이 이어집니다.",
+      "연하궁·층암거연·서리달처럼 따로 떨어진 지도는 오른쪽 위에서 골라서 볼 수 있게 바꿨어요."
+     ]
+    ]
+   ],
+   "ja": [
+    [
+     "鳴潮に対応しました!! (ベータ)",
+     [
+      "Byeolji を起動するとゲーム選択画面が出ます。<b>原神</b> か <b>鳴潮</b> を選んでください。(崩壊：スターレイルは準備中です)",
+      "鳴潮でも大きい地図とミニマップの上に素材マーカーが直接表示されます。地下の層も分けて表示します!",
+      "宝箱と潮汐の贈物は等級ごとに色とアイコンを分けました。貴重な宝箱だけを狙って集められます。",
+      "鳴潮の地図データ(約 86MB)は最初に選んだときに一度だけダウンロードします。途中で切れても続きから受け取れ、ゲーム選択画面から点検・再ダウンロード・削除もできます。",
+      "鳴潮専用のテーマ 5 種(今州、リナシータ、ラハイロイ、ブラックショア、共鳴)も入れました!",
+      "設定と獲得記録はゲームごとに別々に保存されます。原神の記録はそのままなので安心してください。",
+      "まだベータなので、全部の地域を自分で回りきれていません(泣) マーカーの位置がおかしい場所や抜けている場所があったら、ぜひ教えてください!! すぐに直して反映します。"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "素材の <b>お気に入り</b> ができました! カードの星ボタンを押すとパネルの一番上にまとめて表示され、ログインすると他の端末と同期されます。",
+      "初めての方向けのステップ別の使い方をパネルの一番上に入れました。",
+      "パネル上部のホームボタンからゲーム選択画面にすぐ移動できます。",
+      "マーカーの大きさ設定を PC でも使えるようになりました。",
+      "Byeolji の起動時間が約半分になり(5.7秒 → 2.7秒)、大きい地図を開いたときの位置検出も速くなりました!",
+      "インストーラーがずっと軽くなりました。地図データはゲームごとに別にダウンロードします。(1.0.6 を使っていた方は原神のデータを再ダウンロードする必要はありません)",
+      "16:9 のウィンドウの中に 21:9 のような黒い帯が出る画面で、マーカーがずれていた問題を直しました。",
+      "<b>録画・スクリーンショットに表示</b> をオンにしていると、空の神殿の地上を地下と間違えていた問題を直しました。",
+      "マーカーを隠すとチェックモードも一緒にオフになるようにしました。"
+     ]
+    ],
+    [
+     "Android (ベータ、原神)",
+     [
+      "リアルタイム追跡中にマーカーをタップしてそのまま獲得チェックできます! パネル上部の <b>チェックモード</b> スイッチをオンにするとマーカーを押せて、オフにするとタップはそのままゲームに届きます。",
+      "お気に入りとステップ別の使い方も同じように入りました。",
+      "通知の文言が端末の言語に合わせて表示されます。",
+      "ログイン情報を端末内に暗号化して保存します。"
+     ]
+    ],
+    [
+     "Web マップ (byeolji.app)",
+     [
+      "Web でも鳴潮の地図が見られます! 原神と同じくログインすると PC アプリと獲得記録がつながります。",
+      "淵下宮・層岩巨淵・霜月のように離れた地図は、右上から選んで見られるようにしました。"
+     ]
+    ]
+   ],
+   "zh": [
+    [
+     "开始支持鸣潮了!! (测试版)",
+     [
+      "打开 Byeolji 会出现游戏选择窗口。请选择 <b>原神</b> 或 <b>鸣潮</b>。(崩坏：星穹铁道准备中)",
+      "鸣潮也会在大地图和小地图上直接显示资源标记。地下层也会单独区分显示!",
+      "宝箱和潮汐之遗按等级分了颜色和图标，可以只挑贵重的宝箱去拿。",
+      "鸣潮地图数据(约 86MB)只在第一次选择时下载一次。中途断了也能续传，还可以在游戏选择窗口中检查、重新下载或删除。",
+      "新增 5 个鸣潮专属主题(今州、黎那汐塔、拉海洛、黑海岸、共鸣)!",
+      "设置和获取记录按游戏分开保存。原神的记录原样保留，不用担心。",
+      "还在测试阶段，我还没能把所有地区都走一遍(呜呜) 如果有标记位置不对或缺漏的地方，一定告诉我!! 我会马上修好更新。"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "新增资源 <b>收藏</b>! 点卡片上的星星按钮就会集中显示在面板最上方，登录后会和其他设备同步。",
+      "在面板最上方加入了给新用户的分步使用说明。",
+      "用面板上方的主页按钮可以直接回到游戏选择窗口。",
+      "电脑版也可以设置标记大小了。",
+      "Byeolji 的启动时间缩短了一半左右(5.7秒 → 2.7秒)，打开大地图时也能更快找到位置!",
+      "安装包变得轻多了。地图数据改为按游戏单独下载。(之前用 1.0.6 的玩家不需要重新下载原神数据)",
+      "修复了在 16:9 窗口中出现 21:9 那样黑边的画面上标记错位的问题。",
+      "修复了开启 <b>在录屏和截图中显示</b> 时，把空之神殿地上误认成地下的问题。",
+      "隐藏标记时，勾选模式也会一起关闭。"
+     ]
+    ],
+    [
+     "安卓 (测试版，原神)",
+     [
+      "实时追踪时可以直接点标记来标为已获取! 打开面板上方的 <b>勾选模式</b> 开关就能点标记，关掉后触摸会直接传给游戏。",
+      "收藏和分步使用说明也同样加入了。",
+      "通知文字会跟随设备语言。",
+      "登录信息会加密保存在设备中。"
+     ]
+    ],
+    [
+     "网页地图 (byeolji.app)",
+     [
+      "网页上也能看鸣潮地图了! 和原神一样，登录后获取记录会和电脑版同步。",
+      "渊下宫、层岩巨渊、霜月这类单独的地图，现在可以在右上角选择查看。"
+     ]
+    ]
+   ],
+   "ru": [
+    [
+     "Теперь поддерживается Wuthering Waves!! (бета)",
+     [
+      "При запуске Byeolji открывается окно выбора игры. Выберите <b>Genshin Impact</b> или <b>Wuthering Waves</b>. (Honkai: Star Rail — скоро)",
+      "В Wuthering Waves метки ресурсов тоже появляются прямо на большой карте и мини-карте. Подземные уровни показываются отдельно!",
+      "Сундуки и Tidal Heritage разделены по редкости цветом и иконкой, так что можно собирать только ценные.",
+      "Данные карты Wuthering Waves (около 86 МБ) скачиваются один раз, когда вы впервые выбираете игру. Прерванная загрузка продолжается, а в окне выбора игры можно проверить, перекачать или удалить данные.",
+      "Добавлены 5 тем Wuthering Waves (Цзиньчжоу, Ринашита, Лахай-Рой, Чёрные берега, Резонанс)!",
+      "Настройки и собранные точки хранятся отдельно для каждой игры. Прогресс в Genshin остаётся как был.",
+      "Это пока бета, и я ещё не успел сам пройти все регионы ㅠ Если метка стоит не там или её не хватает, обязательно напишите!! Сразу исправлю."
+     ]
+    ],
+    [
+     "ПК",
+     [
+      "Появилось <b>избранное</b>! Нажмите звёздочку на карточке — она соберётся в самом верху панели, а после входа синхронизируется с другими устройствами.",
+      "В начало панели добавлено пошаговое руководство для новичков.",
+      "Кнопка «Домой» вверху панели сразу открывает окно выбора игры.",
+      "Настройка размера меток теперь работает и на ПК.",
+      "Byeolji запускается примерно вдвое быстрее (5,7 с → 2,7 с) и быстрее находит позицию при открытии карты!",
+      "Установщик стал намного легче: данные карты скачиваются отдельно для каждой игры. (Если вы пользовались 1.0.6, данные Genshin заново скачивать не нужно)",
+      "Исправлено смещение меток на экранах с чёрными полосами, например 21:9 внутри окна 16:9.",
+      "Исправлено: при включённом <b>Показывать на записи и скриншотах</b> поверхность Храма пространства принималась за подземелье.",
+      "Если скрыть метки, режим отметок тоже выключается."
+     ]
+    ],
+    [
+     "Android (бета, Genshin Impact)",
+     [
+      "Теперь во время отслеживания можно нажать на метку и сразу отметить её собранной! Включите переключатель <b>Режим отметок</b> вверху панели, чтобы нажимать на метки; выключите — и касания идут прямо в игру.",
+      "Избранное и пошаговое руководство тоже появились в приложении.",
+      "Тексты уведомлений следуют языку устройства.",
+      "Данные входа хранятся на устройстве в зашифрованном виде."
+     ]
+    ],
+    [
+     "Веб-карта (byeolji.app)",
+     [
+      "Карта Wuthering Waves теперь есть и в вебе! Как и с Genshin, после входа собранные точки переносятся в приложение для ПК.",
+      "Отдельные карты вроде Энканомии, Разлома и Морозной Луны теперь можно выбрать справа вверху."
+     ]
+    ]
+   ],
+   "id": [
+    [
+     "Sekarang mendukung Wuthering Waves!! (beta)",
+     [
+      "Saat Byeolji dibuka, muncul jendela pilih game. Pilih <b>Genshin Impact</b> atau <b>Wuthering Waves</b>. (Honkai: Star Rail segera hadir)",
+      "Di Wuthering Waves, penanda sumber daya juga langsung muncul di peta besar dan minimap. Lantai bawah tanah ditampilkan terpisah!",
+      "Peti harta dan Tidal Heritage dibedakan warna dan ikonnya per tingkat, jadi kamu bisa mengincar yang berharga saja.",
+      "Data peta Wuthering Waves (sekitar 86 MB) diunduh sekali saat pertama kali dipilih. Unduhan yang terputus bisa dilanjutkan, dan dari jendela pilih game kamu bisa memeriksa, mengunduh ulang, atau menghapusnya.",
+      "Ada 5 tema khusus Wuthering Waves (Jinzhou, Rinascita, Lahai-Roi, Black Shores, Resonance)!",
+      "Setelan dan titik yang dikumpulkan disimpan terpisah per game. Progres Genshin tetap seperti semula, jadi tenang saja.",
+      "Masih beta, jadi aku belum sempat menjelajahi semua wilayah sendiri ㅠ Kalau ada penanda yang posisinya aneh atau hilang, kabari aku ya!! Akan langsung kuperbaiki."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Sekarang ada <b>favorit</b> sumber daya! Tekan tombol bintang di kartu, maka akan dikumpulkan di paling atas panel, dan tersinkron dengan perangkat lain saat kamu login.",
+      "Panduan langkah demi langkah untuk pengguna baru ada di paling atas panel.",
+      "Tombol beranda di atas panel langsung membuka jendela pilih game.",
+      "Setelan ukuran penanda sekarang juga bisa dipakai di PC.",
+      "Byeolji sekarang menyala sekitar dua kali lebih cepat (5,7 dtk → 2,7 dtk), dan lebih cepat menemukan posisi saat peta dibuka!",
+      "Installer jauh lebih ringan. Data peta sekarang diunduh per game. (Kalau sebelumnya pakai 1.0.6, data Genshin tidak perlu diunduh ulang)",
+      "Memperbaiki penanda yang bergeser di layar dengan pita hitam, seperti 21:9 di dalam jendela 16:9.",
+      "Memperbaiki permukaan Temple of Space yang dikira bawah tanah saat <b>Tampilkan di rekaman dan tangkapan layar</b> aktif.",
+      "Menyembunyikan penanda sekarang juga mematikan mode centang."
+     ]
+    ],
+    [
+     "Android (beta, Genshin Impact)",
+     [
+      "Saat pelacakan langsung, kamu bisa mengetuk penanda untuk langsung menandainya sudah diambil! Nyalakan sakelar <b>Mode centang</b> di atas panel untuk mengetuk penanda; matikan, dan ketukan langsung masuk ke game.",
+      "Favorit dan panduan langkah demi langkah juga ada di aplikasi.",
+      "Teks notifikasi mengikuti bahasa perangkat.",
+      "Info login disimpan terenkripsi di perangkat."
+     ]
+    ],
+    [
+     "Peta web (byeolji.app)",
+     [
+      "Peta Wuthering Waves sekarang juga ada di web! Seperti Genshin, kalau login, titik yang dikumpulkan tersambung dengan aplikasi PC.",
+      "Peta terpisah seperti Enkanomiya, The Chasm, dan Frost Moon sekarang bisa dipilih di kanan atas."
+     ]
+    ]
+   ],
+   "es": [
+    [
+     "¡¡Ya hay soporte para Wuthering Waves!! (beta)",
+     [
+      "Al abrir Byeolji aparece un selector de juego. Elige <b>Genshin Impact</b> o <b>Wuthering Waves</b>. (Honkai: Star Rail, próximamente)",
+      "En Wuthering Waves los marcadores de recursos también aparecen directamente en el mapa y el minimapa. ¡Los pisos subterráneos se muestran por separado!",
+      "Los cofres y los Patrimonios de las mareas tienen color e icono según su rareza, así puedes ir solo a por los valiosos.",
+      "Los datos del mapa de Wuthering Waves (unos 86 MB) se descargan una sola vez, la primera vez que lo eliges. Las descargas cortadas se reanudan, y desde el selector de juego puedes revisarlos, volver a descargarlos o borrarlos.",
+      "¡Añadí 5 temas de Wuthering Waves (Jinzhou, Rinascita, Lahai-Roi, Black Shores, Resonance)!",
+      "Los ajustes y los puntos recogidos se guardan por separado para cada juego. Tu progreso de Genshin sigue igual, no te preocupes.",
+      "Todavía es beta y aún no he podido recorrer todas las regiones yo mismo ㅠ Si ves un marcador mal puesto o que falta, ¡¡avísame!! Lo arreglaré enseguida."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "¡Ya hay <b>favoritos</b> de recursos! Pulsa la estrella de una tarjeta y se reúnen arriba del todo en el panel, y se sincronizan con tus otros dispositivos al iniciar sesión.",
+      "Añadí una guía paso a paso para quienes lo usan por primera vez, arriba del panel.",
+      "El botón de inicio arriba del panel te lleva directo al selector de juego.",
+      "El ajuste de tamaño de marcadores ahora también funciona en PC.",
+      "Byeolji arranca en más o menos la mitad de tiempo (5,7 s → 2,7 s) ¡y encuentra tu posición más rápido al abrir el mapa!",
+      "El instalador es mucho más ligero. Los datos del mapa ahora se descargan por juego. (Si usabas 1.0.6, no hace falta volver a descargar los datos de Genshin)",
+      "Arreglados los marcadores desplazados en pantallas con franjas negras, como 21:9 dentro de una ventana 16:9.",
+      "Arreglado que la superficie del Santuario del Espacio se tomara por subterráneo con <b>Mostrar en grabaciones y capturas</b> activado.",
+      "Al ocultar los marcadores, el modo de marcar también se apaga."
+     ]
+    ],
+    [
+     "Android (beta, Genshin Impact)",
+     [
+      "¡Ahora puedes tocar un marcador durante el seguimiento en vivo para marcarlo como recogido! Activa el interruptor <b>Modo marcar</b> arriba del panel para tocar marcadores; apágalo y tus toques van directo al juego.",
+      "Los favoritos y la guía paso a paso también están en la app.",
+      "Las notificaciones siguen el idioma del dispositivo.",
+      "Tu inicio de sesión se guarda cifrado en el dispositivo."
+     ]
+    ],
+    [
+     "Mapa web (byeolji.app)",
+     [
+      "¡El mapa de Wuthering Waves también está en la web! Igual que con Genshin, si inicias sesión tus puntos recogidos se conectan con la app de PC.",
+      "Los mapas separados como Enkanomiya, la Sima y Luna Escarchada ahora se pueden elegir arriba a la derecha."
+     ]
+    ]
+   ],
+   "zh-tw": [
+    [
+     "開始支援鳴潮了!! (測試版)",
+     [
+      "開啟 Byeolji 會出現遊戲選擇視窗。請選擇 <b>原神</b> 或 <b>鳴潮</b>。(崩壞：星穹鐵道準備中)",
+      "鳴潮也會在大地圖和小地圖上直接顯示資源標記。地下層也會單獨區分顯示!",
+      "寶箱和潮汐之遺按等級分了顏色和圖示，可以只挑貴重的寶箱去拿。",
+      "鳴潮地圖資料(約 86MB)只在第一次選擇時下載一次。中途斷了也能續傳，還可以在遊戲選擇視窗中檢查、重新下載或刪除。",
+      "新增 5 個鳴潮專屬主題(今州、黎那汐塔、拉海洛、黑海岸、共鳴)!",
+      "設定和收集紀錄按遊戲分開儲存。原神的紀錄原樣保留，不用擔心。",
+      "還在測試階段，我還沒能把所有地區都走一遍(嗚嗚) 如果有標記位置不對或缺漏的地方，一定告訴我!! 我會馬上修好更新。"
+     ]
+    ],
+    [
+     "電腦",
+     [
+      "新增資源 <b>收藏</b>! 點卡片上的星星按鈕就會集中顯示在面板最上方，登入後會和其他裝置同步。",
+      "在面板最上方加入了給新使用者的分步使用說明。",
+      "用面板上方的主頁按鈕可以直接回到遊戲選擇視窗。",
+      "電腦版也可以設定標記大小了。",
+      "Byeolji 的啟動時間縮短了一半左右(5.7秒 → 2.7秒)，開啟大地圖時也能更快找到位置!",
+      "安裝檔變得輕多了。地圖資料改為按遊戲單獨下載。(之前用 1.0.6 的玩家不需要重新下載原神資料)",
+      "修正了在 16:9 視窗中出現 21:9 那樣黑邊的畫面上標記錯位的問題。",
+      "修正了開啟 <b>在錄影和截圖中顯示</b> 時，把空之神殿地上誤認成地下的問題。",
+      "隱藏標記時，打勾模式也會一起關閉。"
+     ]
+    ],
+    [
+     "Android (測試版，原神)",
+     [
+      "即時追蹤時可以直接點標記來標為已收集! 開啟面板上方的 <b>打勾模式</b> 開關就能點標記，關掉後觸控會直接傳給遊戲。",
+      "收藏和分步使用說明也同樣加入了。",
+      "通知文字會跟隨裝置語言。",
+      "登入資訊會加密儲存在裝置中。"
+     ]
+    ],
+    [
+     "網頁地圖 (byeolji.app)",
+     [
+      "網頁上也能看鳴潮地圖了! 和原神一樣，登入後收集紀錄會和電腦版同步。",
+      "淵下宮、層岩巨淵、霜月這類單獨的地圖，現在可以在右上角選擇查看。"
+     ]
+    ]
+   ],
+   "pt": [
+    [
+     "Wuthering Waves chegou ao Byeolji!! (beta)",
+     [
+      "Ao abrir o Byeolji, aparece um seletor de jogos. Escolha <b>Genshin Impact</b> ou <b>Wuthering Waves</b>. (Honkai: Star Rail está em preparação)",
+      "Os marcadores aparecem direto no mapa grande e no minimapa de Wuthering Waves. Os andares subterrâneos também são separados!",
+      "Baús de Suprimentos e Heranças das Marés têm cor e ícone por nível, então dá para buscar só os mais valiosos.",
+      "Os dados do mapa de Wuthering Waves (cerca de 86 MB) são baixados uma única vez. Se a conexão cair, o download continua de onde parou, e dá para verificar, baixar de novo ou apagar no seletor de jogos.",
+      "Cinco temas de Wuthering Waves (Jinzhou, Rinascita, Lahai-Roi, Costa Negra e Ressonância)!",
+      "Configurações e locais encontrados são salvos por jogo. O seu progresso de Genshin continua igual.",
+      "Ainda é beta, e eu não consegui passar por todas as regiões. Se um marcador estiver no lugar errado ou faltando, me avise!! Corrijo na hora."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Chegaram os <b>favoritos</b>! Toque na estrela de um cartão e ele fica no topo do painel. Com a conta, sincroniza com os outros aparelhos.",
+      "Um guia passo a passo para quem está começando, no topo do painel.",
+      "O botão de início, no topo do painel, leva direto ao seletor de jogos.",
+      "O tamanho dos marcadores agora também pode ser mudado no PC.",
+      "O Byeolji abre em cerca de metade do tempo (5,7 s → 2,7 s) e acha a posição mais rápido ao abrir o mapa!",
+      "O instalador ficou bem menor. Os dados do mapa são baixados por jogo. (Quem usava a 1.0.6 não precisa baixar os dados de Genshin de novo)",
+      "Corrigidos os marcadores deslocados em telas com faixas pretas, como 21:9 dentro de uma janela 16:9.",
+      "Corrigida a superfície do Templo do Espaço, confundida com o subsolo quando <b>Mostrar em gravações e capturas de tela</b> estava ativo.",
+      "Ao ocultar os marcadores, o modo de marcação também é desligado."
+     ]
+    ],
+    [
+     "Android (beta, Genshin Impact)",
+     [
+      "Agora dá para tocar em um marcador e marcá-lo durante o rastreamento ao vivo! Ative o <b>Modo de marcação</b> no topo do painel. Desativado, os toques vão direto para o jogo.",
+      "Os favoritos e o guia passo a passo também estão no app.",
+      "As notificações seguem o idioma do aparelho.",
+      "Os dados de login são guardados com criptografia no aparelho."
+     ]
+    ],
+    [
+     "Mapa web (byeolji.app)",
+     [
+      "O mapa de Wuthering Waves também está na web! Como no Genshin, ao entrar na conta os locais encontrados passam para o app de PC.",
+      "Mapas separados, como Enkanomiya, o Despenhadeiro e a Lua Gelada, agora podem ser escolhidos no canto superior direito."
+     ]
+    ]
+   ]
+  }
+ },
+ "1.0.8": {
+  "date": "2026-12-09",
+  "text": {
+   "en": [
+    [
+     "Wuthering Waves now works on Android too!! (beta)",
+     [
+      "Like on PC, the Android app now lets you pick <b>Genshin Impact</b> or <b>Wuthering Waves</b> on the first screen.",
+      "Wuthering Waves supports floating mode and live tracking too! It recognizes the in-game big map and puts the markers right on top of it.",
+      "Map data is downloaded only once, the first time you pick a game. That makes the APK a lot lighter."
+     ]
+    ],
+    [
+     "Way more Wuthering Waves chests",
+     [
+      "I filled in the missing Supply Chests and Tidal Heritages! Chests went from 2,293 → 2,969, and Heritages from 476 → 704.",
+      "When chests of different tiers sit on the same spot, only the highest tier is shown."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Updates now happen right inside the app! Press the update button and it downloads the new installer, checks it and installs it right away. (You need to download and install 1.0.8 yourself; this works from the next version on.)",
+      "On the big map, markers are no longer drawn over the game's own UI, like resource counts and buttons. Markers won't cover buttons anymore.",
+      "Fixed a bug where, with <b>Show in recordings and screenshots</b> on, the overlay disappeared from recordings every time you clicked with the map closed.",
+      "Had a security review done and fixed what it found."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "You can now pick a map. Separate maps like Enkanomiya and The Chasm's underground can be viewed on their own.",
+      "During live tracking, markers are no longer drawn over the game UI (resource counts, buttons).",
+      "Fixed markers jittering while you drag the map.",
+      "The bubble now starts at the middle of the left edge, and the panel opens to the right of the bubble. The check mode hint moved to the bottom of the screen.",
+      "Even when the game screen freezes, it keeps finding your position from the last frame."
+     ]
+    ],
+    [
+     "Everyone",
+     [
+      "Added Portuguese and Traditional Chinese! Byeolji now supports 9 languages. (Wuthering Waves has 7, since the game itself has no Russian or Indonesian.)",
+      "Even where GitHub is blocked, map data and updates now download from a backup address."
+     ]
+    ],
+    [
+     "Web map (byeolji.app)",
+     [
+      "Added a marker size setting.",
+      "Fixed icons sticking out of their markers (like Genshin chests). Icons now fit neatly inside the circle.",
+      "Moved the map picker into the panel and added a home button at the top of the panel."
+     ]
+    ]
+   ],
+   "ko": [
+    [
+     "안드로이드에서도 명조를 쓸 수 있어요!! (베타)",
+     [
+      "안드로이드 앱도 PC처럼 첫 화면에서 <b>원신</b>이나 <b>명조</b>를 골라요.",
+      "명조도 플로팅 모드와 실시간 추적을 지원합니다! 게임 큰 지도를 알아보고 그 위에 마커를 바로 띄워 줘요.",
+      "지도 데이터는 게임을 처음 고를 때 한 번만 받아요. 덕분에 APK가 훨씬 가벼워졌습니다."
+     ]
+    ],
+    [
+     "명조 상자가 훨씬 많아졌어요",
+     [
+      "빠져 있던 보급 상자와 조석의 유산을 채웠습니다! 상자는 2,293개 → 2,969개, 유산은 476개 → 704개예요.",
+      "같은 자리에 등급만 다른 상자가 겹쳐 있으면 가장 높은 등급 하나만 보여 줘요."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "이제 앱 안에서 바로 업데이트돼요! 업데이트 버튼을 누르면 새 설치 파일을 받아서 확인한 뒤 바로 설치합니다. (이번 1.0.8은 직접 받아서 설치해 주셔야 하고, 다음 버전부터 적용돼요)",
+      "큰 지도에서 자원 개수나 버튼 같은 게임 기본 UI 자리에는 마커를 그리지 않아요. 마커가 버튼을 가리지 않습니다.",
+      "<b>녹화·스크린샷에 보이기</b>를 켜 두면, 지도를 닫은 상태에서 클릭할 때마다 오버레이가 녹화에서 사라지던 문제를 고쳤습니다.",
+      "보안 점검을 한 번 받고 찾은 부분들을 고쳤어요."
+     ]
+    ],
+    [
+     "안드로이드 (베타)",
+     [
+      "지도 고르기가 생겼어요. 연하궁·층암거연·서리달처럼 따로 떨어진 지도를 골라서 볼 수 있습니다.",
+      "실시간 추적 중에 게임 UI(자원 개수·버튼) 자리에는 마커를 그리지 않아요.",
+      "지도를 끌 때 마커가 덜덜 떨리던 문제를 고쳤습니다.",
+      "버블 기본 위치를 왼쪽 가운데로, 패널은 버블 오른쪽에 열리게 바꿨어요. 체크 모드 안내는 화면 아래로 옮겼습니다.",
+      "게임 화면이 멈춰 있을 때도 마지막 화면으로 위치를 계속 찾아요."
+     ]
+    ],
+    [
+     "공통",
+     [
+      "포르투갈어와 중국어 번체를 추가했어요! 이제 9개 언어를 지원합니다. (명조는 게임에 러시아어·인도네시아어가 없어서 7개예요)",
+      "GitHub가 막힌 곳에서도 지도 데이터와 업데이트를 예비 주소에서 받아요."
+     ]
+    ],
+    [
+     "웹 지도 (byeolji.app)",
+     [
+      "마커 크기 설정이 생겼어요.",
+      "원신 상자처럼 아이콘이 마커 밖으로 삐져나오던 걸 고쳐서, 이제 아이콘이 원 안에 딱 맞게 들어가요.",
+      "지도 고르기를 패널 안으로 옮겼고, 패널 위쪽에 홈 버튼을 넣었습니다."
+     ]
+    ]
+   ],
+   "ja": [
+    [
+     "Android でも鳴潮が使えるようになりました!! (ベータ)",
+     [
+      "Android アプリでも PC と同じように、最初の画面で <b>原神</b> か <b>鳴潮</b> を選べます。",
+      "鳴潮もフローティングモードとリアルタイム追跡に対応しました! ゲームの大マップを認識して、その上にマーカーをすぐ表示します。",
+      "マップデータはゲームを初めて選んだときに一度だけダウンロードします。おかげで APK がずっと軽くなりました。"
+     ]
+    ],
+    [
+     "鳴潮の宝箱がぐっと増えました",
+     [
+      "抜けていた補給箱と潮汐の遺産を追加しました! 宝箱は 2,293 個 → 2,969 個、遺産は 476 個 → 704 個です。",
+      "同じ場所にランク違いの宝箱が重なっているときは、一番高いランクのものだけを表示します。"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "アプリ内で直接アップデートできるようになりました! アップデートボタンを押すと、新しいインストーラーをダウンロードして確認し、そのままインストールします。(今回の 1.0.8 は手動でダウンロードしてインストールしてください。次のバージョンから使えます)",
+      "大マップでは、資源の数やボタンなどゲーム本来の UI の場所にマーカーを描かなくなりました。マーカーがボタンを隠しません。",
+      "<b>録画・スクリーンショットに表示</b> をオンにしていると、マップを閉じた状態でクリックするたびにオーバーレイが録画から消えていた問題を直しました。",
+      "セキュリティチェックを受けて、見つかった点を修正しました。"
+     ]
+    ],
+    [
+     "Android (ベータ)",
+     [
+      "マップ選択ができました。淵下宮や層岩巨淵の地下のような、別になっているマップを選んで見られます。",
+      "リアルタイム追跡中、ゲーム UI (資源の数・ボタン) の場所にはマーカーを描きません。",
+      "マップをドラッグするとマーカーがガタガタ揺れていた問題を直しました。",
+      "バブルの初期位置を左の中央にし、パネルはバブルの右側に開くようにしました。チェックモードの案内は画面下に移しました。",
+      "ゲーム画面が止まっているときも、最後の画面で位置を探し続けます。"
+     ]
+    ],
+    [
+     "共通",
+     [
+      "ポルトガル語と中国語 (繁体字) を追加しました! 9 言語に対応しました。(鳴潮はゲームにロシア語・インドネシア語がないので 7 言語です)",
+      "GitHub がブロックされている地域でも、マップデータとアップデートを予備のアドレスからダウンロードします。"
+     ]
+    ],
+    [
+     "Web マップ (byeolji.app)",
+     [
+      "マーカーサイズの設定を追加しました。",
+      "原神の宝箱のように、アイコンがマーカーからはみ出していたのを直しました。アイコンが円の中にぴったり収まります。",
+      "マップ選択をパネルの中に移し、パネル上部にホームボタンを追加しました。"
+     ]
+    ]
+   ],
+   "zh": [
+    [
+     "安卓也能用鸣潮了!! (测试版)",
+     [
+      "安卓应用也和 PC 一样，在第一个界面选择 <b>原神</b> 或 <b>鸣潮</b>。",
+      "鸣潮也支持悬浮模式和实时追踪! 会识别游戏大地图，直接在上面显示标记。",
+      "地图数据只在第一次选择游戏时下载一次。因此 APK 变得轻了很多。"
+     ]
+    ],
+    [
+     "鸣潮宝箱多了很多",
+     [
+      "补上了之前缺少的补给箱和潮汐之遗! 宝箱从 2,293 个 → 2,969 个，潮汐之遗从 476 个 → 704 个。",
+      "同一位置叠着不同等级的宝箱时，只显示等级最高的一个。"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "现在可以在应用内直接更新了! 点更新按钮，会下载新的安装文件，检查后直接安装。(这次的 1.0.8 需要手动下载安装，从下个版本开始生效)",
+      "在大地图上，资源数量、按钮等游戏自带 UI 的位置不再绘制标记。标记不会挡住按钮了。",
+      "修复了开启 <b>在录屏和截图中显示</b> 时，关闭地图状态下每次点击，悬浮层都会从录屏中消失的问题。",
+      "做了一次安全检查，修复了发现的问题。"
+     ]
+    ],
+    [
+     "安卓 (测试版)",
+     [
+      "新增地图选择。可以单独查看渊下宫、层岩巨渊地下矿区这类独立的地图。",
+      "实时追踪时，不会在游戏 UI (资源数量·按钮) 的位置绘制标记。",
+      "修复了拖动地图时标记抖动的问题。",
+      "气泡默认位置改到左侧中间，面板改为在气泡右侧打开。勾选模式的提示移到了屏幕下方。",
+      "游戏画面静止时，也会用最后一帧继续寻找位置。"
+     ]
+    ],
+    [
+     "通用",
+     [
+      "新增葡萄牙语和繁体中文! 现在支持 9 种语言。(鸣潮游戏本身没有俄语和印尼语，所以是 7 种)",
+      "在无法访问 GitHub 的地方，也能从备用地址下载地图数据和更新。"
+     ]
+    ],
+    [
+     "网页地图 (byeolji.app)",
+     [
+      "新增标记大小设置。",
+      "修复了原神宝箱等图标超出标记的问题，现在图标能刚好放进圆圈里。",
+      "地图选择移到了面板里，并在面板上方加了主页按钮。"
+     ]
+    ]
+   ],
+   "zh-tw": [
+    [
+     "Android 也能用鳴潮了!! (測試版)",
+     [
+      "Android 應用程式也和 PC 一樣，在第一個畫面選擇 <b>原神</b> 或 <b>鳴潮</b>。",
+      "鳴潮也支援懸浮模式和即時追蹤! 會辨識遊戲大地圖，直接在上面顯示標記。",
+      "地圖資料只在第一次選擇遊戲時下載一次。因此 APK 變得輕巧許多。"
+     ]
+    ],
+    [
+     "鳴潮寶箱多了很多",
+     [
+      "補上了之前缺少的補給箱和潮汐之遺! 寶箱從 2,293 個 → 2,969 個，潮汐之遺從 476 個 → 704 個。",
+      "同一位置疊著不同等級的寶箱時，只顯示等級最高的一個。"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "現在可以在應用程式內直接更新了! 按下更新按鈕，就會下載新的安裝檔，檢查後直接安裝。(這次的 1.0.8 需要手動下載安裝，從下個版本開始生效)",
+      "在大地圖上，資源數量、按鈕等遊戲內建 UI 的位置不再繪製標記。標記不會擋住按鈕了。",
+      "修正了開啟 <b>在錄影和截圖中顯示</b> 時，關閉地圖狀態下每次點擊，覆蓋層都會從錄影中消失的問題。",
+      "做了一次安全檢查，修正了發現的問題。"
+     ]
+    ],
+    [
+     "Android (測試版)",
+     [
+      "新增地圖選擇。可以單獨查看淵下宮、層岩巨淵地下礦區這類獨立的地圖。",
+      "即時追蹤時，不會在遊戲 UI (資源數量·按鈕) 的位置繪製標記。",
+      "修正了拖曳地圖時標記抖動的問題。",
+      "泡泡預設位置改到左側中間，面板改為在泡泡右側開啟。勾選模式的提示移到了畫面下方。",
+      "遊戲畫面靜止時，也會用最後一幀繼續尋找位置。"
+     ]
+    ],
+    [
+     "通用",
+     [
+      "新增葡萄牙語和繁體中文! 現在支援 9 種語言。(鳴潮遊戲本身沒有俄語和印尼語，所以是 7 種)",
+      "在無法連上 GitHub 的地方，也能從備用網址下載地圖資料和更新。"
+     ]
+    ],
+    [
+     "網頁地圖 (byeolji.app)",
+     [
+      "新增標記大小設定。",
+      "修正了原神寶箱等圖示超出標記的問題，現在圖示能剛好放進圓圈裡。",
+      "地圖選擇移到了面板裡，並在面板上方加了首頁按鈕。"
+     ]
+    ]
+   ],
+   "pt": [
+    [
+     "Wuthering Waves agora funciona no Android também!! (beta)",
+     [
+      "Assim como no PC, o app de Android agora deixa você escolher <b>Genshin Impact</b> ou <b>Wuthering Waves</b> na primeira tela.",
+      "Wuthering Waves também tem modo flutuante e rastreamento ao vivo! Ele reconhece o mapa grande do jogo e coloca os marcadores direto em cima dele.",
+      "Os dados do mapa são baixados só uma vez, na primeira vez que você escolhe um jogo. Por isso o APK ficou bem mais leve."
+     ]
+    ],
+    [
+     "Muito mais baús em Wuthering Waves",
+     [
+      "Adicionei os Baús de Suprimentos e as Heranças das Marés que estavam faltando! Os baús foram de 2.293 → 2.969, e as Heranças de 476 → 704.",
+      "Quando baús de níveis diferentes estão no mesmo lugar, só o de nível mais alto aparece."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Agora dá para atualizar direto pelo app! Toque no botão de atualizar e ele baixa o novo instalador, verifica e instala na hora. (A 1.0.8 você precisa baixar e instalar manualmente; isso vale a partir da próxima versão.)",
+      "No mapa grande, os marcadores não são mais desenhados por cima da interface do jogo, como contagem de recursos e botões. Os marcadores não cobrem mais os botões.",
+      "Corrigido: com <b>Mostrar em gravações e capturas de tela</b> ligado, o overlay sumia da gravação toda vez que você clicava com o mapa fechado.",
+      "Passei por uma revisão de segurança e corrigi o que foi encontrado."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Agora dá para escolher o mapa. Mapas separados, como Enkanomiya e o subterrâneo do Abismo, podem ser vistos sozinhos.",
+      "Durante o rastreamento ao vivo, os marcadores não são desenhados por cima da interface do jogo (contagem de recursos, botões).",
+      "Corrigido o tremor dos marcadores ao arrastar o mapa.",
+      "A bolha agora começa no meio da borda esquerda, e o painel abre à direita da bolha. A dica do modo de marcação foi para a parte de baixo da tela.",
+      "Mesmo quando a tela do jogo fica parada, ele continua achando sua posição pelo último quadro."
+     ]
+    ],
+    [
+     "Para todos",
+     [
+      "Adicionei português e chinês tradicional! Agora o Byeolji tem 9 idiomas. (Wuthering Waves tem 7, porque o jogo não tem russo nem indonésio.)",
+      "Mesmo onde o GitHub é bloqueado, os dados do mapa e as atualizações agora são baixados de um endereço reserva."
+     ]
+    ],
+    [
+     "Mapa web (byeolji.app)",
+     [
+      "Adicionada a configuração de tamanho dos marcadores.",
+      "Corrigidos ícones saindo para fora dos marcadores (como os baús de Genshin). Agora os ícones cabem certinho dentro do círculo.",
+      "O seletor de mapa foi para dentro do painel, e há um botão de início no topo do painel."
+     ]
+    ]
+   ],
+   "ru": [
+    [
+     "Wuthering Waves теперь работает и на Android!! (бета)",
+     [
+      "Как и на ПК, в приложении для Android теперь можно выбрать <b>Genshin Impact</b> или <b>Wuthering Waves</b> на первом экране.",
+      "Wuthering Waves тоже поддерживает плавающий режим и отслеживание! Приложение распознаёт большую карту игры и сразу показывает на ней метки.",
+      "Данные карты скачиваются только один раз, когда вы впервые выбираете игру. Поэтому APK стал намного легче."
+     ]
+    ],
+    [
+     "В Wuthering Waves стало намного больше сундуков",
+     [
+      "Добавил недостающие сундуки с припасами и Наследия приливов! Сундуков стало 2 293 → 2 969, Наследий 476 → 704.",
+      "Если на одном месте лежат сундуки разных уровней, показывается только самый высокий."
+     ]
+    ],
+    [
+     "ПК",
+     [
+      "Теперь обновляться можно прямо в приложении! Нажмите кнопку обновления, и оно скачает новый установщик, проверит его и сразу установит. (Версию 1.0.8 нужно скачать и установить вручную, это заработает со следующей версии.)",
+      "На большой карте метки больше не рисуются поверх интерфейса игры, например счётчиков ресурсов и кнопок. Метки больше не закрывают кнопки.",
+      "Исправлено: при включённом <b>Показывать на записи и скриншотах</b> оверлей пропадал с записи при каждом клике, когда карта закрыта.",
+      "Прошёл проверку безопасности и исправил найденное."
+     ]
+    ],
+    [
+     "Android (бета)",
+     [
+      "Появился выбор карты. Отдельные карты, например Энканомию и подземелье Разлома, можно смотреть по отдельности.",
+      "Во время отслеживания метки не рисуются поверх интерфейса игры (счётчиков ресурсов, кнопок).",
+      "Исправлено дрожание меток при перетаскивании карты.",
+      "Пузырь теперь по умолчанию стоит посередине левого края, а панель открывается справа от него. Подсказка режима отметок переехала вниз экрана.",
+      "Даже когда картинка игры замирает, позиция продолжает определяться по последнему кадру."
+     ]
+    ],
+    [
+     "Для всех",
+     [
+      "Добавлены португальский и традиционный китайский! Теперь Byeolji поддерживает 9 языков. (Для Wuthering Waves их 7, потому что в самой игре нет русского и индонезийского.)",
+      "Даже там, где GitHub заблокирован, данные карты и обновления скачиваются с резервного адреса."
+     ]
+    ],
+    [
+     "Веб-карта (byeolji.app)",
+     [
+      "Добавлена настройка размера меток.",
+      "Исправлено: иконки (например, сундуки Genshin) вылезали за метку. Теперь иконки ровно помещаются в круг.",
+      "Выбор карты переехал в панель, а вверху панели появилась кнопка «Главная»."
+     ]
+    ]
+   ],
+   "id": [
+    [
+     "Wuthering Waves sekarang bisa dipakai di Android juga!! (beta)",
+     [
+      "Seperti di PC, aplikasi Android sekarang bisa memilih <b>Genshin Impact</b> atau <b>Wuthering Waves</b> di layar pertama.",
+      "Wuthering Waves juga mendukung mode mengambang dan pelacakan langsung! Aplikasi mengenali peta besar di game dan langsung menampilkan penanda di atasnya.",
+      "Data peta hanya diunduh sekali, saat pertama kali kamu memilih game. Jadi APK-nya jauh lebih ringan."
+     ]
+    ],
+    [
+     "Peti Wuthering Waves jauh lebih banyak",
+     [
+      "Supply Chest dan Tidal Heritage yang sebelumnya hilang sudah ditambahkan! Peti dari 2.293 → 2.969, Heritage dari 476 → 704.",
+      "Kalau ada peti dengan tingkat berbeda di tempat yang sama, hanya yang tingkatnya paling tinggi yang ditampilkan."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Sekarang bisa update langsung di dalam aplikasi! Tekan tombol update, aplikasi akan mengunduh installer baru, memeriksanya, lalu langsung memasangnya. (Untuk 1.0.8 kamu perlu mengunduh dan memasang sendiri; fitur ini berlaku mulai versi berikutnya.)",
+      "Di peta besar, penanda tidak lagi digambar di atas UI bawaan game seperti jumlah sumber daya dan tombol. Penanda tidak menutupi tombol lagi.",
+      "Memperbaiki masalah saat <b>Tampilkan di rekaman dan tangkapan layar</b> aktif, overlay hilang dari rekaman setiap kali kamu mengklik dengan peta tertutup.",
+      "Sudah menjalani pemeriksaan keamanan dan memperbaiki temuan-temuannya."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Sekarang bisa memilih peta. Peta terpisah seperti Enkanomiya dan bawah tanah The Chasm bisa dilihat sendiri-sendiri.",
+      "Saat pelacakan langsung, penanda tidak digambar di atas UI game (jumlah sumber daya, tombol).",
+      "Memperbaiki penanda yang bergetar saat peta digeser.",
+      "Posisi awal gelembung sekarang di tengah tepi kiri, dan panel terbuka di sebelah kanan gelembung. Petunjuk mode centang pindah ke bawah layar.",
+      "Saat layar game diam pun, posisi tetap dicari dari frame terakhir."
+     ]
+    ],
+    [
+     "Umum",
+     [
+      "Menambahkan bahasa Portugis dan Mandarin Tradisional! Sekarang Byeolji mendukung 9 bahasa. (Wuthering Waves 7 bahasa, karena game-nya tidak punya bahasa Rusia dan Indonesia.)",
+      "Bahkan di tempat GitHub diblokir, data peta dan update sekarang diunduh dari alamat cadangan."
+     ]
+    ],
+    [
+     "Peta web (byeolji.app)",
+     [
+      "Menambahkan pengaturan ukuran penanda.",
+      "Memperbaiki ikon yang keluar dari penanda (seperti peti Genshin). Sekarang ikon pas di dalam lingkaran.",
+      "Pemilih peta dipindah ke dalam panel, dan ada tombol beranda di bagian atas panel."
+     ]
+    ]
+   ],
+   "es": [
+    [
+     "¡¡Wuthering Waves ya funciona también en Android!! (beta)",
+     [
+      "Igual que en PC, la app de Android ahora te deja elegir <b>Genshin Impact</b> o <b>Wuthering Waves</b> en la primera pantalla.",
+      "¡Wuthering Waves también tiene modo flotante y seguimiento en vivo! Reconoce el mapa grande del juego y pone los marcadores justo encima.",
+      "Los datos del mapa se descargan solo una vez, la primera vez que eliges un juego. Gracias a eso el APK es mucho más ligero."
+     ]
+    ],
+    [
+     "Muchos más cofres en Wuthering Waves",
+     [
+      "¡Añadí los Cofres de suministros y los Legados de las mareas que faltaban! Los cofres pasaron de 2.293 → 2.969, y los Legados de 476 → 704.",
+      "Si hay cofres de distinto nivel en el mismo sitio, solo se muestra el de nivel más alto."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "¡Ahora la app se actualiza sola desde dentro! Pulsa el botón de actualizar y descarga el nuevo instalador, lo comprueba y lo instala al momento. (La 1.0.8 tienes que descargarla e instalarla tú; esto funciona a partir de la próxima versión.)",
+      "En el mapa grande ya no se dibujan marcadores sobre la interfaz del juego, como el contador de recursos o los botones. Los marcadores ya no tapan los botones.",
+      "Arreglado: con <b>Mostrar en grabaciones y capturas</b> activado, el overlay desaparecía de la grabación cada vez que hacías clic con el mapa cerrado.",
+      "Pasé una revisión de seguridad y arreglé lo que encontró."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Ya puedes elegir mapa. Los mapas aparte, como Enkanomiya o el subsuelo de La Sima, se pueden ver por separado.",
+      "Durante el seguimiento en vivo no se dibujan marcadores sobre la interfaz del juego (contador de recursos, botones).",
+      "Arreglado el temblor de los marcadores al arrastrar el mapa.",
+      "La burbuja ahora empieza en el centro del borde izquierdo y el panel se abre a la derecha de la burbuja. El aviso del modo de marcado pasó a la parte de abajo de la pantalla.",
+      "Aunque la imagen del juego se quede quieta, sigue buscando tu posición con el último fotograma."
+     ]
+    ],
+    [
+     "Para todos",
+     [
+      "¡Añadí portugués y chino tradicional! Ahora Byeolji tiene 9 idiomas. (Wuthering Waves tiene 7, porque el juego no tiene ruso ni indonesio.)",
+      "Incluso donde GitHub está bloqueado, los datos del mapa y las actualizaciones se descargan desde una dirección de respaldo."
+     ]
+    ],
+    [
+     "Mapa web (byeolji.app)",
+     [
+      "Añadida la opción de tamaño de los marcadores.",
+      "Arreglados los iconos que se salían del marcador (como los cofres de Genshin). Ahora los iconos caben justo dentro del círculo.",
+      "El selector de mapa pasó al panel, y hay un botón de inicio arriba del panel."
+     ]
+    ]
+   ]
+  }
+ },
+ "1.0.9": {
+  "date": "2026-12-22",
+  "text": {
+   "en": [
+    [
+     "Silver Palace is now supported!!",
+     [
+      "You can now pick <b>Silver Palace</b> on the first screen too. It comes with 28 kinds of resources and 4,553 spots.",
+      "On PC, markers show up right on top of the in-game big map and minimap, just like Genshin Impact and Wuthering Waves. It even keeps up with the minimap that spins around with your camera!",
+      "Maps for 17 indoor floors and 7 sewer floors are in there too.",
+      "On Android, you can use it in floating mode, where you look at the map yourself. (Live tracking is still only for Genshin Impact and Wuthering Waves.)"
+     ]
+    ],
+    [
+     "You can now add photos to markers!!",
+     [
+      "For those \"where on earth is this chest supposed to be...\" spots, you can leave a photo and a short note. It works on PC, Android and the web.",
+      "Hover over a marker to see the photos other people added. Everyone checks them together with likes and dislikes.",
+      "Before uploading, the UID area is covered, and the location (GPS) and device name inside the photo are removed.",
+      "You need to sign in to upload photos and vote."
+     ]
+    ],
+    [
+     "Collected records",
+     [
+      "Fixed records being overwritten, and unchecked spots coming back, when you use several devices.",
+      "If you switch accounts on one device, each account now keeps its own records."
+     ]
+    ],
+    [
+     "Map data",
+     [
+      "Added Genshin Impact 7.3 resources. (The map image for the new 7.3 area isn't in yet ㅠ)",
+      "Fixed the Wuthering Waves maps for Tethys' Deep and Dimmr Plains, which had been swapped with each other.",
+      "When new map data comes out, it's downloaded automatically when you open the game picker. (On Android, only on Wi-Fi.)"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Uses way less memory! Genshin Impact used to take up to 2.5 GB at startup, and now it's down to 1 GB.",
+      "Fixed markers showing up on screens that aren't the map, and the keyboard getting stuck for a moment when you pressed F8.",
+      "Fixed markers staying slightly off after you moved the map just a little.",
+      "It now adjusts by itself when you change the resolution or monitor layout.",
+      "Did another security review and fixed what it found."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Tap a marker to open its info window. Press and hold to mark it as collected right away.",
+      "Fixed recognition not working after you rotate the screen, and it uses less battery and memory too."
+     ]
+    ]
+   ],
+   "ko": [
+    [
+     "실버 팰리스를 지원합니다!!",
+     [
+      "첫 화면에서 이제 <b>실버 팰리스</b>도 고를 수 있어요. 자원 28종, 4,553곳을 넣었습니다.",
+      "PC에서는 원신·명조처럼 게임 큰 지도와 미니맵 위에 마커가 바로 떠요. 시점에 따라 빙글빙글 도는 미니맵도 따라갑니다!",
+      "실내 17층과 하수도 7층 지도도 들어 있어요.",
+      "안드로이드에서는 지도를 직접 보는 플로팅 모드로 쓸 수 있어요. (실시간 추적은 아직 원신·명조만 돼요)"
+     ]
+    ],
+    [
+     "마커에 사진을 올릴 수 있어요!!",
+     [
+      "\"여기 상자가 대체 어디 있다는 거지...\" 싶은 자리에 사진과 짧은 글을 남길 수 있습니다. PC·안드로이드·웹 모두 돼요.",
+      "다른 사람이 올린 사진은 마커에 마우스를 올리면 바로 보여요. 좋아요·싫어요로 같이 검증합니다.",
+      "올리기 전에 UID 자리를 가리고, 사진 속 위치 정보(GPS)와 기기 이름도 지워요.",
+      "사진 올리기와 투표는 로그인이 필요해요."
+     ]
+    ],
+    [
+     "획득 기록",
+     [
+      "여러 기기에서 같이 쓸 때 기록이 덮이거나, 지운 표시가 되살아나던 문제를 고쳤습니다.",
+      "한 기기에서 계정을 바꾸면 계정마다 기록을 따로 보관해요."
+     ]
+    ],
+    [
+     "지도 데이터",
+     [
+      "원신 7.3 자원을 반영했어요. (7.3 새 지역 지도 그림은 아직이에요ㅠ)",
+      "명조 테티스 지하와 어둠의 평원 지도가 서로 뒤바뀌어 있던 걸 고쳤습니다.",
+      "새 지도 데이터가 나오면 게임 고르는 창을 열 때 알아서 받아요. (안드로이드는 Wi-Fi일 때만)"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "메모리를 훨씬 덜 써요! 원신은 켤 때 최대 2.5GB까지 쓰던 걸 1GB로 줄였습니다.",
+      "지도가 아닌 화면에 마커가 뜨던 문제, F8을 누르면 키보드가 잠깐 막히던 문제를 고쳤어요.",
+      "지도를 살짝 움직였을 때 마커가 조금 밀린 채 남던 것도 고쳤습니다.",
+      "해상도나 모니터 배치를 바꿔도 알아서 맞춰요.",
+      "보안 점검을 한 번 더 하고 찾은 부분들을 고쳤습니다."
+     ]
+    ],
+    [
+     "안드로이드 (베타)",
+     [
+      "마커를 누르면 정보 창이 열려요. 길게 누르면 바로 획득 표시됩니다.",
+      "화면을 돌리면 인식이 안 되던 문제를 고쳤고, 배터리와 메모리도 덜 써요."
+     ]
+    ]
+   ],
+   "ja": [
+    [
+     "シルバーパレスに対応しました!!",
+     [
+      "最初の画面で <b>シルバーパレス</b> も選べるようになりました。資源 28 種類、4,553 か所を入れています。",
+      "PC では原神・鳴潮と同じように、ゲームの大マップとミニマップの上にマーカーがすぐ表示されます。視点に合わせてくるくる回るミニマップにもついていきます!",
+      "屋内 17 フロアと下水道 7 フロアのマップも入っています。",
+      "Android では、自分でマップを見るフローティングモードで使えます。(リアルタイム追跡はまだ原神・鳴潮だけです)"
+     ]
+    ],
+    [
+     "マーカーに写真を付けられるようになりました!!",
+     [
+      "「ここの宝箱、いったいどこにあるの...」という場所に、写真と短い文を残せます。PC・Android・Web のどれでも使えます。",
+      "ほかの人が載せた写真は、マーカーにマウスを重ねるとすぐ見られます。高評価・低評価でみんなで確認します。",
+      "アップロードの前に UID の部分を隠し、写真に入っている位置情報 (GPS) と端末名も消します。",
+      "写真のアップロードと投票にはログインが必要です。"
+     ]
+    ],
+    [
+     "獲得記録",
+     [
+      "複数の端末で使うと記録が上書きされたり、外したチェックが元に戻ったりする問題を直しました。",
+      "1 台の端末でアカウントを切り替えると、アカウントごとに記録を分けて保管します。"
+     ]
+    ],
+    [
+     "マップデータ",
+     [
+      "原神 7.3 の資源を反映しました。(7.3 の新エリアのマップ画像はまだです（泣）)",
+      "鳴潮のテティスの底とディマー・プレーンズのマップが入れ替わっていたのを直しました。",
+      "新しいマップデータが出ると、ゲーム選択画面を開いたときに自動でダウンロードします。(Android は Wi-Fi のときだけ)"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "メモリの使用量がずっと減りました! 原神は起動時に最大 2.5GB 使っていたのを 1GB まで減らしました。",
+      "マップではない画面にマーカーが出る問題と、F8 を押すとキーボードが少しの間固まる問題を直しました。",
+      "マップを少しだけ動かしたとき、マーカーがわずかにずれたまま残る問題も直しました。",
+      "解像度やモニターの配置を変えても自動で合わせます。",
+      "セキュリティチェックをもう一度行い、見つかった点を修正しました。"
+     ]
+    ],
+    [
+     "Android (ベータ)",
+     [
+      "マーカーをタップすると情報ウィンドウが開きます。長押しするとすぐに獲得済みになります。",
+      "画面を回転させると認識できなくなる問題を直し、バッテリーとメモリの使用量も減らしました。"
+     ]
+    ]
+   ],
+   "zh": [
+    [
+     "支持白银之城了!!",
+     [
+      "第一个界面现在也可以选择 <b>白银之城</b> 了。收录了 28 种资源、4,553 个位置。",
+      "在 PC 上，和原神、鸣潮一样，标记会直接显示在游戏大地图和小地图上。随视角转来转去的小地图也能跟上!",
+      "室内 17 层和下水道 7 层的地图也都有。",
+      "在安卓上，可以用自己查看地图的悬浮模式。(实时追踪目前还只支持原神和鸣潮)"
+     ]
+    ],
+    [
+     "可以给标记上传照片了!!",
+     [
+      "遇到\"这个宝箱到底在哪儿啊...\"的位置，可以留下照片和简短的文字。PC、安卓、网页都能用。",
+      "把鼠标移到标记上，就能看到别人上传的照片。大家一起用赞和踩来验证。",
+      "上传前会遮住 UID 的位置，并删除照片里的位置信息 (GPS) 和设备名称。",
+      "上传照片和投票需要登录。"
+     ]
+    ],
+    [
+     "收集记录",
+     [
+      "修复了在多台设备上使用时，记录被覆盖或取消的勾选又恢复的问题。",
+      "在同一台设备上切换账号时，每个账号的记录会分开保存。"
+     ]
+    ],
+    [
+     "地图数据",
+     [
+      "加入了原神 7.3 的资源。(7.3 新区域的地图图片还没有（哭）)",
+      "修复了鸣潮泰缇斯之底和黯原的地图互相颠倒的问题。",
+      "有新的地图数据时，打开游戏选择窗口就会自动下载。(安卓只在 Wi-Fi 下下载)"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "内存占用少了很多! 原神启动时最多要用 2.5GB，现在降到了 1GB。",
+      "修复了在不是地图的画面上出现标记，以及按 F8 时键盘会卡住一会儿的问题。",
+      "稍微移动地图后，标记停在略微偏移的位置的问题也修复了。",
+      "更改分辨率或显示器排列后会自动适应。",
+      "又做了一次安全检查，修复了发现的问题。"
+     ]
+    ],
+    [
+     "安卓 (测试版)",
+     [
+      "点标记会打开信息窗口。长按可以直接标记为已收集。",
+      "修复了旋转屏幕后无法识别的问题，电量和内存消耗也更少了。"
+     ]
+    ]
+   ],
+   "zh-tw": [
+    [
+     "支援白銀之城了!!",
+     [
+      "第一個畫面現在也可以選擇 <b>白銀之城</b> 了。收錄了 28 種資源、4,553 個位置。",
+      "在 PC 上，和原神、鳴潮一樣，標記會直接顯示在遊戲大地圖和小地圖上。隨視角轉來轉去的小地圖也跟得上!",
+      "室內 17 層和下水道 7 層的地圖也都有。",
+      "在 Android 上，可以用自己查看地圖的懸浮模式。(即時追蹤目前還只支援原神和鳴潮)"
+     ]
+    ],
+    [
+     "可以幫標記上傳照片了!!",
+     [
+      "遇到「這個寶箱到底在哪裡啊...」的位置，可以留下照片和簡短的文字。PC、Android、網頁都能用。",
+      "把滑鼠移到標記上，就能看到別人上傳的照片。大家一起用讚和倒讚來驗證。",
+      "上傳前會遮住 UID 的位置，並刪除照片裡的位置資訊 (GPS) 和裝置名稱。",
+      "上傳照片和投票需要登入。"
+     ]
+    ],
+    [
+     "收集紀錄",
+     [
+      "修正了在多台裝置上使用時，紀錄被覆蓋或取消的勾選又恢復的問題。",
+      "在同一台裝置上切換帳號時，每個帳號的紀錄會分開保存。"
+     ]
+    ],
+    [
+     "地圖資料",
+     [
+      "加入了原神 7.3 的資源。(7.3 新區域的地圖圖片還沒有（哭）)",
+      "修正了鳴潮泰緹斯之底和黯原的地圖互相顛倒的問題。",
+      "有新的地圖資料時，開啟遊戲選擇視窗就會自動下載。(Android 只在 Wi-Fi 下下載)"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "記憶體用量少了很多! 原神啟動時最多要用 2.5GB，現在降到了 1GB。",
+      "修正了在不是地圖的畫面上出現標記，以及按 F8 時鍵盤會卡住一下的問題。",
+      "稍微移動地圖後，標記停在略微偏移的位置的問題也修正了。",
+      "變更解析度或螢幕排列後會自動調整。",
+      "又做了一次安全檢查，修正了發現的問題。"
+     ]
+    ],
+    [
+     "Android (測試版)",
+     [
+      "點標記會開啟資訊視窗。長按可以直接標記為已收集。",
+      "修正了旋轉螢幕後無法辨識的問題，電量和記憶體用量也更少了。"
+     ]
+    ]
+   ],
+   "pt": [
+    [
+     "Agora com suporte a Silver Palace!!",
+     [
+      "Agora dá para escolher <b>Silver Palace</b> na primeira tela também. São 28 tipos de recursos e 4.553 pontos.",
+      "No PC, os marcadores aparecem direto em cima do mapa grande e do minimapa do jogo, como em Genshin Impact e Wuthering Waves. Ele acompanha até o minimapa que fica girando com a câmera!",
+      "Também tem mapas de 17 andares internos e 7 andares de esgoto.",
+      "No Android, dá para usar no modo flutuante, em que você mesmo olha o mapa. (O rastreamento ao vivo ainda é só para Genshin Impact e Wuthering Waves.)"
+     ]
+    ],
+    [
+     "Agora dá para colocar fotos nos marcadores!!",
+     [
+      "Sabe aquele ponto \"onde é que está esse baú, afinal...\"? Agora você pode deixar uma foto e um texto curto nele. Funciona no PC, no Android e na web.",
+      "Passe o mouse sobre um marcador para ver as fotos que outras pessoas enviaram. Todo mundo confere junto com curtidas e descurtidas.",
+      "Antes do envio, a área do UID é coberta, e a localização (GPS) e o nome do aparelho são removidos da foto.",
+      "É preciso entrar na conta para enviar fotos e votar."
+     ]
+    ],
+    [
+     "Registro de coletados",
+     [
+      "Corrigido: ao usar vários aparelhos, o registro era sobrescrito ou pontos desmarcados voltavam a aparecer marcados.",
+      "Se você troca de conta no mesmo aparelho, cada conta guarda o próprio registro."
+     ]
+    ],
+    [
+     "Dados do mapa",
+     [
+      "Adicionei os recursos de Genshin Impact 7.3. (A imagem do mapa da nova área da 7.3 ainda não chegou ㅠ)",
+      "Corrigi os mapas de Profundezas de Tétis e Planícies de Dimmr em Wuthering Waves, que estavam trocados um com o outro.",
+      "Quando saem novos dados de mapa, eles são baixados sozinhos ao abrir a tela de seleção de jogo. (No Android, só no Wi-Fi.)"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Usa muito menos memória! Genshin Impact chegava a usar 2,5 GB ao iniciar, e agora são 1 GB.",
+      "Corrigidos os marcadores que apareciam em telas que não são o mapa e o teclado que travava por um instante ao apertar F8.",
+      "Corrigidos também os marcadores que ficavam um pouco deslocados depois de mover o mapa só um pouquinho.",
+      "Ele se ajusta sozinho quando você muda a resolução ou a disposição dos monitores.",
+      "Fiz mais uma revisão de segurança e corrigi o que foi encontrado."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Toque em um marcador para abrir a janela de informações. Toque e segure para marcar como coletado na hora.",
+      "Corrigido o reconhecimento que parava de funcionar ao girar a tela, e o app também gasta menos bateria e memória."
+     ]
+    ]
+   ],
+   "ru": [
+    [
+     "Теперь поддерживается Silver Palace!!",
+     [
+      "На первом экране теперь можно выбрать и <b>Silver Palace</b>. Добавлено 28 видов ресурсов и 4 553 точки.",
+      "На ПК метки появляются прямо поверх большой карты и мини-карты игры, как в Genshin Impact и Wuthering Waves. Приложение успевает даже за мини-картой, которая крутится вместе с камерой!",
+      "Есть и карты 17 этажей помещений и 7 уровней канализации.",
+      "На Android можно пользоваться плавающим режимом, где вы сами смотрите карту. (Отслеживание пока работает только для Genshin Impact и Wuthering Waves.)"
+     ]
+    ],
+    [
+     "К меткам теперь можно добавлять фото!!",
+     [
+      "Для мест в духе «да где же этот сундук...» можно оставить фото и короткий текст. Работает на ПК, Android и в веб-версии.",
+      "Наведите курсор на метку, чтобы увидеть фото других людей. Все вместе проверяют их лайками и дизлайками.",
+      "Перед загрузкой место с UID закрывается, а геоданные (GPS) и название устройства удаляются из фото.",
+      "Чтобы загружать фото и голосовать, нужно войти в аккаунт."
+     ]
+    ],
+    [
+     "Записи о собранном",
+     [
+      "Исправлено: при использовании нескольких устройств записи перезаписывались, а снятые отметки возвращались.",
+      "Если на одном устройстве сменить аккаунт, записи каждого аккаунта хранятся отдельно."
+     ]
+    ],
+    [
+     "Данные карты",
+     [
+      "Добавлены ресурсы Genshin Impact 7.3. (Изображения карты нового региона 7.3 пока нет ㅠ)",
+      "Исправлены карты Tethys' Deep и Dimmr Plains в Wuthering Waves: они были перепутаны местами.",
+      "Когда выходят новые данные карты, они скачиваются сами при открытии окна выбора игры. (На Android только по Wi-Fi.)"
+     ]
+    ],
+    [
+     "ПК",
+     [
+      "Памяти нужно намного меньше! Genshin Impact при запуске занимал до 2,5 ГБ, а теперь 1 ГБ.",
+      "Исправлено: метки появлялись на экранах, где карты нет, а при нажатии F8 клавиатура ненадолго зависала.",
+      "Исправлено и то, что после небольшого сдвига карты метки оставались чуть в стороне.",
+      "При смене разрешения или расположения мониторов всё подстраивается само.",
+      "Провёл ещё одну проверку безопасности и исправил найденное."
+     ]
+    ],
+    [
+     "Android (бета)",
+     [
+      "Нажмите на метку, чтобы открыть окно с информацией. Удерживайте, чтобы сразу отметить её собранной.",
+      "Исправлено: после поворота экрана карта не распознавалась. Батареи и памяти тоже расходуется меньше."
+     ]
+    ]
+   ],
+   "id": [
+    [
+     "Silver Palace sekarang didukung!!",
+     [
+      "Sekarang kamu juga bisa memilih <b>Silver Palace</b> di layar pertama. Isinya 28 jenis sumber daya dan 4.553 titik.",
+      "Di PC, penanda langsung muncul di atas peta besar dan minimap game, sama seperti Genshin Impact dan Wuthering Waves. Minimap yang berputar-putar mengikuti kamera pun bisa diikuti!",
+      "Peta 17 lantai dalam ruangan dan 7 lantai selokan juga sudah ada.",
+      "Di Android, kamu bisa memakainya dengan mode mengambang, yaitu melihat petanya sendiri. (Pelacakan langsung masih hanya untuk Genshin Impact dan Wuthering Waves.)"
+     ]
+    ],
+    [
+     "Sekarang bisa menambahkan foto ke penanda!!",
+     [
+      "Untuk titik yang bikin mikir \"petinya sebenarnya di mana sih...\", kamu bisa meninggalkan foto dan tulisan singkat. Bisa di PC, Android, dan web.",
+      "Arahkan mouse ke penanda untuk melihat foto dari orang lain. Semua orang ikut memeriksanya lewat suka dan tidak suka.",
+      "Sebelum diunggah, bagian UID ditutup, dan lokasi (GPS) serta nama perangkat di dalam foto dihapus.",
+      "Kamu perlu masuk ke akun untuk mengunggah foto dan memberi suara."
+     ]
+    ],
+    [
+     "Catatan koleksi",
+     [
+      "Memperbaiki catatan yang tertimpa, atau centang yang sudah dihapus muncul lagi, saat memakai beberapa perangkat.",
+      "Kalau kamu ganti akun di satu perangkat, catatan tiap akun disimpan terpisah."
+     ]
+    ],
+    [
+     "Data peta",
+     [
+      "Menambahkan sumber daya Genshin Impact 7.3. (Gambar peta wilayah baru 7.3 belum ada ㅠ)",
+      "Memperbaiki peta Tethys' Deep dan Dimmr Plains di Wuthering Waves yang tertukar satu sama lain.",
+      "Kalau ada data peta baru, data itu diunduh otomatis saat kamu membuka jendela pilih game. (Di Android hanya saat Wi-Fi.)"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Memakai memori jauh lebih sedikit! Genshin Impact dulu memakai sampai 2,5 GB saat dinyalakan, sekarang jadi 1 GB.",
+      "Memperbaiki penanda yang muncul di layar yang bukan peta, dan keyboard yang macet sebentar saat menekan F8.",
+      "Memperbaiki juga penanda yang tetap sedikit bergeser setelah peta digerakkan sedikit.",
+      "Menyesuaikan sendiri saat resolusi atau susunan monitor diubah.",
+      "Melakukan pemeriksaan keamanan sekali lagi dan memperbaiki temuan-temuannya."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Ketuk penanda untuk membuka jendela info. Tekan lama untuk langsung menandainya sudah diambil.",
+      "Memperbaiki pengenalan yang tidak jalan setelah layar diputar, dan pemakaian baterai serta memori juga lebih hemat."
+     ]
+    ]
+   ],
+   "es": [
+    [
+     "¡¡Ya es compatible con Silver Palace!!",
+     [
+      "Ahora también puedes elegir <b>Silver Palace</b> en la primera pantalla. Trae 28 tipos de recursos y 4.553 puntos.",
+      "En PC, los marcadores aparecen justo encima del mapa grande y del minimapa del juego, igual que en Genshin Impact y Wuthering Waves. ¡Incluso sigue el minimapa que va girando con la cámara!",
+      "También están los mapas de 17 plantas interiores y 7 niveles de alcantarillas.",
+      "En Android puedes usarlo en modo flotante, en el que miras el mapa tú mismo. (El seguimiento en vivo sigue siendo solo para Genshin Impact y Wuthering Waves.)"
+     ]
+    ],
+    [
+     "¡¡Ya puedes añadir fotos a los marcadores!!",
+     [
+      "Para esos puntos de \"¿pero dónde está este cofre...?\", puedes dejar una foto y un texto corto. Funciona en PC, Android y web.",
+      "Pasa el ratón por encima de un marcador para ver las fotos de otras personas. Entre todos se comprueban con me gusta y no me gusta.",
+      "Antes de subirla se tapa la zona del UID, y se borran la ubicación (GPS) y el nombre del dispositivo que lleva la foto.",
+      "Para subir fotos y votar hay que iniciar sesión."
+     ]
+    ],
+    [
+     "Registro de recogidos",
+     [
+      "Arreglado: al usar varios dispositivos, el registro se sobrescribía o volvían las marcas que habías quitado.",
+      "Si cambias de cuenta en un mismo dispositivo, cada cuenta guarda su propio registro."
+     ]
+    ],
+    [
+     "Datos del mapa",
+     [
+      "Añadí los recursos de Genshin Impact 7.3. (La imagen del mapa de la nueva zona de la 7.3 todavía no está ㅠ)",
+      "Arreglé los mapas de Fondo de Tetis y Llanuras Dimmr de Wuthering Waves, que estaban intercambiados.",
+      "Cuando salen datos de mapa nuevos, se descargan solos al abrir el selector de juego. (En Android, solo con Wi-Fi.)"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "¡Usa mucha menos memoria! Genshin Impact llegaba a usar 2,5 GB al arrancar, y ahora se queda en 1 GB.",
+      "Arreglados los marcadores que aparecían en pantallas que no son el mapa y el teclado que se bloqueaba un momento al pulsar F8.",
+      "Arreglados también los marcadores que se quedaban un poco desplazados tras mover el mapa solo un poco.",
+      "Se adapta solo cuando cambias la resolución o la disposición de los monitores.",
+      "Hice otra revisión de seguridad y arreglé lo que encontró."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Toca un marcador para abrir su ventana de información. Mantenlo pulsado para marcarlo como recogido al momento.",
+      "Arreglado el reconocimiento, que dejaba de funcionar al girar la pantalla, y además gasta menos batería y memoria."
+     ]
+    ]
+   ]
+  }
+ },
+ "1.1.1": {
+  "date": "2026-12-26",
+  "text": {
+   "en": [
+    [
+     "Honkai: Star Rail is now supported!! (beta)",
+     [
+      "You can now pick <b>Honkai: Star Rail</b> on the first screen too. It comes with 674 maps and about 5,500 spots.",
+      "On both PC and Android, open the map in the game and markers show up right on top of it. It follows along when you change floors!",
+      "There are so many maps that I haven't been able to visit them all yet ㅠ If a marker is in a strange place, please let me know!"
+     ]
+    ],
+    [
+     "Silver Palace",
+     [
+      "<b>Live tracking</b> now works on Android too!! It also works in the sewers and indoors.",
+      "On PC, fixed markers disappearing when you moved the map, and the minimap tracking the wrong place.",
+      "Removed 370 spots that shouldn't have been there. Some fake Cognito Pins were mixed in, and now only the 35 real ones are left.",
+      "You can pick from 12 city districts to view, and there are 5 new panel themes."
+     ]
+    ],
+    [
+     "Wuthering Waves",
+     [
+      "Added the 4.0 New Federation map and its spots!!",
+      "The panel now has an <b>achievements tab</b>. You can check off the ones you've completed.",
+      "Removed 155 event chests that don't actually appear."
+     ]
+    ],
+    [
+     "Markers and records",
+     [
+      "\"Missing spots\" reported by other people now show up on the app's map too. Spots still being checked have a yellow dot.",
+      "Some resources normally respawn, but not in certain spots. Those spots now have a <b>\"1\" badge</b>. You can hide them in settings. (Genshin Impact and Wuthering Waves only for now)",
+      "You can bring over your progress from other map sites. Which sites work depends on the game, so press the import button in settings to see how."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Some people reported their monitor turning off and on when Byeolji was running, so I changed how it reads the screen. (I couldn't reproduce it on my PC, so if it still happens, please let me know!)",
+      "Fixed the panel sometimes being pushed toward the middle of the screen.",
+      "Fixed markers drifting on their own when \"Show in recordings and screenshots\" was on.",
+      "If a Lossless Scaling window covers Byeolji, it now comes back to the top."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Fixed windows no longer responding to touch when made too transparent, so you couldn't change them back. You can now change opacity in the app settings too.",
+      "Made the window buttons bigger, and they no longer get cut off when you shrink the window.",
+      "Fixed the map not being recognized when playing Genshin Impact with a gamepad."
+     ]
+    ],
+    [
+     "How-to guide",
+     [
+      "Added more detailed guides to the first screen and the panel. If you can't be bothered, just skip them!"
+     ]
+    ]
+   ],
+   "ko": [
+    [
+     "붕괴: 스타레일을 지원합니다!! (베타)",
+     [
+      "첫 화면에서 이제 <b>붕괴: 스타레일</b>도 고를 수 있어요. 지도 674장에 자원 5,500곳 정도를 넣었습니다.",
+      "PC와 안드로이드 모두 게임에서 지도를 열면 그 위에 마커가 바로 떠요. 층을 바꿔도 따라갑니다!",
+      "지도가 워낙 많아서 제가 아직 다 못 가 봤어요ㅠ 마커가 이상한 데 있으면 꼭 알려 주세요!"
+     ]
+    ],
+    [
+     "실버 팰리스",
+     [
+      "안드로이드에서도 <b>실시간 추적</b>이 됩니다!! 하수도와 실내에서도 돼요.",
+      "PC에서 지도를 옮기면 마커가 사라지던 문제, 미니맵이 엉뚱한 자리를 따라가던 문제를 고쳤습니다.",
+      "잘못 들어가 있던 지점 370곳을 뺐어요. 가짜 사고 압핀이 섞여 있었는데, 진짜 압핀 35곳만 남겼습니다.",
+      "도시 구역 12개 중에 골라서 볼 수 있고, 패널 테마 5개도 새로 넣었어요."
+     ]
+    ],
+    [
+     "명조",
+     [
+      "4.0 신 연방 지도와 지점을 넣었습니다!!",
+      "패널에 <b>업적 탭</b>이 생겼어요. 달성한 업적을 체크할 수 있습니다.",
+      "실제로는 안 나오는 이벤트용 상자 155곳을 뺐어요."
+     ]
+    ],
+    [
+     "마커와 기록",
+     [
+      "다른 사람이 제보한 \"빠진 곳\"이 이제 앱 지도에도 보여요. 아직 확인 중인 곳은 노란 점이 붙습니다.",
+      "원래는 다시 나오는 자원인데 그 자리만 한 번뿐인 곳에는 <b>\"1\" 배지</b>를 붙였어요. 설정에서 숨길 수도 있어요. (지금은 원신과 명조에 있어요)",
+      "다른 지도 사이트에서 쓰던 기록을 옮겨 올 수 있어요. 게임마다 되는 사이트가 달라서, 방법은 설정의 가져오기 버튼을 누르면 나와요."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "별지를 켜면 모니터가 꺼졌다 켜진다는 제보가 있어서, 화면을 읽는 방식을 바꿨습니다. (제 PC에서는 재현이 안 돼서, 아직도 그러면 꼭 알려 주세요!)",
+      "패널이 가끔 화면 가운데 쪽으로 밀려나던 문제를 고쳤어요.",
+      "\"녹화·스크린샷에 보이기\"를 켰을 때 마커가 혼자 흘러가던 문제를 고쳤습니다.",
+      "Lossless Scaling 창에 별지가 가려지면 다시 위로 올라와요."
+     ]
+    ],
+    [
+     "안드로이드 (베타)",
+     [
+      "창을 너무 투명하게 하면 터치가 안 먹혀서 되돌릴 수 없던 문제를 고쳤습니다. 투명도는 이제 앱 설정에서도 바꿀 수 있어요.",
+      "창 버튼을 키우고, 창을 작게 줄여도 버튼이 안 잘리게 했어요.",
+      "원신을 게임패드로 할 때 지도를 못 알아보던 문제를 고쳤습니다."
+     ]
+    ],
+    [
+     "사용법 안내",
+     [
+      "첫 화면과 패널에 사용법 안내를 더 자세히 넣었어요. 귀찮으면 바로 건너뛰어도 됩니다!"
+     ]
+    ]
+   ],
+   "ja": [
+    [
+     "崩壊：スターレイルに対応しました!! (ベータ)",
+     [
+      "最初の画面で <b>崩壊：スターレイル</b> も選べるようになりました。マップ674枚に、約5,500か所の資源を入れています。",
+      "PCでもAndroidでも、ゲーム内でマップを開くとその上にマーカーが表示されます。階を切り替えてもついていきます!",
+      "マップがとても多くて、まだ全部は回れていませんㅠ マーカーの位置がおかしいところがあれば、ぜひ教えてください!"
+     ]
+    ],
+    [
+     "シルバーパレス",
+     [
+      "Androidでも <b>リアルタイム追跡</b> が使えます!! 下水道と屋内でも動きます。",
+      "PCでマップを動かすとマーカーが消える問題と、ミニマップが違う場所を追いかける問題を直しました。",
+      "間違って入っていた370か所を削除しました。偽のマインドノードが混ざっていたので、本物の35か所だけを残しました。",
+      "12の街区から選んで表示できます。パネルのテーマも5つ追加しました。"
+     ]
+    ],
+    [
+     "鳴潮",
+     [
+      "4.0 ネオユニオンのマップと地点を追加しました!!",
+      "パネルに <b>実績タブ</b> ができました。達成した実績をチェックできます。",
+      "実際には出現しないイベント用の宝箱155か所を削除しました。"
+     ]
+    ],
+    [
+     "マーカーと記録",
+     [
+      "ほかの人が報告した「抜けている場所」が、アプリのマップにも表示されます。確認中の場所には黄色い点が付きます。",
+      "普段は復活する資源なのに、その場所だけ1回限りのところに <b>「1」バッジ</b> を付けました。設定で非表示にもできます。(今は原神と鳴潮のみ)",
+      "ほかのマップサイトで使っていた記録を移せます。対応サイトはゲームごとに違うので、方法は設定の取り込みボタンから確認してください。"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Byeolji を起動するとモニターが消えたり点いたりするという報告があり、画面の読み取り方を変えました。(私のPCでは再現できなかったので、まだ起きるようならぜひ教えてください!)",
+      "パネルがときどき画面の中央側にずれる問題を直しました。",
+      "「録画・スクリーンショットに表示」をオンにすると、マーカーが勝手に流れていく問題を直しました。",
+      "Lossless Scaling のウィンドウに隠れても、また一番上に戻ります。"
+     ]
+    ],
+    [
+     "Android (ベータ)",
+     [
+      "ウィンドウを透明にしすぎるとタッチが効かなくなり、元に戻せなかった問題を直しました。不透明度はアプリの設定でも変えられます。",
+      "ウィンドウのボタンを大きくし、小さく縮めてもボタンが切れないようにしました。",
+      "原神をゲームパッドで遊ぶとマップを認識できない問題を直しました。"
+     ]
+    ],
+    [
+     "使い方ガイド",
+     [
+      "最初の画面とパネルに、より詳しい使い方ガイドを入れました。面倒ならすぐスキップして大丈夫です!"
+     ]
+    ]
+   ],
+   "zh": [
+    [
+     "支持崩坏：星穹铁道了!! (测试版)",
+     [
+      "现在第一个画面里也可以选择 <b>崩坏：星穹铁道</b> 了。收录了 674 张地图、约 5,500 处资源。",
+      "无论电脑还是安卓，在游戏里打开地图，标记就会直接显示在上面。切换楼层也会跟着变!",
+      "地图实在太多，我还没能全部走一遍ㅠ 如果有标记位置不对，请一定告诉我!"
+     ]
+    ],
+    [
+     "白银之城",
+     [
+      "安卓也能用 <b>实时追踪</b> 了!! 下水道和室内也可以。",
+      "修复了电脑上移动地图时标记消失、小地图追踪到错误位置的问题。",
+      "删除了 370 处不该有的地点。之前混进了假的思维图钉，现在只保留真正的 35 处。",
+      "可以从 12 个城区中选择查看，还新增了 5 个面板主题。"
+     ]
+    ],
+    [
+     "鸣潮",
+     [
+      "加入了 4.0 新联邦的地图和地点!!",
+      "面板新增 <b>成就标签页</b>，可以勾选已达成的成就。",
+      "删除了 155 处实际不会出现的活动用宝箱。"
+     ]
+    ],
+    [
+     "标记与记录",
+     [
+      "其他人反馈的\"遗漏地点\"现在也会显示在应用地图上。还在确认中的地点带有黄点。",
+      "有些资源平时会刷新，但个别地点只能拿一次，这些地点现在带有 <b>\"1\"标记</b>。可以在设置中隐藏。(目前只有原神和鸣潮)",
+      "可以把其他地图网站的记录搬过来。每个游戏支持的网站不同，点设置里的导入按钮就能看到方法。"
+     ]
+    ],
+    [
+     "电脑",
+     [
+      "有人反馈打开 Byeolji 后显示器会熄灭又亮起，所以改了读取画面的方式。(在我的电脑上没能重现，如果还会这样，请一定告诉我!)",
+      "修复了面板有时被推到屏幕中间的问题。",
+      "修复了打开\"在录屏和截图中显示\"时标记自己漂移的问题。",
+      "被 Lossless Scaling 的窗口挡住时，会重新回到最上层。"
+     ]
+    ],
+    [
+     "安卓 (测试版)",
+     [
+      "修复了窗口调得太透明后点不动、无法调回来的问题。现在在应用设置里也能调整不透明度。",
+      "窗口按钮变大了，把窗口缩小后按钮也不会被截断。",
+      "修复了用手柄玩原神时识别不到地图的问题。"
+     ]
+    ],
+    [
+     "使用说明",
+     [
+      "第一个画面和面板里加入了更详细的使用说明。嫌麻烦的话直接跳过就行!"
+     ]
+    ]
+   ],
+   "zh-tw": [
+    [
+     "支援崩壞：星穹鐵道了!! (測試版)",
+     [
+      "現在第一個畫面也可以選擇 <b>崩壞：星穹鐵道</b> 了。收錄了 674 張地圖、約 5,500 處資源。",
+      "不管是電腦還是 Android，在遊戲裡打開地圖，標記就會直接顯示在上面。切換樓層也會跟著變!",
+      "地圖實在太多，我還沒能全部走過一遍ㅠ 如果有標記位置怪怪的，請一定要告訴我!"
+     ]
+    ],
+    [
+     "白銀之城",
+     [
+      "Android 也能用 <b>即時追蹤</b> 了!! 下水道和室內也可以。",
+      "修正了電腦上移動地圖時標記消失、小地圖追蹤到錯誤位置的問題。",
+      "刪除了 370 處不該有的地點。之前混進了假的思維圖釘，現在只保留真正的 35 處。",
+      "可以從 12 個城區中選擇查看，也新增了 5 個面板主題。"
+     ]
+    ],
+    [
+     "鳴潮",
+     [
+      "加入了 4.0 新聯邦的地圖和地點!!",
+      "面板新增 <b>成就分頁</b>，可以勾選已達成的成就。",
+      "刪除了 155 處實際上不會出現的活動用寶箱。"
+     ]
+    ],
+    [
+     "標記與紀錄",
+     [
+      "其他人回報的「遺漏地點」現在也會顯示在應用程式的地圖上。還在確認中的地點會有黃點。",
+      "有些資源平常會重生，但個別地點只能拿一次，這些地點現在有 <b>「1」標記</b>。可以在設定中隱藏。(目前只有原神和鳴潮)",
+      "可以把其他地圖網站的紀錄搬過來。每個遊戲支援的網站不同，按設定裡的匯入按鈕就能看到方法。"
+     ]
+    ],
+    [
+     "電腦",
+     [
+      "有人回報打開 Byeolji 後螢幕會熄滅又亮起，所以改了讀取畫面的方式。(在我的電腦上沒能重現，如果還會這樣，請一定要告訴我!)",
+      "修正了面板有時被推到畫面中間的問題。",
+      "修正了開啟「在錄影和截圖中顯示」時標記自己漂移的問題。",
+      "被 Lossless Scaling 的視窗擋住時，會重新回到最上層。"
+     ]
+    ],
+    [
+     "Android (測試版)",
+     [
+      "修正了視窗調得太透明後點不動、無法調回來的問題。現在在應用程式設定裡也能調整不透明度。",
+      "視窗按鈕變大了，把視窗縮小後按鈕也不會被截斷。",
+      "修正了用手把玩原神時辨識不到地圖的問題。"
+     ]
+    ],
+    [
+     "使用說明",
+     [
+      "第一個畫面和面板裡加入了更詳細的使用說明。嫌麻煩的話直接跳過就好!"
+     ]
+    ]
+   ],
+   "pt": [
+    [
+     "Agora com suporte a Honkai: Star Rail!! (beta)",
+     [
+      "Agora também dá para escolher <b>Honkai: Star Rail</b> na primeira tela. São 674 mapas e cerca de 5.500 locais.",
+      "No PC e no Android, abra o mapa no jogo e os marcadores aparecem direto em cima dele. Eles acompanham até quando você muda de andar!",
+      "São tantos mapas que ainda não consegui visitar todos ㅠ Se algum marcador estiver em um lugar estranho, me avise, por favor!"
+     ]
+    ],
+    [
+     "Silver Palace",
+     [
+      "O <b>Rastreamento ao vivo</b> agora funciona no Android também!! Inclusive nos esgotos e em áreas internas.",
+      "No PC, corrigi os marcadores que sumiam ao mover o mapa e o minimapa que seguia o lugar errado.",
+      "Removi 370 locais que não deveriam estar lá. Havia Pontos de Cognição falsos no meio, e agora só ficaram os 35 verdadeiros.",
+      "Dá para escolher entre 12 distritos da cidade, e há 5 novos temas para o painel."
+     ]
+    ],
+    [
+     "Wuthering Waves",
+     [
+      "Adicionei o mapa e os locais da Nova Federação da 4.0!!",
+      "O painel agora tem uma <b>aba de conquistas</b>. Você pode marcar as que já completou.",
+      "Removi 155 baús de evento que não aparecem de verdade."
+     ]
+    ],
+    [
+     "Marcadores e registros",
+     [
+      "Os \"locais que faltam\" enviados por outras pessoas agora aparecem no mapa do app também. Os que ainda estão em verificação têm um ponto amarelo.",
+      "Alguns recursos normalmente reaparecem, mas não em certos locais. Esses locais agora têm um <b>selo \"1\"</b>. Dá para ocultá-los nas configurações. (Por enquanto, só em Genshin Impact e Wuthering Waves)",
+      "Dá para trazer o seu progresso de outros sites de mapa. Os sites compatíveis mudam conforme o jogo, então toque no botão de importar nas configurações para ver como fazer."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Algumas pessoas relataram que o monitor apagava e acendia com o Byeolji aberto, então mudei a forma de ler a tela. (Não consegui reproduzir no meu PC, então, se ainda acontecer, me avise, por favor!)",
+      "Corrigi o painel que às vezes era empurrado para o meio da tela.",
+      "Corrigi os marcadores que se moviam sozinhos com \"Mostrar em gravações e capturas de tela\" ativado.",
+      "Se uma janela do Lossless Scaling cobrir o Byeolji, ele volta para cima."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Corrigi as janelas que paravam de responder ao toque quando ficavam transparentes demais, sem dar para voltar atrás. Agora também dá para mudar a opacidade nas configurações do app.",
+      "Os botões da janela ficaram maiores e não são mais cortados quando você diminui a janela.",
+      "Corrigi o mapa que não era reconhecido ao jogar Genshin Impact com controle."
+     ]
+    ],
+    [
+     "Guia de uso",
+     [
+      "Coloquei guias mais detalhados na primeira tela e no painel. Se der preguiça, é só pular!"
+     ]
+    ]
+   ],
+   "ru": [
+    [
+     "Теперь поддерживается Honkai: Star Rail!! (бета)",
+     [
+      "На первом экране теперь можно выбрать и <b>Honkai: Star Rail</b>. Внутри 674 карты и около 5 500 точек.",
+      "И на ПК, и на Android: откройте карту в игре, и метки появятся прямо поверх неё. При смене этажа они тоже следуют за картой!",
+      "Карт так много, что я ещё не успел обойти их все ㅠ Если какая-то метка стоит в странном месте, обязательно напишите!"
+     ]
+    ],
+    [
+     "Silver Palace",
+     [
+      "<b>Отслеживание</b> теперь работает и на Android!! В том числе в канализации и в помещениях.",
+      "На ПК исправлено исчезновение меток при перемещении карты и слежение миникарты не за тем местом.",
+      "Удалено 370 точек, которых там быть не должно. Среди них были ложные аннотации, теперь остались только 35 настоящих.",
+      "Можно выбрать один из 12 районов города, а для панели появилось 5 новых тем."
+     ]
+    ],
+    [
+     "Wuthering Waves",
+     [
+      "Добавлены карта и точки New Federation из версии 4.0!!",
+      "В панели появилась <b>вкладка достижений</b>. Можно отмечать выполненные.",
+      "Удалено 155 сундуков для событий, которые на самом деле не появляются."
+     ]
+    ],
+    [
+     "Метки и записи",
+     [
+      "«Недостающие места», о которых сообщили другие люди, теперь видны и на карте в приложении. Места, которые ещё проверяются, отмечены жёлтой точкой.",
+      "Некоторые ресурсы обычно появляются снова, но в отдельных местах — только один раз. Такие места теперь отмечены <b>значком «1»</b>. Их можно скрыть в настройках. (Пока только в Genshin Impact и Wuthering Waves)",
+      "Можно перенести прогресс с других сайтов с картами. Для каждой игры список сайтов свой, поэтому нажмите кнопку импорта в настройках, и там будет инструкция."
+     ]
+    ],
+    [
+     "ПК",
+     [
+      "Поступали сообщения, что при запущенном Byeolji монитор гаснет и включается снова, поэтому я изменил способ чтения экрана. (На моём ПК повторить это не удалось, так что если проблема осталась, обязательно напишите!)",
+      "Исправлено: панель иногда сдвигалась к середине экрана.",
+      "Исправлено: метки сами уплывали при включённом «Показывать на записи и скриншотах».",
+      "Если окно Lossless Scaling закрывает Byeolji, он снова поднимается наверх."
+     ]
+    ],
+    [
+     "Android (бета)",
+     [
+      "Исправлено: слишком прозрачное окно переставало реагировать на касания, и вернуть его было нельзя. Непрозрачность теперь можно менять и в настройках приложения.",
+      "Кнопки окна стали крупнее и больше не обрезаются, если уменьшить окно.",
+      "Исправлено: карта не распознавалась при игре в Genshin Impact с геймпадом."
+     ]
+    ],
+    [
+     "Подсказки",
+     [
+      "На первом экране и в панели появились более подробные подсказки. Если лень читать, их можно сразу пропустить!"
+     ]
+    ]
+   ],
+   "id": [
+    [
+     "Honkai: Star Rail sekarang didukung!! (beta)",
+     [
+      "Sekarang kamu juga bisa memilih <b>Honkai: Star Rail</b> di layar pertama. Isinya 674 peta dan sekitar 5.500 lokasi.",
+      "Di PC maupun Android, buka peta di dalam game dan penanda langsung muncul di atasnya. Pindah lantai pun tetap mengikuti!",
+      "Petanya banyak sekali, jadi aku belum sempat mengunjungi semuanya ㅠ Kalau ada penanda di tempat yang aneh, tolong kabari ya!"
+     ]
+    ],
+    [
+     "Silver Palace",
+     [
+      "<b>Pelacakan langsung</b> sekarang bisa dipakai di Android juga!! Termasuk di saluran bawah tanah dan di dalam ruangan.",
+      "Di PC, memperbaiki penanda yang hilang saat peta digeser dan minimap yang mengikuti tempat yang salah.",
+      "Menghapus 370 lokasi yang seharusnya tidak ada. Ada Cognito Pin palsu yang tercampur, dan sekarang hanya tersisa 35 yang asli.",
+      "Kamu bisa memilih dari 12 distrik kota, dan ada 5 tema panel baru."
+     ]
+    ],
+    [
+     "Wuthering Waves",
+     [
+      "Menambahkan peta dan lokasi New Federation dari versi 4.0!!",
+      "Panel sekarang punya <b>tab pencapaian</b>. Kamu bisa mencentang yang sudah selesai.",
+      "Menghapus 155 peti event yang sebenarnya tidak muncul."
+     ]
+    ],
+    [
+     "Penanda dan catatan",
+     [
+      "\"Lokasi yang belum ada\" yang dilaporkan orang lain sekarang juga muncul di peta aplikasi. Yang masih diperiksa punya titik kuning.",
+      "Ada sumber daya yang biasanya muncul lagi, tetapi di lokasi tertentu hanya sekali. Lokasi itu sekarang punya <b>lencana \"1\"</b>. Kamu bisa menyembunyikannya di pengaturan. (Untuk saat ini hanya di Genshin Impact dan Wuthering Waves)",
+      "Kamu bisa memindahkan progres dari situs peta lain. Situs yang didukung berbeda untuk tiap game, jadi tekan tombol impor di pengaturan untuk melihat caranya."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Ada laporan monitor mati lalu menyala lagi saat Byeolji berjalan, jadi aku mengubah cara membaca layar. (Di PC-ku masalah ini tidak bisa muncul, jadi kalau masih terjadi, tolong kabari ya!)",
+      "Memperbaiki panel yang kadang terdorong ke tengah layar.",
+      "Memperbaiki penanda yang bergeser sendiri saat \"Tampilkan di rekaman dan tangkapan layar\" aktif.",
+      "Kalau jendela Lossless Scaling menutupi Byeolji, Byeolji akan kembali ke paling atas."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Memperbaiki jendela yang tidak merespons sentuhan saat terlalu transparan sehingga tidak bisa dikembalikan. Opasitas sekarang juga bisa diubah di pengaturan aplikasi.",
+      "Tombol jendela dibuat lebih besar dan tidak lagi terpotong saat jendela dikecilkan.",
+      "Memperbaiki peta yang tidak dikenali saat bermain Genshin Impact dengan gamepad."
+     ]
+    ],
+    [
+     "Panduan penggunaan",
+     [
+      "Menambahkan panduan yang lebih rinci di layar pertama dan panel. Kalau malas, langsung lewati saja!"
+     ]
+    ]
+   ],
+   "es": [
+    [
+     "¡¡Ya es compatible con Honkai: Star Rail!! (beta)",
+     [
+      "Ahora también puedes elegir <b>Honkai: Star Rail</b> en la primera pantalla. Incluye 674 mapas y unos 5.500 puntos.",
+      "Tanto en PC como en Android, abre el mapa en el juego y los marcadores aparecen justo encima. ¡También te siguen cuando cambias de planta!",
+      "Hay tantos mapas que todavía no he podido visitarlos todos ㅠ Si algún marcador está en un sitio raro, ¡avísame, por favor!"
+     ]
+    ],
+    [
+     "Silver Palace",
+     [
+      "¡¡El <b>Seguimiento en vivo</b> ya funciona también en Android!! Incluso en las alcantarillas y en interiores.",
+      "En PC, he corregido los marcadores que desaparecían al mover el mapa y el minimapa que seguía un lugar equivocado.",
+      "He quitado 370 puntos que no debían estar. Había Pines de Cognito falsos mezclados, y ahora solo quedan los 35 reales.",
+      "Puedes elegir entre 12 distritos de la ciudad, y hay 5 temas nuevos para el panel."
+     ]
+    ],
+    [
+     "Wuthering Waves",
+     [
+      "¡¡He añadido el mapa y los puntos de la Nueva Federación de la 4.0!!",
+      "El panel ahora tiene una <b>pestaña de logros</b>. Puedes marcar los que ya has completado.",
+      "He quitado 155 cofres de evento que en realidad no aparecen."
+     ]
+    ],
+    [
+     "Marcadores y registros",
+     [
+      "Los \"lugares que faltan\" que envían otras personas ahora también se ven en el mapa de la app. Los que aún se están comprobando llevan un punto amarillo.",
+      "Algunos recursos normalmente reaparecen, pero en ciertos puntos no. Esos puntos ahora llevan una <b>insignia \"1\"</b>. Puedes ocultarlos en los ajustes. (Por ahora, solo en Genshin Impact y Wuthering Waves)",
+      "Puedes traer tu progreso de otros sitios de mapas. Los sitios compatibles dependen del juego, así que pulsa el botón de importar en los ajustes para ver cómo hacerlo."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Algunas personas avisaron de que el monitor se apagaba y se encendía con Byeolji abierto, así que he cambiado la forma de leer la pantalla. (En mi PC no he podido reproducirlo, así que si te sigue pasando, ¡avísame, por favor!)",
+      "He corregido que el panel a veces se desplazara hacia el centro de la pantalla.",
+      "He corregido que los marcadores se movieran solos con \"Mostrar en grabaciones y capturas\" activado.",
+      "Si una ventana de Lossless Scaling tapa Byeolji, vuelve a ponerse encima."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "He corregido que las ventanas demasiado transparentes dejaran de responder al tacto y no se pudieran recuperar. Ahora la opacidad también se puede cambiar en los ajustes de la app.",
+      "Los botones de la ventana son más grandes y ya no se cortan al reducirla.",
+      "He corregido que no se reconociera el mapa al jugar a Genshin Impact con mando."
+     ]
+    ],
+    [
+     "Guía de uso",
+     [
+      "He puesto guías más detalladas en la primera pantalla y en el panel. Si te da pereza, ¡sáltatelas y listo!"
+     ]
+    ]
+   ]
+  }
+ }
+}

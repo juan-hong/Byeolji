@@ -1,0 +1,159 @@
+---
+// 게임 소개: 지도에 있는 것, 사용법, 제보, 기록. 지도 페이지는 화면을 꽉 채워서 글은 여기 둠
+import Base from '../layouts/Base.astro';
+import Top from '../components/Top.astro';
+import FootLinks from '../components/FootLinks.astro';
+import { siteT, pageT } from '../lib/i18n';
+import { HTML_LANG, localizeLinks, pageHref } from '../lib/langs';
+import { statsOf, textOf } from '../lib/pages';
+import type { Game } from '../lib/api';
+
+const { lang, game } = Astro.props as { lang: string; game: Game };
+const page = `/${game}/`;
+const L = (p: string) => pageHref(lang, p);
+const t = siteT(lang);
+const name = pageT(lang, 'home')(game);
+const x = textOf(lang);
+const c = x.common;
+const g = x.games[game]!;
+const st = statsOf(game);
+const num = (n: number) => n.toLocaleString(HTML_LANG[lang] ?? lang);
+const fill = (s: string) => s.replace(/\{([nkrm])\}/g, (_, k: 'n' | 'k' | 'r' | 'm') => num(st[k]));
+const html = (s: string) => localizeLinks(lang, s);
+const POS = { genshin: '52% 40%', wuwa: '50% 22%', hsr: '55% 22%', silver: '55% 30%' }[game];
+// 시트를 끌어 보는 미리보기는 원신·명조 그림만 있음
+const hero = ({ genshin: { img: 'mond', key: 'hero' }, wuwa: { img: 'huanglong', key: 'hero.wuwa' } } as Record<string, { img: string; key: string }>)[game];
+const shots = game === 'genshin';
+const regionTitle = game === 'hsr' ? c.hPlanet : game === 'silver' ? c.hDistrict : c.hRegion;
+const uses = [
+  { h: c.hWeb, p: g.web, img: 'web-map', w: 800, ih: 500, alt: 'plat.web.alt' },
+  { h: c.hPc, p: g.pc, img: 'pc-minimap', w: 960, ih: 600, alt: 'plat.pc.alt' },
+  { h: c.hAnd, p: g.and, img: 'android-mond', w: 1280, ih: 717, alt: 'plat.and.alt' },
+];
+---
+<Base lang={lang} page={page} title={c.metaTitle.replace('{g}', name)} desc={g.lead}>
+<Fragment slot="head">
+<link rel="stylesheet" href="/site.css">
+<style is:inline>
+  .cover { position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: min(56vh, 440px); margin-top: 18px; padding: 32px;
+    border: 1px solid rgba(234, 227, 204, .26);
+    background: linear-gradient(180deg, rgba(11, 37, 46, .08) 15%, rgba(11, 37, 46, .95) 82%), var(--bg) var(--pos) / cover no-repeat; }
+  .cover h1 { margin: 0; font-size: clamp(36px, 6vw, 64px); }
+  .cover p { margin: 12px 0 0; max-width: 52ch; font-size: 18px; line-height: 1.65; }
+  .cover .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; max-width: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 4px; font-weight: 700; font-size: 18px; text-decoration: none;
+    border: 1.5px solid var(--gold); background: var(--gold); color: var(--gold-ink); transition: background .2s, color .2s, border-color .2s; }
+  .btn:hover { background: #F7CD6C; }
+  .btn.line { background: rgba(11, 37, 46, .7); color: var(--text); border-color: rgba(234, 227, 204, .45); }
+  .btn.line:hover { border-color: var(--gold); color: var(--gold); }
+
+  .body { line-height: 1.75; font-size: 16px; }
+  main.body > section:not(.survey) { padding-top: 64px; }
+  .body h2 { margin: 0 0 14px; }
+  .body p, .body li { max-width: 68ch; }
+  .body p { margin: 0 0 12px; }
+  .body p a, .body li a { color: #F7CD6C; }
+  .body ul { margin: 0 0 12px; }
+  .body kbd { padding: 1px .45em 2px; border-radius: 5px; background: #143C48; font: inherit; font-weight: 700; }
+  .body .survey { padding-top: 56px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 56px; align-items: start; }
+  .counts h3 { margin: 0 0 8px; }
+  .counts dl { margin: 0; }
+  .counts dl div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; border-bottom: 1px solid rgba(234, 227, 204, .13); }
+  .counts dd { margin: 0; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .use { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 18px 0; border-top: 1px solid rgba(234, 227, 204, .13); }
+  .use.pic { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 56px; }
+  .use h3 { margin: 0 0 6px; font-size: 20px; }
+  .use img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border: 1px solid rgba(234, 227, 204, .26); }
+  @media (max-width: 820px) {
+    .two, .use.pic { grid-template-columns: minmax(0, 1fr); }
+    .cover { padding: 22px 20px; min-height: 500px;
+      background: linear-gradient(180deg, rgba(11, 37, 46, 0) 18%, rgba(11, 37, 46, .92) 56%), var(--bg) var(--pos) / cover no-repeat; }
+    .cover .btn { flex: 1 1 auto; }
+  }
+</style>
+</Fragment>
+<div class="hub">
+  <Top lang={lang} />
+  <div class="cover" style={`--bg: url('/shots/game-${game}.webp'); --pos: ${POS}`}>
+    <h1>{name}</h1>
+    <p>{g.lead}</p>
+    <p class="acts">
+      <a class="btn" href={L(`/${game}/map/`)} data-i18n="hub.open" set:html={t('hub.open')}></a>
+      <a class="btn line" href={L('/download/')} data-i18n="hub.getapp" set:html={t('hub.getapp')}></a>
+    </p>
+  </div>
+</div>
+
+<main class="body">
+  <section>
+    <div class="two">
+      <div>
+        <h2>{c.hAbout}</h2>
+        <p>{fill(g.about)}</p>
+        <ul>{g.list.map((i) => <li>{i}</li>)}</ul>
+      </div>
+      <div class="counts">
+        <h3>{regionTitle}</h3>
+        <dl>{st.rows.map((r) => <div><dt>{r.names[lang] ?? r.names.en}</dt><dd>{num(r.n)}</dd></div>)}</dl>
+      </div>
+    </div>
+  </section>
+
+  {hero && <section class="survey">
+    <div class="sheet-frame">
+      <div class="ticks ticks-top" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span><span>F</span></div>
+      <div class="ticks ticks-left" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+      <div class="plate" id="plate">
+        <img class="map" src={`/shots/${hero.img}.webp`} loading="lazy" decoding="async" alt={t(hero.key + '.alt')} width="2956" height="1806">
+        <div class="film" id="film" aria-hidden="true">
+          <div class="markers" id="markers"></div>
+          <span class="reg reg-tr"></span><span class="reg reg-br"></span>
+        </div>
+        <div class="edge" id="edge" role="slider" tabindex="0" aria-label={t('hero.slider')} aria-valuemin="0" aria-valuemax="100" aria-valuenow="40">
+          <span class="knob" aria-hidden="true"><svg viewBox="-26 -26 52 52"><path d="M0-22 4.4-4.4 22 0 4.4 4.4 0 22-4.4 4.4-22 0-4.4-4.4z"/><circle r="3.6"/></svg></span>
+        </div>
+        <p class="pencil" aria-hidden="true" set:html={t('hero.drag')}></p>
+      </div>
+    </div>
+    <p class="caption" set:html={t(hero.key + '.caption')}></p>
+  </section>}
+
+  <section>
+    <h2>{c.hUse}</h2>
+    {uses.map((u) => <div class:list={['use', { pic: shots }]}>
+      <div><h3>{u.h}</h3><p set:html={u.p}></p></div>
+      {shots && <img src={`/shots/${u.img}.webp`} width={u.w} height={u.ih} loading="lazy" decoding="async" alt={t(u.alt)}>}
+    </div>)}
+    <p set:html={html(c.more)}></p>
+  </section>
+
+  <section>
+    <h2>{g.xt}</h2>
+    {g.x.map((p) => <p>{p}</p>)}
+  </section>
+
+  <section>
+    <h2>{c.hReport}</h2>
+    <p>{c.reportLead}</p>
+    <ul>{c.report.map((i) => <li set:html={i}></li>)}</ul>
+  </section>
+
+  <section>
+    <h2>{c.hProg}</h2>
+    <p>{c.prog}</p>
+    <p set:html={html(c.imp)}></p>
+    <p><a class="btn" href={L(`/${game}/map/`)} data-i18n="hub.open" set:html={t('hub.open')}></a></p>
+  </section>
+</main>
+
+<footer>
+  <p data-i18n="footer" set:html={t('footer')}></p>
+  <FootLinks lang={lang} />
+</footer>
+
+{hero && <script is:inline src={`/shots/${hero.img}.js`}></script>}
+<script is:inline src="/i18n.js"></script>
+<script is:inline src="/account/nav.js"></script>
+{hero && <script is:inline src="/site.js"></script>}
+</Base>

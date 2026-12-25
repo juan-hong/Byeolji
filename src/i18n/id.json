@@ -141,7 +141,9 @@
   "guide.tp2t": "Laporkan lokasi yang hilang",
   "guide.tp2": "Menemukan peti atau sumber daya yang tidak ada di peta? Pilih lokasinya, lampirkan foto, dan tambahkan sendiri.",
   "guide.tp3t": "Disetujui lewat suara",
-  "guide.tp3": "Periksa apakah foto dari pemain lain menunjukkan lokasi yang benar. 5 suara setuju menjadikannya foto penanda; 5 suara tidak setuju menghapusnya. Kamu bisa memilih 3 hari setelah mendaftar."
+  "guide.tp3": "Periksa apakah foto dari pemain lain menunjukkan lokasi yang benar. 5 suara setuju menjadikannya foto penanda; 5 suara tidak setuju menghapusnya. Kamu bisa memilih 3 hari setelah mendaftar.",
+  "nav.updates": "Riwayat pembaruan",
+  "nav.making": "Cara Byeolji dibuat"
  },
  "home": {
   "download": "Unduh",
@@ -411,7 +413,8 @@
   "tour6": "Ganti ke peta atau area yang ingin dilihat di sini.",
   "tour7T": "Simpan progres",
   "tour7": "Masuk untuk menyinkronkan tempat yang ditemukan dan favorit dengan aplikasi PC dan Android. Tanpa masuk pun tetap tersimpan di browser ini.",
-  "moveRecord": "Pindahkan progres dari peta lain"
+  "moveRecord": "Pindahkan progres dari peta lain",
+  "gameGuide": "Panduan lengkap: cara pakai dan melapor"
  },
  "account": {
   "admin": "Admin",

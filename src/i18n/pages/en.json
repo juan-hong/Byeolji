@@ -1,0 +1,96 @@
+{
+ "common": {
+  "metaTitle": "{g} map and guide · Byeolji",
+  "hAbout": "What's on the map",
+  "hUse": "How to use it",
+  "hWeb": "Web map",
+  "hPc": "PC",
+  "hAnd": "Android",
+  "more": "For a step-by-step version, see the <a href=\"/guide/\">guide page</a>.",
+  "hReport": "How to report a spot",
+  "reportLead": "The people who use the map help fix it. You need to sign in to upload photos and vote.",
+  "report": [
+   "<b>A spot that isn't on the map:</b> on the web map, press “Report a missing spot”, pick the place and category, and attach a photo of it. It shows up right away as a “Pending” marker.",
+   "<b>A spot that's hard to find:</b> open the marker and leave a photo with a short note. It helps the next person who gets stuck there.",
+   "<b>Checking photos:</b> vote on whether other people's photos show the right place. You can vote once your account is 3 days old.",
+   "<b>You went there and found nothing:</b> send a screenshot with the in-game map visible to <a href=\"mailto:support@byeolji.app\">support@byeolji.app</a>."
+  ],
+  "hProg": "Marking spots and keeping your progress",
+  "prog": "Mark what you've found, turn on “Hide found spots”, and only what's left stays on the map. Without signing in, your progress stays on that device. Once you sign in, web, PC and Android share the same progress.",
+  "imp": "You can also bring over progress you marked on another map site. Supported sites and steps are on the <a href=\"/import/\">import page</a>.",
+  "hRegion": "Spots per region",
+  "hPlanet": "Spots per world",
+  "hDistrict": "Spots per district"
+ },
+ "games": {
+  "genshin": {
+   "lead": "Find Teyvat's chests, Oculi, local specialties and enemies right on top of the in-game map.",
+   "about": "The map has {n} spots in {k} categories across {r} regions. Separate areas such as Enkanomiya, The Chasm and Frost Moon are in the map picker in the panel. Places with several floors, like caves, are drawn floor by floor, so chests above and below don't get mixed up.",
+   "list": ["Statues of The Seven, Teleport Waypoints and Domains", "Chests, Oculi and chests locked behind puzzles", "Local specialties, ores, cooking ingredients, wood and fish", "Where common and elite enemies appear", "Viewpoints, animals and quest spots"],
+   "web": "Turn on resource cards in the left panel, then click a marker to mark it as found. A marker with a number is a group of spots, and clicking it zooms in. When you're farming a specialty, press the star on its card to keep it in your favorites.",
+   "pc": "Pick Genshin Impact in Byeolji and open the big map (M) in the game. Markers appear over the big map and the minimap, and they follow as you drag or zoom. Hold <kbd>Ctrl</kbd> and click a marker to mark it as found. The big map is recognized when you play with a controller too.",
+   "and": "Live tracking recognizes the in-game map and puts markers on it. Floating mode keeps a small map window over the game that you move yourself. When you share your screen, choose to share one app and pick Genshin Impact.",
+   "xt": "Markers with a “1” badge",
+   "x": ["Most enemies and gatherables in Genshin Impact come back after a while. Some spots of the same kind don't: once you defeat or pick them, they're gone. Byeolji puts a “1” badge only on those.", "Things you always get just once, such as chests and Oculi, have no badge. If you're planning a daily route, turn on “Hide one-time spots” in the settings and only the ones that respawn stay."]
+  },
+  "wuwa": {
+   "lead": "Find Solaris-3's Supply Chests, Tidal Heritages, ascension materials and enemies right on top of the in-game map.",
+   "about": "The map has {n} spots in {k} categories across {r} regions, including the new area, New Federation. Separate areas such as Tethys' Deep and Avinoleum are in the map picker in the panel.",
+   "list": ["Resonance Nexuses and Resonance Beacons", "Supply Chests and Tidal Heritages, split by tier", "Resonator ascension materials, ores and plants", "Enemies and combat spots", "Puzzles, Sonance Caskets and other things to explore"],
+   "web": "Turn on cards in the left panel and click a marker to mark it as found. Chests and Tidal Heritages have their own color, icon and card for each tier, so you can go for the best ones first.",
+   "pc": "Pick Wuthering Waves in Byeolji and open the big map in the game. Markers appear over the big map and the minimap, and underground floors are told apart. Hold <kbd>Ctrl</kbd> and click a marker to mark it as found. There are also themes for Jinzhou, Rinascita, Lahai-Roi, Black Shores and Resonance.",
+   "and": "Both live tracking and floating mode work. To mark spots by tapping during live tracking, turn on Check mode in the panel. Turn it off and your taps go to the game again.",
+   "xt": "Achievements and chests",
+   "x": ["The Wuthering Waves map has an Achievements tab. You can browse achievements by group and tick off the ones you've done. They're counted separately from found spots.", "When chests of different tiers overlap in the same place, only the highest tier is shown. Chests that only exist during events and never appear otherwise were removed. That's why the chest count can differ a little from other maps."]
+  },
+  "hsr": {
+   "lead": "Find treasures, readables and enemies from the Astral Express to Amphoreus, on maps split by area and floor.",
+   "about": "There are {n} spots in {k} categories on {m} maps, grouped into {r} worlds and places including the Astral Express. Star Rail has a separate map for every area and floor, so Byeolji is split the same way as the game.",
+   "list": ["Visible, hidden and puzzle treasures", "Books and other readables", "Enemies and Echoes of War", "Landmarks such as Space Anchors and shops", "Calyxes and other challenges that give materials"],
+   "web": "Press the map name at the top of the panel, pick a world, then pick an area. You can also search by area name. If an area has several floors, switch them with the buttons on the right side of the map.",
+   "pc": "Pick Star Rail in Byeolji and open the map in the game. Byeolji recognizes the area you're looking at and puts markers on it. When you change floors in the game, the markers change with it.",
+   "and": "Live tracking recognizes the in-game map and follows the floor too. In floating mode you pick the area yourself in a small map window. Both are in beta.",
+   "xt": "Finishing one area at a time",
+   "x": ["Most treasures in Star Rail can only be opened once. Instead of jumping between areas, it's easier to pick one, turn on all the treasure cards, and mark each one until no markers are left.", "There are so many maps that the developer hasn't been able to visit every area in person. If you see a marker on the wrong floor or in an odd place, please send a report."]
+  },
+  "silver": {
+   "lead": "Find Resource Recycle spots, Lost Packages, Perilous Personages and gatherables in Silver Palace, from the streets to interiors and sewers.",
+   "about": "The map has {n} spots in {k} categories across {r} city districts. Besides the street map, there are {m} separate maps for interiors and sewers. You can also pick one district and see only the spots inside it.",
+   "list": ["Resource Recycle and Lost Packages", "Mini Enigmas, Borough Blitzes and Perilous Personages", "Cognito Pins for fast travel", "Silverdrips, Wooden Crates and Readables", "Air Ducts and gatherables"],
+   "web": "Turn on cards in the left panel and click a marker to mark it as found. Use the map picker to switch between the surface, interiors and sewers. If you can't find a spot on the street, it may be inside a building or in the sewers.",
+   "pc": "Pick Silver Palace in Byeolji and open the big map in the game. The minimap in this game spins with your view, and Byeolji turns the markers with it to keep them in place.",
+   "and": "Live tracking works on the streets, indoors and in the sewers. Floating mode, a small map window over the game, works too. Both are in beta.",
+   "xt": "Going district by district",
+   "x": ["The city is dense, so markers overlap if you turn on every category at once. Try picking one district and starting with Resource Recycle and Lost Packages. Unlock the Cognito Pins first and it's easy to come back.", "Version 1.1.1 removed 370 spots that were wrong. If a place you marked earlier is gone, it may be one of those. Your progress on the remaining spots hasn't changed."]
+  }
+ },
+ "updates": {
+  "title": "Update history",
+  "desc": "What changed in every version of Byeolji since 1.0.0: supported games, map data, and the PC and Android apps.",
+  "lead": "Here's what changed in each version. Map data is updated separately, and more often than the app.",
+  "all": "Installers and full notes are on <a href=\"https://github.com/juan-hong/Byeolji/releases\">GitHub Releases</a>.",
+  "first": "First release. Shows resource markers over the big map and minimap of Genshin Impact on PC."
+ },
+ "making": {
+  "title": "How Byeolji is made",
+  "desc": "How spots on the Byeolji map are collected and checked, how the app finds your position from the game screen, and how reports reach the map.",
+  "lead": "Byeolji is made by one university student who loves games. It started because leaving the game every time to look up a resource was a hassle. This page explains how spots get onto the map and how they get fixed.",
+  "s": [
+   ["Adding spots", "When a game updates, I gather the maps and spots for the new area and convert them to Byeolji's coordinates. Every game stores positions differently, so I first line up several spots whose location is already known, then move the rest.", "Before adding anything, I compare the counts with the previous data. If a category suddenly shrinks or grows a lot, I stop and find out why. Every spot gets its own number, and that number never changes. That's why your progress doesn't jump to the wrong place when the map is updated."],
+   ["The time the data was wrong", "Being in the data doesn't make a spot right. While preparing 1.1.1, I noticed that none of the Cognito Pins in Silver Palace matched the game. A different table had been read as pins. I checked every category again for the same mistake, and removed 370 spots in total, including duplicates and places that don't appear in the game. The 35 real pins were already there under another name, so I corrected the name.", "In Wuthering Waves, I removed 155 chests that only exist for events. In the other direction, 1.0.8 filled in missing Supply Chests and took the count from 2,293 to 2,969. Version 1.0.9 fixed two maps that had been swapped."],
+   ["How markers land on the game", "The app compares the map on your game screen with the map Byeolji has. It looks for many distinctive patterns, like bends in a road or corners of buildings, and pairs them up. That tells it which part of the map you're looking at and how far you've zoomed. Then it draws the markers to match.", "All of this happens on your device. Your game screen isn't sent anywhere. Byeolji doesn't read game files or memory, and it will never have a feature that plays for you."],
+   ["How a report reaches the map", "When someone reports a missing spot on the web map, it appears right away with its photo as a “Pending” marker. In the app it has a yellow dot. Other people look at the photo and vote on whether the location is right.", "A photo added to a marker becomes that marker's photo at 5 votes for, and is taken down at 5 votes against. To prevent abuse, only accounts older than 3 days can vote. Before a photo is uploaded, the area showing your UID is covered, and the location data and device name in the file are removed."],
+   ["What's still missing", "Working alone, I haven't been able to visit every region of all four games. Right after a new area comes out, some spots may be missing. Markers can also be off on screen sizes or devices I haven't seen.", "If something looks wrong, write to <a href=\"mailto:support@byeolji.app\">support@byeolji.app</a>. The game, the region and one screenshot make it much faster to fix. Fixes are listed in the <a href=\"/updates/\">update history</a>."]
+  ]
+ },
+ "faq": [
+  ["I get a warning when I install it.", "Byeolji is a free program made by one person and has no code signature, so Windows shows a warning. Only download the installer from this site or the official GitHub. The <a href=\"/download/\">download page</a> shows how to get past the warning."],
+  ["I don't see any markers on PC.", "First check that the big map is open in the game and that at least one resource card is on in the panel. <kbd>F6</kbd> turns markers on and off, and <kbd>F7</kbd> opens and closes the panel."],
+  ["The markers are slightly off.", "Press <kbd>F8</kbd> to find the position again. If they're still off, run “Check the files” from the game card on the first screen. If it only happens in one region, please email a screenshot."],
+  ["Byeolji doesn't show up in my recordings or screenshots.", "It's hidden from them by default. Turn on “Show in recordings and screenshots” in the settings."],
+  ["Byeolji closes by itself on my phone.", "On devices without much memory, Android may close other apps while a game is running. Close apps you aren't using and open Byeolji again."],
+  ["I can't tap markers during live tracking.", "Normally your taps go to the game. Turn on Check mode in the panel and you can tap markers to mark them as found."],
+  ["My progress doesn't show on another device.", "Make sure you're signed in to the same account on both. Anything you marked without signing in stays only on that device."],
+  ["Does it work on iPhone?", "The app is only for Windows and Android. On iPhone and iPad you can use the web map in a browser."]
+ ]
+}

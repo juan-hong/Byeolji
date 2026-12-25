@@ -141,7 +141,9 @@
   "guide.tp2t": "Report a missing spot",
   "guide.tp2": "Found a chest or resource that is not on the map? Pick the spot, attach a photo and add it yourself.",
   "guide.tp3t": "Approved by votes",
-  "guide.tp3": "Check whether photos from other players show the right place. 5 agrees make it the marker photo; 5 disagrees remove it. You can vote once your account is 3 days old."
+  "guide.tp3": "Check whether photos from other players show the right place. 5 agrees make it the marker photo; 5 disagrees remove it. You can vote once your account is 3 days old.",
+  "nav.updates": "Update history",
+  "nav.making": "How Byeolji is made"
  },
  "home": {
   "download": "Download",
@@ -411,7 +413,8 @@
   "tour6": "Switch to the map or area you want to see here.",
   "tour7T": "Keep your progress",
   "tour7": "Sign in to sync your found spots and favorites with the PC and Android apps. Without signing in, they are still saved in this browser.",
-  "moveRecord": "Bring progress from another map"
+  "moveRecord": "Bring progress from another map",
+  "gameGuide": "Full guide: how to use it and report spots"
  },
  "account": {
   "admin": "Admin",

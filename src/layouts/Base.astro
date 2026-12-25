@@ -3,10 +3,12 @@
 import META from '../i18n/meta.json';
 import { HTML_LANG, HREFLANG, langsOf, url } from '../lib/langs';
 
-interface Props { lang: string; page: string }
+// title·desc 를 넘긴 페이지는 meta.json 안 봄 (글 페이지)
+interface Props { lang: string; page: string; title?: string; desc?: string }
 const { lang, page } = Astro.props;
-const m = (META as Record<string, any>)[page];
-const [title, desc] = m.text[lang];
+const m = (META as Record<string, any>)[page]
+  ?? { og: true, ogDescKo: Astro.props.desc, noindex: false, viewport: 'width=device-width, initial-scale=1', htmlAttrs: '', text: {} };
+const [title, desc] = Astro.props.title ? [Astro.props.title, Astro.props.desc] : m.text[lang];
 const ogDesc = lang === 'ko' ? m.ogDescKo : m.ogDescKo != null ? desc : null;
 const canonical = url(lang, page);
 const alts = langsOf(page);

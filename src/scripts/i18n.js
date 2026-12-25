@@ -23,6 +23,10 @@ window.I18N = __STRINGS__;
 
   window.t = (key) => (window.I18N[window.byeoljiLang] || {})[key] ?? ko[key] ?? '';
 
+  const PAGES = ['/', '/download/', '/guide/', '/import/', '/about/', '/updates/', '/making/', '/genshin/', '/wuwa/', '/hsr/', '/silver/', '/genshin/map/', '/wuwa/map/', '/hsr/map/', '/silver/map/', '/account/'];
+  // 명조는 ru·id 페이지 없음
+  const hrefOf = (lang, path) => (lang === 'ko' ? '' : '/' + (path.startsWith('/wuwa/') && (lang === 'ru' || lang === 'id') ? 'en' : lang)) + path;
+
   const apply = (lang) => {
     window.byeoljiLang = lang;
     document.documentElement.lang = ({ zh: 'zh-CN', 'zh-tw': 'zh-TW', pt: 'pt-BR' })[lang] || lang;
@@ -32,6 +36,12 @@ window.I18N = __STRINGS__;
       el.setAttribute(attr, window.t(key));
     });
     document.querySelectorAll('[data-only]').forEach((el) => { el.hidden = el.dataset.only !== lang; });
+    // 글 페이지는 언어마다 주소가 달라서, 번역해 보여 주는 루트 페이지는 링크도 맞춤
+    if (!pageLang) document.querySelectorAll('a[href^="/"]').forEach((el) => {
+      el.dataset.path ??= el.getAttribute('href');
+      const [path, hash] = el.dataset.path.split('#');
+      if (PAGES.includes(path)) el.setAttribute('href', hrefOf(lang, path) + (hash ? '#' + hash : ''));
+    });
     const sel = document.getElementById('lang');
     if (sel) sel.value = lang;
     document.dispatchEvent(new CustomEvent('langchange'));
@@ -43,9 +53,8 @@ window.I18N = __STRINGS__;
     try { localStorage.setItem('lang', next); } catch {}
     // 메인·다운로드·사용법·지도 페이지면 그 언어 주소로 이동 (한국어는 루트)
     const path = location.pathname.replace(/^\/(en|ja|zh-tw|zh|pt|ru|id|es)(?=\/)/, '');
-    if (['/', '/download/', '/guide/', '/import/', '/about/', '/genshin/map/', '/wuwa/map/', '/hsr/map/', '/silver/map/', '/account/'].includes(path)) {
-      const to = path === '/wuwa/map/' && (next === 'ru' || next === 'id') ? 'en' : next;
-      const target = (to === 'ko' ? '' : '/' + to) + path;
+    if (PAGES.includes(path)) {
+      const target = hrefOf(next, path);
       if (target !== location.pathname) { location.href = target + location.hash; return; }
     }
     apply(next);

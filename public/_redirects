@@ -2,31 +2,18 @@
 /map /genshin/map/ 301
 /map/ /genshin/map/ 301
 /map/* /genshin/map/:splat 301
-/genshin /genshin/map/ 301
-/genshin/ /genshin/map/ 301
 # 예전 PC 앱 소개 페이지 -> 메인 (내용은 메인과 /download/ 로 옮김)
 /app / 301
 /app/ / 301
 /app/* / 301
 # 명조는 ru·id 페이지 없음 (게임에 번역 없음) -> 영어
+/ru/wuwa /en/wuwa/ 301
+/ru/wuwa/ /en/wuwa/ 301
+/id/wuwa /en/wuwa/ 301
+/id/wuwa/ /en/wuwa/ 301
 /ru/wuwa/map/ /en/wuwa/map/ 301
 /ru/wuwa/map /en/wuwa/map/ 301
 /ru/wuwa/map/* /en/wuwa/map/:splat 301
 /id/wuwa/map/ /en/wuwa/map/ 301
 /id/wuwa/map /en/wuwa/map/ 301
 /id/wuwa/map/* /en/wuwa/map/:splat 301
-# 게임 이름만 친 주소 -> 지도
-/wuwa /wuwa/map/ 301
-/wuwa/ /wuwa/map/ 301
-/hsr /hsr/map/ 301
-/hsr/ /hsr/map/ 301
-/silver /silver/map/ 301
-/silver/ /silver/map/ 301
-/:lang/genshin /:lang/genshin/map/ 301
-/:lang/genshin/ /:lang/genshin/map/ 301
-/:lang/wuwa /:lang/wuwa/map/ 301
-/:lang/wuwa/ /:lang/wuwa/map/ 301
-/:lang/hsr /:lang/hsr/map/ 301
-/:lang/hsr/ /:lang/hsr/map/ 301
-/:lang/silver /:lang/silver/map/ 301
-/:lang/silver/ /:lang/silver/map/ 301

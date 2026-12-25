@@ -5,8 +5,9 @@ export type Lang = (typeof LANGS)[number];
 export const HTML_LANG: Record<string, string> = { zh: 'zh-CN', 'zh-tw': 'zh-TW', pt: 'pt-BR' };
 export const HREFLANG: Record<string, string> = { zh: 'zh-Hans', 'zh-tw': 'zh-Hant' };
 // 명조는 게임에 ru·id 번역 없음. 빠진 언어는 _redirects 가 /en/ 으로 보냄
-export const PAGE_LANGS: Record<string, readonly string[]> = { '/wuwa/map/': LANGS.filter((l) => l !== 'ru' && l !== 'id') };
-export const PAGES = ['/', '/download/', '/guide/', '/import/', '/about/', '/genshin/map/', '/wuwa/map/', '/hsr/map/', '/silver/map/', '/account/'];
+const NO_RU_ID = LANGS.filter((l) => l !== 'ru' && l !== 'id');
+export const PAGE_LANGS: Record<string, readonly string[]> = { '/wuwa/': NO_RU_ID, '/wuwa/map/': NO_RU_ID };
+export const PAGES = ['/', '/download/', '/guide/', '/import/', '/about/', '/updates/', '/making/', '/genshin/', '/wuwa/', '/hsr/', '/silver/', '/genshin/map/', '/wuwa/map/', '/hsr/map/', '/silver/map/', '/account/'];
 // sitemap 에서 뺄 페이지 (로그인 화면뿐, noindex)
 export const NO_INDEX = new Set(['/account/']);
 

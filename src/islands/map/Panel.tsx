@@ -102,6 +102,7 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
       <div id="view-about" className="view" hidden={view !== 'about'}>
         <div className="scroll pad">
           {back}
+          <p className="map-about"><a href={app.gameHref}>{t('gameGuide')}</a></p>
           <article className="map-about">{children}</article>
         </div>
       </div>
