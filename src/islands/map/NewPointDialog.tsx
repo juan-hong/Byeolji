@@ -2,12 +2,12 @@
 import { useEffect, useState } from 'react';
 import { PHOTO_TEXT_MAX, preparePhoto, submitPhoto } from '../../lib/photos';
 import type { App } from './MapApp';
-import { Ic } from './Panel';
+import { Ic, LoginHint } from './Panel';
 import { photoErr } from './PhotoDialog';
 
-type Props = { app: App; at: { x: number; y: number }; area: number; onClose: () => void; onSent: () => void };
+type Props = { app: App; at: { x: number; y: number }; area: number; place: string; onClose: () => void; onSent: () => void };
 
-export default function NewPointDialog({ app, at, area, onClose, onSent }: Props) {
+export default function NewPointDialog({ app, at, area, place, onClose, onSent }: Props) {
   const { t, account, game, data, cur, nameOf } = app;
   const cards = data ? data.cats.sections.flatMap((s) => s.cards) : [];
   const [label, setLabel] = useState<number>(cards[0]?.label_ids[0] ?? 0);
@@ -41,10 +41,10 @@ export default function NewPointDialog({ app, at, area, onClose, onSent }: Props
   return (
     <aside className="mk-panel" role="dialog" aria-label={t('newPointTitle')}>
       <header>
-        <div className="mk-tt"><b>{t('newPointTitle')}</b><small>{at.x}, {at.y}</small></div>
+        <div className="mk-tt"><b>{t('newPointTitle')}</b><small>{place}</small></div>
         <button className="ib" type="button" aria-label={t('close')} onClick={onClose}><Ic id="close" /></button>
       </header>
-      {!account.user ? <p className="hint">{t('photoLogin')}</p> : <>
+      {!account.user ? <LoginHint app={app} /> : <>
         <p className="hint">{t('newPointGuide')}</p>
         <select className="np-cat" value={label} onChange={(e) => setLabel(+e.target.value)} aria-label={t('newPointCat')}>
           {cards.map((c) => <option key={c.name} value={c.label_ids[0]}>{nameOf(c)}</option>)}

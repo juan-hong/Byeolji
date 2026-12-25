@@ -46,7 +46,7 @@
  },
  "/download/": {
   "og": true,
-  "ogDescKo": null,
+  "ogDescKo": "별지(Byeolji) 내려받기: Windows용 원신·명조·스타레일·실버 팰리스 지도 오버레이와 Android 앱, 권장 사양과 설치 가이드.",
   "noindex": false,
   "viewport": "width=device-width, initial-scale=1",
   "htmlAttrs": "",
@@ -225,8 +225,8 @@
   }
  },
  "/genshin/map/": {
-  "og": false,
-  "ogDescKo": null,
+  "og": true,
+  "ogDescKo": "원신 자원 위치 지도. 보물상자·눈동자·특산물 등 위치를 보고 획득한 곳을 체크하면 별지 PC·안드로이드 앱과 동기화됩니다.",
   "noindex": false,
   "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
   "htmlAttrs": " data-theme=\"d\"",
@@ -270,8 +270,8 @@
   }
  },
  "/wuwa/map/": {
-  "og": false,
-  "ogDescKo": null,
+  "og": true,
+  "ogDescKo": "명조: 워더링 웨이브 자원 위치 지도. 보물 상자·조석의 유산·소리 상자·채집물 등 위치를 보고 획득한 곳을 체크하면 별지 PC 앱과 동기화됩니다.",
   "noindex": false,
   "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
   "htmlAttrs": " data-theme=\"d\"",
@@ -315,8 +315,8 @@
   }
  },
  "/hsr/map/": {
-  "og": false,
-  "ogDescKo": null,
+  "og": true,
+  "ogDescKo": "붕괴: 스타레일 자원 위치 지도. 행성·지역·층별 지도에서 전리품·수수께끼·서적 위치를 보고 획득한 곳을 체크할 수 있습니다.",
   "noindex": false,
   "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
   "htmlAttrs": " data-theme=\"d\"",
@@ -360,8 +360,8 @@
   }
  },
  "/silver/map/": {
-  "og": false,
-  "ogDescKo": null,
+  "og": true,
+  "ogDescKo": "실버 팰리스 자원 위치 지도. 보물 상자·분실 소포·미니 퀴즈·LS 방울·채집물 위치를 보고 획득한 곳을 체크할 수 있습니다.",
   "noindex": false,
   "viewport": "width=device-width, initial-scale=1, viewport-fit=cover",
   "htmlAttrs": " data-theme=\"d\"",

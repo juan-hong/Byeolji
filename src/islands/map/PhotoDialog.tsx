@@ -6,7 +6,7 @@ import {
   type PendingEntry, type PhotoEntry,
 } from '../../lib/photos';
 import type { App } from './MapApp';
-import { Ic } from './Panel';
+import { Ic, LoginHint } from './Panel';
 import PhotoCard from './PhotoCard';
 
 type Props = {
@@ -106,7 +106,7 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
       }) : <p className="hint">{t('photoNone')}</p>}
 
       <h3>{t('photoSubmit')}</h3>
-      {!account.user ? <p className="hint">{t('photoLogin')}</p> : <>
+      {!account.user ? <LoginHint app={app} /> : <>
         <p className="hint">{t('photoGuide')}</p>
         <label className="ph-file outline"><Ic id="cam" /><span>{t('photoPick')}</span>
           <input type="file" accept="image/*" hidden onChange={(e) => pick(e.target.files?.[0])} /></label>

@@ -5,7 +5,7 @@ import {
   adminPhoto, adminPhotos, getPending, photoUrl, reportPhoto, votePhoto, type AdminPhoto, type Pending,
 } from '../../lib/photos';
 import type { App } from './MapApp';
-import { Ic } from './Panel';
+import { Ic, LoginHint } from './Panel';
 import PhotoCard from './PhotoCard';
 import { photoErr } from './PhotoDialog';
 
@@ -69,7 +69,7 @@ export default function VoteDialog({ app, onClose, onShow }: { app: App; onClose
           <button type="button" className={'chip' + (tab === 'vote' ? ' on' : '')} onClick={() => setTab('vote')}>{t('photoVerify')}</button>
           <button type="button" className={'chip' + (tab === 'admin' ? ' on' : '')} onClick={() => setTab('admin')}>{t('photoAdmin')}</button></div>}
         {tab === 'admin' && admin ? <AdminList app={app} nameOfPoint={nameOfPoint} /> : <>
-          <p className="hint">{t(account.user ? 'photoVerifyHint' : 'photoLogin')}</p>
+          {account.user ? <p className="hint">{t('photoVerifyHint')}</p> : <LoginHint app={app} />}
           {list && !items.length && <p className="hint">{t('photoVerifyEmpty')}</p>}
           {items.slice(0, n).map((e) => {
             return <PhotoCard key={e.id} t={t} src={photoUrl(list!.base, e)} e={{ ...e, s: 'p' }} up={e.u || 0} down={e.n || 0}

@@ -12,6 +12,8 @@
   document.getElementById('tab-win').addEventListener('click', () => showGuide('win'));
   document.getElementById('tab-and').addEventListener('click', () => showGuide('and'));
   if (location.hash === '#android' || /Android/i.test(navigator.userAgent)) showGuide('and');
+  // 폰으로 왔으면 폰용 앱 칸을 먼저
+  if (/Android/i.test(navigator.userAgent)) document.querySelector('.platforms').prepend(document.querySelector('.platform.sub'));
   const tr = (k) => (S[window.byeoljiLang] || {})[k] ?? ko[k];
   let apk = false;
   const apply = () => {

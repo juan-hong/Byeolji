@@ -44,7 +44,12 @@ def main(md, day):
     data = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {}
     ver = data.setdefault(Path(md).stem.lstrip('v'), {'date': day, 'text': {}})
     for name, block in re.findall(r'<summary><b>(.*?)</b></summary>(.*?)</details>', src, re.S):
-        ver['text'][NAMES[name]] = changes(block)
+        lang = NAMES[name]
+        if lang != 'ko':
+            # 번역문에 딸려 온 한글 낱자(ㅠ)는 외국인이 못 읽음
+            block = re.sub(r'\s*ㅠ+(\s*\))', r'\1', block)
+            block = re.sub(r'\s*ㅠ+\s*', '。' if lang in ('ja', 'zh', 'zh-tw') else '. ', block)
+        ver['text'][lang] = changes(block)
     OUT.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', encoding='utf-8', newline='\n')
 
 

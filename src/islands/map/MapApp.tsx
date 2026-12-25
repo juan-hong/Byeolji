@@ -34,6 +34,18 @@ const DEFAULTS: Settings = {
 };
 
 // 안내 봤음 표시. 게임 4개 공용이라 게임별 store 말고 따로
+// 패널이 지도를 덮는 화면 (map.css 와 같은 조건). 폰을 눕히면 넓어도 낮음
+const isNarrow = () => matchMedia('(max-width: 720px), (max-height: 500px)').matches;
+// 지점들을 담는 네모. 멀리 튄 몇 개 때문에 너무 넓어지지 않게 양끝 2%는 뺌
+const boxOf = (pts: Point[]): MapRect['rect'] => {
+  const span = (i: 2 | 3) => {
+    const v = pts.map((p) => p[i]).sort((a, b) => a - b), cut = Math.floor(v.length * .02);
+    const lo = v[cut], hi = v[v.length - 1 - cut], pad = Math.max((hi - lo) * .08, 200);
+    return [lo - pad, hi - lo + pad * 2];
+  };
+  const [x, w] = span(2), [y, h] = span(3);
+  return [x, y, w, h];
+};
 const TOUR_KEY = 'byeolji.tourDone';
 
 type Props = { game: Game; lang: string; str: Dict; unofficialKey: string; links: Links; children?: ReactNode };
@@ -147,11 +159,11 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       setCur(d.maps.find((m) => m.key === mapKey) || d.maps.find((m) => m.key === d.layout.default_map) || d.maps[0]);
       setData(d);
       // 처음 온 사람: 패널부터 (좁은 화면)
-      if (!loaded.cards.length && innerWidth <= 720) setPanelOpen(true);
+      if (!loaded.cards.length && isNarrow()) setPanelOpen(true);
       // 앱의 가져오기 버튼과 /import/ 안내 페이지가 여는 주소
       if (new URLSearchParams(location.search).has('import') && (sitesOf(game).length || codeSitesOf(game).length)) { setPanelOpen(false); setShot({ seen: new Set(), picks: new Set() }); }
       // 앱 사용법의 '웹 지도에서 추가하기' 버튼이 여는 주소
-      if (new URLSearchParams(location.search).has('new')) { setPanelOpen(false); setPicking(true); toast(t('newPointPick'), 5000); }
+      if (new URLSearchParams(location.search).has('new')) { setPanelOpen(false); setPicking(true); }
       getNotices().then(setNotices).catch((e) => console.warn('notices', e));
       getApproved(game).then(setPhotos);
     }).catch((e) => { console.warn(e); setLoadFailed(true); });
@@ -297,8 +309,64 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     if (region != null && data) {
       const p = data.all.find((x) => x[1] === region);
       const m = p && data.maps.find((x) => inMap(p, x));
-      if (m && m !== cur) showMap(m);
+      if (!m) return;
+      if (m !== cur) showMap(m);
+      goTo(data.all.filter((x) => x[1] === region && inMap(x, m)));
     }
+  };
+  // 지점들이 다 보이게 옮김. 지도가 바뀌는 중일 수 있어 조금 뒤에
+  const goTo = (pts: Point[]) => {
+    if (pts.length) setTimeout(() => mapApi.current?.fit(boxOf(pts)), 50);
+  };
+
+  // 검색으로 찾은 다른 지역 자원을 켜면 그 지역으로 감. 안 그러면 켜도 아무것도 안 보임
+  const toggleCard = (name: string) => {
+    const on = !s.cards.includes(name);
+    update('cards', (c) => flip(c, name));
+    if (!on || !data || !cur || panelRegion == null) return;
+    const card = data.byName.get(name)!;
+    if (cardPoints(data, card, panelRegion).length) return;
+    const all = cardPoints(data, card, null);
+    const m = all.some((p) => inMap(p, cur)) ? cur : data.maps.find((x) => all.some((p) => inMap(p, x)));
+    if (!m) return;
+    if (byMap) set('region', null);
+    else if (!s.regionAuto) { set('regionAuto', true); set('region', null); }
+    if (m !== cur) showMap(m);
+    goTo(all.filter((p) => inMap(p, m)));
+  };
+
+  // 로그인이 필요한 일: 계정 화면을 열고, 로그인하면 하던 일로 돌아감
+  const [loginAsk, setLoginAsk] = useState(0);
+  const afterLogin = useRef<(() => void) | null>(null);
+  const askLogin = (then?: () => void) => {
+    const photo = photoOf, at = newAt, votes = votesOpen;
+    afterLogin.current = then ?? (() => { if (isNarrow()) setPanelOpen(false); setPhotoOf(photo); setNewAt(at); setVotesOpen(votes); });
+    setPicking(false); setPhotoOf(null); setNewAt(null); setVotesOpen(false);
+    setPanelOpen(true);
+    setLoginAsk((n) => n + 1);
+    toast(t('photoLogin'), 4000);
+  };
+  useEffect(() => {
+    if (!account.user || !afterLogin.current) return;
+    const f = afterLogin.current;
+    afterLogin.current = null;
+    f();
+  }, [account.user]);
+  const beginPick = () => { setShot(null); setPicking(true); setPanelOpen(false); setPhotoOf(null); setNewAt(null); };
+  useEffect(() => {
+    if (!picking) return;
+    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setPicking(false); };
+    addEventListener('keydown', k);
+    return () => removeEventListener('keydown', k);
+  }, [picking]);
+  // 고른 자리의 지역 = 가장 가까운 지점의 지역
+  const areaAt = (x: number, y: number) => {
+    let best: Point | null = null, min = Infinity;
+    for (const p of data?.all ?? []) {
+      const d = (p[2] - x) ** 2 + (p[3] - y) ** 2;
+      if (p[1] != null && d < min && cur && inMap(p, cur)) { min = d; best = p; }
+    }
+    return best?.[1] ?? area ?? data?.cats.regions[0]?.area_id ?? 0;
   };
 
   const bulk = (name: string, collected: boolean) => {
@@ -366,13 +434,13 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     homeHref: links.home, guideHref: links.guide, importHref: links.import, gameHref: links.game, downloadHref: links.download,
     setRegion, showMap, bulk, toggleFav, changeLang,
     update, flip,
-    toggleCard: (name: string) => update('cards', (c) => flip(c, name)),
+    toggleCard, askLogin, loginAsk,
     clearCards: () => set('cards', []),
     panelOpen, setPanelOpen, account, invalidate: () => mapApi.current?.invalidate(),
     store, openVotes: () => setVotesOpen(true),
     toggleRecord: (id: number) => { const on = !progressRef.current.has(id); changeProgress(on ? [id] : [], on ? [] : [id]); },
     startTour: () => startTour(STEPS), touring: !!tour,
-    startPick: () => { setShot(null); setPicking(true); setPanelOpen(false); setPhotoOf(null); toast(t('newPointPick')); },
+    startPick: () => (account.user ? beginPick() : askLogin(beginPick)),
   };
 
   // 검증 창 '지도에서 보기': 그 지점 지도로 옮기고 확대
@@ -388,7 +456,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     if (byMap && s.region != null && s.region !== pt[7]) set('region', null);
     setVotesOpen(false);
     // 좁은 화면은 패널이 지도를 다 덮음
-    if (innerWidth <= 720) setPanelOpen(false);
+    if (isNarrow()) setPanelOpen(false);
     setTimeout(() => mapApi.current?.focus(pt), 50);
   };
 
@@ -400,20 +468,22 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       <MapView
         data={data} cur={cur} fitKey={fitKey} visible={shotView ?? visible} progress={shotDone} mk={s.mk} nameOf={nameOf} store={store}
         onToggle={shotView ? shotToggle : toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; }}
-        picking={picking} onPick={(x, y) => { if (!cur || !inMap([0, 0, x, y], cur)) return; setPicking(false); setNewAt({ x, y }); }}
+        picking={picking} onPick={(x, y) => { if (!cur || !inMap([0, 0, x, y], cur)) return; setPicking(false); if (account.user) setNewAt({ x, y }); else askLogin(() => { if (isNarrow()) setPanelOpen(false); setNewAt({ x, y }); }); }}
         photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} onMenu={(pt, card) => (shotView ? shotToggle(pt[0]) : setPhotoOf({ p: pt, card }))} selected={photoOf ? photoOf.p[0] : null}
       />
       {photoOf && <PhotoDialog app={app} point={photoOf.p[0]} title={nameOf(photoOf.card)} once={!!photoOf.p[8]} photos={photos?.points[photoOf.p[0]] || []}
         region={regionOf(photoOf.p[7] ?? photoOf.p[1]!)} icon={markerIcon(photoOf.p)} done={progress.has(photoOf.p[0])} onToggle={() => toggle(photoOf.p[0])}
         base={photos?.base || ''} onClose={() => setPhotoOf(null)}
         onChanged={() => setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY)} />}
-      {newAt && <NewPointDialog app={app} at={newAt} area={byMap ? +(cur?.key ?? 0) : area ?? data?.cats.regions[0]?.area_id ?? 0}
+      {newAt && <NewPointDialog app={app} at={newAt} area={byMap ? +(cur?.key ?? 0) : areaAt(newAt.x, newAt.y)}
+        place={byMap ? (cur ? nameOf(cur) : '') : regionOf(areaAt(newAt.x, newAt.y))}
         onClose={() => setNewAt(null)}
         onSent={() => { setNewAt(null); toast(t('photoSent')); setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY); }} />}
       {shot && !photoOf && (byCode
         ? <CodeDialog app={app} picks={shot.picks} onFound={shotFound} onSave={shotSave} onUndo={(ids) => changeProgress([], ids)} onClose={() => setShot(null)} />
         : <ShotDialog app={app} picks={shot.picks} onFound={shotFound} onSave={shotSave} onUndo={(ids) => changeProgress([], ids)} onClose={() => setShot(null)} />)}
       {votesOpen && <VoteDialog app={app} onClose={() => setVotesOpen(false)} onShow={showPoint} />}
+      {picking && <div id="pick-bar" role="status"><span>{t('newPointPick')}</span><button type="button" onClick={() => setPicking(false)}>{t('cancel')}</button></div>}
       {tour && <Tour t={t} steps={tour.steps} at={tour.at} go={(at) => setTour({ ...tour, at })} onClose={closeTour} />}
       {floors.length > 1 && (
         <div id="floor-bar" role="group" aria-label={t('floor')}>
@@ -444,6 +514,6 @@ export type App = {
   panelOpen: boolean; setPanelOpen: (v: boolean) => void; account: ReturnType<typeof useAccount>;
   invalidate: () => void;
   toggleRecord: (id: number) => void; startTour: () => void; touring: boolean;
-  startPick: () => void;
+  startPick: () => void; askLogin: (then?: () => void) => void; loginAsk: number;
   store: ReturnType<typeof makeStore>; openVotes: () => void;
 };

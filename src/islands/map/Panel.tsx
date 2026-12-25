@@ -10,6 +10,11 @@ export const Ic = ({ id }: { id: string }) => <svg><use href={`#i-${id}`} /></sv
 
 type View = 'main' | 'ach' | 'settings' | 'account' | 'about';
 
+// 로그인해야 쓸 수 있는 자리의 안내와 버튼
+export function LoginHint({ app }: { app: App }) {
+  return <><p className="hint">{app.t('photoLogin')}</p><button className="primary" type="button" onClick={() => app.askLogin()}>{app.t('signIn')}</button></>;
+}
+
 export default function Panel({ app, children }: { app: App; children?: ReactNode }) {
   const { t, s, data } = app;
   const [view, setView] = useState<View>('main');
@@ -31,6 +36,9 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
 
   // 안내가 목록·버튼을 비추니 목록 화면으로
   useEffect(() => { if (app.touring) { setView('main'); setQuery(''); } }, [app.touring]);
+
+  // 로그인이 필요한 버튼을 눌렀을 때 계정 화면으로
+  useEffect(() => { if (app.loginAsk) setView('account'); }, [app.loginAsk]);
 
   const go = (v: View) => setView((cur) => (cur === v && v !== 'main' ? 'main' : v));
   const back = <button className="back" type="button" onClick={() => setView('main')}><Ic id="back" /><span>{t('back')}</span></button>;
@@ -152,7 +160,7 @@ function MapPick({ app, open, setOpen }: { app: App; open: boolean; setOpen: (f:
       <div className="planets">
         {groups.map((g) => (
           <button key={g.key} type="button" className={g.key === planet ? 'on' : ''} onClick={() => { setPlanet(g.key); setQ(''); }}>
-            <img src={`icons/planet_${g.key}.png`} alt="" loading="lazy" /><span>{nm(g.names)}</span>
+            <span>{nm(g.names)}</span>
           </button>
         ))}
       </div>
@@ -231,13 +239,23 @@ function Sections({ app, query }: { app: App; query: string }) {
   const { s, t, set, data, nameOf, lang } = app;
   const q = query.trim().toLowerCase();
   const region = app.panelRegion;
+  const inRegion = (c: Card) => region == null || !c.count_by_area || !!(c.count_by_area[region] ?? c.count_by_district?.[region]);
+  // 다른 지역 자원이면 가장 많은 곳 이름 (+그 밖의 곳 수)
+  const elsewhere = (c: Card) => {
+    const at = Object.entries(c.count_by_area ?? {}).sort((a, b) => b[1] - a[1]).map(([id]) => +id);
+    const o = data!.cats.regions?.find((r) => r.area_id === at[0]) ?? data!.maps.find((m) => +m.key === at[0]);
+    return o ? nameOf(o) + (at.length > 1 ? ` +${at.length - 1}` : '') : '';
+  };
+  const item = (c: Card, tile?: boolean) => (inRegion(c)
+    ? <Item key={c.name} app={app} c={c} region={region} tile={tile} />
+    : <Item key={c.name} app={app} c={c} region={null} tile={tile} place={elsewhere(c)} />);
   const out: ReactNode[] = [];
   // 즐겨찾기 모음을 맨 위에 (카드는 원래 섹션에도 그대로)
   const favSec: Section = { name: FAV_SEC, names: { [lang]: t('favorites') }, cards: s.favorites.map((n) => data!.byName.get(n)).filter(Boolean) as Card[] };
   for (const sec of favSec.cards.length ? [favSec, ...data!.cats.sections] : data!.cats.sections) {
     const cards = sec.cards.filter((c) => {
-      if (region != null && c.count_by_area && !(c.count_by_area[region] ?? c.count_by_district?.[region])) return false;
-      if (!q) return true;
+      // 찾을 때는 지역을 안 가림
+      if (!q) return inRegion(c);
       return nameOf(c).toLowerCase().includes(q) || c.name.toLowerCase().includes(q);
     });
     if (!cards.length) continue;
@@ -250,8 +268,8 @@ function Sections({ app, query }: { app: App; query: string }) {
         </div>
         <div className="body">
           {s.layout === 'card'
-            ? <div className="grid">{cards.map((c) => <Item key={c.name} app={app} c={c} region={region} tile />)}</div>
-            : cards.map((c) => <Item key={c.name} app={app} c={c} region={region} />)}
+            ? <div className="grid">{cards.map((c) => item(c, true))}</div>
+            : cards.map((c) => item(c))}
         </div>
       </section>,
     );
@@ -265,7 +283,7 @@ function Sections({ app, query }: { app: App; query: string }) {
 }
 
 // 목록 한 줄(아이콘 · 이름 · 개수 · 스위치, 아래 획득 막대) 또는 카드(3열)
-function Item({ app, c, region, tile }: { app: App; c: Card; region: number | null; tile?: boolean }) {
+function Item({ app, c, region, tile, place }: { app: App; c: Card; region: number | null; tile?: boolean; place?: string }) {
   const { s, t, nameOf, progress } = app;
   const on = s.cards.includes(c.name);
   const pts = cardPoints(app.data!, c, region);
@@ -278,6 +296,7 @@ function Item({ app, c, region, tile }: { app: App; c: Card; region: number | nu
     <span title={t('collectAll')} onClick={stop(() => app.bulk(c.name, true))}><Ic id="all" /></span>
     <span title={t('uncollectAll')} onClick={stop(() => app.bulk(c.name, false))}><Ic id="none" /></span>
   </span>;
+  const where = place ? <small className="at">{place}</small> : null;
   const common = {
     role: 'button', tabIndex: 0, 'aria-pressed': on, 'data-card': c.name,
     onClick: () => app.toggleCard(c.name),
@@ -287,10 +306,10 @@ function Item({ app, c, region, tile }: { app: App; c: Card; region: number | nu
   if (tile) {
     const sub = done > 0 ? t('progress').replace('{done}', String(done)).replace('{total}', String(total)) : t('spots').replace('{n}', String(total));
     return <div {...common} className={'tile' + (on ? ' on' : '')}>{badge}
-      <span className="ck"><Ic id="check" /></span>{fav}<span className="nm">{nameOf(c)}</span><span className="ct">{sub}</span>{acts}</div>;
+      <span className="ck"><Ic id="check" /></span>{fav}<span className="nm">{nameOf(c)}{where}</span><span className="ct">{sub}</span>{acts}</div>;
   }
   return <div {...common} className={'row' + (on ? ' on' : '')}>{badge}
-    <span className="nm">{nameOf(c)}</span>{acts}<span className="ct">{done}/{total}</span>{fav}
+    <span className="nm">{nameOf(c)}{where}</span>{acts}<span className="ct">{done}/{total}</span>{fav}
     <input type="checkbox" className="sw" tabIndex={-1} checked={on} readOnly aria-hidden="true" />
     <span className="bar" style={{ width: `${total ? (done / total) * 100 : 0}%` }}></span></div>;
 }
