@@ -15,15 +15,13 @@
   // 폰으로 왔으면 폰용 앱 칸을 먼저
   if (/Android/i.test(navigator.userAgent)) document.querySelector('.platforms').prepend(document.querySelector('.platform.sub'));
   const tr = (k) => (S[window.byeoljiLang] || {})[k] ?? ko[k];
-  let apk = false;
   const apply = () => {
     document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = tr(el.dataset.t); });
-    document.getElementById('and-label').textContent = tr(apk ? 'andBtn' : 'soon');
   };
   apply();
   document.addEventListener('langchange', apply);
 
-  // 최신 릴리스에서 설치 파일(exe)·APK 찾아 버튼 연결. APK 가 아직 없으면 준비 중 그대로.
+  // 최신 릴리스에서 설치 파일(exe)·APK 찾아 버튼 연결. 못 찾으면 릴리스 페이지 주소 그대로.
   // GitHub API 한도(IP당 시간 60번) 걸리면 예비 주소 latest.json 으로 같은 모양 만들어 씀. 받는 주소는 GitHub 릴리스 그대로
   const fromMirror = () => fetch('https://dl.byeolji.app/Byeolji/latest.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
@@ -45,13 +43,8 @@
       }
       const a = (rel.assets || []).find((x) => /\.apk$/i.test(x.name));
       if (a) {
-        apk = true;
-        const btn = document.getElementById('and-dl');
-        btn.href = a.browser_download_url;
-        btn.classList.remove('off');
-        btn.removeAttribute('aria-disabled');
+        document.getElementById('and-dl').href = a.browser_download_url;
         document.getElementById('and-ver').textContent = `v${v} · ${mb(a)}MB`;
-        apply();
       }
     })
     .catch(() => {});

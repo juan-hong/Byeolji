@@ -2,9 +2,10 @@
 // 바닥글 링크. 문구는 i18n.js 가 바꾸므로 site 에 둠
 import { siteT } from '../lib/i18n';
 import { pageHref } from '../lib/langs';
+import { PRIVACY_URL } from '../lib/api';
 
 const { lang } = Astro.props;
 const t = siteT(lang);
 const LINKS = [['/about/', 'nav.about'], ['/making/', 'nav.making'], ['/updates/', 'nav.updates']];
 ---
-<p class="foot-links">{LINKS.map(([p, k]) => <><a href={pageHref(lang, p)} data-i18n={k} set:html={t(k)}></a> · </>)}<a href="mailto:support@byeolji.app">support@byeolji.app</a></p>
+<p class="foot-links">{LINKS.map(([p, k]) => <><a href={pageHref(lang, p)} data-i18n={k} set:html={t(k)}></a> · </>)}<a href={PRIVACY_URL} data-i18n="privacy.link" set:html={t('privacy.link')}></a> · <a href="mailto:support@byeolji.app">support@byeolji.app</a></p>

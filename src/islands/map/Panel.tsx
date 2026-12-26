@@ -8,7 +8,7 @@ import { FAV_SEC, LANG_NAMES, MARKER_SCALES, PANEL_W, SCALES, cardPoints, langsO
 
 export const Ic = ({ id }: { id: string }) => <svg><use href={`#i-${id}`} /></svg>;
 
-type View = 'main' | 'ach' | 'settings' | 'account' | 'about';
+type View = 'main' | 'ach' | 'settings' | 'account';
 
 // 로그인해야 쓸 수 있는 자리의 안내와 버튼
 export function LoginHint({ app }: { app: App }) {
@@ -90,8 +90,12 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
         <div className="scroll">
           <TopCards app={app} />
           <div id="sections">{data && <Sections app={app} query={query} />}</div>
-          <button id="open-about" className="about-link" type="button" onClick={() => setView('about')}>{t('mapAbout')}</button>
           <AdSlot name="map" />
+          {/* 지도 소개 (검색·광고 심사용 본문, src/i18n/page_text.json) */}
+          <section id="map-about" className="map-about" aria-label={t('mapAbout')} hidden={!!query}>
+            {children}
+            <p><a href={app.gameHref}>{t('gameGuide')}</a></p>
+          </section>
         </div>
       </div>
 
@@ -106,14 +110,6 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
         </div>
       </div>
 
-      {/* 지도 소개 (검색·광고 심사용 본문, src/i18n/page_text.json) */}
-      <div id="view-about" className="view" hidden={view !== 'about'}>
-        <div className="scroll pad">
-          {back}
-          <p className="map-about"><a href={app.gameHref}>{t('gameGuide')}</a></p>
-          <article className="map-about">{children}</article>
-        </div>
-      </div>
       <div id="view-account" className="view" hidden={view !== 'account'}>
         <div className="scroll pad">
           {back}

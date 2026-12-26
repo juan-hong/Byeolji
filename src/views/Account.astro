@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import FootLinks from '../components/FootLinks.astro';
 import { siteT, STRINGS } from '../lib/i18n';
 import AccountApp from '../islands/account/AccountApp';
 import { pageHref } from '../lib/langs';
@@ -37,6 +38,7 @@ const pick = (sec: 'account' | 'map') => Object.fromEntries([...new Set([lang, '
 
 <footer>
   <p data-i18n="footer" set:html={t('footer')}></p>
+  <FootLinks lang={lang} />
 </footer>
 
 <script is:inline src="/maplib/strings.js"></script>

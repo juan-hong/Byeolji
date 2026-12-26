@@ -27,7 +27,6 @@ const d = pageT(lang, 'download');
   .platform h2 { margin: 0; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.2; }
   .platform .ver { margin: 2px 0 0; color: var(--dim); font-size: 14px; min-height: 1.5em; font-variant-numeric: tabular-nums; }
   .platform .dl { position: relative; z-index: 1; align-self: stretch; justify-content: center; min-height: 58px; font-size: 19px; }
-  .platform .dl.off { background: transparent; color: var(--dim); border: 1.5px dashed rgba(234, 227, 204, .35); box-shadow: none; pointer-events: none; }
   /* 사양: 최소 | 권장 두 칸 나란히 */
   .specs { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-top: 1px solid rgba(234, 227, 204, .16); }
   .specs > div { padding: 14px 0 0; }
@@ -92,9 +91,9 @@ const d = pageT(lang, 'download');
         <span class="plat-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2"/><path d="M10.5 18.5h3"/></svg></span>
         <div><h2 id="and-h">Android</h2><p class="ver" id="and-ver"></p></div>
       </div>
-      <a class="dl off" id="and-dl" href="https://github.com/juan-hong/Byeolji/releases/latest" aria-disabled="true">
+      <a class="dl" id="and-dl" href="https://github.com/juan-hong/Byeolji/releases/latest">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v11m0 0-4.5-4.5m4.5 4.5 4.5-4.5M4.5 19.5h15"/></svg>
-        <span id="and-label" data-t="soon">{d('soon')}</span>
+        <span data-t="andBtn">{d('andBtn')}</span>
       </a>
       <dl class="specs">
         <div><dt data-t="min">{d('min')}</dt><dd data-t="andMin">{d('andMin')}</dd></div>

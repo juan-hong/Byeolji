@@ -45,10 +45,8 @@ button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 [hidden] { display: none !important; }
 #app { position: fixed; inset: 0; display: flex; }
-/* 지도 소개 화면 (패널 안) */
-.about-link { display: block; width: 100%; margin: 14px 0 4px; padding: 10px; border: 1px dashed var(--edge); border-radius: 8px; background: none; color: var(--dim); font-size: .9em; }
-.about-link:hover { color: var(--heading); border-color: var(--line-strong); }
-.map-about { line-height: 1.7; font-size: calc(14px * var(--txt, 1)); }
+/* 지도 소개 (패널 목록 끝) */
+.map-about { margin-top: 18px; padding: 14px 4px 8px; border-top: 1px solid var(--edge); line-height: 1.7; font-size: calc(14px * var(--txt, 1)); }
 .map-about h2 { font-size: 1.3em; color: var(--heading); margin: 6px 0 12px; }
 .map-about h3 { font-size: 1.05em; color: var(--heading); margin: 22px 0 6px; }
 .map-about p, .map-about ul, .map-about ol { margin: 0 0 10px; }
