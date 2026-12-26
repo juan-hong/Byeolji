@@ -35,7 +35,7 @@ export default function CodeDialog({ app, picks, onFound, onSave, onUndo, onClos
   const read = async () => {
     if (!data) return;
     setBusy(true); setBad(null); setRes(null);
-    const pins = site.near ? openPins(text) : null;
+    const pins = site.near ? openPins(text, site) : null;
     const list = site.near ? null : await openCode(text, site);
     if (!pins && !list) { setBusy(false); setBad('codeBad'); return; }
     try {

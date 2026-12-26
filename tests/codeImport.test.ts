@@ -59,9 +59,22 @@ test('명조맵스: 체크한 핀을 좌표로 맞춤. 등급이 다르거나 �
   assert.deepEqual(matchPins([[3, 0, 402, 400, 16], [1, 0, 140, 100, 3], [3, 0, 200, 200, 64], [43, 0, 100, 100, 0], [1, 7, 100, 100, 3], [1, 0, 2800, 100, 3]], t, spots), { found: [], miss: 6 });
 });
 
-test('명조맵스: 복사한 값이 아니면 null', () => {
-  assert.deepEqual(openPins(' [[1,0,-784,2912.5,3]] '), [[1, 0, -784, 2912.5, 3]]);
-  for (const x of ['', 'undefined', '[]', '{}', '[1]', '[[1,2,3]]', '[[1,0,"a",1,3]]', '[[1,0,null,1,3]]']) assert.equal(openPins(x), null);
+test('좌표로 맞추는 지도: 복사한 값이 아니면 null, 체크가 없으면 빈 목록', () => {
+  const { wumamaps, silverpalace } = CODE_SITES;
+  assert.deepEqual(openPins(' [[1,0,-784,2912.5,3]] ', wumamaps), [[1, 0, -784, 2912.5, 3]]);
+  assert.deepEqual(openPins('[["can-conch",0.5,0.25]]', silverpalace), [['can-conch', 0, 3072, 1024, 0]]);
+  for (const s of [wumamaps, silverpalace]) {
+    assert.deepEqual(openPins('[]', s), []);
+    for (const x of ['', 'undefined', '{}', 'null', '[1]', '[[1,2]]', '[[1,0,"a",1,3]]', '[[1,0,null,1,3]]', '[["a","b","c"]]']) assert.equal(openPins(x, s), null, x);
+  }
+});
+
+test('silverpalace.app: 5px 안 같은 종류만. 겹친 자리는 둘 다 완료했을 때만', () => {
+  const t: NearTable = { k: 1, limit: 5, maps: { 0: [[0, 0, 0, 0, 6144, 4096]] }, kinds: { food: [36], chest: [1, 21] }, chests: [], tiers: {} };
+  const spots: [number, number, number, number][] = [[1, 36, 100, 100], [2, 36, 100, 100], [3, 1, 300, 300], [4, 21, 500, 500], [5, 1, 700, 5000]];
+  assert.deepEqual(matchPins([['chest', 0, 300.5, 300, 0], ['chest', 0, 500, 500.4, 0], ['chest', 0, 306, 300, 0], ['custom', 0, 300, 300, 0]], t, spots), { found: [4, 3], miss: 2 });
+  assert.equal(matchPins([['food', 0, 100.4, 100, 0]], t, spots).miss, 1);
+  assert.deepEqual(matchPins([['food', 0, 100.4, 100, 0], ['food', 0, 100.3, 100, 0]], t, spots).miss, 0);
 });
 
 test('명조맵스: 붙어 있는 상자. 한 자리에 핀 하나, 둘 다 체크했을 때만 둘 다 옮김', () => {

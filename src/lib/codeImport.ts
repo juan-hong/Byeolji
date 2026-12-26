@@ -1,11 +1,16 @@
 // 다른 지도 사이트의 기록 코드 -> 별지 지점 번호. 브라우저 안에서만 풀고 코드는 어디에도 안 보냄.
 // 번호표(data/<key>.json)는 별지 저장소의 실버 팰리스 build_web_map.py, 명조 build_import_ids.py 가 만듦
 
-export type CodeSite = { key: string; game: string; name: string; names?: Record<string, string>; head: string; url?: string; cmd?: string; login?: boolean; near?: boolean; list?: (o: any) => string[] };
+export type CodeSite = { key: string; game: string; name: string; names?: Record<string, string>; head: string; url?: string; cmd?: string; login?: boolean; near?: (o: any) => Pin[]; list?: (o: any) => string[] };
 
 export const CODE_SITES: Record<string, CodeSite> = {
   // 알카파: 지도 설정 > 진행 기록 백업 > 내보내기. 머리말 뒤가 zlib 으로 줄인 JSON
   alkapa: { key: 'alkapa', game: 'silver', name: '알카파', names: { en: 'ALKAPA' }, head: 'ALKAPA-SP-MAP1:' },
+  // 별지와 같은 게임 지도 그림 기준 비율(0~1)이라 거의 같은 자리. 완료한 핀의 [분류, 가로, 세로] 만 복사해 옴.
+  // 로그인했으면 기록이 그쪽 계정에 있어서 지금 고른 프로필 것을 읽고, 아직 안 올라간 것(outbox)까지 더함
+  silverpalace: { key: 'silverpalace', game: 'silver', name: 'silverpalace.app', head: '[', url: 'https://silverpalace.app/maps',
+    near: (o) => o.map(([c, u, v]: [string, number, number]) => [c, 0, (u ?? NaN) * 6144, (v ?? NaN) * 4096, 0]),
+    cmd: 'copy(await(async()=>{const J=async u=>(await fetch(u)).json(),d={},s="silverpalace:maps:",P=s+"silvernia:progress:v1:",u=(await J("/api/auth/get-session"))?.user;if(u){const a=(await J("/api/game-accounts")).accounts.filter(x=>x.gameId=="silver-palace"),i=(a.find(x=>x.id==localStorage[s+"account:"+u.id])||a[0])?.id;for(let c="";i&&c!=null;){const r=await J("/api/game-accounts/"+i+"/progress?compact=1"+(c&&"&after="+encodeURIComponent(c)));for(const m of r.marks)d[m[0]]=m[1];c=r.nextCursor||null}const o=localStorage[s+"progress-outbox:"+u.id+":"+i];if(o)for(const[k,m]of Object.entries(JSON.parse(o).marks))d[k]=+m.done}else for(const k of Object.keys(localStorage))if(k.startsWith(P))d[k.slice(P.length)]=+localStorage[k];return JSON.stringify((await J("https://media.silverpalace.app/catalog/pins.json")).filter(p=>d[p[0]]==1||d["silvernia:"+p[2]]==1).map(p=>[p[4],p[6],p[7]]))})())' },
   // 아래 둘은 내보내기가 없어서 브라우저에 저장된 값(JSON)을 콘솔 한 줄로 복사해 옴
   incin: { key: 'incin', game: 'wuwa', name: 'wuwa.incin.net', head: '{', url: 'https://wuwa.incin.net/map', cmd: 'copy(localStorage.map_trackedMarkers)',
     // 솔라리스 밖은 번호 앞에 맵이 붙음 (906_938701185). 맵이 여럿이면 맨 앞이 진짜 맵
@@ -18,7 +23,7 @@ export const CODE_SITES: Record<string, CodeSite> = {
     cmd: 'copy(await(async()=>{let r;webpackChunk_N_E.push([[Symbol()],{},x=>r=x]);for(const i in r.m)if(/addToList/.test(r.m[i]))for(const v of Object.values(r(i)))if(v?.uid&&v.get)return(await v.get("users",v.uid))?.markerIds})())',
     list: (o) => (Array.isArray(o) ? o.map((n) => 'as:' + n) : []) },
   // 명조맵스: 번호를 이을 표가 없어서 체크한 핀의 [분류, 지도, x, y, flag] 만 복사해 와서 좌표로 맞춤 (openPins, matchPins)
-  wumamaps: { key: 'wumamaps', game: 'wuwa', name: '명조맵스', names: { en: 'Wuwa Maps (명조맵스)' }, head: '[', url: 'https://maps.wuwa.moe/', near: true,
+  wumamaps: { key: 'wumamaps', game: 'wuwa', name: '명조맵스', names: { en: 'Wuwa Maps (명조맵스)' }, head: '[', url: 'https://maps.wuwa.moe/', near: (o) => o,
     cmd: 'copy(JSON.stringify(await new Promise((ok,no)=>{const q=indexedDB.open("WumaPinStoreDB_v2");q.onerror=no;q.onsuccess=()=>{const t=q.result.transaction(["checks","cats"]),a=t.objectStore("checks").getAll(),b=t.objectStore("cats").getAll();t.onerror=no;t.oncomplete=()=>{const s=new Set(a.result.flatMap(c=>c.pinIds));ok(b.result.flatMap(c=>c.pins.filter(p=>s.has(p.id)).map(p=>[c.id,p.region,p.coordX,p.coordY,p.flag])))}}})))' },
 };
 
@@ -28,18 +33,19 @@ export type IdTable = Record<string, Record<string, number>>;
 // 풀었을 때 이보다 크면 기록 코드가 아님
 const MAX_TEXT = 4_000_000;
 
-// 명조맵스 핀 한 개: [분류, 지도, x(m), y(m), flag]
-export type Pin = [number, number, number, number, number];
-// 명조맵스 좌표 -> 별지 캔버스 (build_import_ids.py wumamaps)
-export type NearTable = { k: number; maps: Record<string, number[][]>; kinds: Record<string, number[]>; chests: number[]; tiers: Record<string, number[]> };
+// 좌표로 맞추는 핀 한 개: [분류, 지도, x, y, flag]. 명조맵스는 m, silverpalace.app 은 캔버스 px
+export type Pin = [number | string, number, number, number, number];
+// 그쪽 좌표 -> 별지 캔버스 (명조 build_import_ids.py wumamaps, 실팰 build_web_map.py SPAPP). limit = 이 거리 안에서만 찾음
+export type NearTable = { k: number; limit?: number; maps: Record<string, number[][]>; kinds: Record<string, number[]>; chests: number[]; tiers: Record<string, number[]> };
 // 핀을 손으로 찍은 지도라 몇 m 씩 어긋남. 이 거리 안에서만 찾고, 다른 후보가 이 배수보다 가까우면 어느 쪽인지 몰라서 뺌
 const NEAR_M = 16, NEAR_RATIO = 2;
 
-export function openPins(text: string): Pin[] | null {
+/** 체크한 핀 목록. 못 읽으면 null, 하나도 안 했으면 빈 목록 */
+export function openPins(text: string, site: CodeSite): Pin[] | null {
   if (text.length > MAX_TEXT) return null;
   try {
-    const o = JSON.parse(text.trim());
-    return Array.isArray(o) && o.length && o.every((p) => Array.isArray(p) && p.length === 5 && p.every(Number.isFinite)) ? o : null;
+    const o = site.near!(JSON.parse(text.trim()));
+    return Array.isArray(o) && o.every((p) => Array.isArray(p) && p.length === 5 && /^[\w-]+$/.test(String(p[0])) && p.slice(1).every(Number.isFinite)) ? o : null;
   } catch { return null; }
 }
 
@@ -47,23 +53,24 @@ export function openPins(text: string): Pin[] | null {
 export function matchPins(pins: Pin[], t: NearTable, spots: [number, number, number, number][]): { found: number[]; miss: number } {
   const by = new Map<number, [number, number, number, number][]>();
   for (const s of spots) { const l = by.get(s[1]); if (l) l.push(s); else by.set(s[1], [s]); }
-  // 핀마다 후보 [번호, 거리 m]
+  const limit = t.limit ?? NEAR_M;
+  // 핀마다 후보 [번호, 거리]
   const near = pins.map(([cat, region, px, py, flag]) => {
-    const labels = (t.chests.includes(cat) ? t.tiers[flag & 0x70] : t.kinds[cat]) ?? [];
+    const labels = (t.chests.includes(cat as number) ? t.tiers[flag & 0x70] : t.kinds[cat]) ?? [];
     const out: [number, number][] = [];
     for (const [ox, oy, rx, ry, w, h] of t.maps[region] ?? []) {
       const x = ox + px * t.k, y = oy + py * t.k;
       for (const l of labels) for (const s of by.get(l) ?? []) {
         if (s[2] < rx || s[3] < ry || s[2] >= rx + w || s[3] >= ry + h) continue;
         const d = Math.hypot(s[2] - x, s[3] - y) / t.k;
-        if (d < NEAR_M * NEAR_RATIO) out.push([s[0], d]);
+        if (d < limit * NEAR_RATIO) out.push([s[0], d]);
       }
     }
     return out;
   });
   // 가까운 짝부터 하나씩
   const got = new Map<number, [number, number]>(), used = new Set<number>();
-  const pairs = near.flatMap((c, i) => c.filter(([, d]) => d <= NEAR_M).map(([id, d]) => [d, i, id]));
+  const pairs = near.flatMap((c, i) => c.filter(([, d]) => d <= limit).map(([id, d]) => [d, i, id]));
   for (const [d, i, id] of pairs.sort((a, b) => a[0] - b[0])) {
     if (got.has(i) || used.has(id)) continue;
     got.set(i, [id, d]); used.add(id);
