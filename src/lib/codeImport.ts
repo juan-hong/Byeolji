@@ -1,29 +1,33 @@
 // 다른 지도 사이트의 기록 코드 -> 별지 지점 번호. 브라우저 안에서만 풀고 코드는 어디에도 안 보냄.
 // 번호표(data/<key>.json)는 별지 저장소의 실버 팰리스 build_web_map.py, 명조 build_import_ids.py 가 만듦
 
-export type CodeSite = { key: string; game: string; name: string; names?: Record<string, string>; head: string; url?: string; cmd?: string; login?: boolean; near?: (o: any) => Pin[]; list?: (o: any) => string[] };
+// rate = 그 사이트 마커 중 별지로 옮겨지는 비율(%). 2026-12-26 전체 마커로 잼. 번호표나 맞추는 규칙 바꾸면 다시 잴 것
+export type CodeSite = { key: string; rate: number; game: string; name: string; names?: Record<string, string>; head: string; url?: string; cmd?: string; login?: boolean; near?: (o: any) => Pin[]; list?: (o: any) => string[] };
+
+// Wuthering.gg 분류 번호 -> 번호표 이름. 솔리스킨, 음악 반딧불, 순례의 꿈, 다채화, 보스·홀로그램, 응소의 영역
+const GG_KINDS: Record<string, string> = { 20: 'soliskin', 13: 'music', 12: 'dream', 15: 'palette', 99: 'boss', 5: 'boss', 4: 'forgery' };
 
 export const CODE_SITES: Record<string, CodeSite> = {
   // 알카파: 지도 설정 > 진행 기록 백업 > 내보내기. 머리말 뒤가 zlib 으로 줄인 JSON
-  alkapa: { key: 'alkapa', game: 'silver', name: '알카파', names: { en: 'ALKAPA' }, head: 'ALKAPA-SP-MAP1:' },
+  alkapa: { key: 'alkapa', rate: 96, game: 'silver', name: '알카파', names: { en: 'ALKAPA' }, head: 'ALKAPA-SP-MAP1:' },
   // 별지와 같은 게임 지도 그림 기준 비율(0~1)이라 거의 같은 자리. 완료한 핀의 [분류, 가로, 세로] 만 복사해 옴.
   // 로그인했으면 기록이 그쪽 계정에 있어서 지금 고른 프로필 것을 읽음 (방금 누른 것은 1분쯤 뒤에 올라감). slice(40) = 저장 이름 머리말 길이
-  silverpalace: { key: 'silverpalace', game: 'silver', name: 'silverpalace.app', head: '[', url: 'https://silverpalace.app/maps',
+  silverpalace: { key: 'silverpalace', rate: 85, game: 'silver', name: 'silverpalace.app', head: '[', url: 'https://silverpalace.app/maps',
     near: (o) => o.map(([c, u, v]: [string, number, number]) => [c, 0, (u ?? NaN) * 6144, (v ?? NaN) * 4096, 0]),
     cmd: 'copy(await(async()=>{let J=async u=>(await fetch(u)).json(),L=localStorage,A="/api/game-accounts",a=(await J(A)).accounts,s=[],c="",r;if(a)for(a=a.find(x=>Object.values(L).includes(x.id))||a.find(x=>x.gameId=="silver-palace");a&&c!=null;c=r.nextCursor)r=await J(A+"/"+a.id+"/progress?compact=1"+(c&&"&after="+encodeURIComponent(c))),s.push(...r.marks.filter(m=>m[1]).map(m=>m[0]));else s=Object.keys(L).filter(k=>L[k]==1).map(k=>k.slice(40));return JSON.stringify((await J("https://media.silverpalace.app/catalog/pins.json")).filter(p=>s.includes(p[0])||s.includes("silvernia:"+p[2])).map(p=>[p[4],p[6],p[7]]))})())' },
   // 아래 둘은 내보내기가 없어서 브라우저에 저장된 값(JSON)을 콘솔 한 줄로 복사해 옴
-  incin: { key: 'incin', game: 'wuwa', name: 'wuwa.incin.net', head: '{', url: 'https://wuwa.incin.net/map', cmd: 'copy(localStorage.map_trackedMarkers)',
+  incin: { key: 'incin', rate: 84, game: 'wuwa', name: 'wuwa.incin.net', head: '{', url: 'https://wuwa.incin.net/map', cmd: 'copy(localStorage.map_trackedMarkers)',
     // 솔라리스 밖은 번호 앞에 맵이 붙음 (906_938701185). 맵이 여럿이면 맨 앞이 진짜 맵
     list: (o) => Object.keys(o).filter((k) => o[k] === true).map((k) => 'entity:' + k.replace(/^(\d+)_(?:\d+_)+/, '$1_')) },
-  wutheringgg: { key: 'wutheringgg', game: 'wuwa', name: 'Wuthering.gg', head: '{', url: 'https://wuthering.gg/map', cmd: 'copy(localStorage["marked-locations"])',
-    // 20 = 솔리스킨. 열매 자리가 아니라 놀이 중심 자리라 표가 따로 있음
-    list: (o) => Object.entries<any>(o).flatMap(([k, v]) => (v?.Locations ?? []).map((n: number) => (k === '20' ? 'soliskin:' : 'spot:') + n)) },
+  wutheringgg: { key: 'wutheringgg', rate: 74, game: 'wuwa', name: 'Wuthering.gg', head: '{', url: 'https://wuthering.gg/map', cmd: 'copy(localStorage["marked-locations"])',
+    // GG_KINDS 는 모으는 자리가 아니라 놀이 중심 자리라 표가 따로 있음
+    list: (o) => Object.entries<any>(o).flatMap(([k, v]) => (v?.Locations ?? []).map((n: number) => (GG_KINDS[k] ?? 'spot') + ':' + n)) },
   // 기록이 그쪽 계정에만 있어서, 그 페이지가 쓰는 읽기 함수를 찾아 자기 기록(번호 목록)만 읽음. 사이트가 바뀌면 깨질 수 있음
-  appsample: { key: 'appsample', game: 'wuwa', name: 'AppSample', head: '[', url: 'https://wuthering-waves-map.appsample.com/', login: true,
+  appsample: { key: 'appsample', rate: 99, game: 'wuwa', name: 'AppSample', head: '[', url: 'https://wuthering-waves-map.appsample.com/', login: true,
     cmd: 'copy(await(async()=>{let r;webpackChunk_N_E.push([[Symbol()],{},x=>r=x]);for(const i in r.m)if(/addToList/.test(r.m[i]))for(const v of Object.values(r(i)))if(v?.uid&&v.get)return(await v.get("users",v.uid))?.markerIds})())',
     list: (o) => (Array.isArray(o) ? o.map((n) => 'as:' + n) : []) },
   // 명조맵스: 번호를 이을 표가 없어서 체크한 핀의 [분류, 지도, x, y, flag] 만 복사해 와서 좌표로 맞춤 (openPins, matchPins)
-  wumamaps: { key: 'wumamaps', game: 'wuwa', name: '명조맵스', names: { en: 'Wuwa Maps (명조맵스)' }, head: '[', url: 'https://maps.wuwa.moe/', near: (o) => o,
+  wumamaps: { key: 'wumamaps', rate: 70, game: 'wuwa', name: '명조맵스', names: { en: 'Wuwa Maps (명조맵스)' }, head: '[', url: 'https://maps.wuwa.moe/', near: (o) => o,
     cmd: 'copy(JSON.stringify(await new Promise((ok,no)=>{const q=indexedDB.open("WumaPinStoreDB_v2");q.onerror=no;q.onsuccess=()=>{const t=q.result.transaction(["checks","cats"]),a=t.objectStore("checks").getAll(),b=t.objectStore("cats").getAll();t.onerror=no;t.oncomplete=()=>{const s=new Set(a.result.flatMap(c=>c.pinIds));ok(b.result.flatMap(c=>c.pins.filter(p=>s.has(p.id)).map(p=>[c.id,p.region,p.coordX,p.coordY,p.flag])))}}})))' },
 };
 

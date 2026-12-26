@@ -82,14 +82,14 @@ const step = (k: string, name: string) => x[k].replaceAll('{site}', name).replac
     <div class="g-head">
       <h1>{x.title}</h1>
       <p class="lead">{x.lead}</p>
-      <ul class="notes"><li>{x.note1}</li><li>{x.note2}</li><li>{x.note3}</li><li>{x.note4}</li></ul>
+      <ul class="notes"><li>{x.note1}</li><li>{x.note2}</li><li>{x.note3}</li><li>{x.note4}</li><li>{x.note5}</li></ul>
     </div>
     {games.map(({ g, sites }) => <div class="from" id={g}>
       <h2>{gameT(g)}</h2>
       <div class="sites">
         {sites.map((s) => <article class="site">
           <h3>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{nameOf(s)} ↗</a> : nameOf(s)}</h3>
-          <p class="facts"><span>{x[s.what]}</span><span>{x[s.need]}</span></p>
+          <p class="facts"><span>{x[s.what]}{'rate' in s && ' ' + x.rate.replace('{n}', String(s.rate))}</span><span>{x[s.need]}</span></p>
           <ol class="g-steps">
             {s.steps.map((k) => <li><p>{step(k, nameOf(s))}</p>
               {k === 'c2' && <div class="cmd"><code>{s.cmd}</code><button type="button" data-copy={s.cmd} data-done={x.copied}>{x.copy}</button></div>}

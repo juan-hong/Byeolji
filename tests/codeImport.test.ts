@@ -26,6 +26,7 @@ test('브라우저에 저장된 값에서 목록을 꺼냄', async () => {
   for (const s of [incin, wutheringgg]) assert.deepEqual(await openCode('{}', s), []);
   // 솔리스킨(20)만 다른 표
   assert.deepEqual(await openCode('{"20":{"Locations":[5]},"9":{}}', wutheringgg), ['soliskin:5']);
+  assert.deepEqual(await openCode('{"13":{"Locations":[5]},"15":{"Locations":[-6]},"99":{"Locations":[7]}}', wutheringgg), ['music:5', 'palette:-6', 'boss:7']);
   assert.deepEqual(matchCode(['spot:-172279', 'spot:7'], { spot: { '-172279': 9 } }, new Set([9])), { found: [9], miss: 1 });
 });
 
