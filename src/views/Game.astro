@@ -25,8 +25,9 @@ const POS = { genshin: '52% 40%', wuwa: '50% 22%', hsr: '55% 22%', silver: '55% 
 const hero = ({ genshin: { img: 'mond', key: 'hero' }, wuwa: { img: 'huanglong', key: 'hero.wuwa' } } as Record<string, { img: string; key: string }>)[game];
 const shots = game === 'genshin';
 const regionTitle = game === 'hsr' ? c.hPlanet : game === 'silver' ? c.hDistrict : c.hRegion;
+// 언어별 화면 사진. tools/shoot_games.mjs 가 찍음
+const pic = (n: string) => `/shots/${game}/${lang}/${n}.webp`;
 const uses = [
-  { h: c.hWeb, p: g.web, img: 'web-map', w: 800, ih: 500, alt: 'plat.web.alt' },
   { h: c.hPc, p: g.pc, img: 'pc-minimap', w: 960, ih: 600, alt: 'plat.pc.alt' },
   { h: c.hAnd, p: g.and, img: 'android-mond', w: 1280, ih: 717, alt: 'plat.and.alt' },
 ];
@@ -48,8 +49,13 @@ const uses = [
   .btn.line:hover { border-color: var(--gold); color: var(--gold); }
 
   .body { line-height: 1.75; font-size: 16px; }
-  main.body > section:not(.survey) { padding-top: 64px; }
-  .body h2 { margin: 0 0 14px; }
+  /* 소주제마다 금색 줄과 큰 제목으로 끊음 */
+  main.body > section:not(.survey) { position: relative; margin-top: 104px; padding-top: 40px; border-top: 2px solid var(--gold); }
+  main.body > section:not(.survey)::before { content: ""; position: absolute; top: -13px; left: 0; width: 24px; height: 24px; background: var(--gold);
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+  main.body > section:first-child { margin-top: 72px; }
+  .body h2 { margin: 0 0 28px; font-size: clamp(32px, 4.4vw, 46px); line-height: 1.25; }
+  .body h3 { font-size: 22px; color: #F7CD6C; }
   .body p, .body li { max-width: 68ch; }
   .body p { margin: 0 0 12px; }
   .body p a:not(.btn), .body li a { color: #F7CD6C; }
@@ -61,12 +67,14 @@ const uses = [
   .counts dl { margin: 0; }
   .counts dl div { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; border-bottom: 1px solid rgba(234, 227, 204, .13); }
   .counts dd { margin: 0; color: var(--dim); font-variant-numeric: tabular-nums; }
-  .use { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 18px 0; border-top: 1px solid rgba(234, 227, 204, .13); }
-  .use.pic { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px 56px; }
-  .use h3 { margin: 0 0 6px; font-size: 20px; }
-  .use img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; border: 1px solid rgba(234, 227, 204, .26); }
+  .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 28px 56px; align-items: center; }
+  .row img, .pair img { display: block; width: 100%; height: auto; border: 1px solid rgba(234, 227, 204, .26); border-radius: 6px; }
+  .row h3, .pair h3 { margin: 0 0 8px; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 56px; margin: 48px 0 28px; }
+  .pair img { aspect-ratio: 16 / 9; object-fit: cover; object-position: left top; margin-bottom: 18px; }
   @media (max-width: 820px) {
-    .two, .use.pic { grid-template-columns: minmax(0, 1fr); }
+    .two, .row, .pair { grid-template-columns: minmax(0, 1fr); }
+    main.body > section:not(.survey) { margin-top: 80px; padding-top: 32px; }
     .cover { padding: 22px 20px; min-height: 500px;
       background: linear-gradient(180deg, rgba(11, 37, 46, 0) 18%, rgba(11, 37, 46, .92) 56%), var(--bg) var(--pos) / cover no-repeat; }
     .cover .btn { flex: 1 1 auto; }
@@ -121,29 +129,48 @@ const uses = [
 
   <section>
     <h2>{c.hUse}</h2>
-    {uses.map((u) => <div class:list={['use', { pic: shots }]}>
-      <div><h3>{u.h}</h3><p set:html={u.p}></p></div>
-      {shots && <img src={`/shots/${u.img}.webp`} width={u.w} height={u.ih} loading="lazy" decoding="async" alt={t(u.alt)}>}
-    </div>)}
+    <div class="row">
+      <div><h3>{c.hWeb}</h3><p set:html={g.web}></p></div>
+      <img src={pic('web')} width="1100" height="770" loading="lazy" decoding="async" alt={c.hWeb}>
+    </div>
+    <div class="pair">
+      {uses.map((u) => <div>
+        {shots && <img src={`/shots/${u.img}.webp`} width={u.w} height={u.ih} loading="lazy" decoding="async" alt={t(u.alt)}>}
+        <h3>{u.h}</h3><p set:html={u.p}></p>
+      </div>)}
+    </div>
     <p set:html={html(c.more)}></p>
   </section>
 
   <section>
     <h2>{g.xt}</h2>
-    {g.x.map((p) => <p>{p}</p>)}
+    <div class="row">
+      <div>{g.x.map((p) => <p>{p}</p>)}</div>
+      <img src={pic('extra')} width={shots ? 990 : 1050} height="1050" loading="lazy" decoding="async" alt={g.xt}>
+    </div>
   </section>
 
   <section>
     <h2>{c.hReport}</h2>
-    <p>{c.reportLead}</p>
-    <ul>{c.report.map((i) => <li set:html={i}></li>)}</ul>
+    <div class="row">
+      <div>
+        <p>{c.reportLead}</p>
+        <ul>{c.report.map((i) => <li set:html={i}></li>)}</ul>
+      </div>
+      <img src={pic('report')} width="990" height="1050" loading="lazy" decoding="async" alt={c.hReport}>
+    </div>
   </section>
 
   <section>
     <h2>{c.hProg}</h2>
-    <p>{c.prog}</p>
-    <p set:html={html(c.imp)}></p>
-    <p><a class="btn" href={L(`/${game}/map/`)} data-i18n="hub.open" set:html={t('hub.open')}></a></p>
+    <div class="row">
+      <div>
+        <p>{c.prog}</p>
+        <p set:html={html(c.imp)}></p>
+        <p><a class="btn" href={L(`/${game}/map/`)} data-i18n="hub.open" set:html={t('hub.open')}></a></p>
+      </div>
+      <img src={pic('record')} width="990" height="1050" loading="lazy" decoding="async" alt={c.hProg}>
+    </div>
   </section>
 </main>
 

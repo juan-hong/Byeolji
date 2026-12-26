@@ -81,7 +81,7 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .scroll.pad { padding-top: 4px; }
 
 /* --- 위쪽 도구 --- */
-.tools { padding: 4px 16px 0; display: grid; gap: 10px; }
+.tools { padding: 4px 16px 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .search { display: flex; align-items: center; gap: 10px; background: var(--card); border-radius: 22px; padding: 0 16px; height: 44px; color: var(--dim); font-size: 18px; }
 .search input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: calc(14px * var(--txt)); color: var(--text); }
 .search input::placeholder { color: var(--dim); }
