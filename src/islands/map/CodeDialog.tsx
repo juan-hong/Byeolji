@@ -1,6 +1,6 @@
 // 다른 지도 사이트의 기록 코드로 획득 기록 가져오기. 지도에 먼저 보여 주고 저장을 눌러야 기록에 더함 (ShotDialog 와 같음)
 import { useEffect, useState } from 'react';
-import { CODE_SITES, matchCode, openCode, type CodeSite, type IdTable } from '../../lib/codeImport';
+import { CODE_SITES, matchCode, matchPins, openCode, openPins, type CodeSite, type IdTable, type NearTable } from '../../lib/codeImport';
 import type { App } from './MapApp';
 import { Ic } from './Panel';
 import { SaveBar } from './ShotDialog';
@@ -35,12 +35,15 @@ export default function CodeDialog({ app, picks, onFound, onSave, onUndo, onClos
   const read = async () => {
     if (!data) return;
     setBusy(true); setBad(null); setRes(null);
-    const list = await openCode(text, site);
-    if (!list) { setBusy(false); setBad('codeBad'); return; }
+    const pins = site.near ? openPins(text) : null;
+    const list = site.near ? null : await openCode(text, site);
+    if (!pins && !list) { setBusy(false); setBad('codeBad'); return; }
     try {
       const r = await fetch(`data/${site.key}.json`);
       if (!r.ok) throw new Error(String(r.status));
-      const { found, miss } = matchCode(list, (await r.json()) as IdTable, new Set(data.all.map((p) => p[0])));
+      const table = await r.json();
+      const { found, miss } = pins ? matchPins(pins, table as NearTable, data.all.map((p) => [p[0], p[5], p[2], p[3]] as [number, number, number, number]))
+        : matchCode(list!, table as IdTable, new Set(data.all.map((p) => p[0])));
       setRes({ n: found.length, miss });
       setRound((n) => n + 1);
       if (found.length) onFound({ found, seen: found });
@@ -68,7 +71,7 @@ export default function CodeDialog({ app, picks, onFound, onSave, onUndo, onClos
         value={text} onChange={(e) => setText(e.target.value)} />
       <button id="code-read" className="outline" type="button" disabled={busy || !text.trim()} onClick={read}>{t('codeRead')}</button>
       {bad && <div className="err" role="alert">{t(bad)}</div>}
-      {res && <p className="hint" role="status">{t('codeFound').replace('{n}', String(res.n))}{res.miss > 0 && ' ' + t('codeMiss').replace('{n}', String(res.miss))}</p>}
+      {res && <p className="hint" role="status">{t('codeFound').replace('{n}', String(res.n))}{res.miss > 0 && ' ' + t(site.near ? 'codeMissNear' : 'codeMiss').replace('{n}', String(res.miss))}</p>}
       {res && res.n > 0 && <SaveBar key={round} t={t} n={picks.size} hint="codeCheck" onSave={onSave} onUndo={onUndo} />}
     </aside>
   );

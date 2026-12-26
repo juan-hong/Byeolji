@@ -381,6 +381,7 @@
   "codeNet": "Não foi possível carregar. Tente de novo em instantes.",
   "codeFound": "Encontramos {n} locais marcados.",
   "codeMiss": "{n} que não estão no mapa do Byeolji ficaram de fora.",
+  "codeMissNear": "{n} ficaram de fora porque não deu para ter certeza de qual ponto do Byeolji correspondem.",
   "codeCheck": "Os locais encontrados estão no mapa. Clique em um marcador para adicionar ou remover.",
   "newPoint": "Informar local faltando",
   "newPointPick": "Toque no local no mapa",

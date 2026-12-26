@@ -381,6 +381,7 @@
   "codeNet": "載入失敗，請稍後再試。",
   "codeFound": "找到 {n} 個已勾選的位置。",
   "codeMiss": "Byeolji 地圖上沒有的 {n} 個已排除。",
+  "codeMissNear": "有 {n} 個無法確定對應 Byeolji 的哪個位置，已排除。",
   "codeCheck": "已在地圖上顯示找到的位置。點擊標記可加入或移除。",
   "newPoint": "回報缺少的地點",
   "newPointPick": "請在地圖上點擊要回報的位置",

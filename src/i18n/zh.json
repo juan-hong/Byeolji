@@ -380,6 +380,7 @@
   "codeNet": "加载失败，请稍后再试。",
   "codeFound": "找到 {n} 个已勾选的位置。",
   "codeMiss": "Byeolji 地图上没有的 {n} 个已排除。",
+  "codeMissNear": "有 {n} 个无法确定对应 Byeolji 的哪个位置，已排除。",
   "codeCheck": "已在地图上显示找到的位置。点击标记可添加或移除。",
   "newPoint": "报告缺失地点",
   "newPointPick": "请在地图上点击要报告的位置",

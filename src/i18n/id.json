@@ -381,6 +381,7 @@
   "codeNet": "Gagal memuat. Coba lagi sebentar lagi.",
   "codeFound": "Ditemukan {n} lokasi yang sudah ditandai.",
   "codeMiss": "{n} yang tidak ada di peta Byeolji dilewati.",
+  "codeMissNear": "{n} dilewati karena titik yang cocok di Byeolji tidak bisa dipastikan.",
   "codeCheck": "Lokasi yang ditemukan sudah tampil di peta. Klik penanda untuk menambah atau menghapusnya.",
   "newPoint": "Laporkan lokasi yang hilang",
   "newPointPick": "Ketuk lokasinya di peta",

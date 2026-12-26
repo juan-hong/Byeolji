@@ -381,6 +381,7 @@
   "codeNet": "Couldn't load. Please try again in a moment.",
   "codeFound": "Found {n} checked spots.",
   "codeMiss": "{n} that aren't on the Byeolji map were left out.",
+  "codeMissNear": "{n} were left out because we couldn't be sure which Byeolji spot they match.",
   "codeCheck": "The spots we found are shown on the map. Click a marker to add or remove it.",
   "newPoint": "Report a missing spot",
   "newPointPick": "Tap the spot on the map",

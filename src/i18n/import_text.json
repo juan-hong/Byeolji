@@ -24,7 +24,7 @@
   "copy": "한 줄 복사",
   "copied": "복사했어요",
   "notTitle": "아직 안 되는 곳",
-  "notText": "HoYoLAB 지도, AppSample 원신 지도, 명조맵스는 아직 옮길 수 없어요. 스타레일은 지원하는 사이트가 아직 없어요.",
+  "notText": "HoYoLAB 지도와 AppSample 원신 지도는 아직 옮길 수 없어요. 스타레일은 지원하는 사이트가 아직 없어요.",
   "ask": "쓰는 사이트가 여기 없으면 알려 주세요."
  },
  "en": {
@@ -52,7 +52,7 @@
   "copy": "Copy the line",
   "copied": "Copied",
   "notTitle": "Not supported yet",
-  "notText": "The HoYoLAB map, AppSample's Genshin Impact map and Wuwa Maps (명조맵스) can't be moved yet. There is no supported site for Honkai: Star Rail yet.",
+  "notText": "The HoYoLAB map and AppSample's Genshin Impact map can't be moved yet. There is no supported site for Honkai: Star Rail yet.",
   "ask": "If the site you use isn't here, let us know."
  },
  "ja": {
@@ -80,7 +80,7 @@
   "copy": "1行をコピー",
   "copied": "コピーしました",
   "notTitle": "まだ対応していないサイト",
-  "notText": "HoYoLABのマップ、AppSampleの原神マップ、鳴潮マップス(명조맵스)はまだ移せません。スターレイルは対応サイトがまだありません。",
+  "notText": "HoYoLABのマップとAppSampleの原神マップはまだ移せません。スターレイルは対応サイトがまだありません。",
   "ask": "使っているサイトがここになければ、お知らせください。"
  },
  "zh": {
@@ -108,7 +108,7 @@
   "copy": "复制这一行",
   "copied": "已复制",
   "notTitle": "暂不支持的网站",
-  "notText": "HoYoLAB 地图、AppSample 的原神地图和鸣潮 Maps(명조맵스) 暂时无法转移。星穹铁道目前还没有支持的网站。",
+  "notText": "HoYoLAB 地图和 AppSample 的原神地图暂时无法转移。星穹铁道目前还没有支持的网站。",
   "ask": "如果这里没有你用的网站，请告诉我们。"
  },
  "zh-tw": {
@@ -136,7 +136,7 @@
   "copy": "複製這一行",
   "copied": "已複製",
   "notTitle": "尚未支援的網站",
-  "notText": "HoYoLAB 地圖、AppSample 的原神地圖和鳴潮 Maps(명조맵스) 目前還無法轉移。星穹鐵道目前還沒有支援的網站。",
+  "notText": "HoYoLAB 地圖和 AppSample 的原神地圖目前還無法轉移。星穹鐵道目前還沒有支援的網站。",
   "ask": "如果這裡沒有你用的網站，請告訴我們。"
  },
  "pt": {
@@ -164,7 +164,7 @@
   "copy": "Copiar a linha",
   "copied": "Copiado",
   "notTitle": "Ainda sem suporte",
-  "notText": "O mapa do HoYoLAB, o mapa de Genshin Impact do AppSample e o Wuwa Maps (명조맵스) ainda não podem ser importados. Ainda não há site compatível para Honkai: Star Rail.",
+  "notText": "O mapa do HoYoLAB e o mapa de Genshin Impact do AppSample ainda não podem ser importados. Ainda não há site compatível para Honkai: Star Rail.",
   "ask": "Se o site que você usa não está aqui, avise a gente."
  },
  "ru": {
@@ -192,7 +192,7 @@
   "copy": "Скопировать строку",
   "copied": "Скопировано",
   "notTitle": "Пока не поддерживается",
-  "notText": "Карту HoYoLAB, карту Genshin Impact на AppSample и Wuwa Maps (명조맵스) пока перенести нельзя. Для Honkai: Star Rail поддерживаемых сайтов пока нет.",
+  "notText": "Карту HoYoLAB и карту Genshin Impact на AppSample пока перенести нельзя. Для Honkai: Star Rail поддерживаемых сайтов пока нет.",
   "ask": "Если вашего сайта здесь нет, напишите нам."
  },
  "id": {
@@ -220,7 +220,7 @@
   "copy": "Salin baris",
   "copied": "Tersalin",
   "notTitle": "Belum didukung",
-  "notText": "Peta HoYoLAB, peta Genshin Impact di AppSample, dan Wuwa Maps (명조맵스) belum bisa dipindahkan. Belum ada situs yang didukung untuk Honkai: Star Rail.",
+  "notText": "Peta HoYoLAB dan peta Genshin Impact di AppSample belum bisa dipindahkan. Belum ada situs yang didukung untuk Honkai: Star Rail.",
   "ask": "Jika situs yang kamu pakai tidak ada di sini, beri tahu kami."
  },
  "es": {
@@ -248,7 +248,7 @@
   "copy": "Copiar la línea",
   "copied": "Copiado",
   "notTitle": "Aún no compatible",
-  "notText": "El mapa de HoYoLAB, el mapa de Genshin Impact de AppSample y Wuwa Maps (명조맵스) todavía no se pueden pasar. Aún no hay ningún sitio compatible para Honkai: Star Rail.",
+  "notText": "El mapa de HoYoLAB y el mapa de Genshin Impact de AppSample todavía no se pueden pasar. Aún no hay ningún sitio compatible para Honkai: Star Rail.",
   "ask": "Si el sitio que usas no está aquí, avísanos."
  }
 }
