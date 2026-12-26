@@ -16,9 +16,11 @@ const gameT = pageT(lang, 'account');
 const mapT = pageT(lang, 'map');
 const x = (TEXT as Record<string, Record<string, string>>)[lang];
 const nameOf = (s: { name: string; names?: Record<string, string> }) => (lang === 'ko' ? s.name : s.names?.[lang] ?? s.names?.en ?? s.name);
+// 확대한 시험 화면에서 획득 상자 67/84 (2026-12-26). 실제 캡처로 다시 재면 고침
+const SHOT_RATE = 80;
 const all = [
   ...Object.values(CODE_SITES).map((s) => ({ ...s, steps: s.cmd ? ['c1', ...(s.login ? ['in'] : []), 'c2', 'c3', 'check'] : ['a1', 'a2', 'check'], need: s.cmd ? 'pc' : 'any', what: 'marks' })),
-  ...Object.values(SITES).map((s) => ({ ...s, cmd: undefined, url: undefined, login: undefined, steps: ['s1', 's2', 'check'], need: 'pc', what: 'chests' })),
+  ...Object.values(SITES).map((s) => ({ ...s, cmd: undefined, url: undefined, login: undefined, steps: ['s1', 's2', 'check'], need: 'pc', what: 'chests', rate: SHOT_RATE })),
 ];
 const games = ['genshin', 'wuwa', 'silver'].map((g) => ({ g, sites: all.filter((s) => s.game === g) })).filter((o) => o.sites.length);
 const step = (k: string, name: string) => x[k].replaceAll('{site}', name).replaceAll('{read}', mapT('codeRead')).replaceAll('{pick}', mapT('shotPick'));
@@ -89,7 +91,7 @@ const step = (k: string, name: string) => x[k].replaceAll('{site}', name).replac
       <div class="sites">
         {sites.map((s) => <article class="site">
           <h3>{s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer">{nameOf(s)} ↗</a> : nameOf(s)}</h3>
-          <p class="facts"><span>{x[s.what]}{'rate' in s && ' ' + x.rate.replace('{n}', String(s.rate))}</span><span>{x[s.need]}</span></p>
+          <p class="facts"><span>{x[s.what]}{' ' + x[s.what === 'chests' ? 'rateShot' : 'rate'].replace('{n}', String(s.rate))}</span><span>{x[s.need]}</span></p>
           <ol class="g-steps">
             {s.steps.map((k) => <li><p>{step(k, nameOf(s))}</p>
               {k === 'c2' && <div class="cmd"><code>{s.cmd}</code><button type="button" data-copy={s.cmd} data-done={x.copied}>{x.copy}</button></div>}
