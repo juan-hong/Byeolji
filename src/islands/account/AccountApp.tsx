@@ -8,6 +8,7 @@ import { errKey, logOut, resetPassword, signIn, signInGoogle, signUp, watchUser,
 import { makeStore } from '../map/core';
 import { makeRecord } from '../map/record';
 import GoogleG from '../GoogleG';
+import { AdminInbox, MySuggestions } from './Suggestions';
 
 type Dict = Record<string, Record<string, string>>;
 type Props = { lang: string; acc: Dict; map: Dict };
@@ -94,6 +95,13 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
   const num = (n: number) => n.toLocaleString(locale);
   const nameOf = (o: { name: string; names?: Record<string, string> }) => (o.names && o.names[lang]) || o.name;
   const fmtDate = (s?: string) => (s ? new Date(s).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric' }) : '-');
+  const fmtTime = (x: string) => new Date(x).toLocaleString(locale, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  // 지점 id -> 자원 이름. 새로 제보된 지점은 데이터에 없어서 빈 값
+  const pointName = (g: Game, id: number) => {
+    const d = data[g];
+    const card = d?.cats.sections.flatMap((x) => x.cards).find((c) => d.cardPts.get(c.name)?.includes(id));
+    return card ? nameOf(card) : '';
+  };
   // 언어별 주소(/en/account/ 등)면 지도 링크도 그 언어로
   const mapLink = (g: Game, card?: string) => `${pageLang !== 'ko' ? '/' + pageLang : ''}/${g}/map/${card ? `?card=${encodeURIComponent(card)}` : ''}`;
 
@@ -321,8 +329,11 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
         {loadFailed && <p className="err">{t('loadError')}</p>}
       </div>
 
+      {isAdmin && <AdminInbox key={'in' + user.uid} user={user} t={t} fmtTime={fmtTime} pointName={pointName} mapLink={(g) => mapLink(g)} />}
+
       <div className="game-tabs" role="tablist">{GAMES.map((g) => <button key={g} type="button" role="tab" aria-selected={g === tab} data-game={g} onClick={() => pickTab(g)}>{t(g)}</button>)}</div>
       {s ? <GameView g={tab} s={s} achs={achs.filter((a) => a.key.startsWith(tab + ':'))} t={t} fmt={fmt} num={num} nameOf={nameOf} mapLink={mapLink} /> : <p className="acc-loading">…</p>}
+      <MySuggestions key={user.uid} user={user} t={t} games={GAMES} fmtTime={fmtTime} />
     </>;
   }
 

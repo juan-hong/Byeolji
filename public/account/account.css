@@ -107,3 +107,33 @@
 .acc .btn.sm { min-height: 32px; padding: 0 12px; font-size: 14px; }
 .acc .nick-hint { flex-basis: 100%; color: var(--dim); font-size: 12px; }
 .acc .nick-msg { color: var(--dim); font-size: 13px; }
+
+/* 건의함 */
+.sg select, .sg textarea { width: 100%; box-sizing: border-box; min-height: 42px; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(234, 227, 204, .3); background: #0E2A34; color: var(--text); font: inherit; }
+.sg textarea { resize: vertical; }
+.sg select:focus, .sg textarea:focus { outline: none; border-color: var(--gold); }
+.sg-pick { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 10px; }
+.sg-pick span { display: block; font-size: 14px; color: var(--dim); margin-bottom: 4px; }
+.sg-send { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+.acc .sg button:disabled { opacity: .5; cursor: default; }
+.sg-list { list-style: none; margin: 0; padding: 0; }
+.sg-item { border: 1px solid rgba(46, 90, 102, .8); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+.sg-meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; font-size: 13px; color: var(--dim); }
+.sg-text { margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.sg-st { padding: 2px 10px; border-radius: 999px; font-weight: 700; background: rgba(234, 227, 204, .14); color: var(--text); }
+.sg-st.seen { background: #2E5A66; }
+.sg-st.doing { background: var(--gold); color: var(--ink); }
+.sg-st.done { background: #6FCF8E; color: #0C2A16; }
+.sg-reply { border-left: 3px solid var(--gold); padding: 2px 0 2px 12px; margin: 10px 0; }
+.sg-reply small { color: var(--dim); }
+.acc .sg-link { background: none; border: 0; padding: 6px 0; color: var(--dim); font-size: 14px; text-decoration: underline; }
+.sg-tabs, .sg-chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.sg-tabs button, .sg-chips button { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid rgba(234, 227, 204, .25); background: transparent; color: var(--dim); font-size: 14px; }
+.sg-tabs button { font-size: 16px; min-height: 42px; }
+.sg-tabs .on { background: #EAE3CC; color: #10232A; font-weight: 700; }
+.sg-chips .on { border-color: var(--gold); color: var(--gold); opacity: 1 !important; }
+.sg-comment { display: flex; gap: 8px; align-items: flex-end; }
+.sg-comment .btn { flex: none; }
+.sg-photo { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; }
+.sg-photo img { width: 100%; border-radius: 8px; display: block; }
+@media (max-width: 620px) { .sg-photo { grid-template-columns: minmax(0, 1fr); } }

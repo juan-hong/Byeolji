@@ -408,7 +408,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     tourTried.current = true;
     const q = new URLSearchParams(location.search);
     // 볼 것이 정해진 주소로 왔으면 다음에
-    if (q.has('import') || q.has('card') || q.has('new')) return;
+    if (q.has('import') || q.has('card') || q.has('new') || q.has('point')) return;
     try { if (localStorage.getItem(TOUR_KEY)) return; } catch { return; }
     startTour(s.guideDone || s.cards.length || progress.size ? REPORT_STEPS : STEPS);
   }, [data, cur]);
@@ -460,6 +460,16 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     setTimeout(() => mapApi.current?.focus(pt), 50);
   };
 
+  // ?point=<지점 id> (마이페이지 건의사항): 새로 제보된 지점도 있어서 제보 목록까지 받은 뒤 한 번만
+  const pointTried = useRef(false);
+  const [mapReady, setMapReady] = useState(false);
+  useEffect(() => {
+    if (!data || !cur || !photos || !mapReady || pointTried.current) return;
+    pointTried.current = true;
+    const id = Number(new URLSearchParams(location.search).get('point'));
+    if (id) showPoint(id);
+  }, [data, cur, photos, mapReady]);
+
   // 스타레일: 같은 지역의 다른 층 (트리 순서 = 위층부터)
   const floors = cur?.area && data ? data.maps.filter((m) => m.area === cur.area) : [];
   return (
@@ -467,7 +477,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       <Panel app={app}>{children}</Panel>
       <MapView
         data={data} cur={cur} fitKey={fitKey} visible={shotView ?? visible} progress={shotDone} mk={s.mk} nameOf={nameOf} store={store}
-        onToggle={shotView ? shotToggle : toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; }}
+        onToggle={shotView ? shotToggle : toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; setMapReady(true); }}
         picking={picking} onPick={(x, y) => { if (!cur || !inMap([0, 0, x, y], cur)) return; setPicking(false); if (account.user) setNewAt({ x, y }); else askLogin(() => { if (isNarrow()) setPanelOpen(false); setNewAt({ x, y }); }); }}
         photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} onMenu={(pt, card) => (shotView ? shotToggle(pt[0]) : setPhotoOf({ p: pt, card }))} selected={photoOf ? photoOf.p[0] : null}
       />
