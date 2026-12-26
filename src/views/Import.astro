@@ -77,7 +77,7 @@ const step = (k: string, name: string) => x[k].replaceAll('{site}', name).replac
     <div class="g-head">
       <h1>{x.title}</h1>
       <p class="lead">{x.lead}</p>
-      <ul class="notes"><li>{x.note1}</li><li>{x.note2}</li><li>{x.note3}</li></ul>
+      <ul class="notes"><li>{x.note1}</li><li>{x.note2}</li><li>{x.note3}</li><li>{x.note4}</li></ul>
     </div>
     {games.map(({ g, sites }) => <div class="from" id={g}>
       <h2>{gameT(g)}</h2>

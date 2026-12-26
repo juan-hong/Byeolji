@@ -22,8 +22,17 @@ test('브라우저에 저장된 값에서 목록을 꺼냄', async () => {
   const { incin, wutheringgg } = CODE_SITES;
   assert.deepEqual(await openCode(' {"134750471":true,"5":false} ', incin), ['entity:134750471']);
   assert.deepEqual(await openCode('{"1":{"MarkTitle":"a","Locations":[39783257,-172279]},"2":{"Locations":[]}}', wutheringgg), ['spot:39783257', 'spot:-172279']);
-  for (const x of ['', 'undefined', 'null', '{}', '[1]', '{"a":true}']) for (const s of [incin, wutheringgg]) assert.equal(await openCode(x, s), null);
+  for (const x of ['', 'undefined', 'null', '[1]', '{"a":true}']) for (const s of [incin, wutheringgg]) assert.equal(await openCode(x, s), null);
+  for (const s of [incin, wutheringgg]) assert.deepEqual(await openCode('{}', s), []);
+  // 솔리스킨(20)만 다른 표
+  assert.deepEqual(await openCode('{"20":{"Locations":[5]},"9":{}}', wutheringgg), ['soliskin:5']);
   assert.deepEqual(matchCode(['spot:-172279', 'spot:7'], { spot: { '-172279': 9 } }, new Set([9])), { found: [9], miss: 1 });
+});
+
+test('incin: 솔라리스 밖은 번호 앞에 맵이 붙음. 이상한 번호가 섞여도 나머지는 이음', async () => {
+  const list = await openCode('{"5":true,"906_5":true,"905_902_7":true,"?":true}', CODE_SITES.incin);
+  assert.deepEqual(list, ['entity:5', 'entity:906_5', 'entity:905_7', 'entity:?']);
+  assert.deepEqual(matchCode(list!, { entity: { 5: 1, '906_5': 2, '905_7': 3, 7: 4 } }, new Set([1, 2, 3, 4])), { found: [1, 2, 3], miss: 1 });
 });
 
 test('AppSample: 번호 목록을 표로 이음. 표에 없는 번호는 같은 번호가 있어도 안 이음', async () => {
@@ -31,7 +40,8 @@ test('AppSample: 번호 목록을 표로 이음. 표에 없는 번호는 같은 
   const list = await openCode('[\n  "1301",\n  "50093",\n  "77"\n]', appsample);
   assert.deepEqual(list, ['as:1301', 'as:50093', 'as:77']);
   assert.deepEqual(matchCode(list!, { as: { 1301: 1301, 50093: 1000222 } }, new Set([1301, 1000222, 77])), { found: [1301, 1000222], miss: 1 });
-  for (const x of ['', 'undefined', '[]', '{"a":1}', '["a"]', '5']) assert.equal(await openCode(x, appsample), null);
+  assert.deepEqual(await openCode('[]', appsample), []);
+  for (const x of ['', 'undefined', '{"a":1}', '["a"]', '5']) assert.equal(await openCode(x, appsample), null);
 });
 
 test('종류가 다르면 번호가 같아도 안 이음', () => {

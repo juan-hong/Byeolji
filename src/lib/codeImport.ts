@@ -8,9 +8,11 @@ export const CODE_SITES: Record<string, CodeSite> = {
   alkapa: { key: 'alkapa', game: 'silver', name: '알카파', names: { en: 'ALKAPA' }, head: 'ALKAPA-SP-MAP1:' },
   // 아래 둘은 내보내기가 없어서 브라우저에 저장된 값(JSON)을 콘솔 한 줄로 복사해 옴
   incin: { key: 'incin', game: 'wuwa', name: 'wuwa.incin.net', head: '{', url: 'https://wuwa.incin.net/map', cmd: 'copy(localStorage.map_trackedMarkers)',
-    list: (o) => Object.keys(o).filter((k) => o[k] === true).map((k) => 'entity:' + k) },
+    // 솔라리스 밖은 번호 앞에 맵이 붙음 (906_938701185). 맵이 여럿이면 맨 앞이 진짜 맵
+    list: (o) => Object.keys(o).filter((k) => o[k] === true).map((k) => 'entity:' + k.replace(/^(\d+)_(?:\d+_)+/, '$1_')) },
   wutheringgg: { key: 'wutheringgg', game: 'wuwa', name: 'Wuthering.gg', head: '{', url: 'https://wuthering.gg/map', cmd: 'copy(localStorage["marked-locations"])',
-    list: (o) => Object.values<any>(o).flatMap((v) => v.Locations.map((n: number) => 'spot:' + n)) },
+    // 20 = 솔리스킨. 열매 자리가 아니라 놀이 중심 자리라 표가 따로 있음
+    list: (o) => Object.entries<any>(o).flatMap(([k, v]) => (v?.Locations ?? []).map((n: number) => (k === '20' ? 'soliskin:' : 'spot:') + n)) },
   // 기록이 그쪽 계정에만 있어서, 그 페이지가 쓰는 읽기 함수를 찾아 자기 기록(번호 목록)만 읽음. 사이트가 바뀌면 깨질 수 있음
   appsample: { key: 'appsample', game: 'wuwa', name: 'AppSample', head: '[', url: 'https://wuthering-waves-map.appsample.com/', login: true,
     cmd: 'copy(await(async()=>{let r;webpackChunk_N_E.push([[Symbol()],{},x=>r=x]);for(const i in r.m)if(/addToList/.test(r.m[i]))for(const v of Object.values(r(i)))if(v?.uid&&v.get)return(await v.get("users",v.uid))?.markerIds})())',
@@ -82,8 +84,12 @@ export async function openCode(text: string, site: CodeSite): Promise<string[] |
   if (site.list) {
     if (text.length > MAX_TEXT) return null;
     try {
-      const got = site.list(JSON.parse(text.trim()));
-      return got.length && got.every((x) => /^\w+:-?\d+$/.test(x)) ? got : null;
+      const o = JSON.parse(text.trim());
+      // 체크를 하나도 안 한 것. 못 읽은 것과 구분함
+      if (o && typeof o === 'object' && !Object.keys(o).length) return [];
+      const got = site.list(o);
+      // 모르는 꼴이 섞여도 나머지는 살림. 못 이은 것은 matchCode 가 빠진 수로 셈
+      return got.some((x) => /^\w+:-?\d+(_\d+)*$/.test(x)) ? got : null;
     } catch { return null; }
   }
   // 메신저를 거치면 줄이 나뉨
