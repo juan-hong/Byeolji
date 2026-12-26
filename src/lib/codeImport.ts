@@ -7,10 +7,10 @@ export const CODE_SITES: Record<string, CodeSite> = {
   // 알카파: 지도 설정 > 진행 기록 백업 > 내보내기. 머리말 뒤가 zlib 으로 줄인 JSON
   alkapa: { key: 'alkapa', game: 'silver', name: '알카파', names: { en: 'ALKAPA' }, head: 'ALKAPA-SP-MAP1:' },
   // 별지와 같은 게임 지도 그림 기준 비율(0~1)이라 거의 같은 자리. 완료한 핀의 [분류, 가로, 세로] 만 복사해 옴.
-  // 로그인했으면 기록이 그쪽 계정에 있어서 지금 고른 프로필 것을 읽고, 아직 안 올라간 것(outbox)까지 더함
+  // 로그인했으면 기록이 그쪽 계정에 있어서 지금 고른 프로필 것을 읽음 (방금 누른 것은 1분쯤 뒤에 올라감). slice(40) = 저장 이름 머리말 길이
   silverpalace: { key: 'silverpalace', game: 'silver', name: 'silverpalace.app', head: '[', url: 'https://silverpalace.app/maps',
     near: (o) => o.map(([c, u, v]: [string, number, number]) => [c, 0, (u ?? NaN) * 6144, (v ?? NaN) * 4096, 0]),
-    cmd: 'copy(await(async()=>{const J=async u=>(await fetch(u)).json(),d={},s="silverpalace:maps:",P=s+"silvernia:progress:v1:",u=(await J("/api/auth/get-session"))?.user;if(u){const a=(await J("/api/game-accounts")).accounts.filter(x=>x.gameId=="silver-palace"),i=(a.find(x=>x.id==localStorage[s+"account:"+u.id])||a[0])?.id;for(let c="";i&&c!=null;){const r=await J("/api/game-accounts/"+i+"/progress?compact=1"+(c&&"&after="+encodeURIComponent(c)));for(const m of r.marks)d[m[0]]=m[1];c=r.nextCursor||null}const o=localStorage[s+"progress-outbox:"+u.id+":"+i];if(o)for(const[k,m]of Object.entries(JSON.parse(o).marks))d[k]=+m.done}else for(const k of Object.keys(localStorage))if(k.startsWith(P))d[k.slice(P.length)]=+localStorage[k];return JSON.stringify((await J("https://media.silverpalace.app/catalog/pins.json")).filter(p=>d[p[0]]==1||d["silvernia:"+p[2]]==1).map(p=>[p[4],p[6],p[7]]))})())' },
+    cmd: 'copy(await(async()=>{let J=async u=>(await fetch(u)).json(),L=localStorage,A="/api/game-accounts",a=(await J(A)).accounts,s=[],c="",r;if(a)for(a=a.find(x=>Object.values(L).includes(x.id))||a.find(x=>x.gameId=="silver-palace");a&&c!=null;c=r.nextCursor)r=await J(A+"/"+a.id+"/progress?compact=1"+(c&&"&after="+encodeURIComponent(c))),s.push(...r.marks.filter(m=>m[1]).map(m=>m[0]));else s=Object.keys(L).filter(k=>L[k]==1).map(k=>k.slice(40));return JSON.stringify((await J("https://media.silverpalace.app/catalog/pins.json")).filter(p=>s.includes(p[0])||s.includes("silvernia:"+p[2])).map(p=>[p[4],p[6],p[7]]))})())' },
   // 아래 둘은 내보내기가 없어서 브라우저에 저장된 값(JSON)을 콘솔 한 줄로 복사해 옴
   incin: { key: 'incin', game: 'wuwa', name: 'wuwa.incin.net', head: '{', url: 'https://wuwa.incin.net/map', cmd: 'copy(localStorage.map_trackedMarkers)',
     // 솔라리스 밖은 번호 앞에 맵이 붙음 (906_938701185). 맵이 여럿이면 맨 앞이 진짜 맵
