@@ -16,7 +16,9 @@ export type Site = {
   // 화면 배율 100% 에서 마커 반지름 (px)
   radius: number;
   // 획득 표시: 마커 중심에서 표시 중심까지 (반지름 배수), 표시 지름 (반지름 배수, 최소·최대), 색 범위 (색상 도, 채도·밝기 0~1)
-  badge: { at: [number, number][]; size: [number, number]; hue: [number, number]; sat: number; val: [number, number] };
+  badge: { at: [number, number][]; size: [number, number]; hue: [number, number]; sat: number; val: [number, number];
+    // 표시 안의 흰 체크 선 (표시 중심에서, 반지름 배수)
+    tick: [number, number][] };
 };
 
 export const SITES: Record<string, Site> = {
@@ -26,7 +28,8 @@ export const SITES: Record<string, Site> = {
     // 상자만
     labels: [17, 44, 45, 46, 269],
     radius: 21,
-    badge: { at: [[0.76, 0.76], [0.76, -0.76]], size: [0.42, 1.05], hue: [136, 178], sat: 0.33, val: [0.35, 0.75] },
+    badge: { at: [[0.76, 0.76], [0.76, -0.76]], size: [0.42, 1.05], hue: [136, 178], sat: 0.33, val: [0.35, 0.75],
+      tick: [[-0.2, -0.04], [-0.087, 0.08], [0.143, -0.15]] },
   },
 };
 
@@ -38,12 +41,14 @@ export type Shot = {
   found: number[];
   // 캡처에 보이는 지점 전부 (획득 포함)
   seen: number[];
+  // 지도를 너무 멀리 두고 찍어서 마커가 겹침. 놓친 게 많을 수 있음
+  tight: boolean;
 };
 
 type Circle = { x: number; y: number; score: number };
 
 // 캡처 배율 후보 (고해상도 화면·브라우저 확대·메신저가 줄인 사진)
-const ZOOMS = [1, 1.25, 1.55, 1.95, 2.4, 3, 0.8];
+const ZOOMS = [1, 1.25, 1.55, 1.95, 2.4, 3, 0.8, 0.64];
 // 원은 센 것부터 이만큼. 작은 사진은 넓이만큼 줄임 (안 그러면 지도 무늬가 원으로 잔뜩 섞임)
 const MAX_CIRCLES = 90;
 const FULL_AREA = 1920 * 1080;
@@ -53,6 +58,8 @@ const MIN_MATCH = 10;
 const MIN_SURE = 9;
 const MAX_RIVAL = 0.7;
 const BIN = 10;
+// 체크 모양이 이만큼은 닮아야 획득 표시 (-1~1). 청록색 마커 조각이 색만으로는 걸림
+const MIN_TICK = 0.5;
 
 /** 줄여서 마커 반지름을 100% 크기로 맞춤 (칸 평균) */
 export function shrink(src: Pixels, k: number): Pixels {
@@ -186,16 +193,19 @@ function sure(f: Fit, cs: Circle[], pts: Spot[]): number {
   return (f.n - luck) / Math.sqrt(luck + 1);
 }
 
+/** i 번째 px 이 획득 표시 색인지 */
+function green({ data }: Pixels, b: Site['badge'], i: number): boolean {
+  const R = data[i * 4], G = data[i * 4 + 1], B = data[i * 4 + 2], mx = Math.max(R, G, B), mn = Math.min(R, G, B), d = mx - mn;
+  if (!d || d / mx < b.sat || mx / 255 < b.val[0] || mx / 255 > b.val[1]) return false;
+  const hue = mx === R ? 60 * (((G - B) / d + 6) % 6) : mx === G ? 60 * ((B - R) / d + 2) : 60 * ((R - G) / d + 4);
+  return hue >= b.hue[0] && hue <= b.hue[1];
+}
+
 /** 획득 표시 색 덩어리의 중심 */
 export function badges(im: Pixels, site: Site): { x: number; y: number }[] {
-  const { data, width: w, height: h } = im, b = site.badge, r = site.radius;
+  const { width: w, height: h } = im, b = site.badge, r = site.radius;
   const on = new Uint8Array(w * h);
-  for (let i = 0; i < on.length; i++) {
-    const R = data[i * 4], G = data[i * 4 + 1], B = data[i * 4 + 2], mx = Math.max(R, G, B), mn = Math.min(R, G, B), d = mx - mn;
-    if (!d || d / mx < b.sat || mx / 255 < b.val[0] || mx / 255 > b.val[1]) continue;
-    const hue = mx === R ? 60 * (((G - B) / d + 6) % 6) : mx === G ? 60 * ((B - R) / d + 2) : 60 * ((R - G) / d + 4);
-    if (hue >= b.hue[0] && hue <= b.hue[1]) on[i] = 1;
-  }
+  for (let i = 0; i < on.length; i++) if (green(im, b, i)) on[i] = 1;
   const seen = new Uint8Array(w * h), out: { x: number; y: number }[] = [];
   const lo = b.size[0] * r, hi = b.size[1] * r;
   for (let i = 0; i < on.length; i++) {
@@ -221,6 +231,40 @@ export function badges(im: Pixels, site: Site): { x: number; y: number }[] {
   return out;
 }
 
+/** 획득 표시 안의 흰 체크와 닮은 정도 (-1~1) */
+export function tick(im: Pixels, site: Site, cx: number, cy: number): number {
+  const b = site.badge, r = site.radius, line = b.tick, R = Math.round(r * 0.3);
+  const at: [number, number, number][] = [];
+  for (let y = -R; y <= R; y++) for (let x = -R; x <= R; x++) {
+    if (Math.hypot(x, y) > R) continue;
+    let d = Infinity;
+    for (let i = 1; i < line.length; i++) {
+      const [ax, ay] = line[i - 1].map((v) => v * r), [bx, by] = line[i].map((v) => v * r);
+      const k = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)));
+      d = Math.min(d, Math.hypot(x - ax - k * (bx - ax), y - ay - k * (by - ay)));
+    }
+    at.push([x, y, Math.max(0, 1 - d / 2)]);
+  }
+  const n = at.length, mt = at.reduce((s, a) => s + a[2], 0) / n, st = Math.sqrt(at.reduce((s, a) => s + (a[2] - mt) ** 2, 0));
+  // 바탕도 초록이어야 함
+  let on = 0;
+  for (const [x, y] of at) if (green(im, b, (Math.round(cy) + y) * im.width + Math.round(cx) + x)) on++;
+  if (on < n * 0.3) return -1;
+  let best = -1;
+  for (let v = -3; v <= 3; v++) for (let u = -3; u <= 3; u++) {
+    const X = Math.round(cx) + u, Y = Math.round(cy) + v;
+    if (X < R || Y < R || X + R >= im.width || Y + R >= im.height) continue;
+    let s = 0, q = 0, m = 0;
+    for (const [x, y, t] of at) {
+      const i = ((Y + y) * im.width + X + x) * 4, w = Math.min(im.data[i], im.data[i + 1], im.data[i + 2]);
+      s += w; q += w * w; m += w * t;
+    }
+    const sd = Math.sqrt(q - (s * s) / n);
+    if (sd > 1) best = Math.max(best, (m - s * mt) / (sd * st));
+  }
+  return best;
+}
+
 const rest = () => new Promise<void>((ok) => setTimeout(ok, 0));
 
 /** 캡처 한 장. 위치를 확실히 못 맞추면 null */
@@ -229,7 +273,8 @@ export async function readShot(src: Pixels, spots: Spot[], site: Site): Promise<
   for (const p of spots) (areas.get(p.area) ?? areas.set(p.area, []).get(p.area)!).push(p);
   type Try = { fit: Fit; area: number | null; z: number };
   let best: (Try & { k: number }) | null = null;
-  for (const k of ZOOMS) {
+  // 작은 사진은 줄인 것일 때가 많아서 작은 배율을 먼저 봄
+  for (const k of src.width < 1400 ? [1, 0.64, ...ZOOMS.filter((z) => z !== 1 && z !== 0.64)] : ZOOMS) {
     const im = shrink(src, k);
     if (im.width < 200 || im.height < 200) continue;
     const cs = circles(im, site.radius);
@@ -275,7 +320,7 @@ export async function readShot(src: Pixels, spots: Spot[], site: Site): Promise<
   const at = (p: Spot) => [p.x * fit.scale + fit.dx, p.y * fit.scale + fit.dy];
   const seen = pts.filter((p) => { const [x, y] = at(p); return x > 0 && y > 0 && x < im.width && y < im.height; });
   // 표시와 지점을 가까운 짝부터 하나씩만 맺음
-  const marks = badges(im, site), pairs: [number, number, number][] = [];
+  const marks = badges(im, site).filter((m) => tick(im, site, m.x, m.y) >= MIN_TICK), pairs: [number, number, number][] = [];
   marks.forEach((m, j) => {
     for (const p of seen) {
       const [x, y] = at(p);
@@ -287,6 +332,13 @@ export async function readShot(src: Pixels, spots: Spot[], site: Site): Promise<
   });
   pairs.sort((a, b) => a[0] - b[0]);
   const ids = new Set<number>(), used = new Set<number>();
-  for (const [, id, j] of pairs) if (!ids.has(id) && !used.has(j)) { ids.add(id); used.add(j); }
-  return { scale: fit.scale * k, dx: fit.dx * k, dy: fit.dy * k, area, matched: fit.n, found: [...ids], seen: seen.map((p) => p.id) };
+  let unsure = 0;
+  const near = seen.map((p) => { const [x, y] = at(p); return Math.min(...seen.map((q) => (q === p ? Infinity : Math.hypot(at(q)[0] - x, at(q)[1] - y)))); }).sort((a, b) => a - b);
+  for (const [d, id, j] of pairs) {
+    if (used.has(j) || ids.has(id)) continue;
+    used.add(j);
+    // 비슷하게 가까운 다른 지점이 있으면 어느 쪽인지 모름
+    if (pairs.some((o) => o[2] === j && o[1] !== id && !ids.has(o[1]) && o[0] - d < r * 0.12)) unsure++; else ids.add(id);
+  }
+  return { scale: fit.scale * k, dx: fit.dx * k, dy: fit.dy * k, area, matched: fit.n, found: [...ids], seen: seen.map((p) => p.id), tight: unsure > 2 || near[near.length >> 1] < r };
 }

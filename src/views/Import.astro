@@ -51,6 +51,11 @@ const step = (k: string, name: string) => x[k].replaceAll('{site}', name).replac
   .cmd code { flex: 1 1 220px; min-width: 0; padding: 10px 12px; border-radius: 6px; background: #143C48; font: 14px/1.5 Consolas, monospace; overflow-wrap: anywhere; user-select: all; }
   .cmd button { min-height: 44px; padding: 0 16px; border: 1.5px solid rgba(234, 227, 204, .35); border-radius: 6px; background: transparent; color: var(--text); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
   .cmd button:hover { border-color: var(--gold); }
+  .ex { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .ex figure { margin: 0; }
+  .ex img { display: block; width: 100%; height: auto; border-radius: 6px; border: 2px solid #4FB286; }
+  .ex .bad img { border-color: #D9695F; }
+  .ex figcaption { margin-top: 6px; font-size: 14px; line-height: 1.4; color: var(--dim); }
   .cta { display: flex; align-items: center; justify-content: center; min-height: 52px; background: var(--gold); color: var(--gold-ink); text-decoration: none; font-weight: 700; font-size: 18px; border-radius: 4px; transition: background .2s; }
   .cta:hover { background: #F7CD6C; }
   .not-yet { margin-top: 52px; padding-top: 24px; border-top: 1px solid var(--edge); max-width: 66ch; }
@@ -88,6 +93,7 @@ const step = (k: string, name: string) => x[k].replaceAll('{site}', name).replac
           <ol class="g-steps">
             {s.steps.map((k) => <li><p>{step(k, nameOf(s))}</p>
               {k === 'c2' && <div class="cmd"><code>{s.cmd}</code><button type="button" data-copy={s.cmd} data-done={x.copied}>{x.copy}</button></div>}
+              {k === 's1' && <div class="ex">{(['good', 'bad'] as const).map((e) => <figure class={e}><img src={`/shots/import/${s.key}-${e}.webp`} width="800" height="500" alt="" loading="lazy" /><figcaption>{e === 'good' ? '✓' : '✕'} {mapT(e === 'good' ? 'shotGood' : 'shotBad')}</figcaption></figure>)}</div>}
             </li>)}
           </ol>
           <a class="cta" href={`${L(`/${g}/map/`)}?import=${s.key}`}>{x.start}</a>

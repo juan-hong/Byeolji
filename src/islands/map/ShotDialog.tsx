@@ -53,6 +53,7 @@ export default function ShotDialog({ app, picks, onFound, onSave, onUndo, onClos
   const [busy, setBusy] = useState<[number, number] | null>(null);
   const [ok, setOk] = useState(0);
   const [missed, setMissed] = useState<string[]>([]);
+  const [tight, setTight] = useState<string[]>([]);
   // 새로 읽을 때마다 저장 칸을 처음으로
   const [round, setRound] = useState(0);
   const dead = useRef(false);
@@ -65,7 +66,7 @@ export default function ShotDialog({ app, picks, onFound, onSave, onUndo, onClos
 
   const read = async (list: File[]) => {
     if (!data || !list.length) return;
-    setRound((n) => n + 1); setMissed([]);
+    setRound((n) => n + 1); setMissed([]); setTight([]);
     const spots = site.labels.flatMap((l) => data.points[l] || []).map((p) => ({ id: p[0], area: p[1], x: p[2], y: p[3] }));
     for (let i = 0; i < list.length; i++) {
       setBusy([i + 1, list.length]);
@@ -73,6 +74,7 @@ export default function ShotDialog({ app, picks, onFound, onSave, onUndo, onClos
       await new Promise((r) => setTimeout(r, 30));
       const shot = await pixels(list[i]).then((im) => readShot(im, spots, site)).catch((e) => { console.warn(e); return null; });
       if (dead.current) return;
+      if (shot?.tight) setTight((m) => [...m, list[i].name]);
       if (shot) { setOk((n) => n + 1); onFound(shot); } else setMissed((m) => [...m, list[i].name]);
     }
     setBusy(null);
@@ -87,11 +89,14 @@ export default function ShotDialog({ app, picks, onFound, onSave, onUndo, onClos
       {sites.length > 1 && <div className="chips">{sites.map((x) => (
         <button key={x.key} type="button" disabled={!!busy} className={'chip' + (x === site ? ' on' : '')} onClick={() => setSite(x)}>{nameOf(x)}</button>))}</div>}
       <p className="hint">{t('shotHint').replace('{site}', nameOf(site)).replace('{n}', String(MAX_SHOTS))}</p>
+      <div className="shot-ex">{(['good', 'bad'] as const).map((k) => (
+        <figure key={k} className={k}><img src={`/shots/import/${site.key}-${k}.webp`} width={800} height={500} alt="" /><figcaption>{k === 'good' ? '✓' : '✕'} {t(k === 'good' ? 'shotGood' : 'shotBad')}</figcaption></figure>))}</div>
       {!busy && <label className="ph-file outline"><Ic id="cam" /><span>{t('shotPick')}</span>
         <input id="shot-files" type="file" accept="image/*" multiple hidden
           onChange={(e) => { const l = [...(e.target.files || [])].slice(0, MAX_SHOTS); e.target.value = ''; read(l); }} /></label>}
       {busy && <p className="hint" role="status">{t('shotBusy').replace('{i}', String(busy[0])).replace('{n}', String(busy[1]))}</p>}
       {missed.length > 0 && <div className="err">{t('shotMiss').replace('{list}', missed.join(', '))}</div>}
+      {tight.length > 0 && <div className="err">{t('shotTight').replace('{list}', tight.join(', '))}</div>}
       {ok > 0 && !busy && <SaveBar key={round} t={t} n={picks.size} hint="shotCheck" onSave={onSave} onUndo={onUndo} />}
     </aside>
   );

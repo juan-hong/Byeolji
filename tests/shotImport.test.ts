@@ -6,7 +6,7 @@ import { SITES, readShot, type Pixels, type Spot } from '../src/lib/shotImport.t
 // 매번 같은 난수
 const rng = (s: number) => () => ((s = (s * 16807) % 2147483647) / 2147483647);
 
-function draw(spots: Spot[], done: Set<number>, scale: number, dx: number, dy: number): Pixels {
+function draw(spots: Spot[], done: Set<number>, scale: number, dx: number, dy: number, plain = new Set<number>()): Pixels {
   const w = 1200, h = 800, data = new Uint8ClampedArray(w * h * 4).fill(150);
   const disc = (cx: number, cy: number, r: number, c: number[]) => {
     for (let y = Math.max(0, Math.floor(cy - r)); y <= Math.min(h - 1, cy + r); y++) {
@@ -18,7 +18,9 @@ function draw(spots: Spot[], done: Set<number>, scale: number, dx: number, dy: n
   for (const p of spots) {
     const x = p.x * scale + dx, y = p.y * scale + dy;
     disc(x, y, 21, [30, 35, 50]);
-    if (done.has(p.id)) disc(x + 16, y + 16, 7, [60, 150, 110]);
+    if (done.has(p.id) || plain.has(p.id)) disc(x + 16, y + 16, 7, [60, 150, 110]);
+    // 흰 체크 선
+    if (done.has(p.id)) for (const [ax, ay, bx, by] of [[-4, -1, -2, 2], [-2, 2, 3, -3]]) for (let k = 0; k <= 1; k += 0.1) disc(x + 16 + ax + (bx - ax) * k, y + 16 + ay + (by - ay) * k, 1, [240, 250, 245]);
   }
   return { data, width: w, height: h };
 }
@@ -34,7 +36,9 @@ test('위치를 맞추고 획득 표시한 지점만 찾음', async () => {
   const alone = inside.filter((p) => mine.every((q) => q === p || Math.hypot(...(at(p).map((v, i) => v - at(q)[i]) as [number, number])) > 60));
   const done = new Set(alone.slice(0, 5).map((p) => p.id));
   assert.equal(done.size, 5);
-  const r = await readShot(draw(mine, done, 0.9, -700, -400), spots, SITES.gamedot);
+  // 체크 선 없는 초록 동그라미는 획득이 아님
+  const plain = new Set(alone.slice(5, 8).map((p) => p.id));
+  const r = await readShot(draw(mine, done, 0.9, -700, -400, plain), spots, SITES.gamedot);
   assert.ok(r);
   assert.equal(r.area, 1);
   assert.ok(Math.abs(r.scale - 0.9) < 0.01);
