@@ -44,7 +44,7 @@ test('명조맵스: 체크한 핀을 좌표로 맞춤. 등급이 다르거나 �
   const t: NearTable = { k: 0.5, maps: { 0: [[100, 100, 0, 0, 1000, 1000]] }, kinds: { 1: [1] }, chests: [3], tiers: { 0: [701], 16: [702, 751] } };
   const spots: [number, number, number, number][] = [[10, 1, 150, 150], [11, 701, 200, 200], [12, 702, 202, 200], [13, 702, 300, 300], [14, 702, 302, 300], [15, 1, 1500, 150]];
   // 비콘, 바로 옆에 등급 다른 상자, 유산 없는 자리
-  assert.deepEqual(matchPins([[1, 0, 101, 99, 3], [3, 0, 201, 200, 24], [3, 0, 200, 200, 0]], t, spots), { found: [10, 12, 11], miss: 0 });
+  assert.deepEqual(matchPins([[1, 0, 101, 99, 3], [3, 0, 201, 200, 24], [3, 0, 200, 200, 0]], t, spots), { found: [11, 10, 12], miss: 0 });
   // 두 상자 한가운데, 40m 떨어짐, 모르는 등급·분류·지도, 다른 지도 칸
   assert.deepEqual(matchPins([[3, 0, 402, 400, 16], [1, 0, 140, 100, 3], [3, 0, 200, 200, 64], [43, 0, 100, 100, 0], [1, 7, 100, 100, 3], [1, 0, 2800, 100, 3]], t, spots), { found: [], miss: 6 });
 });
@@ -52,4 +52,13 @@ test('명조맵스: 체크한 핀을 좌표로 맞춤. 등급이 다르거나 �
 test('명조맵스: 복사한 값이 아니면 null', () => {
   assert.deepEqual(openPins(' [[1,0,-784,2912.5,3]] '), [[1, 0, -784, 2912.5, 3]]);
   for (const x of ['', 'undefined', '[]', '{}', '[1]', '[[1,2,3]]', '[[1,0,"a",1,3]]', '[[1,0,null,1,3]]']) assert.equal(openPins(x), null);
+});
+
+test('명조맵스: 붙어 있는 상자. 한 자리에 핀 하나, 둘 다 체크했을 때만 둘 다 옮김', () => {
+  const t: NearTable = { k: 1, maps: { 0: [[0, 0, 0, 0, 1000, 1000]] }, kinds: {}, chests: [3], tiers: { 16: [702] } };
+  const two: [number, number, number, number][] = [[1, 702, 100, 100], [2, 702, 106, 100]];
+  assert.deepEqual(matchPins([[3, 0, 102, 100, 16], [3, 0, 104, 100, 16]], t, two), { found: [1, 2], miss: 0 });
+  assert.deepEqual(matchPins([[3, 0, 103, 100, 16]], t, two), { found: [], miss: 1 });
+  // 별지에는 하나뿐인 곳에 핀 둘
+  assert.deepEqual(matchPins([[3, 0, 100, 100, 16], [3, 0, 103, 100, 16]], t, [two[0]]), { found: [1], miss: 1 });
 });

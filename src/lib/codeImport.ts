@@ -30,8 +30,8 @@ const MAX_TEXT = 4_000_000;
 export type Pin = [number, number, number, number, number];
 // 명조맵스 좌표 -> 별지 캔버스 (build_import_ids.py wumamaps)
 export type NearTable = { k: number; maps: Record<string, number[][]>; kinds: Record<string, number[]>; chests: number[]; tiers: Record<string, number[]> };
-// 핀을 손으로 찍은 지도라 몇 m 씩 어긋남. 이 거리 안에서만 찾고, 둘째 후보가 이 배수보다 가까우면 어느 쪽인지 몰라서 뺌
-const NEAR_M = 16, NEAR_RATIO = 1.6;
+// 핀을 손으로 찍은 지도라 몇 m 씩 어긋남. 이 거리 안에서만 찾고, 다른 후보가 이 배수보다 가까우면 어느 쪽인지 몰라서 뺌
+const NEAR_M = 16, NEAR_RATIO = 2;
 
 export function openPins(text: string): Pin[] | null {
   if (text.length > MAX_TEXT) return null;
@@ -41,26 +41,40 @@ export function openPins(text: string): Pin[] | null {
   } catch { return null; }
 }
 
-/** 같은 종류(상자는 등급까지) 중 가장 가까운 별지 지점. spots = [번호, 종류, x, y] */
+/** 같은 종류(상자는 등급까지) 중 가장 가까운 별지 지점. 지점 하나에 핀 하나만. spots = [번호, 종류, x, y] */
 export function matchPins(pins: Pin[], t: NearTable, spots: [number, number, number, number][]): { found: number[]; miss: number } {
   const by = new Map<number, [number, number, number, number][]>();
   for (const s of spots) { const l = by.get(s[1]); if (l) l.push(s); else by.set(s[1], [s]); }
-  const found = new Set<number>();
-  let miss = 0;
-  for (const [cat, region, px, py, flag] of pins) {
+  // 핀마다 후보 [번호, 거리 m]
+  const near = pins.map(([cat, region, px, py, flag]) => {
     const labels = (t.chests.includes(cat) ? t.tiers[flag & 0x70] : t.kinds[cat]) ?? [];
-    let id = 0, d1 = Infinity, d2 = Infinity;
+    const out: [number, number][] = [];
     for (const [ox, oy, rx, ry, w, h] of t.maps[region] ?? []) {
       const x = ox + px * t.k, y = oy + py * t.k;
       for (const l of labels) for (const s of by.get(l) ?? []) {
         if (s[2] < rx || s[3] < ry || s[2] >= rx + w || s[3] >= ry + h) continue;
         const d = Math.hypot(s[2] - x, s[3] - y) / t.k;
-        if (d < d1) { d2 = d1; d1 = d; id = s[0]; } else if (d < d2) d2 = d;
+        if (d < NEAR_M * NEAR_RATIO) out.push([s[0], d]);
       }
     }
-    if (d1 <= NEAR_M && d2 >= d1 * NEAR_RATIO) found.add(id); else miss++;
+    return out;
+  });
+  // 가까운 짝부터 하나씩
+  const got = new Map<number, [number, number]>(), used = new Set<number>();
+  const pairs = near.flatMap((c, i) => c.filter(([, d]) => d <= NEAR_M).map(([id, d]) => [d, i, id]));
+  for (const [d, i, id] of pairs.sort((a, b) => a[0] - b[0])) {
+    if (got.has(i) || used.has(id)) continue;
+    got.set(i, [id, d]); used.add(id);
   }
-  return { found: [...found], miss };
+  // 옆 후보에도 체크한 핀이 붙었으면 헷갈릴 일 없음. 하나 빠지면 옆 핀도 다시 봐야 해서 안 변할 때까지 돌림
+  for (let again = true; again;) {
+    again = false;
+    for (const [i, [id, d]] of got) {
+      if (!near[i].some(([o, od]) => o !== id && od < d * NEAR_RATIO && !used.has(o))) continue;
+      got.delete(i); used.delete(id); again = true;
+    }
+  }
+  return { found: [...used], miss: pins.length - got.size };
 }
 
 /** 코드에서 체크한 항목 목록. 코드가 아니거나 깨졌으면 null */
