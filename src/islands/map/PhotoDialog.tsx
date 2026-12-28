@@ -2,7 +2,7 @@
 // 맨 아래 사진+글 제보. 마커가 정해져 있으니 따로 고를 것 없음
 import { useEffect, useState } from 'react';
 import {
-  PHOTO_TEXT_MAX, SNAP_DELAY, getPending, photoUrl, preparePhoto, reportPhoto, submitPhoto, votePhoto,
+  PHOTO_TEXT_MAX, SNAP_DELAY, getPending, pastedImage, photoUrl, preparePhoto, reportPhoto, submitPhoto, votePhoto,
   type PendingEntry, type PhotoEntry,
 } from '../../lib/photos';
 import type { App } from './MapApp';
@@ -58,6 +58,18 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
     if (!f) return;
     try { setFile(await preparePhoto(f)); } catch (e) { setErr(t(photoErr(e))); }
   };
+  // 어디에 포커스가 있든 Ctrl+V 로 사진 받음. 글 붙여넣기는 그대로 둠
+  useEffect(() => {
+    if (!account.user) return;
+    const p = (e: ClipboardEvent) => {
+      const f = pastedImage(e);
+      if (!f || busy) return;
+      e.preventDefault();
+      pick(f);
+    };
+    addEventListener('paste', p);
+    return () => removeEventListener('paste', p);
+  }, [account.user, busy]);
   const send = async () => {
     if (!account.user || !file) return;
     setBusy(true); setErr('');
@@ -110,6 +122,7 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
         <p className="hint">{t('photoGuide')}</p>
         <label className="ph-file outline"><Ic id="cam" /><span>{t('photoPick')}</span>
           <input type="file" accept="image/*" hidden onChange={(e) => pick(e.target.files?.[0])} /></label>
+        <p className="hint ph-paste">{t('photoPasteHint')}</p>
         {file && <img className="ph-prev" src={file.url} alt="" />}
         <textarea className="ph-text" maxLength={PHOTO_TEXT_MAX} rows={3} placeholder={t('photoTextHint')} value={text} onChange={(e) => setText(e.target.value)} />
         <div className="ph-row"><small>{text.length}/{PHOTO_TEXT_MAX}</small>

@@ -325,6 +325,7 @@
   "photoSubmit": "提交照片",
   "photoGuide": "请在游戏中截取此位置的画面并上传。",
   "photoPick": "选择照片",
+  "photoPasteHint": "也可以按 Ctrl+V（Mac 为 ⌘V）直接粘贴截图。",
   "photoTextHint": "位置说明（例：岩石后面的悬崖下，最多200字）",
   "photoSend": "上传",
   "photoSending": "上传中…",

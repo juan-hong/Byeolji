@@ -3,6 +3,11 @@ import type { User } from 'firebase/auth';
 import { call, type Game } from './api';
 
 const DL = 'https://dl.byeolji.app/photos/';
+
+// 붙여넣기에 든 첫 그림. 글이면 undefined
+export const pastedImage = (e: ClipboardEvent) =>
+  [...(e.clipboardData?.files ?? [])].find((f) => f.type.startsWith('image/'));
+
 export const PHOTO_TEXT_MAX = 200;
 const MAX_BYTES = 800_000;
 const MAX_SIDE = 1280;

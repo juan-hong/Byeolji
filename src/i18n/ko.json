@@ -319,6 +319,7 @@
   "photoSubmit": "사진 제보",
   "photoGuide": "게임 화면에서 이 위치를 캡처해서 올려 주세요.",
   "photoPick": "사진 고르기",
+  "photoPasteHint": "캡처한 사진은 Ctrl+V(맥은 ⌘V)로 바로 붙여넣을 수 있어요.",
   "photoTextHint": "위치 설명 (예: 바위 뒤 절벽 아래, 200자까지)",
   "photoSend": "올리기",
   "photoSending": "올리는 중…",

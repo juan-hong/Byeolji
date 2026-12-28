@@ -326,6 +326,7 @@
   "photoSubmit": "Enviar foto",
   "photoGuide": "Capture este local no jogo e envie.",
   "photoPick": "Escolher foto",
+  "photoPasteHint": "Você também pode colar uma captura de tela com Ctrl+V (⌘V no Mac).",
   "photoTextHint": "Descreva o local (ex.: embaixo do penhasco atrás da rocha, até 200 caracteres)",
   "photoSend": "Enviar",
   "photoSending": "Enviando…",

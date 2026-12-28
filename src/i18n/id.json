@@ -326,6 +326,7 @@
   "photoSubmit": "Kirim foto",
   "photoGuide": "Tangkap layar lokasi ini di game lalu unggah.",
   "photoPick": "Pilih foto",
+  "photoPasteHint": "Tangkapan layar juga bisa ditempel dengan Ctrl+V (⌘V di Mac).",
   "photoTextHint": "Jelaskan lokasinya (mis.: di bawah tebing di balik batu, maks. 200 karakter)",
   "photoSend": "Unggah",
   "photoSending": "Mengunggah…",

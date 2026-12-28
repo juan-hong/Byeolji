@@ -326,6 +326,7 @@
   "photoSubmit": "Submit a photo",
   "photoGuide": "Capture this spot in the game and upload it.",
   "photoPick": "Choose photo",
+  "photoPasteHint": "You can also paste a screenshot with Ctrl+V (⌘V on Mac).",
   "photoTextHint": "Describe the spot (e.g. under the cliff behind the rock, up to 200 characters)",
   "photoSend": "Upload",
   "photoSending": "Uploading…",

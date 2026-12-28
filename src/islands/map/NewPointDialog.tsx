@@ -1,6 +1,6 @@
 // 빠진 곳 제보: 지도에서 고른 자리에 분류·사진·메모 붙여 새 지점으로 올림. 올리면 바로 '검증 중' 마커로 보임
 import { useEffect, useState } from 'react';
-import { PHOTO_TEXT_MAX, preparePhoto, submitPhoto } from '../../lib/photos';
+import { PHOTO_TEXT_MAX, pastedImage, preparePhoto, submitPhoto } from '../../lib/photos';
 import type { App } from './MapApp';
 import { Ic, LoginHint } from './Panel';
 import { photoErr } from './PhotoDialog';
@@ -27,6 +27,18 @@ export default function NewPointDialog({ app, at, area, place, onClose, onSent }
     if (!f) return;
     try { setFile(await preparePhoto(f)); } catch (e) { setErr(t(photoErr(e))); }
   };
+  // 어디에 포커스가 있든 Ctrl+V 로 사진 받음. 글 붙여넣기는 그대로 둠
+  useEffect(() => {
+    if (!account.user) return;
+    const p = (e: ClipboardEvent) => {
+      const f = pastedImage(e);
+      if (!f || busy) return;
+      e.preventDefault();
+      pick(f);
+    };
+    addEventListener('paste', p);
+    return () => removeEventListener('paste', p);
+  }, [account.user, busy]);
   const send = async () => {
     if (!account.user || !file) return;
     setBusy(true); setErr('');
@@ -51,6 +63,7 @@ export default function NewPointDialog({ app, at, area, place, onClose, onSent }
         </select>
         <label className="ph-file outline"><Ic id="cam" /><span>{t('photoPick')}</span>
           <input type="file" accept="image/*" hidden onChange={(e) => pick(e.target.files?.[0])} /></label>
+        <p className="hint ph-paste">{t('photoPasteHint')}</p>
         {file && <img className="ph-prev" src={file.url} alt="" />}
         <textarea className="ph-text" maxLength={PHOTO_TEXT_MAX} rows={3} placeholder={t('photoTextHint')} value={text} onChange={(e) => setText(e.target.value)} />
         <div className="ph-row"><small>{text.length}/{PHOTO_TEXT_MAX}</small>

@@ -325,6 +325,7 @@
   "photoSubmit": "写真を投稿",
   "photoGuide": "ゲーム画面でこの場所をキャプチャして投稿してください。",
   "photoPick": "写真を選ぶ",
+  "photoPasteHint": "スクリーンショットは Ctrl+V(Mac は ⌘V)でそのまま貼り付けできます。",
   "photoTextHint": "場所の説明（例：岩の裏の崖の下、200文字まで）",
   "photoSend": "投稿",
   "photoSending": "投稿中…",

@@ -326,6 +326,7 @@
   "photoSubmit": "Enviar foto",
   "photoGuide": "Haz una captura de este lugar en el juego y súbela.",
   "photoPick": "Elegir foto",
+  "photoPasteHint": "También puedes pegar una captura con Ctrl+V (⌘V en Mac).",
   "photoTextHint": "Describe el lugar (p. ej.: bajo el acantilado detrás de la roca, hasta 200 caracteres)",
   "photoSend": "Subir",
   "photoSending": "Subiendo…",
