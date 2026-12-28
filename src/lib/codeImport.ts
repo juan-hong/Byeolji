@@ -44,12 +44,20 @@ export type NearTable = { k: number; limit?: number; maps: Record<string, number
 // 핀을 손으로 찍은 지도라 몇 m 씩 어긋남. 이 거리 안에서만 찾고, 다른 후보가 이 배수보다 가까우면 어느 쪽인지 몰라서 뺌
 const NEAR_M = 16, NEAR_RATIO = 2;
 
+// 콘솔에 찍힌 글을 긁어 오면 앞뒤에 따옴표가 붙음. 괄호 안쪽만 읽음
+const readJson = (text: string) => JSON.parse(text.match(/[[{][^]*[\]}]/)?.[0] ?? '');
+
+const isPin = (p: unknown) => Array.isArray(p) && p.length === 5 && /^[\w-]+$/.test(String(p[0])) && p.slice(1).every(Number.isFinite);
+// 값이 빈 핀 대신 넣음. 없는 지도라 matchPins 가 빠진 수로 셈
+const NO_PIN: Pin = [0, -1, 0, 0, 0];
+
 /** 체크한 핀 목록. 못 읽으면 null, 하나도 안 했으면 빈 목록 */
 export function openPins(text: string, site: CodeSite): Pin[] | null {
   if (text.length > MAX_TEXT) return null;
   try {
-    const o = site.near!(JSON.parse(text.trim()));
-    return Array.isArray(o) && o.every((p) => Array.isArray(p) && p.length === 5 && /^[\w-]+$/.test(String(p[0])) && p.slice(1).every(Number.isFinite)) ? o : null;
+    const o = site.near!(readJson(text));
+    if (!Array.isArray(o) || (o.length && !o.some(isPin))) return null;
+    return o.map((p) => (isPin(p) ? p : NO_PIN));
   } catch { return null; }
 }
 
@@ -95,7 +103,7 @@ export async function openCode(text: string, site: CodeSite): Promise<string[] |
   if (site.list) {
     if (text.length > MAX_TEXT) return null;
     try {
-      const o = JSON.parse(text.trim());
+      const o = readJson(text);
       // 체크를 하나도 안 한 것. 못 읽은 것과 구분함
       if (o && typeof o === 'object' && !Object.keys(o).length) return [];
       const got = site.list(o);

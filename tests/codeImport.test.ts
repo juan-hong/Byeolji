@@ -70,6 +70,20 @@ test('좌표로 맞추는 지도: 복사한 값이 아니면 null, 체크가 없
   }
 });
 
+test('명조맵스: 따옴표째 복사해도 읽고, 값이 빈 핀은 그것만 빠진 수로 셈', () => {
+  const { wumamaps } = CODE_SITES;
+  assert.deepEqual(openPins("'[[1,0,-784,2912,3]]'", wumamaps), [[1, 0, -784, 2912, 3]]);
+  const pins = openPins('[[1,0,10,10,3],[1,0,10,10,null]]', wumamaps)!;
+  const t: NearTable = { k: 1, maps: { 0: [[0, 0, 0, 0, 100, 100]] }, kinds: { 1: [1] }, chests: [], tiers: {} };
+  assert.deepEqual(matchPins(pins, t, [[7, 1, 10, 10]]), { found: [7], miss: 1 });
+});
+
+test('명조 사이트끼리 남의 기록을 자기 것으로 읽지 않음', async () => {
+  const text: Record<string, string> = { wumamaps: '[[1,0,-784,2912,3]]', appsample: '[123,456]', incin: '{"938701185":true}', wutheringgg: '{"20":{"Locations":[5]}}' };
+  for (const [k, x] of Object.entries(text)) for (const s of Object.values(CODE_SITES).filter((v) => v.game === 'wuwa'))
+    assert.equal((s.near ? openPins(x, s) : await openCode(x, s)) !== null, s.key === k, k + ' -> ' + s.key);
+});
+
 test('silverpalace.app: 5px 안 같은 종류만. 겹친 자리는 둘 다 완료했을 때만', () => {
   const t: NearTable = { k: 1, limit: 5, maps: { 0: [[0, 0, 0, 0, 6144, 4096]] }, kinds: { food: [36], chest: [1, 21] }, chests: [], tiers: {} };
   const spots: [number, number, number, number][] = [[1, 36, 100, 100], [2, 36, 100, 100], [3, 1, 300, 300], [4, 21, 500, 500], [5, 1, 700, 5000]];

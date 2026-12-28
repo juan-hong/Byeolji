@@ -1,6 +1,6 @@
 // 다른 지도 사이트의 기록 코드로 획득 기록 가져오기. 지도에 먼저 보여 주고 저장을 눌러야 기록에 더함 (ShotDialog 와 같음)
 import { useEffect, useState } from 'react';
-import { CODE_SITES, matchCode, matchPins, openCode, openPins, type CodeSite, type IdTable, type NearTable } from '../../lib/codeImport';
+import { CODE_SITES, matchCode, matchPins, openCode, openPins, type CodeSite, type IdTable, type NearTable, type Pin } from '../../lib/codeImport';
 import type { App } from './MapApp';
 import { Ic } from './Panel';
 import { SaveBar } from './ShotDialog';
@@ -35,11 +35,16 @@ export default function CodeDialog({ app, picks, onFound, onSave, onUndo, onClos
   const read = async () => {
     if (!data) return;
     setBusy(true); setBad(null); setRes(null);
-    const pins = site.near ? openPins(text, site) : null;
-    const list = site.near ? null : await openCode(text, site);
-    if (!pins && !list) { setBusy(false); setBad('codeBad'); return; }
+    // 다른 사이트를 골라 둔 채 붙여넣는 일이 있음. 고른 곳부터 읽어 보고 안 되면 나머지도 봄
+    let from = site, pins: Pin[] | null = null, list: string[] | null = null;
+    for (from of [site, ...sites.filter((x) => x !== site)]) {
+      if (from.near) pins = openPins(text, from); else list = await openCode(text, from);
+      if (pins || list) break;
+    }
+    if (pins || list) setSite(from);
+    else { setBusy(false); setBad('codeBad'); return; }
     try {
-      const r = await fetch(`data/${site.key}.json`);
+      const r = await fetch(`data/${from.key}.json`);
       if (!r.ok) throw new Error(String(r.status));
       const table = await r.json();
       const { found, miss } = pins ? matchPins(pins, table as NearTable, data.all.map((p) => [p[0], p[5], p[2], p[3]] as [number, number, number, number]))
