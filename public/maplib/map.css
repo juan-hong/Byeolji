@@ -199,6 +199,9 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .theme i { width: 10px; height: 10px; border-radius: 50%; }
 .theme.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .row-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; cursor: pointer; }
+.row-range { display: flex; align-items: center; gap: 12px; padding: 10px 0 4px; }
+.row-range input { flex: 1; min-width: 0; accent-color: var(--accent); cursor: pointer; }
+.row-range b { width: 3em; text-align: right; font-weight: 400; color: var(--dim); }
 .note { color: var(--dim); font-size: .86em; margin: 0 0 8px; }
 .links { font-size: .86em; color: var(--dim); margin: 0; }
 .links a, .links .link { color: var(--accent); padding: 0; font-size: 1em; }

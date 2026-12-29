@@ -52,7 +52,8 @@ export default function Panel({ app, children }: { app: App; children?: ReactNod
         // 기본 테마는 바탕 그림 없음 (앱과 같음). 절대 주소로: CSS 변수의 상대 주소는 map.css 위치 기준으로 풀림
         ['--bg-img' as any]: look ?? 'none',
         // 그림 진하기 (layout.json theme_opacity = game.json app.theme_backdrop_opacity, 앱과 같음)
-        ...(data?.layout.theme_opacity != null ? { ['--bg-op' as any]: data.layout.theme_opacity } : {}),
+        // 거기에 설정의 배경 투명도를 곱함
+        ['--bg-op' as any]: (data?.layout.theme_opacity ?? 0.4) * s.bg,
       }}
     >
       <div className="backdrop" aria-hidden="true"></div>
@@ -326,6 +327,8 @@ function Settings({ app }: { app: App }) {
       {/* 테마 버튼은 그 테마 색으로 (data-theme 이 그 버튼의 변수를 바꿈) */}
       {app.themes.map((id) => <button key={id} type="button" className={'theme' + (id === s.theme ? ' on' : '')} data-theme={id} style={{ background: 'var(--panel)', color: 'var(--text)' }} onClick={() => set('theme', id)}><i style={{ background: 'var(--accent)' }}></i>{t('theme_' + id)}</button>)}
     </div>
+    {/* 기본 테마는 배경 그림이 없어서 조절할 것도 없음 */}
+    {s.theme !== 'd' && <label className="row-range"><span>{t('backdropOpacity')}</span><input id="set-bg" type="range" min={0} max={100} step={5} value={Math.round(s.bg * 100)} onChange={(e) => set('bg', Number(e.target.value) / 100)} /><b>{Math.round(s.bg * 100)}%</b></label>}
     <h4>{t('mapOptions')}</h4>
     <label className="row-switch"><span>{t('hideCollected')}</span><input id="hide-done" type="checkbox" className="sw" checked={s.hideDone} onChange={(e) => set('hideDone', e.target.checked)} /></label>
     {app.data?.hasOnce && <label className="row-switch"><span>{t('hideOnce')}</span><input id="hide-once" type="checkbox" className="sw" checked={s.hideOnce} onChange={(e) => set('hideOnce', e.target.checked)} /></label>}

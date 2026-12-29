@@ -248,6 +248,7 @@
   "uiScaleL": "Крупный",
   "uiScaleXL": "Очень крупный",
   "theme": "Тема",
+  "backdropOpacity": "Непрозрачность фона",
   "mapOptions": "Отображение на карте",
   "theme_d": "Меню игры",
   "theme_mond": "Мондштадт",

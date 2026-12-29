@@ -248,6 +248,7 @@
   "uiScaleL": "大",
   "uiScaleXL": "特大",
   "theme": "主题",
+  "backdropOpacity": "背景不透明度",
   "mapOptions": "地图显示",
   "theme_d": "游戏菜单",
   "theme_mond": "蒙德",

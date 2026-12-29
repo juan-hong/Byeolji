@@ -248,6 +248,7 @@
   "uiScaleL": "Grande",
   "uiScaleXL": "Extra grande",
   "theme": "Tema",
+  "backdropOpacity": "Opacidade do fundo",
   "mapOptions": "Exibição do mapa",
   "theme_d": "Menu do jogo",
   "theme_mond": "Mondstadt",

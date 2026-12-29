@@ -248,6 +248,7 @@
   "uiScaleL": "大",
   "uiScaleXL": "特大",
   "theme": "テーマ",
+  "backdropOpacity": "背景の不透明度",
   "mapOptions": "マップ表示",
   "theme_d": "ゲームメニュー",
   "theme_mond": "モンド",

@@ -241,6 +241,7 @@
   "uiScaleL": "크게",
   "uiScaleXL": "아주 크게",
   "theme": "테마",
+  "backdropOpacity": "배경 투명도",
   "mapOptions": "지도 표시",
   "theme_d": "게임 메뉴",
   "theme_mond": "몬드",

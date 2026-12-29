@@ -24,12 +24,14 @@ import { useAccount } from './useAccount';
 
 export type Settings = {
   cards: string[]; regionAuto: boolean; region: number | null; hideDone: boolean; hideOnce: boolean; folded: string[];
-  layout: 'list' | 'card'; ui: number; txt: number; mk: number; theme: string; guideDone: boolean; dismissed: string[];
+  layout: 'list' | 'card'; ui: number; txt: number; mk: number; theme: string;
+  // 테마 배경 그림 진하기. 1 = 원래대로, 0 = 그림 없음
+  bg: number; guideDone: boolean; dismissed: string[];
   // 즐겨찾기 카드 이름 (넣은 순서). favAt = 마지막으로 바꾼 시각(ms), favDirty = 아직 안 올림
   favorites: string[]; favAt: number; favDirty: boolean; mapKey: string | null; panelW: number | null;
 };
 const DEFAULTS: Settings = {
-  cards: [], regionAuto: true, region: null, hideDone: false, hideOnce: false, folded: [], layout: 'list', ui: 1, txt: 1, mk: 1, theme: 'd',
+  cards: [], regionAuto: true, region: null, hideDone: false, hideOnce: false, folded: [], layout: 'list', ui: 1, txt: 1, mk: 1, theme: 'd', bg: 1,
   guideDone: false, dismissed: [], favorites: [], favAt: 0, favDirty: false, mapKey: null, panelW: null,
 };
 
