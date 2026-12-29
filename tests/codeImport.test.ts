@@ -70,12 +70,13 @@ test('좌표로 맞추는 지도: 복사한 값이 아니면 null, 체크가 없
   }
 });
 
-test('명조맵스: 따옴표째 복사해도 읽고, 값이 빈 핀은 그것만 빠진 수로 셈', () => {
+test('명조맵스: 따옴표째 복사해도 읽고, 값이 빈 핀 때문에 전체가 막히지 않음', () => {
   const { wumamaps } = CODE_SITES;
   assert.deepEqual(openPins("'[[1,0,-784,2912,3]]'", wumamaps), [[1, 0, -784, 2912, 3]]);
-  const pins = openPins('[[1,0,10,10,3],[1,0,10,10,null]]', wumamaps)!;
-  const t: NearTable = { k: 1, maps: { 0: [[0, 0, 0, 0, 100, 100]] }, kinds: { 1: [1] }, chests: [], tiers: {} };
-  assert.deepEqual(matchPins(pins, t, [[7, 1, 10, 10]]), { found: [7], miss: 1 });
+  // 비콘은 flag 가 비어도 이음. 상자는 등급을 몰라서, 좌표가 빈 핀은 자리를 몰라서 뺌
+  const pins = openPins('[[1,0,10,10,null],[3,0,50,50,null],[1,0,null,10,3]]', wumamaps)!;
+  const t: NearTable = { k: 1, maps: { 0: [[0, 0, 0, 0, 100, 100]] }, kinds: { 1: [1] }, chests: [3], tiers: { 0: [701] } };
+  assert.deepEqual(matchPins(pins, t, [[7, 1, 10, 10], [8, 701, 50, 50]]), { found: [7], miss: 2 });
 });
 
 test('명조 사이트끼리 남의 기록을 자기 것으로 읽지 않음', async () => {

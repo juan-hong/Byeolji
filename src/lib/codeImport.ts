@@ -38,7 +38,7 @@ export type IdTable = Record<string, Record<string, number>>;
 const MAX_TEXT = 4_000_000;
 
 // 좌표로 맞추는 핀 한 개: [분류, 지도, x, y, flag]. 명조맵스는 m, silverpalace.app 은 캔버스 px
-export type Pin = [number | string, number, number, number, number];
+export type Pin = [number | string, number, number, number, number | null];
 // 그쪽 좌표 -> 별지 캔버스 (명조 build_import_ids.py wumamaps, 실팰 build_web_map.py SPAPP). limit = 이 거리 안에서만 찾음
 export type NearTable = { k: number; limit?: number; maps: Record<string, number[][]>; kinds: Record<string, number[]>; chests: number[]; tiers: Record<string, number[]> };
 // 핀을 손으로 찍은 지도라 몇 m 씩 어긋남. 이 거리 안에서만 찾고, 다른 후보가 이 배수보다 가까우면 어느 쪽인지 몰라서 뺌
@@ -47,7 +47,7 @@ const NEAR_M = 16, NEAR_RATIO = 2;
 // 콘솔에 찍힌 글을 긁어 오면 앞뒤에 따옴표가 붙음. 괄호 안쪽만 읽음
 const readJson = (text: string) => JSON.parse(text.match(/[[{][^]*[\]}]/)?.[0] ?? '');
 
-const isPin = (p: unknown) => Array.isArray(p) && p.length === 5 && /^[\w-]+$/.test(String(p[0])) && p.slice(1).every(Number.isFinite);
+const isPin = (p: unknown) => Array.isArray(p) && p.length === 5 && /^[\w-]+$/.test(String(p[0])) && p.slice(1, 4).every(Number.isFinite) && (p[4] === null || Number.isFinite(p[4]));
 // 값이 빈 핀 대신 넣음. 없는 지도라 matchPins 가 빠진 수로 셈
 const NO_PIN: Pin = [0, -1, 0, 0, 0];
 
@@ -68,7 +68,8 @@ export function matchPins(pins: Pin[], t: NearTable, spots: [number, number, num
   const limit = t.limit ?? NEAR_M;
   // 핀마다 후보 [번호, 거리]
   const near = pins.map(([cat, region, px, py, flag]) => {
-    const labels = (t.chests.includes(cat as number) ? t.tiers[flag & 0x70] : t.kinds[cat]) ?? [];
+    // flag 가 빈 핀이 있음. 등급에만 쓰니까 상자만 못 맞춤
+    const labels = (!t.chests.includes(cat as number) ? t.kinds[cat] : flag === null ? null : t.tiers[flag & 0x70]) ?? [];
     const out: [number, number][] = [];
     for (const [ox, oy, rx, ry, w, h] of t.maps[region] ?? []) {
       const x = ox + px * t.k, y = oy + py * t.k;
