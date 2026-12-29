@@ -348,6 +348,8 @@
   "photoBy": "{n}님의 제보",
   "photoByAnon": "익명 제보",
   "photoBadgePending": "검증 중",
+  "photoOriginal": "원문 보기",
+  "photoTranslated": "번역 보기",
   "photoNickHint": "사진에는 마이페이지에서 정한 닉네임이 함께 표시돼요.",
   "nickname": "닉네임",
   "nickHint": "사진 제보에 \"OO님의 제보\"로 표시돼요. 2~16자, 비우면 익명.",

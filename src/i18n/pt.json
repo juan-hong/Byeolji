@@ -355,6 +355,8 @@
   "photoBy": "Enviado por {n}",
   "photoByAnon": "Anônimo",
   "photoBadgePending": "Em verificação",
+  "photoOriginal": "Ver original",
+  "photoTranslated": "Ver tradução",
   "photoNickHint": "Suas fotos mostram o apelido definido em Minha página.",
   "nickname": "Apelido",
   "nickHint": "Aparece nas fotos que você enviar (\"Enviado por …\"). 2 a 16 caracteres; deixe vazio para ficar anônimo.",

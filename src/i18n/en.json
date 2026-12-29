@@ -355,6 +355,8 @@
   "photoBy": "Submitted by {n}",
   "photoByAnon": "Anonymous",
   "photoBadgePending": "Being verified",
+  "photoOriginal": "Show original",
+  "photoTranslated": "Show translation",
   "photoNickHint": "Your photos show the nickname you set on My Page.",
   "nickname": "Nickname",
   "nickHint": "Shown on your photo submissions (\"Submitted by …\"). 2–16 characters; leave empty to stay anonymous.",

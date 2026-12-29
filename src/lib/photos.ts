@@ -29,6 +29,14 @@ const snap = async <T,>(game: Game, name: string, empty: T, fresh = false): Prom
 };
 export const getApproved = (game: Game, fresh = false) => snap<Approved>(game, 'approved', { base: DL + game + '/', points: {} }, fresh);
 export const getPending = (game: Game, fresh = false) => snap<Pending>(game, 'pending', { base: DL + game + '/', items: [] }, fresh);
+// 제보 글 번역 (별지 저장소 tools/photo_text.py 가 올림). 제보 id -> 번역. 한 번 받으면 페이지 닫을 때까지 씀
+const texts = new Map<string, Promise<Record<string, string>>>();
+export const getPhotoText = (game: Game, lang: string) => {
+  const k = `${game}/text/${lang}`;
+  let p = texts.get(k);
+  if (!p) texts.set(k, p = snap<{ items: Record<string, string> }>(game, `text/${lang}`, { items: {} }).then((v) => v.items || {}));
+  return p;
+};
 // 서버가 스냅샷 다시 만드는 데 몇 초 걸림. 그 뒤에 새로 받기
 export const SNAP_DELAY = 3000;
 export const photoUrl = (base: string, e: { f: string }) => base + e.f;

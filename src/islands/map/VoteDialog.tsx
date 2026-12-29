@@ -72,7 +72,7 @@ export default function VoteDialog({ app, onClose, onShow }: { app: App; onClose
           {account.user ? <p className="hint">{t('photoVerifyHint')}</p> : <LoginHint app={app} />}
           {list && !items.length && <p className="hint">{t('photoVerifyEmpty')}</p>}
           {items.slice(0, n).map((e) => {
-            return <PhotoCard key={e.id} t={t} src={photoUrl(list!.base, e)} e={{ ...e, s: 'p' }} up={e.u || 0} down={e.n || 0}
+            return <PhotoCard key={e.id} app={app} src={photoUrl(list!.base, e)} e={{ ...e, s: 'p' }} up={e.u || 0} down={e.n || 0}
               canVote={!!account.user} signedIn={!!account.user} title={<b>{nameOfPoint(e.p)}</b>}
               onVote={(v) => vote(e.id, v)} onReport={() => report(e.id)}
               extra={<button className="ph-vote" type="button" title={t('photoShowOnMap')} aria-label={t('photoShowOnMap')}

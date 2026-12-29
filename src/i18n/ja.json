@@ -354,6 +354,8 @@
   "photoBy": "{n}さんの投稿",
   "photoByAnon": "匿名の投稿",
   "photoBadgePending": "検証中",
+  "photoOriginal": "原文を表示",
+  "photoTranslated": "翻訳を表示",
   "photoNickHint": "写真にはマイページで設定したニックネームが表示されます。",
   "nickname": "ニックネーム",
   "nickHint": "写真の投稿に「〇〇さんの投稿」と表示されます。2〜16文字、空欄なら匿名。",

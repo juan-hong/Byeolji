@@ -112,7 +112,7 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
 
       {list.length ? list.map(({ e, base: b }) => {
         const c = counts[e.id] ?? { u: e.u || 0, n: e.n || 0 };
-        return <PhotoCard key={e.id} t={t} src={photoUrl(b, e)} e={e} up={c.u} down={c.n} mine={voted[e.id]}
+        return <PhotoCard key={e.id} app={app} src={photoUrl(b, e)} e={e} up={c.u} down={c.n} mine={voted[e.id]}
           canVote={!!account.user && e.s === 'p'} signedIn={!!account.user}
           onVote={(v) => vote(e.id, v)} onReport={() => report(e.id)} />;
       }) : <p className="hint">{t('photoNone')}</p>}
