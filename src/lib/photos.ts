@@ -34,7 +34,14 @@ const texts = new Map<string, Promise<Record<string, string>>>();
 export const getPhotoText = (game: Game, lang: string) => {
   const k = `${game}/text/${lang}`;
   let p = texts.get(k);
-  if (!p) texts.set(k, p = snap<{ items: Record<string, string> }>(game, `text/${lang}`, { items: {} }).then((v) => v.items || {}));
+  if (!p) {
+    const none = { items: {} };
+    texts.set(k, p = snap<{ items: Record<string, string> }>(game, `text/${lang}`, none).then((v) => {
+      // 못 받았으면 1분 뒤엔 다시 받아 봄
+      if (v === none) setTimeout(() => texts.delete(k), 60_000);
+      return v.items || {};
+    }));
+  }
   return p;
 };
 // 서버가 스냅샷 다시 만드는 데 몇 초 걸림. 그 뒤에 새로 받기
