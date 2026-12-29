@@ -255,6 +255,14 @@ code.code-in { display: block; overflow-wrap: anywhere; user-select: all; }
 .leaflet-marker-icon:focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 50%; }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 1100; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 9px; padding: 8px 14px; }
 
+#photo-ask { position: fixed; left: 50%; bottom: 70px; transform: translateX(-50%); z-index: 1100; display: flex; align-items: center; gap: 12px; width: min(400px, calc(100vw - 24px)); background: var(--panel); border: 1px solid var(--line-strong); border-radius: 10px; padding: 10px; }
+/* 넓은 화면: 왼쪽 패널 안 가리게 확대 버튼 옆으로 */
+@media (min-width: 900px) { #photo-ask { left: auto; right: 80px; bottom: 24px; transform: none; } }
+#photo-ask img { width: 120px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+#photo-ask > div { flex: 1; min-width: 0; }
+#photo-ask p { margin: 0 0 8px; font-size: 13px; line-height: 1.4; }
+#photo-ask .ph-vote { min-width: 56px; min-height: 40px; margin-right: 6px; }
+
 .only-narrow { display: none; }
 @media (max-width: 720px), (max-height: 500px) {
   .only-narrow { display: grid; }

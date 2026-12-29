@@ -1,8 +1,8 @@
-// 사진 검증: 대기 중인 제보에 동의·반대 (5표면 판정). 관리자는 숨김·대기·승인 목록 관리
+// 사진 검증: 대기 중인 제보에 동의·반대 (표 차이로 판정). 관리자는 숨김·대기·승인 목록 관리
 import { useEffect, useMemo, useState } from 'react';
 import { getMe } from '../../lib/api';
 import {
-  adminPhoto, adminPhotos, getPending, photoUrl, reportPhoto, votePhoto, type AdminPhoto, type Pending,
+  adminPhoto, adminPhotos, getPending, photoUrl, reportPhoto, votePhoto, type AdminPhoto, type NewPoint, type Pending,
 } from '../../lib/photos';
 import type { App } from './MapApp';
 import { Ic, LoginHint } from './Panel';
@@ -11,7 +11,7 @@ import { photoErr } from './PhotoDialog';
 
 const PAGE = 10;
 
-export default function VoteDialog({ app, onClose, onShow }: { app: App; onClose: () => void; onShow: (point: number) => void }) {
+export default function VoteDialog({ app, onClose, onShow }: { app: App; onClose: () => void; onShow: (point: number, spot?: NewPoint) => void }) {
   const { t, account, game, data, nameOf } = app;
   const [list, setList] = useState<Pending | null>(null);
   // 내가 이미 표 준 것 (이 브라우저). 서버도 같은 표는 한 번만 셈
@@ -34,7 +34,7 @@ export default function VoteDialog({ app, onClose, onShow }: { app: App; onClose
     const byLabel = new Map<number, string>();
     for (const sec of data?.cats.sections || []) for (const c of sec.cards) for (const l of c.label_ids) if (!byLabel.has(l)) byLabel.set(l, nameOf(c));
     const byId = new Map((data?.all || []).map((p) => [p[0], p]));
-    return (id: number) => { const p = byId.get(id); return p ? byLabel.get(p[5]) || '' : ''; };
+    return (id: number, spot?: NewPoint | null) => byLabel.get(byId.get(id)?.[5] ?? spot?.label ?? -1) || '';
   }, [data, nameOf]);
 
   const mark = (id: string, v: number) => {
@@ -73,10 +73,10 @@ export default function VoteDialog({ app, onClose, onShow }: { app: App; onClose
           {list && !items.length && <p className="hint">{t('photoVerifyEmpty')}</p>}
           {items.slice(0, n).map((e) => {
             return <PhotoCard key={e.id} app={app} src={photoUrl(list!.base, e)} e={{ ...e, s: 'p' }} up={e.u || 0} down={e.n || 0}
-              canVote={!!account.user} signedIn={!!account.user} title={<b>{nameOfPoint(e.p)}</b>}
+              canVote={!!account.user} signedIn={!!account.user} title={<b>{nameOfPoint(e.p, e.w)}</b>}
               onVote={(v) => vote(e.id, v)} onReport={() => report(e.id)}
               extra={<button className="ph-vote" type="button" title={t('photoShowOnMap')} aria-label={t('photoShowOnMap')}
-                onClick={() => onShow(e.p)}><Ic id="loc" /></button>} />;
+                onClick={() => onShow(e.p, e.w)}><Ic id="loc" /></button>} />;
           })}
           {items.length > n && <button className="outline" type="button" onClick={() => setN(n + PAGE)}>{t('photoMore')}</button>}
           {err && <div className="err">{err}</div>}

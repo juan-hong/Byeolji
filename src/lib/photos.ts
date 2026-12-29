@@ -14,8 +14,9 @@ const MAX_SIDE = 1280;
 
 // s: a 검증됨 / p 검증 중, u·n: 좋아요·싫어요 수, b: 올린 사람 닉네임 (예전 스냅샷엔 없음)
 export type PhotoEntry = { id: string; f: string; t: string; s?: 'a' | 'p'; u?: number; n?: number; b?: string };
-export type PendingEntry = PhotoEntry & { p: number };
-// new: 빠진 곳 제보로 생긴 지점 (지점 id -> 분류·지역·좌표). map = 좌표 기준 지도 (core.ts withNew)
+// w: 아직 검증 전이라 지도에 없는 새 지점
+export type PendingEntry = PhotoEntry & { p: number; w?: NewPoint };
+// new: 검증된 빠진 곳 제보로 생긴 지점 (지점 id -> 분류·지역·좌표). map = 좌표 기준 지도 (core.ts withNew)
 export type NewPoint = { label: number; area: number; x: number; y: number; map?: string };
 export type Approved = { base: string; points: Record<string, PhotoEntry[]>; new?: Record<string, NewPoint> };
 export type Pending = { base: string; items: PendingEntry[] };
@@ -90,6 +91,11 @@ export async function submitPhoto(u: User, game: Game, point: number, text: stri
 export const votePhoto = (u: User, id: string, vote: 1 | -1) => call(u, 'PUT', `/v1/photos/${id}/vote`, { vote });
 export const reportPhoto = (u: User, id: string) => call(u, 'POST', `/v1/photos/${id}/report`);
 
-export type AdminPhoto = { id: string; game: string; point: number; text: string; status: string; url: string; up: number; down: number; reports: number; created_at: string };
+// 내가 올린 사진. label = 새 지점 제보의 분류 (지점 데이터에 없어서 이름 찾는 데 씀)
+export type MyPhoto = { id: string; game: string; point: number; label: number | null; text: string; status: string; url: string; up: number; down: number; created_at: string };
+export const myPhotos = (u: User): Promise<MyPhoto[]> => call(u, 'GET', '/v1/photos/mine');
+export const deletePhoto = (u: User, id: string) => call(u, 'DELETE', `/v1/photos/${id}`);
+
+export type AdminPhoto = { id: string; game: string; point: number; text: string; status: string; url: string; up: number; down: number; reports: number; created_at: string; label?: number | null };
 export const adminPhotos = (u: User, status: string): Promise<AdminPhoto[]> => call(u, 'GET', `/v1/admin/photos?status=${status}`);
 export const adminPhoto = (u: User, id: string, action: 'approve' | 'reject' | 'delete') => call(u, 'POST', `/v1/admin/photos/${id}`, { action });

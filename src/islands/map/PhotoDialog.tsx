@@ -29,7 +29,7 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [pending, setPending] = useState<{ base: string; items: PendingEntry[] } | null>(null);
-  const [voted, setVoted] = useState<Record<string, 1 | -1>>({});
+  const [voted, setVoted] = useState<Record<string, 1 | -1>>(() => app.store.get('photoVotes', {}));
   // 투표 응답의 표 수. 스냅샷 다시 만들어지기 전에도 바로 보임
   const [counts, setCounts] = useState<Record<string, { u: number; n: number }>>({});
 
@@ -92,6 +92,7 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
     try {
       const r = await votePhoto(account.user, id, v);
       setVoted((o) => ({ ...o, [id]: v }));
+      app.store.set('photoVotes', { ...app.store.get('photoVotes', {}), [id]: v });
       if (typeof r?.up === 'number') setCounts((o) => ({ ...o, [id]: { u: r.up, n: r.down } }));
       changed();
     } catch (e) { setErr(t(photoErr(e))); }
@@ -113,7 +114,7 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
       {list.length ? list.map(({ e, base: b }) => {
         const c = counts[e.id] ?? { u: e.u || 0, n: e.n || 0 };
         return <PhotoCard key={e.id} app={app} src={photoUrl(b, e)} e={e} up={c.u} down={c.n} mine={voted[e.id]}
-          canVote={!!account.user && e.s === 'p'} signedIn={!!account.user}
+          canVote={!!account.user} signedIn={!!account.user}
           onVote={(v) => vote(e.id, v)} onReport={() => report(e.id)} />;
       }) : <p className="hint">{t('photoNone')}</p>}
 

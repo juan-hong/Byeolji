@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Game, Notices } from '../../lib/api';
 import { getNotices } from '../../lib/api';
-import { SNAP_DELAY, getApproved, type Approved } from '../../lib/photos';
+import { SNAP_DELAY, getApproved, getPending, getPhotoText, type Approved, type NewPoint, type PhotoEntry } from '../../lib/photos';
 import {
   GENSHIN_THEMES, PANEL_W, cardPoints, inMap, loadData, withNew, makeStore, makeT, markerIcon, nameIn, pickLang,
   type Card, type Data, type District, type Dict, type MapRect, type Point,
@@ -17,6 +17,7 @@ import PhotoDialog from './PhotoDialog';
 import Tour, { REPORT_STEPS, STEPS, pickMarker, type Step } from './Tour';
 import CodeDialog, { codeSitesOf } from './CodeDialog';
 import ShotDialog, { sitesOf } from './ShotDialog';
+import PhotoAsk, { photoToAsk } from './PhotoAsk';
 import VoteDialog from './VoteDialog';
 import { makeRecord } from './record';
 import type { Shot } from '../../lib/shotImport';
@@ -75,6 +76,9 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   const [panelOpen, setPanelOpen] = useState(false);
   const mapApi = useRef<{ invalidate: () => void; focus: (p: Point) => void; fit: (r: MapRect['rect']) => void } | null>(null);
   const [photos, setPhotos] = useState<Approved | null>(null);
+  // '지도에서 보기'로 연 검증 전 새 지점. 이 화면에서만 지도에 얹음
+  const [preview, setPreview] = useState<Record<string, NewPoint>>({});
+  const [ask, setAsk] = useState<PhotoEntry | null>(null);
   const [photoOf, setPhotoOf] = useState<{ p: Point; card: Card } | null>(null);
   const [votesOpen, setVotesOpen] = useState(false);
   // 캡처로 가져오기: 캡처에 보인 지점과 획득으로 저장할 지점. null 이면 닫힘
@@ -197,7 +201,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
 
   // 패널 목록·개수의 지역 (자동이면 지금 보는 지역). 지도 마커는 고정 지역일 때만 거름
   // 스타레일(지도 묶음 있음): 지역 고르기 없음. 지금 지도 = 지역이라 그 지도 자원만
-  const data = useMemo(() => (raw && photos?.new ? withNew(raw, photos.new) : raw), [raw, photos]);
+  const data = useMemo(() => (raw && photos ? withNew(raw, { ...photos.new, ...preview }) : raw), [raw, photos, preview]);
   const byMap = !!data?.layout.groups;
   // 실팰: 지상 지도에서만 도시 구역을 고름. 자동은 없고 안 고르면 전체
   const districts = byMap && cur?.key === data?.layout.default_map ? data?.cats.districts : undefined;
@@ -287,6 +291,8 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     const on = !progressRef.current.has(id);
     changeProgress(on ? [id] : [], on ? [] : [id]);
     toast(on ? t('collected') : t('uncollected'));
+    // 정보 창에는 투표 버튼이 이미 있음
+    if (on && !photoOf) setAsk(photoToAsk({ store, account }, photos?.points[id] ?? []));
   };
 
   const showMap = (m: MapRect) => {
@@ -446,9 +452,10 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   };
 
   // 검증 창 '지도에서 보기': 그 지점 지도로 옮기고 확대
-  const showPoint = (id: number) => {
-    const pt = data?.all.find((x) => x[0] === id);
+  const showPoint = (id: number, spot?: NewPoint) => {
+    const pt = (spot && raw ? withNew(raw, { [id]: spot }) : data)?.all.find((x) => x[0] === id);
     if (!pt || !data) return;
+    if (spot) setPreview((o) => ({ ...o, [id]: spot }));
     const m = data.maps.find((x) => inMap(pt, x));
     if (m && m !== cur) showMap(m);
     // 그 자원이 꺼져 있으면 마커가 안 보임
@@ -469,7 +476,10 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     if (!data || !cur || !photos || !mapReady || pointTried.current) return;
     pointTried.current = true;
     const id = Number(new URLSearchParams(location.search).get('point'));
-    if (id) showPoint(id);
+    if (!id) return;
+    if (data.all.some((x) => x[0] === id)) showPoint(id);
+    // 검증 전 새 지점은 검증 목록에만 있음
+    else getPending(game).then((r) => { const e = r.items.find((x) => x.p === id && x.w); if (e) showPoint(id, e.w); });
   }, [data, cur, photos, mapReady]);
 
   // 스타레일: 같은 지역의 다른 층 (트리 순서 = 위층부터)
@@ -481,7 +491,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
         data={data} cur={cur} fitKey={fitKey} visible={shotView ?? visible} progress={shotDone} mk={s.mk} nameOf={nameOf} store={store}
         onToggle={shotView ? shotToggle : toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; setMapReady(true); }}
         picking={picking} onPick={(x, y) => { if (!cur || !inMap([0, 0, x, y], cur)) return; setPicking(false); if (account.user) setNewAt({ x, y }); else askLogin(() => { if (isNarrow()) setPanelOpen(false); setNewAt({ x, y }); }); }}
-        photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} onMenu={(pt, card) => (shotView ? shotToggle(pt[0]) : setPhotoOf({ p: pt, card }))} selected={photoOf ? photoOf.p[0] : null}
+        photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} photoText={() => getPhotoText(game, lang)} onMenu={(pt, card) => (shotView ? shotToggle(pt[0]) : setPhotoOf({ p: pt, card }))} selected={photoOf ? photoOf.p[0] : null}
       />
       {photoOf && <PhotoDialog app={app} point={photoOf.p[0]} title={nameOf(photoOf.card)} once={!!photoOf.p[8]} photos={photos?.points[photoOf.p[0]] || []}
         region={regionOf(photoOf.p[7] ?? photoOf.p[1]!)} icon={markerIcon(photoOf.p)} done={progress.has(photoOf.p[0])} onToggle={() => toggle(photoOf.p[0])}
@@ -490,11 +500,13 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       {newAt && <NewPointDialog app={app} at={newAt} area={byMap ? +(cur?.key ?? 0) : areaAt(newAt.x, newAt.y)}
         place={byMap ? (cur ? nameOf(cur) : '') : regionOf(areaAt(newAt.x, newAt.y))}
         onClose={() => setNewAt(null)}
-        onSent={() => { setNewAt(null); toast(t('photoSent')); setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY); }} />}
+        onSent={() => { setNewAt(null); toast(t('photoSentNew'), 4000); setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY); }} />}
       {shot && !photoOf && (byCode
         ? <CodeDialog app={app} picks={shot.picks} onFound={shotFound} onSave={shotSave} onUndo={(ids) => changeProgress([], ids)} onClose={() => setShot(null)} />
         : <ShotDialog app={app} picks={shot.picks} onFound={shotFound} onSave={shotSave} onUndo={(ids) => changeProgress([], ids)} onClose={() => setShot(null)} />)}
       {votesOpen && <VoteDialog app={app} onClose={() => setVotesOpen(false)} onShow={showPoint} />}
+      {ask && photos && <PhotoAsk key={ask.id} app={app} e={ask} base={photos.base} onClose={() => setAsk(null)}
+        onVoted={(m) => { setAsk(null); toast(m, 2500); setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY); }} />}
       {picking && <div id="pick-bar" role="status"><span>{t('newPointPick')}</span><button type="button" onClick={() => setPicking(false)}>{t('cancel')}</button></div>}
       {tour && <Tour t={t} steps={tour.steps} at={tour.at} go={(at) => setTour({ ...tour, at })} onClose={closeTour} />}
       {floors.length > 1 && (

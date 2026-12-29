@@ -21,6 +21,8 @@ type Props = {
   photos: Approved | null;
   photoHint: string;
   photoBadge: string;
+  // 제보 글 번역 (제보 id -> 글). 사진에 처음 마우스 올릴 때 받음
+  photoText: () => Promise<Record<string, string>>;
   onMenu: (p: Point, card: Card) => void;
   // 정보 창 열린 지점 (테두리 강조)
   selected: number | null;
@@ -98,7 +100,7 @@ export default function MapView(props: Props) {
   const draw = () => {
     const m = map.current, Lf = L.current;
     if (!m || !Lf) return;
-    const { progress, mk, nameOf, onToggle, photos, photoHint, photoBadge, onMenu, selected } = p.current;
+    const { progress, mk, nameOf, onToggle, photos, photoHint, photoBadge, photoText, onMenu, selected } = p.current;
     // 다시 그려도 키보드로 고른 마커는 그대로
     const focused = (document.activeElement as HTMLElement | null)?.closest?.('.leaflet-marker-icon')?.querySelector<HTMLElement>('.mk')?.dataset.id;
     layer.current!.clearLayers();
@@ -129,8 +131,10 @@ export default function MapView(props: Props) {
         mm.on('contextmenu', (e: Leaflet.LeafletMouseEvent) => { e.originalEvent?.preventDefault(); onMenu(first.p, first.card); });
         if (ph.length) {
           const n = ph.length > 1 ? ` · 1/${ph.length}` : '';
-          mm.bindTooltip(`<div class="ph-tip"><img src="${esc(photos!.base + ph[0].f)}" alt="">${ph[0].t ? `<p>${esc(ph[0].t)}</p>` : ''}<small>${esc(nameOf(first.card))}${n} · ${esc(photoHint)}${ph[0].s === 'p' ? `<span class="ph-badge">${esc(photoBadge)}</span>` : ''}</small></div>`,
+          const tip = (text: string) => `<div class="ph-tip"><img src="${esc(photos!.base + ph[0].f)}" alt="">${text ? `<p>${esc(text)}</p>` : ''}<small>${esc(nameOf(first.card))}${n} · ${esc(photoHint)}${ph[0].s === 'p' ? `<span class="ph-badge">${esc(photoBadge)}</span>` : ''}</small></div>`;
+          mm.bindTooltip(tip(ph[0].t),
             { direction: 'top', offset: [0, -sz / 2], opacity: 1, className: 'ph-tt' });
+          if (ph[0].t) mm.once('tooltipopen', () => photoText().then((v) => { if (typeof v[ph[0].id] === 'string') mm.setTooltipContent(tip(v[ph[0].id])); }));
         }
       }
       // Tab 으로 고르고 Enter·Space = 클릭 (Leaflet 마커는 Enter 를 클릭으로 안 바꿔 줌)

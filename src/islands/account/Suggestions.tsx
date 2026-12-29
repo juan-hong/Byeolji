@@ -2,7 +2,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import type { Game } from '../../lib/api';
 import type { User } from '../../lib/auth';
-import { adminPhoto, adminPhotos, type AdminPhoto } from '../../lib/photos';
+import { adminPhoto, adminPhotos, deletePhoto, myPhotos, type AdminPhoto, type MyPhoto } from '../../lib/photos';
 import {
   adminDelete, adminSuggestions, adminUpdate, deleteSuggestion, KINDS, mySuggestions, PLATFORMS, sendSuggestion, SG_TEXT_MAX, STATUSES,
   type SgStatus, type Suggestion,
@@ -78,10 +78,46 @@ export function MySuggestions({ user, t, games, fmtTime }: Common) {
   </section>;
 }
 
+type PointName = (g: Game, id: number, label?: number | null) => string;
+const MY_ST: Record<string, string> = { pending: 'photoStPending', approved: 'photoStApproved', hidden: 'photoStHidden', rejected: 'photoStRejected' };
+
+/** 내가 올린 사진: 상태 보기, 지우기 */
+export function MyPhotos({ user, t, fmtTime, pointName, mapLink }: Omit<Common, 'games'> & { pointName: PointName; mapLink: (g: Game) => string }) {
+  const [rows, setRows] = useState<MyPhoto[] | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let live = true;
+    myPhotos(user).then((r) => { if (live) setRows(r); }, () => { if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [user]);
+  const remove = async (id: string) => {
+    if (!confirm(t('photoDeleteConfirm'))) return;
+    setFailed(false);
+    try { await deletePhoto(user, id); setRows((o) => (o || []).filter((x) => x.id !== id)); } catch { setFailed(true); }
+  };
+  return <section className="card sg" id="my-photos">
+    <h2>{t('myPhotos')}</h2>
+    {failed && <p className="err" role="status">{t('sgFail')}</p>}
+    {rows && !rows.length && <p className="empty">{t('myPhotosNone')}</p>}
+    <ul className="sg-list">{(rows || []).map((p) => <li key={p.id} className="sg-item sg-photo">
+      <a href={p.url} target="_blank" rel="noopener"><img src={p.url} alt="" loading="lazy" /></a>
+      <div>
+        <div className="sg-meta"><span className={'sg-st ' + (p.status === 'approved' ? 'done' : p.status === 'pending' ? 'doing' : 'seen')}>{t(MY_ST[p.status] || p.status)}</span>
+          <span>{[t(p.game), pointName(p.game as Game, p.point, p.label), fmtTime(p.created_at)].filter(Boolean).join(' · ')} · 👍 {p.up} 👎 {p.down}</span></div>
+        <p className="sg-text">{p.text}</p>
+        <div className="row">
+          {(p.status === 'pending' || p.status === 'approved') && <a className="btn sm" href={`${mapLink(p.game as Game)}?point=${p.point}`} target="_blank" rel="noopener">{t('photoShowOnMap')}</a>}
+          <button className="sg-link" type="button" onClick={() => remove(p.id)}>{t('photoDelete')}</button>
+        </div>
+      </div>
+    </li>)}</ul>
+  </section>;
+}
+
 const PHOTO_ST = [['pending', 'photoStPending'], ['hidden', 'photoStHidden']] as const;
 
 export function AdminInbox({ user, t, fmtTime, pointName, mapLink }: Omit<Common, 'games'> & {
-  pointName: (g: Game, id: number) => string; mapLink: (g: Game) => string;
+  pointName: PointName; mapLink: (g: Game) => string;
 }) {
   const [tab, setTab] = useState<'text' | 'photo'>('text');
   // 상태마다 따로 받음. 개수를 처음부터 보여 주려고 끝난 것 빼고 미리 받아 둠
@@ -136,7 +172,7 @@ export function AdminInbox({ user, t, fmtTime, pointName, mapLink }: Omit<Common
         return <li key={p.id} className="sg-item sg-photo">
           <a href={p.url} target="_blank" rel="noopener"><img src={p.url} alt="" loading="lazy" /></a>
           <div>
-            <div className="sg-meta"><span>{t(p.game)} · {pointName(p.game as Game, p.point)} #{p.point} · {fmtTime(p.created_at)} · +{p.up} / -{p.down} / !{p.reports}</span></div>
+            <div className="sg-meta"><span>{t(p.game)} · {pointName(p.game as Game, p.point, p.label)} #{p.point} · {fmtTime(p.created_at)} · +{p.up} / -{p.down} / !{p.reports}</span></div>
             <p className="sg-text">{p.text}</p>
             <div className="row">
               <button className="btn sm primary" type="button" onClick={() => go('approve')}>{t('photoApprove')}</button>
