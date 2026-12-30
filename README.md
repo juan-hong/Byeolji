@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://byeolji.app"><img src="og.jpg" alt="Byeolji - 종합 게임 오버레이" width="720"></a>
+  <a href="https://byeolji.app"><img src="public/og.jpg" alt="Byeolji - 종합 게임 오버레이" width="720"></a>
 </p>
 
 <h1 align="center">Byeolji (별지) · 종합 게임 오버레이</h1>
