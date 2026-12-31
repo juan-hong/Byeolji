@@ -112,7 +112,7 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
       </header>
 
       {once && <p className="hint">{t('onceNote')}</p>}
-      {room && <div className="mk-room"><span>{t('roomLoot')} <b>{room.done}/{room.total}</b></span>
+      {room && <div className="mk-room"><span>{room.total > 0 && <>{t('roomLoot')} <b>{room.done}/{room.total}</b></>}</span>
         <button className="primary" type="button" onClick={room.enter}>{t('roomEnter')}</button></div>}
       <button className={'mk-done ' + (done ? 'outline' : 'primary')} type="button" onClick={onToggle}>
         <Ic id="check" />{t(done ? 'markUncollect' : 'markCollect')}
