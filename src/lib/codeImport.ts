@@ -20,7 +20,7 @@ export const CODE_SITES: Record<string, CodeSite> = {
   // 별지와 같은 게임 지도 그림 기준 비율(0~1)이라 거의 같은 자리. 완료한 핀의 [분류, 가로, 세로] 만 복사해 옴.
   // 로그인했으면 기록이 그쪽 계정에 있어서 지금 고른 프로필 것을 읽음 (방금 누른 것은 1분쯤 뒤에 올라감). slice(40) = 저장 이름 머리말 길이
   silverpalace: { key: 'silverpalace', rate: 85, game: 'silver', name: 'silverpalace.app', head: '[', url: 'https://silverpalace.app/maps',
-    near: (o) => o.map(([c, u, v]: [string, number, number]) => [c, 0, (u ?? NaN) * 6144, (v ?? NaN) * 4096, 0]),
+    near: (o) => o.map((p: [string, number, number]) => (Array.isArray(p) ? [p[0], 0, (p[1] ?? NaN) * 6144, (p[2] ?? NaN) * 4096, 0] : null)),
     cmd: 'copy(await(async()=>{let J=async u=>(await fetch(u)).json(),L=localStorage,A="/api/game-accounts",a=(await J(A)).accounts,s=[],c="",r;if(a)for(a=a.find(x=>Object.values(L).includes(x.id))||a.find(x=>x.gameId=="silver-palace");a&&c!=null;c=r.nextCursor)r=await J(A+"/"+a.id+"/progress?compact=1"+(c&&"&after="+encodeURIComponent(c))),s.push(...r.marks.filter(m=>m[1]).map(m=>m[0]));else s=Object.keys(L).filter(k=>L[k]==1).map(k=>k.slice(40));return JSON.stringify((await J("https://media.silverpalace.app/catalog/pins.json")).filter(p=>s.includes(p[0])||s.includes("silvernia:"+p[2])).map(p=>[p[4],p[6],p[7]]))})())' },
   // 아래 둘은 내보내기가 없어서 브라우저에 저장된 값(JSON)을 콘솔 한 줄로 복사해 옴
   incin: { key: 'incin', rate: 84, game: 'wuwa', name: 'wuwa.incin.net', head: '{', url: 'https://wuwa.incin.net/map', cmd: 'copy(localStorage.map_trackedMarkers)',
@@ -42,6 +42,16 @@ export const CODE_SITES: Record<string, CodeSite> = {
       const n = m && !/^[es]q_/.test(m.id) && /\d+$/.exec(m.id)?.[0];
       return n ? `th:${n}_${((Math.round((m.y + m.x) * 100) % 1000) + 1000) % 1000}` : 'th:?' + i;
     }) },
+  // 종류_번호 로 옴. 수집품(collect)은 번호가 우리와 같음 (silver build_web_map.py thgl_table)
+  'thgl-silver': { key: 'thgl-silver', rate: 71, game: 'silver', name: 'TH.GL', head: '["', url: 'https://silverpalace.th.gl/', backup: true,
+    list: (o) => thMarks(o).map((m, i) => {
+      const n = m && /^(\w+)_(\d+)$/.exec(m.id);
+      return n ? `${n[1] === 'collect' ? 'collectibles' : n[1]}:${n[2]}` : 'th:?' + i;
+    }) },
+  // 번호가 없어서 좌표로 맞춤. 지도 이름도 없어서 일곱 지도를 다 대 봄 (genshin build_web_map.py THGL_MAPS).
+  // 종류 뒤에 _번호 가 붙는 것과 안 붙는 것이 섞여 있음. item_100021 은 그게 종류 이름
+  'thgl-genshin': { key: 'thgl-genshin', rate: 63, game: 'genshin', name: 'TH.GL', head: '["', url: 'https://genshinimpact.th.gl/', backup: true,
+    near: (o) => (Array.isArray(o) ? thMarks(o).map((m) => (m ? [/^item_\d+/.exec(m.id)?.[0] ?? m.id.replace(/_\d+$/, ''), 0, m.x, m.y, 0] : null)) : null) as Pin[] },
 };
 
 // 종류 -> 그쪽 번호 -> 별지 번호
@@ -52,7 +62,7 @@ const MAX_TEXT = 4_000_000;
 
 // 좌표로 맞추는 핀 한 개: [분류, 지도, x, y, flag]. 명조맵스는 m, silverpalace.app 은 캔버스 px
 export type Pin = [number | string, number, number, number, number | null];
-// 그쪽 좌표 -> 별지 캔버스 (명조 build_import_ids.py wumamaps, 실팰 build_web_map.py SPAPP). limit = 이 거리 안에서만 찾음
+// 그쪽 좌표 -> 별지 캔버스. maps = 지도 -> [원점 x, y, 칸 x, y, w, h, 축척?] (원신 build_web_map.py thgl, 명조 build_import_ids.py wumamaps, 실팰 build_web_map.py SPAPP). limit = 이 거리 안에서만 찾음
 export type NearTable = { k: number; limit?: number; maps: Record<string, number[][]>; kinds: Record<string, number[]>; chests: number[]; tiers: Record<string, number[]> };
 // 핀을 손으로 찍은 지도라 몇 m 씩 어긋남. 이 거리 안에서만 찾고, 다른 후보가 이 배수보다 가까우면 어느 쪽인지 몰라서 뺌
 const NEAR_M = 16, NEAR_RATIO = 2;
@@ -79,16 +89,24 @@ export function matchPins(pins: Pin[], t: NearTable, spots: [number, number, num
   const by = new Map<number, [number, number, number, number][]>();
   for (const s of spots) { const l = by.get(s[1]); if (l) l.push(s); else by.set(s[1], [s]); }
   const limit = t.limit ?? NEAR_M;
+  // 지도 칸 하나 안의 같은 종류 지점. 원신은 핀이 만 개, 지도가 7장이라 미리 나눠 둠
+  const inside = new Map<string, [number, number, number, number][]>();
+  const spotsIn = (r: number[], l: number) => {
+    const key = r.join() + '|' + l;
+    let v = inside.get(key);
+    if (!v) inside.set(key, v = (by.get(l) ?? []).filter((s) => s[2] >= r[2] && s[3] >= r[3] && s[2] < r[2] + r[4] && s[3] < r[3] + r[5]));
+    return v;
+  };
   // 핀마다 후보 [번호, 거리]
   const near = pins.map(([cat, region, px, py, flag]) => {
     // flag 가 빈 핀이 있음. 등급에만 쓰니까 상자만 못 맞춤
     const labels = (!t.chests.includes(cat as number) ? t.kinds[cat] : flag === null ? null : t.tiers[flag & 0x70]) ?? [];
     const out: [number, number][] = [];
-    for (const [ox, oy, rx, ry, w, h] of t.maps[region] ?? []) {
-      const x = ox + px * t.k, y = oy + py * t.k;
-      for (const l of labels) for (const s of by.get(l) ?? []) {
-        if (s[2] < rx || s[3] < ry || s[2] >= rx + w || s[3] >= ry + h) continue;
-        const d = Math.hypot(s[2] - x, s[3] - y) / t.k;
+    for (const r of t.maps[region] ?? []) {
+      // 일곱째 값 = 이 지도만 축척이 다를 때
+      const k = r[6] ?? t.k, x = r[0] + px * k, y = r[1] + py * k;
+      for (const l of labels) for (const s of spotsIn(r, l)) {
+        const d = Math.hypot(s[2] - x, s[3] - y) / k;
         if (d < limit * NEAR_RATIO) out.push([s[0], d]);
       }
     }

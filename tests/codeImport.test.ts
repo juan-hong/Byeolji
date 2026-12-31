@@ -110,3 +110,24 @@ test('th.gl 명조: 번호에 좌표 끝자리를 붙여 맵끼리 겹친 번호
   assert.deepEqual(await openCode('[]', th), []);
   for (const x of ['', '["1301"]', '[1]', '["a@b:c"]']) assert.equal(await openCode(x, th), null, x);
 });
+
+test('th.gl 실버 팰리스: 종류별 번호. 다른 실버 팰리스 사이트가 자기 것으로 안 읽음', async () => {
+  const { alkapa, silverpalace, 'thgl-silver': th } = CODE_SITES;
+  const text = '["collect_109010@1.5:-2","duct_7@1:1","ascent_device_100_3@1:1","40750008@1:1"]';
+  const list = await openCode(text, th);
+  assert.deepEqual(list, ['collectibles:109010', 'duct:7', 'ascent_device_100:3', 'th:?3']);
+  assert.deepEqual(matchCode(list!, { collectibles: {}, duct: { 7: 1100000007 } }, new Set([109010, 1100000007])), { found: [109010, 1100000007], miss: 2 });
+  assert.equal(await openCode(text, alkapa), null);
+  assert.equal(openPins(text, silverpalace), null);
+  assert.equal(await openCode('[["food",0.5,0.5]]', th), null);
+});
+
+test('th.gl 원신: 지도 이름이 없어도 같은 종류가 있는 지도로 이음. 지도마다 축척이 다름', () => {
+  const th = CODE_SITES['thgl-genshin'];
+  const pins = openPins('["chest_common@20:10","teleport_waypoint_100@-4:8","item_107030@40:40.5","?"]', th)!;
+  assert.deepEqual(pins.map((p) => p[0]), ['chest_common', 'teleport_waypoint', 'item_107030', 0]);
+  const t: NearTable = { k: 0.5, limit: 10, maps: { 0: [[100, 100, 0, 0, 200, 200], [300, 100, 200, 0, 200, 200, 0.25]] }, kinds: { chest_common: [17], teleport_waypoint: [3], item_107030: [694] }, chests: [], tiers: {} };
+  assert.deepEqual(matchPins(pins, t, [[1, 17, 105, 110], [2, 3, 302, 99], [3, 694, 310, 110], [4, 17, 104, 98]]).found.sort(), [1, 2, 3]);
+  assert.deepEqual(openPins('[]', th), []);
+  for (const x of ['', '{}', '[1]', '["1301"]']) assert.equal(openPins(x, th), null, x);
+});
