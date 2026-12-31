@@ -49,7 +49,7 @@
    "list": ["Visible, hidden and puzzle treasures", "Books and other readables", "Enemies and Echoes of War", "Landmarks such as Space Anchors and shops", "Calyxes and other challenges that give materials"],
    "web": "Press the map name at the top of the panel, pick a world, then pick an area. You can also search by area name. If an area has several floors, switch them with the buttons on the right side of the map.",
    "pc": "Pick Star Rail in Byeolji and open the map in the game. Byeolji recognizes the area you're looking at and puts markers on it. When you change floors in the game, the markers change with it.",
-   "and": "Live tracking recognizes the in-game map and follows the floor too. In floating mode you pick the area yourself in a small map window. Both are in beta.",
+   "and": "Live tracking recognizes the in-game map and follows the floor too. In floating mode you pick the area yourself in a small map window.",
    "xt": "Finishing one area at a time",
    "x": ["Most treasures in Star Rail can only be opened once. Instead of jumping between areas, it's easier to pick one, turn on all the treasure cards, and mark each one until no markers are left.", "There are so many maps that the developer hasn't been able to visit every area in person. If you see a marker on the wrong floor or in an odd place, please send a report."]
   },

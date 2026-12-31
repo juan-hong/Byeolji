@@ -34,7 +34,7 @@
 | 원신 | ✅ | ✅ 베타 | ✅ |
 | 명조: 워더링 웨이브 | ✅ 베타 | ✅ 베타 | ✅ 베타 |
 | 실버 팰리스 | ✅ 베타 | ✅ 베타 | ✅ 베타 |
-| 붕괴: 스타레일 | ✅ 베타 | ✅ 베타 | ✅ 베타 |
+| 붕괴: 스타레일 | ✅ | ✅ | ✅ |
 
 ## 기능
 
@@ -92,7 +92,7 @@ Byeolji는 HoYoverse, Kuro Games, Elementa와 관계없는 비공식 개인 팬 
 | Genshin Impact | ✅ | ✅ beta | ✅ |
 | Wuthering Waves | ✅ beta | ✅ beta | ✅ beta |
 | Silver Palace | ✅ beta | ✅ beta | ✅ beta |
-| Honkai: Star Rail | ✅ beta | ✅ beta | ✅ beta |
+| Honkai: Star Rail | ✅ | ✅ | ✅ |
 
 - Markers follow the big map as you drag and zoom, underground floors included, and also show on the minimap.
 - Ctrl+click a marker to mark it found. Sign in (optional) to sync PC, Android and the web map.
@@ -117,7 +117,7 @@ Byeolji is an unofficial fan project, not affiliated with HoYoverse, Kuro Games 
 | 原神 | ✅ | ✅ ベータ | ✅ |
 | 鳴潮 | ✅ ベータ | ✅ ベータ | ✅ ベータ |
 | シルバーパレス | ✅ ベータ | ✅ ベータ | ✅ ベータ |
-| 崩壊：スターレイル | ✅ ベータ | ✅ ベータ | ✅ ベータ |
+| 崩壊：スターレイル | ✅ | ✅ | ✅ |
 
 - 大きな地図を動かしたり拡大したりしてもマーカーがついてきます。地下の階層に対応し、ミニマップにも表示されます。
 - マーカーをCtrl+クリックすると入手済みになります。ログイン(任意)するとPC・Android・Webマップの記録が同期されます。
@@ -142,7 +142,7 @@ ByeoljiはHoYoverse・Kuro Games・Elementaとは関係のない非公式の個�
 | 原神 | ✅ | ✅ 测试版 | ✅ |
 | 鸣潮 | ✅ 测试版 | ✅ 测试版 | ✅ 测试版 |
 | 白银之城 | ✅ 测试版 | ✅ 测试版 | ✅ 测试版 |
-| 崩坏：星穹铁道 | ✅ 测试版 | ✅ 测试版 | ✅ 测试版 |
+| 崩坏：星穹铁道 | ✅ | ✅ | ✅ |
 
 - 拖动或缩放大地图时标记随之移动，支持地下层，小地图上也会显示。
 - 按住 Ctrl 点击标记即可记为已获得。登录后（可选）电脑、安卓和网页地图的记录互相同步。
@@ -167,7 +167,7 @@ Byeolji 是与 HoYoverse、库洛游戏、Elementa 无关的非官方个人粉�
 | 原神 | ✅ | ✅ 測試版 | ✅ |
 | 鳴潮 | ✅ 測試版 | ✅ 測試版 | ✅ 測試版 |
 | 白銀之城 | ✅ 測試版 | ✅ 測試版 | ✅ 測試版 |
-| 崩壞：星穹鐵道 | ✅ 測試版 | ✅ 測試版 | ✅ 測試版 |
+| 崩壞：星穹鐵道 | ✅ | ✅ | ✅ |
 
 - 拖曳或縮放大地圖時標記隨之移動，支援地下層，小地圖上也會顯示。
 - 按住 Ctrl 點擊標記即可記為已收集。登入後（選用）電腦、Android 和網頁地圖的紀錄互相同步。
@@ -192,7 +192,7 @@ Byeolji 是與 HoYoverse、庫洛遊戲、Elementa 無關的非官方個人粉�
 | Genshin Impact | ✅ | ✅ beta | ✅ |
 | Wuthering Waves | ✅ beta | ✅ beta | ✅ beta |
 | Silver Palace | ✅ beta | ✅ beta | ✅ beta |
-| Honkai: Star Rail | ✅ beta | ✅ beta | ✅ beta |
+| Honkai: Star Rail | ✅ | ✅ | ✅ |
 
 - Os marcadores acompanham o mapa quando você arrasta ou dá zoom, inclusive nos andares subterrâneos, e também aparecem no minimapa.
 - Ctrl+clique em um marcador para marcá-lo como encontrado. Entre na conta (opcional) para sincronizar PC, Android e mapa web.
@@ -217,7 +217,7 @@ O Byeolji é um projeto de fã não oficial, sem vínculo com a HoYoverse, a Kur
 | Genshin Impact | ✅ | ✅ бета | ✅ |
 | Wuthering Waves | ✅ бета | ✅ бета | ✅ бета |
 | Silver Palace | ✅ бета | ✅ бета | ✅ бета |
-| Honkai: Star Rail | ✅ бета | ✅ бета | ✅ бета |
+| Honkai: Star Rail | ✅ | ✅ | ✅ |
 
 - Метки следуют за картой при перетаскивании и масштабировании, в том числе на подземных этажах, и видны на мини-карте.
 - Ctrl+клик по метке отмечает её найденной. Войдите в аккаунт (по желанию), чтобы синхронизировать ПК, Android и веб-карту.
@@ -242,7 +242,7 @@ Byeolji — неофициальный фанатский проект, не с�
 | Genshin Impact | ✅ | ✅ beta | ✅ |
 | Wuthering Waves | ✅ beta | ✅ beta | ✅ beta |
 | Silver Palace | ✅ beta | ✅ beta | ✅ beta |
-| Honkai: Star Rail | ✅ beta | ✅ beta | ✅ beta |
+| Honkai: Star Rail | ✅ | ✅ | ✅ |
 
 - Penanda mengikuti peta saat digeser atau diperbesar, termasuk lantai bawah tanah, dan juga tampil di minimap.
 - Ctrl+klik penanda untuk menandainya sudah diambil. Masuk ke akun (opsional) untuk menyinkronkan PC, Android, dan peta web.
@@ -267,7 +267,7 @@ Byeolji adalah proyek penggemar tidak resmi yang tidak terkait dengan HoYoverse,
 | Genshin Impact | ✅ | ✅ beta | ✅ |
 | Wuthering Waves | ✅ beta | ✅ beta | ✅ beta |
 | Silver Palace | ✅ beta | ✅ beta | ✅ beta |
-| Honkai: Star Rail | ✅ beta | ✅ beta | ✅ beta |
+| Honkai: Star Rail | ✅ | ✅ | ✅ |
 
 - Los marcadores siguen el mapa al arrastrar y hacer zoom, también en los niveles subterráneos, y aparecen en el minimapa.
 - Ctrl+clic en un marcador para marcarlo como encontrado. Inicia sesión (opcional) para sincronizar PC, Android y mapa web.

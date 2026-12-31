@@ -49,7 +49,7 @@
    "list": ["Tesouros visíveis, escondidos e de quebra-cabeças", "Livros e outros itens de leitura", "Inimigos e Ecos da Guerra", "Pontos como Âncoras Espaciais e lojas", "Cálices e outros desafios que dão materiais"],
    "web": "Toque no nome do mapa no topo do painel, escolha o mundo e depois a área. Também dá para buscar pelo nome da área. Se houver vários andares, troque com os botões à direita do mapa.",
    "pc": "Escolha Star Rail no Byeolji e abra o mapa no jogo. Ele reconhece a área que você está vendo e coloca os marcadores nela. Ao trocar de andar no jogo, os marcadores também mudam.",
-   "and": "O rastreamento ao vivo reconhece o mapa do jogo e acompanha o andar. No modo flutuante, você escolhe a área em uma pequena janela de mapa. Os dois estão em beta.",
+   "and": "O rastreamento ao vivo reconhece o mapa do jogo e acompanha o andar. No modo flutuante, você escolhe a área em uma pequena janela de mapa.",
    "xt": "Terminar uma área por vez",
    "x": ["A maioria dos tesouros de Star Rail só pode ser aberta uma vez. Em vez de pular de área em área, é mais fácil escolher uma, ativar todos os cartões de tesouro e marcar cada um até não sobrar marcador.", "São tantos mapas que quem faz o Byeolji não conseguiu visitar todas as áreas. Se vir um marcador no andar errado ou em um lugar estranho, avise."]
   },
