@@ -148,7 +148,12 @@ export function AdminInbox({ user, t, fmtTime, pointName, mapLink }: Omit<Common
   useEffect(() => { (['new', 'seen', 'doing'] as const).forEach(loadText); PHOTO_ST.forEach(([s]) => loadPhoto(s)); }, [user]);
   useEffect(() => { if (st === 'done' && !texts.done) loadText('done'); }, [st]);
 
-  const act = async (fn: () => Promise<unknown>) => { setFailed(false); try { await fn(); return true; } catch { setFailed(true); return false; } };
+  const act = async (fn: () => Promise<unknown>) => { setFailed(false); try { await fn(); return true; } catch (e: any) {
+    setFailed(true);
+    // 그새 답글이 와서 막힌 것: 새로 받아 보여 줌
+    if (e?.data?.detail === 'New reply arrived') { loadText('new'); loadText(st); }
+    return false;
+  } };
   // 바뀐 건의를 새 상태 목록으로 옮김 (다시 안 받음)
   const put = (from: SgStatus, x: Suggestion) => setTexts((o) => {
     const next = { ...o, [from]: (o[from] || []).filter((y) => y.id !== x.id) };
@@ -175,8 +180,8 @@ export function AdminInbox({ user, t, fmtTime, pointName, mapLink }: Omit<Common
       {texts[st] && !texts[st]!.length && <p className="empty">{t('sgEmpty')}</p>}
       <ul className="sg-list">{(texts[st] || []).map((x) => <Item key={x.id} x={x} t={t} fmtTime={fmtTime} me={x.by || t('sgSender')}>
         <div className="sg-chips">{STATUSES.map((s) => <button key={s} type="button" className={x.status === s ? 'on' : ''} disabled={x.status === s}
-          onClick={() => act(async () => put(st, await adminUpdate(user, x.id, { status: s })))}>{t('sgSt_' + s)}</button>)}</div>
-        <CommentBox hint={t('sgCommentHint')} add={t('sgCommentAdd')} onSend={(comment) => act(async () => put(st, await adminUpdate(user, x.id, { comment })))} />
+          onClick={() => act(async () => put(st, await adminUpdate(user, x, { status: s })))}>{t('sgSt_' + s)}</button>)}</div>
+        <CommentBox hint={t('sgCommentHint')} add={t('sgCommentAdd')} onSend={(comment) => act(async () => put(st, await adminUpdate(user, x, { comment })))} />
         <button className="sg-link" type="button" onClick={() => confirm(t('sgDeleteAsk')) && act(async () => { await adminDelete(user, x.id); setTexts((o) => ({ ...o, [st]: o[st]!.filter((y) => y.id !== x.id) })); })}>{t('sgDelete')}</button>
       </Item>)}</ul>
     </> : <>

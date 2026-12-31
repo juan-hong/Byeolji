@@ -20,5 +20,5 @@ export const replySuggestion = (u: User, id: string, text: string): Promise<Sugg
 export const deleteSuggestion = (u: User, id: string) => call(u, 'DELETE', `/v1/suggestions/${id}`);
 
 export const adminSuggestions = (u: User, status: SgStatus): Promise<Suggestion[]> => call(u, 'GET', `/v1/admin/suggestions?status=${status}`);
-export const adminUpdate = (u: User, id: string, body: { status?: SgStatus; comment?: string }): Promise<Suggestion> => call(u, 'POST', `/v1/admin/suggestions/${id}`, body);
+export const adminUpdate = (u: User, x: Suggestion, body: { status?: SgStatus; comment?: string }): Promise<Suggestion> => call(u, 'POST', `/v1/admin/suggestions/${x.id}?shown=${x.comments.length}`, body);
 export const adminDelete = (u: User, id: string) => call(u, 'DELETE', `/v1/admin/suggestions/${id}`);
