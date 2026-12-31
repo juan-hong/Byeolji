@@ -4,7 +4,7 @@ import type { Game } from '../../lib/api';
 import type { User } from '../../lib/auth';
 import { adminPhoto, adminPhotos, deletePhoto, myPhotos, type AdminPhoto, type MyPhoto } from '../../lib/photos';
 import {
-  adminDelete, adminSuggestions, adminUpdate, deleteSuggestion, KINDS, mySuggestions, PLATFORMS, sendSuggestion, SG_TEXT_MAX, STATUSES,
+  adminDelete, adminSuggestions, adminUpdate, deleteSuggestion, KINDS, mySuggestions, PLATFORMS, replySuggestion, sendSuggestion, SG_TEXT_MAX, STATUSES,
   type SgStatus, type Suggestion,
 } from '../../lib/suggestions';
 
@@ -13,14 +13,14 @@ type Common = { user: User; t: T; games: Game[]; fmtTime: (s: string) => string 
 
 const platName = (t: T, p: string) => ({ pc: 'PC', android: 'Android' } as Record<string, string>)[p] || t('sgWeb');
 
-function Item({ x, t, fmtTime, children }: { x: Suggestion; t: T; fmtTime: Common['fmtTime']; children?: ReactNode }) {
+function Item({ x, t, fmtTime, me, children }: { x: Suggestion; me: string; t: T; fmtTime: Common['fmtTime']; children?: ReactNode }) {
   return <li className="sg-item">
     <div className="sg-meta">
       <span className={'sg-st ' + x.status}>{t('sgSt_' + x.status)}</span>
       <span>{[t('sgKind_' + x.kind), x.game && t(x.game), x.platform && platName(t, x.platform), x.by, fmtTime(x.created_at)].filter(Boolean).join(' · ')}</span>
     </div>
     <p className="sg-text">{x.text}</p>
-    {x.comments.map((c, i) => <div key={i} className="sg-reply"><b>{t('sgReply')}</b> <small>{fmtTime(c.at)}</small><p className="sg-text">{c.text}</p></div>)}
+    {x.comments.map((c, i) => <div key={i} className={'sg-reply' + (c.mine ? ' mine' : '')}><b>{c.mine ? me : t('sgReply')}</b> <small>{fmtTime(c.at)}</small><p className="sg-text">{c.text}</p></div>)}
     {children}
   </li>;
 }
@@ -58,6 +58,11 @@ export function MySuggestions({ user, t, games, fmtTime }: Common) {
     try { await deleteSuggestion(user, id); setRows((o) => (o || []).filter((x) => x.id !== id)); } catch { setMsg({ ok: false, k: 'sgFail' }); }
   };
 
+  const reply = async (id: string, s: string) => {
+    setMsg(null);
+    try { const x = await replySuggestion(user, id, s); setRows((o) => (o || []).map((y) => (y.id === id ? x : y))); return true; } catch { setMsg({ ok: false, k: 'sgFail' }); return false; }
+  };
+
   return <section className="card sg" id="suggest">
     <h2>{t('sgTitle')}</h2>
     <p className="dim small">{t('sgHint')}</p>
@@ -73,7 +78,8 @@ export function MySuggestions({ user, t, games, fmtTime }: Common) {
     {msg && <p className={msg.ok ? 'ok' : 'err'} role="status">{t(msg.k)}</p>}
     <h3>{t('sgMine')}</h3>
     {rows && !rows.length && <p className="empty">{t('sgNone')}</p>}
-    <ul className="sg-list">{(rows || []).map((x) => <Item key={x.id} x={x} t={t} fmtTime={fmtTime}>
+    <ul className="sg-list">{(rows || []).map((x) => <Item key={x.id} x={x} t={t} fmtTime={fmtTime} me={t('sgMe')}>
+      {x.can_reply && <CommentBox hint={t('sgReplyHint')} add={t('sgReplyAdd')} onSend={(s) => reply(x.id, s)} />}
       <button className="sg-link" type="button" onClick={() => remove(x.id)}>{t('sgDelete')}</button></Item>)}</ul>
   </section>;
 }
@@ -156,10 +162,10 @@ export function AdminInbox({ user, t, fmtTime, pointName, mapLink }: Omit<Common
     {failed && <p className="err">{t('sgFail')}</p>}
     {tab === 'text' ? <>
       {texts[st] && !texts[st]!.length && <p className="empty">{t('sgEmpty')}</p>}
-      <ul className="sg-list">{(texts[st] || []).map((x) => <Item key={x.id} x={x} t={t} fmtTime={fmtTime}>
+      <ul className="sg-list">{(texts[st] || []).map((x) => <Item key={x.id} x={x} t={t} fmtTime={fmtTime} me={x.by || t('sgSender')}>
         <div className="sg-chips">{STATUSES.map((s) => <button key={s} type="button" className={x.status === s ? 'on' : ''} disabled={x.status === s}
           onClick={() => act(async () => put(st, await adminUpdate(user, x.id, { status: s })))}>{t('sgSt_' + s)}</button>)}</div>
-        <CommentBox t={t} onSend={(comment) => act(async () => put(st, await adminUpdate(user, x.id, { comment })))} />
+        <CommentBox hint={t('sgCommentHint')} add={t('sgCommentAdd')} onSend={(comment) => act(async () => put(st, await adminUpdate(user, x.id, { comment })))} />
         <button className="sg-link" type="button" onClick={() => confirm(t('sgDeleteAsk')) && act(async () => { await adminDelete(user, x.id); setTexts((o) => ({ ...o, [st]: o[st]!.filter((y) => y.id !== x.id) })); })}>{t('sgDelete')}</button>
       </Item>)}</ul>
     </> : <>
@@ -187,10 +193,17 @@ export function AdminInbox({ user, t, fmtTime, pointName, mapLink }: Omit<Common
   </section>;
 }
 
-function CommentBox({ t, onSend }: { t: T; onSend: (s: string) => Promise<boolean> }) {
+function CommentBox({ hint, add, onSend }: { hint: string; add: string; onSend: (s: string) => Promise<boolean> }) {
   const [text, setText] = useState('');
-  return <form className="sg-comment" onSubmit={async (e) => { e.preventDefault(); if (text.trim() && await onSend(text.trim())) setText(''); }}>
-    <textarea rows={2} value={text} maxLength={SG_TEXT_MAX} placeholder={t('sgCommentHint')} aria-label={t('sgCommentHint')} onChange={(e) => setText(e.target.value)} />
-    <button className="btn sm" type="submit" disabled={!text.trim()}>{t('sgCommentAdd')}</button>
+  const [busy, setBusy] = useState(false);
+  return <form className="sg-comment" onSubmit={async (e) => {
+    e.preventDefault();
+    if (!text.trim() || busy) return;
+    setBusy(true);
+    if (await onSend(text.trim())) setText('');
+    setBusy(false);
+  }}>
+    <textarea rows={2} value={text} maxLength={SG_TEXT_MAX} placeholder={hint} aria-label={hint} onChange={(e) => setText(e.target.value)} />
+    <button className="btn sm" type="submit" disabled={busy || !text.trim()}>{add}</button>
   </form>;
 }
