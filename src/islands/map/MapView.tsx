@@ -24,6 +24,8 @@ type Props = {
   // 제보 글 번역 (제보 id -> 글). 사진에 처음 마우스 올릴 때 받음
   photoText: () => Promise<Record<string, string>>;
   onMenu: (p: Point, card: Card) => void;
+  // 특수 지도 입구면 안에 있는 전리품 (획득, 전체)
+  inside: (id: number) => { done: number; total: number } | null;
   // 정보 창 열린 지점 (테두리 강조)
   selected: number | null;
   onArea: (area: number | null) => void;
@@ -100,7 +102,7 @@ export default function MapView(props: Props) {
   const draw = () => {
     const m = map.current, Lf = L.current;
     if (!m || !Lf) return;
-    const { progress, mk, nameOf, onToggle, photos, photoHint, photoBadge, photoText, onMenu, selected } = p.current;
+    const { progress, mk, nameOf, onToggle, photos, photoHint, photoBadge, photoText, onMenu, selected, inside } = p.current;
     // 다시 그려도 키보드로 고른 마커는 그대로
     const focused = (document.activeElement as HTMLElement | null)?.closest?.('.leaflet-marker-icon')?.querySelector<HTMLElement>('.mk')?.dataset.id;
     layer.current!.clearLayers();
@@ -111,8 +113,11 @@ export default function MapView(props: Props) {
       const done = c.items.filter((v) => progress.has(v.p[0])).length;
       const single = c.items.length === 1;
       const ph = single && photos && safeBase(photos.base) ? (photos.points[first.p[0]] || []).filter((e) => safeFile(e.f)) : [];
-      const cls = 'mk' + (single && done ? ' done' : '') + (first.p[4] ? ' under' : '') + (ph.length ? ' mk-ph' : '') + (single && first.p[0] === selected ? ' sel' : '');
-      const n = single ? '' : `<span class="n">${done}/${c.items.length}</span>`;
+      // 입구는 안쪽 전리품 수. 입구끼리 묶이면 합침. 획득으로 표시한 입구는 뺌
+      const ins = c.items.flatMap((v) => (progress.has(v.p[0]) ? [] : inside(v.p[0]) ?? []));
+      const room = ins.length ? { done: ins.reduce((n, v) => n + v.done, 0), total: ins.reduce((n, v) => n + v.total, 0) } : null;
+      const cls = 'mk' + (single && done ? ' done' : '') + (room && room.done >= room.total ? ' all' : '') + (first.p[4] ? ' under' : '') + (ph.length ? ' mk-ph' : '') + (single && first.p[0] === selected ? ' sel' : '');
+      const n = room ? `<span class="n">${room.done}/${room.total}</span>` : single ? '' : `<span class="n">${done}/${c.items.length}</span>`;
       const sz = Math.round(MK * (Number(mk) || 1));
       const ic = Lf.divIcon({
         className: '', iconSize: [sz, sz], iconAnchor: [sz / 2, sz / 2],

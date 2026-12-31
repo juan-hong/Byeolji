@@ -10,6 +10,7 @@ import {
   GENSHIN_THEMES, PANEL_W, NO_SAVE, cardPoints, dropParams, inMap, loadData, mapUrl, withNew, makeStore, makeT, markerIcon, nameIn, pickLang,
   type Card, type Data, type District, type Dict, type MapRect, type Point,
 } from './core';
+import { doorOf, lootCount, makeRooms } from './rooms';
 import MapView, { type Visible } from './MapView';
 import Panel from './Panel';
 import NewPointDialog from './NewPointDialog';
@@ -285,8 +286,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     const pt = data?.all.find((x) => x[0] === id);
     const m = pt && data!.maps.find((x) => inMap(pt, x));
     if (!pt || !m) return;
-    if (m !== cur) showMap(m);
-    setTimeout(() => mapApi.current?.focus(pt), 50);
+    goPoint(pt, m);
   };
   // 캡처·코드 가져오기 창 공통
   const shotSave = () => {
@@ -311,6 +311,19 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     toast(on ? t('collected') : t('uncollected'));
     // 정보 창에는 투표 버튼이 이미 있음
     if (on && !photoOf) setAsk(photoToAsk({ store, account }, photos?.points[id] ?? []));
+  };
+
+  // 지도를 바꾼 다음 볼 자리. MapView 가 지도를 다 맞춘 뒤(자식 effect 가 먼저 돎)에 옮김
+  const focusNext = useRef<Point | null>(null);
+  useEffect(() => {
+    if (!focusNext.current) return;
+    mapApi.current?.focus(focusNext.current);
+    focusNext.current = null;
+  }, [cur, fitKey]);
+  const goPoint = (pt: Point, m: MapRect | undefined) => {
+    if (!m || m === cur) { setTimeout(() => mapApi.current?.focus(pt), 50); return; }
+    focusNext.current = pt;
+    showMap(m);
   };
 
   const showMap = (m: MapRect) => {
@@ -473,7 +486,6 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     if (!pt || !data) return;
     if (spot) setPreview((o) => ({ ...o, [id]: spot }));
     const m = data.maps.find((x) => inMap(pt, x));
-    if (m && m !== cur) showMap(m);
     // 그 자원이 꺼져 있으면 마커가 안 보임
     const card = data.cats.sections.flatMap((x) => x.cards).find((c) => c.label_ids.includes(pt[5]) && (c.area_id == null || c.area_id === pt[1]));
     if (card && !s.cards.includes(card.name)) update('cards', (c) => (c.includes(card.name) ? c : [...c, card.name]));
@@ -482,7 +494,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     setVotesOpen(false);
     // 좁은 화면은 패널이 지도를 다 덮음
     if (isNarrow()) setPanelOpen(false);
-    setTimeout(() => mapApi.current?.focus(pt), 50);
+    goPoint(pt, m);
   };
 
   // ?point=<지점 id> (마이페이지 건의사항): 새로 제보된 지점도 있어서 제보 목록까지 받은 뒤 한 번만
@@ -499,6 +511,29 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     else getPending(game).then((r) => { const e = r.items.find((x) => x.p === id && x.w); if (e) showPoint(id, e.w); });
   }, [data, cur, photos, mapReady]);
 
+  // 특수 지도(방·꿈세계 등) 입구와 묶음
+  const rooms = useMemo(() => makeRooms(data?.layout.rooms, data?.points ?? {}), [data]);
+  const inside = (id: number) => {
+    const g = rooms.byDoor.get(id);
+    const n = g && lootCount(rooms, g.maps, shotDone);
+    return n?.total ? n : null;
+  };
+  const enterRoom = (id: number) => {
+    const m = data?.maps.find((x) => x.key === String(rooms.byDoor.get(id)?.doors[id]));
+    setPhotoOf(null);
+    if (m) showMap(m);
+  };
+  const room = cur ? rooms.byMap.get(+cur.key) : undefined;
+  const door = room && data ? doorOf(room, +cur!.key, data.all) : undefined;
+  const roomAt = room ? room.maps.indexOf(+cur!.key) : -1;
+  const roomMap = (step: number) => data?.maps.find((m) => m.key === String(room?.maps[roomAt + step]));
+  const roomStep = (step: number) => { const m = roomMap(step); if (m) showMap(m); };
+  const leaveRoom = () => {
+    const m = door && data?.maps.find((x) => inMap(door, x));
+    if (m) goPoint(door!, m);
+  };
+  const roomLoot = room ? lootCount(rooms, room.maps, shotDone) : null;
+
   // 스타레일: 같은 지역의 다른 층 (트리 순서 = 위층부터)
   const floors = cur?.area && data ? data.maps.filter((m) => m.area === cur.area) : [];
   return (
@@ -508,11 +543,12 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
         data={data} cur={cur} fitKey={fitKey} visible={shotView ?? visible} progress={shotDone} mk={s.mk} nameOf={nameOf} store={store}
         onToggle={shotView ? shotToggle : toggle} onArea={setArea} onReady={(a) => { mapApi.current = a; setMapReady(true); }}
         picking={picking} onPick={(x, y) => { if (!cur || !inMap([0, 0, x, y], cur)) return; setPicking(false); if (account.user) setNewAt({ x, y }); else askLogin(() => { if (isNarrow()) setPanelOpen(false); setNewAt({ x, y }); }); }}
-        photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} photoText={() => getPhotoText(game, lang)} onMenu={(pt, card) => (shotView ? shotToggle(pt[0]) : setPhotoOf({ p: pt, card }))} selected={photoOf ? photoOf.p[0] : null}
+        photos={photos} photoHint={t('photoHoverHint')} photoBadge={t('photoBadgePending')} photoText={() => getPhotoText(game, lang)} onMenu={(pt, card) => (shotView ? shotToggle(pt[0]) : setPhotoOf({ p: pt, card }))} selected={photoOf ? photoOf.p[0] : null} inside={inside}
       />
       {photoOf && <PhotoDialog app={app} point={photoOf.p[0]} title={nameOf(photoOf.card)} once={!!photoOf.p[8]} photos={photos?.points[photoOf.p[0]] || []}
         region={regionOf(photoOf.p[7] ?? photoOf.p[1]!)} icon={markerIcon(photoOf.p)} done={progress.has(photoOf.p[0])} onToggle={() => toggle(photoOf.p[0])}
         base={photos?.base || ''} onClose={() => setPhotoOf(null)}
+        room={rooms.byDoor.has(photoOf.p[0]) ? { ...(inside(photoOf.p[0]) ?? { done: 0, total: 0 }), enter: () => enterRoom(photoOf.p[0]) } : undefined}
         onChanged={() => setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY)} />}
       {newAt && <NewPointDialog app={app} at={newAt} area={byMap ? +(cur?.key ?? 0) : areaAt(newAt.x, newAt.y)}
         place={byMap ? (cur ? nameOf(cur) : '') : regionOf(areaAt(newAt.x, newAt.y))}
@@ -526,13 +562,29 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
         onVoted={(m) => { setAsk(null); toast(m, 2500); setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY); }} />}
       {picking && <div id="pick-bar" role="status"><span>{t('newPointPick')}</span><button type="button" onClick={() => setPicking(false)}>{t('cancel')}</button></div>}
       {tour && <Tour t={t} steps={tour.steps} at={tour.at} go={(at) => setTour({ ...tour, at })} onClose={closeTour} />}
+      {room && roomLoot && !picking && (door || room.maps.length > 1) && (
+        <div id="room-bar">
+          {door && <button type="button" onClick={leaveRoom}>{t('roomLeave')}</button>}
+          {roomLoot.total > 0 && <span>{t('roomLoot')} <b>{roomLoot.done}/{roomLoot.total}</b></span>}
+          {room.maps.length > 1 && <>
+            <button type="button" aria-label={t('roomPrev')} disabled={!roomMap(-1)} onClick={() => roomStep(-1)}>‹</button>
+            <span>{roomAt + 1}/{room.maps.length}</span>
+            <button type="button" aria-label={t('roomNext')} disabled={!roomMap(1)} onClick={() => roomStep(1)}>›</button>
+          </>}
+        </div>
+      )}
       {floors.length > 1 && (
         <div id="floor-bar" role="group" aria-label={t('floor')}>
-          {floors.map((m) => (
+          {floors.map((m) => {
+            // 방은 이름이 번호뿐이라 남은 상자 수를 붙임
+            const n = rooms.byMap.has(+m.key) ? lootCount(rooms, [+m.key], shotDone) : null;
+            return (
             <button key={m.key} type="button" className={m === cur ? 'on' : ''} aria-pressed={m === cur} onClick={() => showMap(m)}>
               {nameOf({ name: m.floor_names?.ko || '', names: m.floor_names })}
+              {n && n.total > n.done ? <span className="left">{n.total - n.done}</span> : null}
             </button>
-          ))}
+            );
+          })}
         </div>
       )}
       {loadFailed && <div id="load-failed" role="alert"><p>{t('mapLoadError')}</p>

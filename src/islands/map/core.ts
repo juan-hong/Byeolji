@@ -1,5 +1,6 @@
 // 지도 공용: 데이터 모양, 브라우저 저장, 문구. 예전 maplib/map.js 앞부분 그대로 옮김
 import type { Game } from '../../lib/api';
+import type { RoomTable } from './rooms';
 
 export const LANG_NAMES: Record<string, string> = { en: 'English', ko: '한국어', ja: '日本語', zh: '简体中文', 'zh-tw': '繁體中文', pt: 'Português', ru: 'Русский', id: 'Bahasa Indonesia', es: 'Español' };
 // 게임별 언어 (앱 game.json languages 와 같게). 명조는 ru·id 없음
@@ -23,7 +24,7 @@ export type District = Region & { rect: [number, number, number, number] };
 export type MapRect = { key: string; name: string; names?: Record<string, string>; rect: [number, number, number, number];
   group?: string; group_names?: Record<string, string>; area?: string; area_names?: Record<string, string>; floor_names?: Record<string, string> };
 export type MapGroup = { key: string; names: Record<string, string> };
-export type Layout = { width: number; height: number; tile: number; levels: number; have: Record<string, string[]>; attribution?: string; maps?: MapRect[]; themes?: string[]; theme_opacity?: number; groups?: MapGroup[]; default_map?: string; achievements?: number };
+export type Layout = { width: number; height: number; tile: number; levels: number; have: Record<string, string[]>; attribution?: string; maps?: MapRect[]; themes?: string[]; theme_opacity?: number; groups?: MapGroup[]; rooms?: RoomTable; default_map?: string; achievements?: number };
 export type Data = { layout: Layout; cats: { sections: Section[]; regions: Region[]; districts?: District[] }; points: Record<string, Point[]>; all: Point[]; byName: Map<string, Card>; maps: MapRect[]; hasOnce: boolean };
 
 // 원신은 예전 키 그대로 (이미 쓰던 사람 기록), 다른 게임은 byeolji.<게임>.map.

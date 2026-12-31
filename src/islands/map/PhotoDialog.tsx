@@ -13,6 +13,8 @@ import PhotoCard from './PhotoCard';
 type Props = {
   app: App; point: number; title: string; once: boolean; region: string; icon: string; done: boolean; onToggle: () => void;
   photos: PhotoEntry[]; base: string; onClose: () => void; onChanged: () => void;
+  // 특수 지도 입구: 안에 있는 전리품과 들어가기
+  room?: { done: number; total: number; enter: () => void };
 };
 
 // 서버 오류 -> 문구 키
@@ -22,7 +24,7 @@ export const photoErr = (e: any) =>
 // 아이콘 이름은 파일 경로에 들어가니 형식 검사
 const safeIcon = (x: string) => (/^[\w-]+$/.test(x) ? x : '0');
 
-export default function PhotoDialog({ app, point, title, once, region, icon, done, onToggle, photos, base, onClose, onChanged }: Props) {
+export default function PhotoDialog({ app, point, title, once, region, icon, done, onToggle, photos, base, onClose, onChanged, room }: Props) {
   const { t, account, game } = app;
   const [file, setFile] = useState<{ blob: Blob; type: string; url: string } | null>(null);
   const [text, setText] = useState('');
@@ -110,6 +112,8 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
       </header>
 
       {once && <p className="hint">{t('onceNote')}</p>}
+      {room && <div className="mk-room"><span>{t('roomLoot')} <b>{room.done}/{room.total}</b></span>
+        <button className="primary" type="button" onClick={room.enter}>{t('roomEnter')}</button></div>}
       <button className={'mk-done ' + (done ? 'outline' : 'primary')} type="button" onClick={onToggle}>
         <Ic id="check" />{t(done ? 'markUncollect' : 'markCollect')}
       </button>
