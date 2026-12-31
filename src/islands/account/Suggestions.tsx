@@ -13,10 +13,15 @@ type Common = { user: User; t: T; games: Game[]; fmtTime: (s: string) => string 
 
 const platName = (t: T, p: string) => ({ pc: 'PC', android: 'Android' } as Record<string, string>)[p] || t('sgWeb');
 
-function Item({ x, t, fmtTime, me, children }: { x: Suggestion; me: string; t: T; fmtTime: Common['fmtTime']; children?: ReactNode }) {
+// 마지막으로 본 답변 시각. 그 뒤에 달린 답변에 '새 답변' 표시
+const SEEN = 'byeolji.sgSeen';
+const lastAnswer = (x: Suggestion) => x.comments.reduce((a, c) => (!c.mine && c.at > a ? c.at : a), '');
+
+function Item({ x, t, fmtTime, me, fresh, children }: { x: Suggestion; me: string; fresh?: boolean; t: T; fmtTime: Common['fmtTime']; children?: ReactNode }) {
   return <li className="sg-item">
     <div className="sg-meta">
       <span className={'sg-st ' + x.status}>{t('sgSt_' + x.status)}</span>
+      {fresh && <span className="sg-st doing">{t('sgNew')}</span>}
       <span>{[t('sgKind_' + x.kind), x.game && t(x.game), x.platform && platName(t, x.platform), x.by, fmtTime(x.created_at)].filter(Boolean).join(' · ')}</span>
     </div>
     <p className="sg-text">{x.text}</p>
@@ -33,9 +38,15 @@ export function MySuggestions({ user, t, games, fmtTime }: Common) {
   const [text, setText] = useState('');
   const [msg, setMsg] = useState<{ ok: boolean; k: string } | null>(null);
   const [busy, setBusy] = useState(false);
+  const [seen, setSeen] = useState('');
   useEffect(() => {
     let live = true;
-    mySuggestions(user).then((r) => { if (live) setRows(r); }, () => { if (live) setMsg({ ok: false, k: 'sgFail' }); });
+    mySuggestions(user).then((r) => {
+      if (!live) return;
+      const last = r.map(lastAnswer).reduce((a, b) => (b > a ? b : a), '');
+      try { setSeen(localStorage.getItem(SEEN) || ''); if (last) localStorage.setItem(SEEN, last); } catch {}
+      setRows(r);
+    }, () => { if (live) setMsg({ ok: false, k: 'sgFail' }); });
     return () => { live = false; };
   }, [user]);
 
@@ -78,7 +89,7 @@ export function MySuggestions({ user, t, games, fmtTime }: Common) {
     {msg && <p className={msg.ok ? 'ok' : 'err'} role="status">{t(msg.k)}</p>}
     <h3>{t('sgMine')}</h3>
     {rows && !rows.length && <p className="empty">{t('sgNone')}</p>}
-    <ul className="sg-list">{(rows || []).map((x) => <Item key={x.id} x={x} t={t} fmtTime={fmtTime} me={t('sgMe')}>
+    <ul className="sg-list">{(rows || []).map((x) => <Item key={x.id} x={x} t={t} fmtTime={fmtTime} me={t('sgMe')} fresh={lastAnswer(x) > seen}>
       {x.can_reply && <CommentBox hint={t('sgReplyHint')} add={t('sgReplyAdd')} onSend={(s) => reply(x.id, s)} />}
       <button className="sg-link" type="button" onClick={() => remove(x.id)}>{t('sgDelete')}</button></Item>)}</ul>
   </section>;

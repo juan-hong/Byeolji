@@ -20,21 +20,24 @@ type Card = { name: string; names?: Record<string, string>; icon: string; color:
 type Region = { area_id: number; name: string; names?: Record<string, string> };
 type Cats = { sections: { name: string; names?: Record<string, string>; cards: Card[] }[]; regions?: Region[] };
 // cardPts: 카드 -> 지점 id, all: 지점 id -> 지역
-type GameData = { cats: Cats; cardPts: Map<string, number[]>; all: Map<number, number> };
+type GameData = { cats: Cats; cardPts: Map<string, number[]>; all: Map<number, number>; groups?: Group[]; groupOf: Map<number, string> };
+type Group = { key: string; names: Record<string, string> };
 type Remote = { collected: Set<number>; favorites: string[] };
 type CardSum = { c: Card; n: number; k: number };
 type Summary = {
   total: number; done: number; favorites: string[]; cards: CardSum[];
-  regions: { r: Region; n: number; k: number }[];
+  regions: { key: string; r: Pick<Region, 'name' | 'names'>; n: number; k: number }[];
   sections: { s: Cats['sections'][number]; n: number; k: number }[];
 };
 type Ach = { key: string; title: string; desc: string; v: number; goal: number; on: boolean };
 
 // 게임 데이터 (지도 페이지와 같은 파일, 브라우저 캐시 공유)
 async function loadGame(g: Game): Promise<GameData> {
-  const [cats, points] = await Promise.all(
-    ['categories', 'points'].map((f) => fetch(`/${g}/map/data/${f}.json`).then((r) => r.json())),
-  ) as [Cats, Record<string, number[][]>];
+  const [cats, points, layout] = await Promise.all(
+    ['categories', 'points', 'layout'].map((f) => fetch(`/${g}/map/data/${f}.json`).then((r) => r.json())),
+  ) as [Cats, Record<string, number[][]>, { groups?: Group[]; maps?: { key: string; group?: string }[] }];
+  // 스타레일·실팰은 지역이 방 하나라서 수백 개. 행성(묶음) 단위로 셈
+  const groupOf = new Map((layout.maps || []).flatMap((m) => (m.group ? [[+m.key, m.group] as const] : [])));
   const byLabel = new Map<number, number[][]>();
   for (const [label, list] of Object.entries(points)) byLabel.set(+label, list);
   // 카드별 지점 id (지도 cardPoints 와 같은 규칙: 카드에 area_id 가 있으면 그 지역만)
@@ -53,7 +56,7 @@ async function loadGame(g: Game): Promise<GameData> {
       cardPts.set(c.name, ids);
     }
   }
-  return { cats, cardPts, all };
+  return { cats, cardPts, all, groups: layout.groups, groupOf };
 }
 
 const pct = (d: number, n: number) => (n ? Math.floor((d / n) * 1000) / 10 : 0);
@@ -128,7 +131,8 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
       setIsAdmin(!!me?.is_admin);
       if (me) setNick(me.nickname || '');
       setLastSync(new Date());
-      setLoadFailed(false);
+      // 게임 하나만 못 받아도 그 게임 수치가 낮게 나오니 알림
+      setLoadFailed(got.length < res.length);
     } catch (e) {
       console.warn(e);
       setLoadFailed(true);
@@ -207,11 +211,19 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
       const favorites = (dirty && local) || remote[g]?.favorites || local || [];
       let done = 0;
       for (const id of d.all.keys()) if (got.has(id)) done++;
-      const regions = (d.cats.regions || []).map((r) => {
-        let n = 0, k = 0;
-        for (const [id, area] of d.all) if (area === r.area_id) { n++; if (got.has(id)) k++; }
-        return { r, n, k };
-      }).filter((x) => x.n);
+      const places = d.groups
+        ? d.groups.map((x) => ({ key: x.key, r: { name: x.names.ko, names: x.names } }))
+        : (d.cats.regions || []).map((r) => ({ key: String(r.area_id), r }));
+      const tally = new Map<string, { n: number; k: number }>();
+      for (const [id, area] of d.all) {
+        const key = d.groups ? d.groupOf.get(area) : String(area);
+        if (key == null) continue;
+        const c = tally.get(key) || { n: 0, k: 0 };
+        c.n++;
+        if (got.has(id)) c.k++;
+        tally.set(key, c);
+      }
+      const regions = places.flatMap((x) => { const c = tally.get(x.key); return c ? [{ ...x, ...c }] : []; });
       const cards: CardSum[] = [];
       const sections = d.cats.sections.map((s) => {
         const ids = new Set<number>();
@@ -239,7 +251,7 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
     }
     const full = s.cards.filter((x) => x.n >= 3 && x.k === x.n).length;
     for (const n of [1, 10, 30]) out.push([`complete${n}`, fmt('ach_complete', { n }), fmt('ach_complete_d', { n }), full, n]);
-    const best = Math.max(0, ...s.regions.map((x) => pct(x.k, x.n)));
+    const best = Math.max(0, ...s.regions.filter((x) => x.n >= 10).map((x) => pct(x.k, x.n)));
     for (const p of [25, 50, 100]) out.push([`region${p}`, fmt('ach_region', { p }), fmt('ach_region_d', { p }), best, p]);
     out.push(['fav', t('ach_fav'), t('ach_fav_d'), s.favorites.length, 3]);
     return out.map(([key, title, desc, v, goal]) => ({ key: `${g}:${key}`, title, desc, v: Math.min(v, goal), goal, on: v >= goal }));
@@ -440,7 +452,7 @@ function GameView({ g, s, achs, t, fmt, num, nameOf, mapLink }: {
       {favs.length ? <div className="goals">{favs.map(goalCard)}</div> : <p className="empty">{t('noFav')}</p>}
     </div>
     <div className="card cols">
-      <div><h2>{t('byRegion')}</h2>{s.regions.map((x) => prog('r' + x.r.area_id, nameOf(x.r), x.k, x.n))}</div>
+      <div><h2>{t('byRegion')}</h2>{s.regions.map((x) => prog('r' + x.key, nameOf(x.r), x.k, x.n))}</div>
       <div><h2>{t('bySection')}</h2>{s.sections.map((x) => prog('s' + x.s.name, nameOf(x.s), x.k, x.n))}</div>
     </div>
   </>;

@@ -433,7 +433,19 @@
   "tour7T": "Keep your progress",
   "tour7": "Sign in to sync your found spots and favorites with the PC and Android apps. Without signing in, they are still saved in this browser.",
   "moveRecord": "Bring progress from another map",
-  "gameGuide": "Full guide: how to use it and report spots"
+  "gameGuide": "Full guide: how to use it and report spots",
+  "noSave": "This browser can't save your progress. It will be lost when you close the page.",
+  "copyLink": "Copy link to this spot",
+  "linkCopied": "Link copied",
+  "copyFailed": "Couldn't copy. Please select and copy it yourself.",
+  "backup": "Progress backup",
+  "backupHint": "Copy this game's progress as a code and load it in Byeolji on another device. Loading adds to your current progress.",
+  "backupCopy": "Copy progress code",
+  "backupPaste": "Load code",
+  "backupCopied": "Copied a code with {n} spots",
+  "backupDone": "Marked {n} more as collected",
+  "backupBad": "This isn't a Byeolji progress code. Make sure you copied all of it.",
+  "backupOther": "This code is for another game. Load it in that game."
  },
  "account": {
   "admin": "Admin",
@@ -526,6 +538,7 @@
   "sgPhotos": "Photo and spot reports",
   "sgEmpty": "Nothing here",
   "sgCommentHint": "Comment (the sender will see it)",
-  "sgCommentAdd": "Add comment"
+  "sgCommentAdd": "Add comment",
+  "sgNew": "New reply"
  }
 }

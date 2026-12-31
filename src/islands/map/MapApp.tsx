@@ -7,7 +7,7 @@ import type { Game, Notices } from '../../lib/api';
 import { getNotices } from '../../lib/api';
 import { SNAP_DELAY, getApproved, getPending, getPhotoText, type Approved, type NewPoint, type PhotoEntry } from '../../lib/photos';
 import {
-  GENSHIN_THEMES, PANEL_W, cardPoints, inMap, loadData, withNew, makeStore, makeT, markerIcon, nameIn, pickLang,
+  GENSHIN_THEMES, PANEL_W, NO_SAVE, cardPoints, dropParams, inMap, loadData, mapUrl, withNew, makeStore, makeT, markerIcon, nameIn, pickLang,
   type Card, type Data, type District, type Dict, type MapRect, type Point,
 } from './core';
 import MapView, { type Visible } from './MapView';
@@ -113,6 +113,9 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     setS((o) => ({ ...o, favorites: store.get('favorites', []), favAt: store.get('favAt', 0), favDirty: store.get('favDirty', false) }));
   }, [store]);
 
+  const toastRef = useRef<(text: string, ms?: number) => void>(() => {});
+  const tRef = useRef(t);
+  tRef.current = t;
   const account = useAccount(game, t, {
     record,
     reload: () => { readProgress(); readFavorites(); },
@@ -120,6 +123,14 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     setFavorites: (cards, at) => { set('favorites', [...cards]); set('favAt', at); set('favDirty', false); },
     favoritesPushed: () => set('favDirty', false),
   });
+
+  // 저장이 막혔으면(용량 참·쿠키 차단) 창 닫을 때 사라짐. 한 번만 알림
+  useEffect(() => {
+    const warn = () => toastRef.current(tRef.current('noSave'), 8000);
+    addEventListener(NO_SAVE, warn, { once: true });
+    return () => removeEventListener(NO_SAVE, warn);
+  }, []);
+  useEffect(() => { if (account.failed) toastRef.current(tRef.current('syncError'), 4000); }, [account.failed]);
 
   // 예전 /genshin/ -> 지도 301 이 브라우저에 남아 있으면 게임 소개로 못 감. 새로 받아 덮어씀
   useEffect(() => {
@@ -170,6 +181,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       if (new URLSearchParams(location.search).has('import') && (sitesOf(game).length || codeSitesOf(game).length)) { setPanelOpen(false); setShot({ seen: new Set(), picks: new Set() }); }
       // 앱 사용법의 '웹 지도에서 추가하기' 버튼이 여는 주소
       if (new URLSearchParams(location.search).has('new')) { setPanelOpen(false); setPicking(true); }
+      dropParams('card', 'import', 'new');
       getNotices().then(setNotices).catch((e) => console.warn('notices', e));
       getApproved(game).then(setPhotos);
     }).catch((e) => { console.warn(e); setLoadFailed(true); });
@@ -249,6 +261,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     clearTimeout(toastTimer.current);
     toastTimer.current = setTimeout(() => setToast(null), ms);
   };
+  toastRef.current = toast;
 
   const changeProgress = (add: number[], remove: number[]) => {
     record.change(add, remove);
@@ -377,9 +390,10 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     return best?.[1] ?? area ?? data?.cats.regions[0]?.area_id ?? 0;
   };
 
-  const bulk = (name: string, collected: boolean) => {
+  // region = 그 줄이 세는 범위. 검색에 나온 다른 지역 자원은 전 지역(null)
+  const bulk = (name: string, collected: boolean, region: number | null) => {
     const c = data!.byName.get(name)!;
-    const pts = cardPoints(data!, c, panelRegion);
+    const pts = cardPoints(data!, c, region);
     const msg = t(collected ? 'confirmCollectAll' : 'confirmUncollectAll').replace('{name}', nameOf(c)).replace('{n}', String(pts.length));
     if (!confirm(msg)) return;
     // 이미 그 상태인 것은 바꾼 것으로 안 침
@@ -396,8 +410,10 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   };
 
   const changeLang = (l: string) => {
-    setLang(l);
     try { localStorage.setItem('lang', l); } catch {}
+    // 언어별 주소는 새로고침하면 주소 언어가 이김. 그 언어 주소로 옮김
+    if (pageLang !== 'ko' && l !== pageLang) { location.href = mapUrl(game, l); return; }
+    setLang(l);
   };
 
   const startTour = (steps: Step[]) => {
@@ -440,7 +456,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   const app = {
     game, lang, t, nameOf, s, set, data, cur, progress, area, panelRegion, districts, notices, themes, unofficialKey,
     homeHref: links.home, guideHref: links.guide, importHref: links.import, gameHref: links.game, downloadHref: links.download,
-    setRegion, showMap, bulk, toggleFav, changeLang,
+    setRegion, showMap, bulk, addCollected: (ids: number[]) => changeProgress(ids, []), toggleFav, changeLang,
     update, flip,
     toggleCard, askLogin, loginAsk,
     clearCards: () => set('cards', []),
@@ -477,6 +493,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     pointTried.current = true;
     const id = Number(new URLSearchParams(location.search).get('point'));
     if (!id) return;
+    dropParams('point');
     if (data.all.some((x) => x[0] === id)) showPoint(id);
     // 검증 전 새 지점은 검증 목록에만 있음
     else getPending(game).then((r) => { const e = r.items.find((x) => x.p === id && x.w); if (e) showPoint(id, e.w); });
@@ -533,8 +550,8 @@ export type App = {
   update: <K extends keyof Settings>(k: K, fn: (v: Settings[K]) => Settings[K]) => void; flip: (list: string[], x: string) => string[]; data: Data | null; cur: MapRect | null;
   progress: Set<number>; area: number | null; panelRegion: number | null; districts?: District[]; notices: Notices | null; themes: string[]; unofficialKey: string;
   homeHref: string; guideHref: string; importHref: string; gameHref: string; downloadHref: string;
-  setRegion: (v: string) => void; showMap: (m: MapRect) => void; bulk: (name: string, collected: boolean) => void;
-  toggleFav: (name: string) => void; changeLang: (l: string) => void; toggleCard: (name: string) => void; clearCards: () => void;
+  setRegion: (v: string) => void; showMap: (m: MapRect) => void; bulk: (name: string, collected: boolean, region: number | null) => void;
+  addCollected: (ids: number[]) => void; toggleFav: (name: string) => void; changeLang: (l: string) => void; toggleCard: (name: string) => void; clearCards: () => void;
   panelOpen: boolean; setPanelOpen: (v: boolean) => void; account: ReturnType<typeof useAccount>;
   invalidate: () => void;
   toggleRecord: (id: number) => void; startTour: () => void; touring: boolean;

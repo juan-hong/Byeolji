@@ -433,7 +433,19 @@
   "tour7T": "Simpan progres",
   "tour7": "Masuk untuk menyinkronkan tempat yang ditemukan dan favorit dengan aplikasi PC dan Android. Tanpa masuk pun tetap tersimpan di browser ini.",
   "moveRecord": "Pindahkan progres dari peta lain",
-  "gameGuide": "Panduan lengkap: cara pakai dan melapor"
+  "gameGuide": "Panduan lengkap: cara pakai dan melapor",
+  "noSave": "Browser ini tidak bisa menyimpan progresmu. Progres akan hilang saat halaman ditutup.",
+  "copyLink": "Salin tautan titik ini",
+  "linkCopied": "Tautan disalin",
+  "copyFailed": "Gagal menyalin. Pilih dan salin secara manual.",
+  "backup": "Cadangan progres",
+  "backupHint": "Salin progres game ini sebagai kode lalu muat di Byeolji pada perangkat lain. Hasilnya digabung dengan progres saat ini.",
+  "backupCopy": "Salin kode progres",
+  "backupPaste": "Muat kode",
+  "backupCopied": "Kode berisi {n} titik disalin",
+  "backupDone": "{n} lagi ditandai sudah diambil",
+  "backupBad": "Ini bukan kode progres Byeolji. Pastikan semuanya tersalin.",
+  "backupOther": "Kode ini untuk game lain. Muat di game tersebut."
  },
  "account": {
   "admin": "Admin",
@@ -526,6 +538,7 @@
   "sgPhotos": "Laporan foto dan titik",
   "sgEmpty": "Kosong",
   "sgCommentHint": "Komentar (terlihat oleh pengirim)",
-  "sgCommentAdd": "Kirim komentar"
+  "sgCommentAdd": "Kirim komentar",
+  "sgNew": "Balasan baru"
  }
 }

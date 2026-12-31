@@ -178,11 +178,16 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 /* 호버하면 일괄 획득 버튼 (앱 _CardAction) */
 .acts { display: none; gap: 4px; }
 .tile .acts { position: absolute; right: 6px; bottom: 6px; }
-.row:hover .acts, .tile:hover .acts { display: flex; }
-.acts span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: rgba(0, 0, 0, .35); color: var(--text); font-size: 15px; }
-.tile.on .acts span { background: rgba(0, 0, 0, .12); color: var(--on-sel); }
-.acts span:hover { background: var(--accent); color: var(--on-sel); }
-@media (hover: none) { .acts { display: none; } }
+.row:hover .acts, .tile:hover .acts, .row:focus-within .acts, .tile:focus-within .acts { display: flex; }
+.acts button { padding: 0; border: 0; cursor: pointer; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; background: rgba(0, 0, 0, .35); color: var(--text); font-size: 15px; }
+.tile.on .acts button { background: rgba(0, 0, 0, .12); color: var(--on-sel); }
+.acts button:hover { background: var(--accent); color: var(--on-sel); }
+/* 터치 기기는 호버가 없음: 켠 자원에만 늘 보임 */
+@media (hover: none) {
+  .row .acts, .tile .acts { display: none; }
+  .row.on .acts, .tile.on .acts { display: flex; }
+  .acts button { width: 32px; height: 32px; }
+}
 
 /* --- 설정·계정 화면 --- */
 .back { display: inline-flex; align-items: center; gap: 8px; border: 0; background: none; color: var(--dim); padding: 6px 4px; font-size: .9em; }
@@ -191,6 +196,9 @@ svg:not(.leaflet-zoom-animated) { width: 1em; height: 1em; fill: currentColor; f
 .view h2 { margin: 8px 0 10px; font-size: 1.3em; color: var(--heading); }
 .view h4 { margin: 18px 0 8px; font-size: .9em; color: var(--accent); font-weight: 700; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.backup { display: grid; gap: 8px; justify-items: start; }
+.backup textarea { width: 100%; box-sizing: border-box; resize: vertical; word-break: break-all; }
+.mk-panel:focus { outline: none; }
 .chip { display: inline-flex; align-items: center; gap: 6px; border: 1.2px solid var(--edge); border-radius: 10px; background: var(--chip); padding: 6px 12px; font-size: .9em; color: var(--text); }
 .chip:hover { background: var(--card-hover); }
 .chip.on { background: var(--sel); color: var(--on-sel); border-color: var(--sel); font-weight: 700; }
@@ -284,7 +292,7 @@ code.code-in { display: block; overflow-wrap: anywhere; user-select: all; }
 @media (prefers-reduced-motion: reduce) { * { transition: none; } }
 
 /* 즐겨찾기 별: 카드 누르기와 따로. 넣은 카드는 금색 (사이트 북극성) */
-.fav { display: inline-flex; flex: none; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 6px; color: var(--dim); opacity: .7; cursor: pointer; }
+.fav { padding: 0; border: 0; background: none; display: inline-flex; flex: none; width: 22px; height: 22px; align-items: center; justify-content: center; border-radius: 6px; color: var(--dim); opacity: .7; cursor: pointer; }
 .fav svg { width: 17px; height: 17px; fill: currentColor; }
 .fav:hover { opacity: 1; background: rgba(255, 255, 255, .08); }
 .fav.on { color: #F4C150; opacity: 1; }

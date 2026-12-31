@@ -433,7 +433,19 @@
   "tour7T": "Conserva tu progreso",
   "tour7": "Inicia sesión para sincronizar lo recogido y tus favoritos con las apps de PC y Android. Sin iniciar sesión, se guarda en este navegador.",
   "moveRecord": "Traer progreso de otro mapa",
-  "gameGuide": "Guía completa: cómo usarlo e informar de lugares"
+  "gameGuide": "Guía completa: cómo usarlo e informar de lugares",
+  "noSave": "Este navegador no puede guardar tu progreso. Se perderá al cerrar la página.",
+  "copyLink": "Copiar enlace a este punto",
+  "linkCopied": "Enlace copiado",
+  "copyFailed": "No se pudo copiar. Selecciónalo y cópialo a mano.",
+  "backup": "Copia de seguridad del progreso",
+  "backupHint": "Copia el progreso de este juego como un código y cárgalo en Byeolji en otro dispositivo. Se suma al progreso actual.",
+  "backupCopy": "Copiar código",
+  "backupPaste": "Cargar código",
+  "backupCopied": "Código con {n} puntos copiado",
+  "backupDone": "{n} más marcados como conseguidos",
+  "backupBad": "No es un código de Byeolji. Comprueba que lo copiaste entero.",
+  "backupOther": "Este código es de otro juego. Cárgalo en ese juego."
  },
  "account": {
   "admin": "Admin",
@@ -526,6 +538,7 @@
   "sgPhotos": "Fotos y lugares enviados",
   "sgEmpty": "Nada por aquí",
   "sgCommentHint": "Comentario (lo verá quien lo envió)",
-  "sgCommentAdd": "Comentar"
+  "sgCommentAdd": "Comentar",
+  "sgNew": "Respuesta nueva"
  }
 }

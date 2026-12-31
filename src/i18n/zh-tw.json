@@ -433,7 +433,19 @@
   "tour7T": "延續紀錄",
   "tour7": "登入後，收集紀錄和收藏會與電腦、Android 應用程式同步。不登入也會儲存在此瀏覽器中。",
   "moveRecord": "從其他地圖轉移紀錄",
-  "gameGuide": "查看詳細用法與回報方式"
+  "gameGuide": "查看詳細用法與回報方式",
+  "noSave": "此瀏覽器無法儲存紀錄，關閉頁面後會遺失。",
+  "copyLink": "複製此地點連結",
+  "linkCopied": "已複製連結",
+  "copyFailed": "複製失敗，請手動選取並複製。",
+  "backup": "收集紀錄備份",
+  "backupHint": "將此遊戲的收集紀錄複製為代碼，可在其他裝置的 Byeolji 中匯入。匯入後會合併到目前的紀錄。",
+  "backupCopy": "複製紀錄代碼",
+  "backupPaste": "匯入代碼",
+  "backupCopied": "已複製包含 {n} 筆紀錄的代碼",
+  "backupDone": "新增 {n} 個已收集標記",
+  "backupBad": "這不是 Byeolji 的紀錄代碼，請確認已複製完整代碼。",
+  "backupOther": "這是其他遊戲的紀錄代碼，請在對應的遊戲中匯入。"
  },
  "account": {
   "admin": "管理員",
@@ -526,6 +538,7 @@
   "sgPhotos": "圖片與缺漏地點回報",
   "sgEmpty": "暫無",
   "sgCommentHint": "留言（傳送者看得到）",
-  "sgCommentAdd": "送出留言"
+  "sgCommentAdd": "送出留言",
+  "sgNew": "新回覆"
  }
 }

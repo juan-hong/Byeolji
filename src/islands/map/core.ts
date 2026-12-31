@@ -27,6 +27,7 @@ export type Layout = { width: number; height: number; tile: number; levels: numb
 export type Data = { layout: Layout; cats: { sections: Section[]; regions: Region[]; districts?: District[] }; points: Record<string, Point[]>; all: Point[]; byName: Map<string, Card>; maps: MapRect[]; hasOnce: boolean };
 
 // 원신은 예전 키 그대로 (이미 쓰던 사람 기록), 다른 게임은 byeolji.<게임>.map.
+export const NO_SAVE = 'byeolji-nosave';
 export const makeStore = (game: Game) => {
   const prefix = game === 'genshin' ? 'byeolji.map.' : `byeolji.${game}.map.`;
   // 저장이 막힌 브라우저(용량 참·쿠키 차단): 이 탭 안에서만 기억
@@ -36,7 +37,7 @@ export const makeStore = (game: Game) => {
     get<T>(k: string, d: T): T { try { const v = mem.get(k) ?? localStorage.getItem(prefix + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
     set(k: string, v: unknown) {
       const text = JSON.stringify(v);
-      try { localStorage.setItem(prefix + k, text); mem.delete(k); } catch { mem.set(k, text); }
+      try { localStorage.setItem(prefix + k, text); mem.delete(k); } catch { mem.set(k, text); if (k === 'progress') dispatchEvent(new Event(NO_SAVE)); }
     },
   };
 };
@@ -51,6 +52,17 @@ export const pickLang = (game: Game, pageLang: string) => {
   try { const s = localStorage.getItem('lang'); if (s && langs.includes(s)) return s; } catch {}
   for (const l of navigator.languages || ['en']) { const lc = String(l).toLowerCase(); const b = /^zh-(tw|hk|mo|hant)/.test(lc) ? 'zh-tw' : lc.split('-')[0]; if (langs.includes(b)) return b; }
   return 'en';
+};
+
+// 그 언어의 지도 주소. 한국어는 루트 (scripts/i18n.js hrefOf 와 같게)
+export const mapUrl = (game: Game, l: string) => `${l === 'ko' ? '' : '/' + l}/${game}/map/`;
+
+// 한 번 처리한 주소 값은 지움. 남겨 두면 새로고침할 때마다 또 돎
+export const dropParams = (...keys: string[]) => {
+  const u = new URL(location.href);
+  if (!keys.some((k) => u.searchParams.has(k))) return;
+  for (const k of keys) u.searchParams.delete(k);
+  history.replaceState(history.state, '', u);
 };
 
 // 문구: 그 언어 -> 영어 -> 한국어 -> 키 (예전 map.js t 와 같음)

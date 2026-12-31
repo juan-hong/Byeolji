@@ -1,6 +1,6 @@
 // 마커 정보 창 (원신맵스처럼 마커 누르면 오른쪽에 열림): 이름·번호·지역, 획득 표시, 사진마다 제보자·좋아요/싫어요·신고,
 // 맨 아래 사진+글 제보. 마커가 정해져 있으니 따로 고를 것 없음
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   PHOTO_TEXT_MAX, SNAP_DELAY, getPending, pastedImage, photoUrl, preparePhoto, reportPhoto, submitPhoto, votePhoto,
   type PendingEntry, type PhotoEntry,
@@ -32,6 +32,23 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
   const [voted, setVoted] = useState<Record<string, 1 | -1>>(() => app.store.get('photoVotes', {}));
   // 투표 응답의 표 수. 스냅샷 다시 만들어지기 전에도 바로 보임
   const [counts, setCounts] = useState<Record<string, { u: number; n: number }>>({});
+
+  // 키보드로 연 경우만 초점을 창으로, 닫으면 마커로 돌려줌
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const from = document.activeElement as HTMLElement | null;
+    if (!from?.matches(':focus-visible')) return;
+    box.current?.focus({ preventScroll: true });
+    return () => { if (from.isConnected) from.focus({ preventScroll: true }); };
+  }, []);
+  const [copied, setCopied] = useState(false);
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(`${location.origin}${location.pathname}?point=${point}`);
+      setCopied(true);
+    } catch { setErr(t('copyFailed')); }
+  };
+  useEffect(() => { setCopied(false); }, [point]);
 
   // 다른 마커로 바뀌면 처음부터
   useEffect(() => { setFile(null); setText(''); setMsg(''); setErr(''); }, [point]);
@@ -99,7 +116,7 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
   };
 
   return (
-    <aside className="mk-panel" role="dialog" aria-label={title}>
+    <aside className="mk-panel" role="dialog" aria-label={title} ref={box} tabIndex={-1}>
       <header>
         <img className="mk-ic" src={`icons/${safeIcon(icon)}.png`} alt="" />
         <div className="mk-tt"><b>{title} <span className="dim">#{point}</span></b>{region && <small>{region}</small>}</div>
@@ -110,6 +127,7 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
       <button className={'mk-done ' + (done ? 'outline' : 'primary')} type="button" onClick={onToggle}>
         <Ic id="check" />{t(done ? 'markUncollect' : 'markCollect')}
       </button>
+      <button className="link" type="button" onClick={copyLink}>{t(copied ? 'linkCopied' : 'copyLink')}</button>
 
       {list.length ? list.map(({ e, base: b }) => {
         const c = counts[e.id] ?? { u: e.u || 0, n: e.n || 0 };

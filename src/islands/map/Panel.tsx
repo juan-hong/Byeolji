@@ -4,6 +4,7 @@ import { PRIVACY_URL } from '../../lib/api';
 import AccountBox from './AccountBox';
 import Achievements from './Achievements';
 import type { App } from './MapApp';
+import Backup from './Backup';
 import { FAV_SEC, LANG_NAMES, MARKER_SCALES, PANEL_W, SCALES, cardPoints, langsOf, type Card, type MapRect, type Section } from './core';
 
 export const Ic = ({ id }: { id: string }) => <svg><use href={`#i-${id}`} /></svg>;
@@ -260,7 +261,8 @@ function Sections({ app, query }: { app: App; query: string }) {
     const closed = s.folded.includes(sec.name) && !q;
     out.push(
       <section key={sec.name} className={'sec' + (closed ? ' closed' : '') + (sec === favSec ? ' favs' : '')} data-sec={sec.name}>
-        <div className="sec-h" onClick={() => app.update('folded', (f) => app.flip(f, sec.name))}>
+        <div className="sec-h" role="button" tabIndex={0} aria-expanded={!closed} onClick={() => app.update('folded', (f) => app.flip(f, sec.name))}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); app.update('folded', (f) => app.flip(f, sec.name)); } }}>
           <span className="nm">{nameOf(sec)}</span><span className={'ct' + (on ? ' on' : '')}>{on ? on + ' / ' : ''}{cards.length}</span><span className="chev"><Ic id="down" /></span>
         </div>
         <div className="body">
@@ -288,17 +290,18 @@ function Item({ app, c, region, tile, place }: { app: App; c: Card; region: numb
   const favOn = s.favorites.includes(c.name);
   const stop = (fn: () => void) => (e: React.MouseEvent) => { e.stopPropagation(); fn(); };
   const badge = <span className="badge" style={{ background: c.color }}><img src={`icons/${c.icon}.png`} alt="" loading="lazy" /></span>;
-  const fav = <span className={'fav' + (favOn ? ' on' : '')} title={t(favOn ? 'favoriteRemove' : 'favoriteAdd')} onClick={stop(() => app.toggleFav(c.name))}><Ic id={favOn ? 'star' : 'star-o'} /></span>;
+  const favText = t(favOn ? 'favoriteRemove' : 'favoriteAdd');
+  const fav = <button type="button" className={'fav' + (favOn ? ' on' : '')} title={favText} aria-label={favText} onClick={stop(() => app.toggleFav(c.name))}><Ic id={favOn ? 'star' : 'star-o'} /></button>;
   const acts = <span className="acts">
-    <span title={t('collectAll')} onClick={stop(() => app.bulk(c.name, true))}><Ic id="all" /></span>
-    <span title={t('uncollectAll')} onClick={stop(() => app.bulk(c.name, false))}><Ic id="none" /></span>
+    <button type="button" title={t('collectAll')} aria-label={t('collectAll')} onClick={stop(() => app.bulk(c.name, true, region))}><Ic id="all" /></button>
+    <button type="button" title={t('uncollectAll')} aria-label={t('uncollectAll')} onClick={stop(() => app.bulk(c.name, false, region))}><Ic id="none" /></button>
   </span>;
   const where = place ? <small className="at">{place}</small> : null;
   const common = {
     role: 'button', tabIndex: 0, 'aria-pressed': on, 'data-card': c.name,
     onClick: () => app.toggleCard(c.name),
     // 줄·카드는 div 라서 엔터·스페이스도 누름으로
-    onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); app.toggleCard(c.name); } },
+    onKeyDown: (e: React.KeyboardEvent) => { if (e.target !== e.currentTarget) return; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); app.toggleCard(c.name); } },
   };
   if (tile) {
     const sub = done > 0 ? t('progress').replace('{done}', String(done)).replace('{total}', String(total)) : t('spots').replace('{n}', String(total));
@@ -323,6 +326,7 @@ function Settings({ app }: { app: App }) {
     <h4>{t('uiScale')}</h4><div className="chips" id="set-ui">{SCALES.map(([v, k]) => chip('u' + v, v === s.ui, t(k), () => set('ui', v)))}</div>
     <h4>{t('textScale')}</h4><div className="chips" id="set-text">{SCALES.map(([v, k]) => chip('t' + v, v === s.txt, t(k), () => set('txt', v)))}</div>
     <h4>{t('markerScale')}</h4><div className="chips" id="set-marker">{MARKER_SCALES.map(([v, k]) => chip('m' + v, v === s.mk, t(k), () => set('mk', v)))}</div>
+    <h4>{t('backup')}</h4><Backup app={app} />
     <h4>{t('theme')}</h4><div className="themes" id="set-theme">
       {/* 테마 버튼은 그 테마 색으로 (data-theme 이 그 버튼의 변수를 바꿈) */}
       {app.themes.map((id) => <button key={id} type="button" className={'theme' + (id === s.theme ? ' on' : '')} data-theme={id} style={{ background: 'var(--panel)', color: 'var(--text)' }} onClick={() => set('theme', id)}><i style={{ background: 'var(--accent)' }}></i>{t('theme_' + id)}</button>)}

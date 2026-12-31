@@ -16,10 +16,14 @@ type MapSide = {
 // 웹은 종료 시점이 없어서 바뀌고 이만큼 뒤 올림 (탭 숨길 때는 바로). 연달아 체크하면 몰아서 한 번
 const PUSH_MS = 30_000;
 const RETRY_MAX_MS = 600_000;
+// 탭으로 돌아왔을 때 이만큼 지났으면 다른 기기가 바꾼 것 받음. 매번 받으면 서버 읽기가 늘어남
+const REFRESH_MS = 300_000;
 
 export function useAccount(game: Game, t: (k: string) => string, side: MapSide) {
   const [user, setUser] = useState<User | null>(null);
   const [status, setStatus] = useState('');
+  const [failed, setFailed] = useState(false);
+  const syncedAt = useRef(0);
   const u = useRef<User | null>(null);
   const m = useRef(side);
   m.current = side;
@@ -51,11 +55,14 @@ export function useAccount(game: Game, t: (k: string) => string, side: MapSide) 
     try {
       await run();
       fails.current = 0;
+      syncedAt.current = Date.now();
+      setFailed(false);
       if (u.current?.uid === uid) setStatus(tr.current('synced'));
     } catch (e) {
       console.warn(e);
       if (u.current?.uid !== uid) return;
       setStatus(tr.current('syncError'));
+      setFailed(true);
       later(Math.min(PUSH_MS * 2 ** fails.current++, RETRY_MAX_MS));
     }
   };
@@ -101,6 +108,7 @@ export function useAccount(game: Game, t: (k: string) => string, side: MapSide) 
     const onHide = () => {
       if (document.hidden && pushTimer.current) fns.current.push();
       if (document.hidden && favTimer.current) fns.current.pushFavorites();
+      if (!document.hidden && syncedAt.current && !fails.current && Date.now() - syncedAt.current > REFRESH_MS) fns.current.push();
     };
     // 인터넷이 돌아오면 기다리지 않고 다시
     const onOnline = () => { if (fails.current && pushTimer.current) fns.current.push(); };
@@ -113,6 +121,8 @@ export function useAccount(game: Game, t: (k: string) => string, side: MapSide) 
       if (nu?.uid === was?.uid) return;
       for (const x of [pushTimer, favTimer]) { if (x.current) clearTimeout(x.current); x.current = null; }
       fails.current = 0;
+      syncedAt.current = 0;
+      setFailed(false);
       if (!nu) { setStatus(''); return; }
       // 기록부터: 계정이 바뀌었으면 여기서 즐겨찾기도 그 계정 것으로 바뀜
       fns.current.push().then(() => fns.current.pullFavorites());
@@ -127,6 +137,7 @@ export function useAccount(game: Game, t: (k: string) => string, side: MapSide) 
   return {
     user,
     status,
+    failed,
     localChanged() { if (u.current) later(PUSH_MS); },
     favoritesChanged() {
       if (!u.current) return;
