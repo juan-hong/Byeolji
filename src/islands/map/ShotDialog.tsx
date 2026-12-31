@@ -25,6 +25,10 @@ async function pixels(f: File) {
 
 type Props = {
   app: App;
+  // 처음 고를 사이트 key, 이 게임의 사이트 전부
+  from: string;
+  sites: { key: string; name: string; names?: Record<string, string> }[];
+  onSite: (key: string) => void;
   // 새로 저장할 지점
   picks: Set<number>;
   onFound: (shot: Shot) => void;
@@ -46,10 +50,10 @@ export function SaveBar({ t, n, hint, onSave, onUndo }: { t: App['t']; n: number
   </>;
 }
 
-export default function ShotDialog({ app, picks, onFound, onSave, onUndo, onClose }: Props) {
+export default function ShotDialog({ app, from: first, sites: all, onSite, picks, onFound, onSave, onUndo, onClose }: Props) {
   const { t, data, game, nameOf } = app;
   const sites = sitesOf(game);
-  const [site, setSite] = useState(sites[0]);
+  const site = sites.find((x) => x.key === first) ?? sites[0];
   const [busy, setBusy] = useState<[number, number] | null>(null);
   const [ok, setOk] = useState(0);
   const [missed, setMissed] = useState<string[]>([]);
@@ -86,8 +90,8 @@ export default function ShotDialog({ app, picks, onFound, onSave, onUndo, onClos
         <div className="mk-tt"><b>{t('shotImport')}</b><small>{nameOf(site)}</small></div>
         <button className="ib" type="button" aria-label={t('close')} onClick={onClose}><Ic id="close" /></button>
       </header>
-      {sites.length > 1 && <div className="chips">{sites.map((x) => (
-        <button key={x.key} type="button" disabled={!!busy} className={'chip' + (x === site ? ' on' : '')} onClick={() => setSite(x)}>{nameOf(x)}</button>))}</div>}
+      {all.length > 1 && <div className="chips">{all.map((x) => (
+        <button key={x.key} type="button" disabled={!!busy} className={'chip' + (x.key === site.key ? ' on' : '')} onClick={() => onSite(x.key)}>{nameOf(x)}</button>))}</div>}
       <p className="hint">{t('shotHint').replace('{site}', nameOf(site)).replace('{n}', String(MAX_SHOTS))}</p>
       <div className="shot-ex">{(['good', 'bad'] as const).map((k) => (
         <figure key={k} className={k}><img src={`/shots/import/${site.key}-${k}.webp`} width={800} height={500} alt="" /><figcaption>{k === 'good' ? '✓' : '✕'} {t(k === 'good' ? 'shotGood' : 'shotBad')}</figcaption></figure>))}</div>

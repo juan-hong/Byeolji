@@ -82,7 +82,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
   const [photoOf, setPhotoOf] = useState<{ p: Point; card: Card } | null>(null);
   const [votesOpen, setVotesOpen] = useState(false);
   // 캡처로 가져오기: 캡처에 보인 지점과 획득으로 저장할 지점. null 이면 닫힘
-  const [shot, setShot] = useState<{ seen: Set<number>; picks: Set<number> } | null>(null);
+  const [shot, setShot] = useState<{ from: string; seen: Set<number>; picks: Set<number> } | null>(null);
 
   // 안내 (Tour.tsx). null 이면 안 떠 있음
   const [tour, setTour] = useState<{ steps: Step[]; at: number } | null>(null);
@@ -178,7 +178,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
       // 처음 온 사람: 패널부터 (좁은 화면)
       if (!loaded.cards.length && isNarrow()) setPanelOpen(true);
       // 앱의 가져오기 버튼과 /import/ 안내 페이지가 여는 주소
-      if (new URLSearchParams(location.search).has('import') && (sitesOf(game).length || codeSitesOf(game).length)) { setPanelOpen(false); setShot({ seen: new Set(), picks: new Set() }); }
+      if (new URLSearchParams(location.search).has('import') && (sitesOf(game).length || codeSitesOf(game).length)) { setPanelOpen(false); openImport(new URLSearchParams(location.search).get('import')!); }
       // 앱 사용법의 '웹 지도에서 추가하기' 버튼이 여는 주소
       if (new URLSearchParams(location.search).has('new')) { setPanelOpen(false); setPicking(true); }
       dropParams('card', 'import', 'new');
@@ -268,9 +268,14 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     readProgress();
     account.localChanged();
   };
+  // 가져오기 창. from = 사이트 key. 원신은 캡처로 읽는 곳과 코드로 읽는 곳이 다 있음
+  const openImport = (from: string) => setShot({ from, seen: new Set(), picks: new Set() });
+  const byCode = codeSitesOf(game).some((x) => x.key === shot?.from) || !sitesOf(game).length;
+  const importSites = [...sitesOf(game), ...codeSitesOf(game)];
   // 캡처는 여러 장을 모으고, 코드는 읽을 때마다 새로
   const shotFound = (r: Pick<Shot, 'found' | 'seen'>) => {
     setShot((o) => o && {
+      from: o.from,
       seen: new Set([...(byCode ? [] : o.seen), ...r.seen]),
       picks: new Set([...(byCode ? [] : o.picks), ...r.found.filter((id) => !progressRef.current.has(id))]),
     });
@@ -282,7 +287,6 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     if (m !== cur) showMap(m);
     setTimeout(() => mapApi.current?.focus(pt), 50);
   };
-  const byCode = codeSitesOf(game).length > 0;
   // 캡처·코드 가져오기 창 공통
   const shotSave = () => {
     const add = [...(shot?.picks ?? [])].filter((id) => !progressRef.current.has(id));
@@ -519,8 +523,8 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
         onClose={() => setNewAt(null)}
         onSent={() => { setNewAt(null); toast(t('photoSentNew'), 4000); setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY); }} />}
       {shot && !photoOf && (byCode
-        ? <CodeDialog app={app} picks={shot.picks} onFound={shotFound} onSave={shotSave} onUndo={(ids) => changeProgress([], ids)} onClose={() => setShot(null)} />
-        : <ShotDialog app={app} picks={shot.picks} onFound={shotFound} onSave={shotSave} onUndo={(ids) => changeProgress([], ids)} onClose={() => setShot(null)} />)}
+        ? <CodeDialog key={shot.from} app={app} from={shot.from} sites={importSites} onSite={openImport} picks={shot.picks} onFound={shotFound} onSave={shotSave} onUndo={(ids) => changeProgress([], ids)} onClose={() => setShot(null)} />
+        : <ShotDialog key={shot.from} app={app} from={shot.from} sites={importSites} onSite={openImport} picks={shot.picks} onFound={shotFound} onSave={shotSave} onUndo={(ids) => changeProgress([], ids)} onClose={() => setShot(null)} />)}
       {votesOpen && <VoteDialog app={app} onClose={() => setVotesOpen(false)} onShow={showPoint} />}
       {ask && photos && <PhotoAsk key={ask.id} app={app} e={ask} base={photos.base} onClose={() => setAsk(null)}
         onVoted={(m) => { setAsk(null); toast(m, 2500); setTimeout(() => getApproved(game, true).then(setPhotos), SNAP_DELAY); }} />}

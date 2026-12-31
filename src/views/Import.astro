@@ -19,11 +19,11 @@ const nameOf = (s: { name: string; names?: Record<string, string> }) => (lang ==
 // 확대한 시험 화면에서 획득 상자 67/84 (2026-12-26). 실제 캡처로 다시 재면 고침
 const SHOT_RATE = 80;
 const all = [
-  ...Object.values(CODE_SITES).map((s) => ({ ...s, steps: s.cmd ? ['c1', ...(s.login ? ['in'] : []), 'c2', 'c3', 'check'] : ['a1', 'a2', 'check'], need: s.cmd ? 'pc' : 'any', what: 'marks' })),
+  ...Object.values(CODE_SITES).map((s) => ({ ...s, steps: s.backup ? ['b1', 'b2', 'check'] : s.cmd ? ['c1', ...(s.login ? ['in'] : []), 'c2', 'c3', 'check'] : ['a1', 'a2', 'check'], need: s.cmd ? 'pc' : 'any', what: 'marks' })),
   ...Object.values(SITES).map((s) => ({ ...s, cmd: undefined, url: undefined, login: undefined, steps: ['s1', 's2', 'check'], need: 'pc', what: 'chests', rate: SHOT_RATE })),
 ];
 const games = ['genshin', 'wuwa', 'silver'].map((g) => ({ g, sites: all.filter((s) => s.game === g) })).filter((o) => o.sites.length);
-const step = (k: string, name: string) => x[k].replaceAll('{site}', name).replaceAll('{read}', mapT('codeRead')).replaceAll('{pick}', mapT('shotPick'));
+const step = (k: string, name: string) => x[k].replaceAll('{site}', name).replaceAll('{read}', mapT('codeRead')).replaceAll('{file}', mapT('codeFile')).replaceAll('{pick}', mapT('shotPick'));
 ---
 <Base lang={lang} page={page}>
 <Fragment slot="head">

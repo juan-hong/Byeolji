@@ -2,10 +2,17 @@
 // 번호표(data/<key>.json)는 별지 저장소의 실버 팰리스 build_web_map.py, 명조 build_import_ids.py 가 만듦
 
 // rate = 그 사이트 마커 중 별지로 옮겨지는 비율(%). 2026-12-26 전체 마커로 잼. 번호표나 맞추는 규칙 바꾸면 다시 잴 것
-export type CodeSite = { key: string; rate: number; game: string; name: string; names?: Record<string, string>; head: string; url?: string; cmd?: string; login?: boolean; near?: (o: any) => Pin[]; list?: (o: any) => string[] };
+export type CodeSite = { key: string; rate: number; game: string; name: string; names?: Record<string, string>; head: string; url?: string; cmd?: string; login?: boolean; backup?: boolean; near?: (o: any) => Pin[]; list?: (o: any) => string[] };
 
 // Wuthering.gg 분류 번호 -> 번호표 이름. 솔리스킨, 음악 반딧불, 순례의 꿈, 다채화, 보스·홀로그램, 응소의 영역
 const GG_KINDS: Record<string, string> = { 20: 'soliskin', 13: 'music', 12: 'dream', 15: 'palette', 99: 'boss', 5: 'boss', 4: 'forgery' };
+
+// th.gl 백업 파일: ["번호@게임Y:게임X", ...]. 세로가 먼저. 세 게임이 같은 꼴
+type ThMark = { id: string; y: number; x: number };
+const thMarks = (o: unknown): (ThMark | null)[] => (Array.isArray(o) ? o : []).map((s) => {
+  const m = /^([\w-]+)@(-?\d+(?:\.\d+)?):(-?\d+(?:\.\d+)?)$/.exec(String(s));
+  return m && { id: m[1], y: +m[2], x: +m[3] };
+});
 
 export const CODE_SITES: Record<string, CodeSite> = {
   // 알카파: 지도 설정 > 진행 기록 백업 > 내보내기. 머리말 뒤가 zlib 으로 줄인 JSON
@@ -29,6 +36,12 @@ export const CODE_SITES: Record<string, CodeSite> = {
   // 명조맵스: 번호를 이을 표가 없어서 체크한 핀의 [분류, 지도, x, y, flag] 만 복사해 와서 좌표로 맞춤 (openPins, matchPins)
   wumamaps: { key: 'wumamaps', rate: 70, game: 'wuwa', name: '명조맵스', names: { en: 'Wuwa Maps (명조맵스)' }, head: '[', url: 'https://maps.wuwa.moe/', near: (o) => o,
     cmd: 'copy(JSON.stringify(await new Promise((ok,no)=>{const q=indexedDB.open("WumaPinStoreDB_v2");q.onerror=no;q.onsuccess=()=>{const t=q.result.transaction(["checks","cats"]),a=t.objectStore("checks").getAll(),b=t.objectStore("cats").getAll();t.onerror=no;t.oncomplete=()=>{const s=new Set(a.result.flatMap(c=>c.pinIds));ok(b.result.flatMap(c=>c.pins.filter(p=>s.has(p.id)).map(p=>[c.id,p.region,p.coordX,p.coordY,p.flag])))}}})))' },
+  // 맵끼리 번호가 겹쳐서 좌표 끝 세 자리를 붙임 (build_import_ids.py th). 퀘스트(eq_, sq_)는 번호 체계가 달라서 못 이음
+  'thgl-wuwa': { key: 'thgl-wuwa', rate: 70, game: 'wuwa', name: 'TH.GL', head: '["', url: 'https://wuthering.th.gl/', backup: true,
+    list: (o) => thMarks(o).map((m, i) => {
+      const n = m && !/^[es]q_/.test(m.id) && /\d+$/.exec(m.id)?.[0];
+      return n ? `th:${n}_${((Math.round((m.y + m.x) * 100) % 1000) + 1000) % 1000}` : 'th:?' + i;
+    }) },
 };
 
 // 종류 -> 그쪽 번호 -> 별지 번호

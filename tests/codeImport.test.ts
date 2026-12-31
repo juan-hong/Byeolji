@@ -80,7 +80,7 @@ test('명조맵스: 따옴표째 복사해도 읽고, 값이 빈 핀 때문에 �
 });
 
 test('명조 사이트끼리 남의 기록을 자기 것으로 읽지 않음', async () => {
-  const text: Record<string, string> = { wumamaps: '[[1,0,-784,2912,3]]', appsample: '[123,456]', incin: '{"938701185":true}', wutheringgg: '{"20":{"Locations":[5]}}' };
+  const text: Record<string, string> = { wumamaps: '[[1,0,-784,2912,3]]', appsample: '[123,456]', incin: '{"938701185":true}', 'thgl-wuwa': '["40750008@-743875.69:-103311.98"]', wutheringgg: '{"20":{"Locations":[5]}}' };
   for (const [k, x] of Object.entries(text)) for (const s of Object.values(CODE_SITES).filter((v) => v.game === 'wuwa'))
     assert.equal((s.near ? openPins(x, s) : await openCode(x, s)) !== null, s.key === k, k + ' -> ' + s.key);
 });
@@ -100,4 +100,13 @@ test('명조맵스: 붙어 있는 상자. 한 자리에 핀 하나, 둘 다 체�
   assert.deepEqual(matchPins([[3, 0, 103, 100, 16]], t, two), { found: [], miss: 1 });
   // 별지에는 하나뿐인 곳에 핀 둘
   assert.deepEqual(matchPins([[3, 0, 100, 100, 16], [3, 0, 103, 100, 16]], t, [two[0]]), { found: [1], miss: 1 });
+});
+
+test('th.gl 명조: 번호에 좌표 끝자리를 붙여 맵끼리 겹친 번호를 가름', async () => {
+  const th = CODE_SITES['thgl-wuwa'];
+  const list = await openCode('["40750008@-743875.69:-103311.98","Monster012_7@0.5:1","eq_5@1:1","SpecialElite_Abc@1:1","?"]', th);
+  assert.deepEqual(list, ['th:40750008_233', 'th:7_150', 'th:?2', 'th:?3', 'th:?4']);
+  assert.deepEqual(matchCode(list!, { th: { '40750008_233': 1, '7_151': 2 } }, new Set([1, 2])), { found: [1], miss: 4 });
+  assert.deepEqual(await openCode('[]', th), []);
+  for (const x of ['', '["1301"]', '[1]', '["a@b:c"]']) assert.equal(await openCode(x, th), null, x);
 });
