@@ -1,6 +1,7 @@
 // 다른 지도 사이트의 기록 코드로 획득 기록 가져오기. 지도에 먼저 보여 주고 저장을 눌러야 기록에 더함 (ShotDialog 와 같음)
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { CODE_SITES, matchCode, matchPins, openCode, openPins, type CodeSite, type IdTable, type NearTable, type Pin } from '../../lib/codeImport';
+import { useEscape } from './hooks';
 import type { App } from './MapApp';
 import { Ic } from './Panel';
 import { SaveBar } from './ShotDialog';
@@ -30,11 +31,7 @@ export default function CodeDialog({ app, from: first, sites: all, onSite, picks
   const [bad, setBad] = useState<'codeBad' | 'codeFileBad' | 'codeNet' | null>(null);
   const [res, setRes] = useState<{ n: number; miss: number } | null>(null);
   const [round, setRound] = useState(0);
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    addEventListener('keydown', k);
-    return () => removeEventListener('keydown', k);
-  }, [onClose]);
+  useEscape(onClose);
 
   const read = async (text: string) => {
     if (!data) return;

@@ -265,10 +265,8 @@ export function tick(im: Pixels, site: Site, cx: number, cy: number): number {
   return best;
 }
 
-const rest = () => new Promise<void>((ok) => setTimeout(ok, 0));
-
-/** 캡처 한 장. 위치를 확실히 못 맞추면 null */
-export async function readShot(src: Pixels, spots: Spot[], site: Site): Promise<Shot | null> {
+/** 캡처 한 장. 위치를 확실히 못 맞추면 null. 몇 초 걸려서 화면에선 shotWorker 로 부름 */
+export function readShot(src: Pixels, spots: Spot[], site: Site): Shot | null {
   const areas = new Map<number | null, Spot[]>();
   for (const p of spots) (areas.get(p.area) ?? areas.set(p.area, []).get(p.area)!).push(p);
   type Try = { fit: Fit; area: number | null; z: number };
@@ -278,7 +276,6 @@ export async function readShot(src: Pixels, spots: Spot[], site: Site): Promise<
     const im = shrink(src, k);
     if (im.width < 200 || im.height < 200) continue;
     const cs = circles(im, site.radius);
-    await rest();
     if (cs.length < MIN_MATCH) continue;
     const top = cs.slice(0, 45);
     const tries: Try[] = [];
@@ -288,8 +285,6 @@ export async function readShot(src: Pixels, spots: Spot[], site: Site): Promise<
         const fit = refine(f, cs, pts);
         if (fit.n) tries.push({ fit, area, z: sure(fit, cs, pts) });
       }
-      // 화면이 안 멈추게
-      await rest();
     }
     tries.sort((a, b) => b.z - a.z);
     const one = tries[0];
@@ -313,7 +308,6 @@ export async function readShot(src: Pixels, spots: Spot[], site: Site): Promise<
     let score = 0;
     for (const c of cs) if (pts.some((p) => Math.hypot(p.x * fit.scale + fit.dx - c.x, p.y * fit.scale + fit.dy - c.y) < 5)) score += c.score;
     if (!fine || score > fine.score) fine = { fit, k, im, score };
-    await rest();
   }
   if (!fine) return null;
   const { fit, im, k } = fine, { area } = best, r = site.radius;

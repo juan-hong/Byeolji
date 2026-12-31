@@ -21,6 +21,7 @@ import PhotoAsk, { photoToAsk } from './PhotoAsk';
 import VoteDialog from './VoteDialog';
 import { makeRecord } from './record';
 import type { Shot } from '../../lib/shotImport';
+import { useEscape } from './hooks';
 import { useAccount } from './useAccount';
 
 export type Settings = {
@@ -378,12 +379,7 @@ export default function MapApp({ game, lang: pageLang, str, unofficialKey, links
     f();
   }, [account.user]);
   const beginPick = () => { setShot(null); setPicking(true); setPanelOpen(false); setPhotoOf(null); setNewAt(null); };
-  useEffect(() => {
-    if (!picking) return;
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setPicking(false); };
-    addEventListener('keydown', k);
-    return () => removeEventListener('keydown', k);
-  }, [picking]);
+  useEscape(() => setPicking(false), picking);
   // 고른 자리의 지역 = 가장 가까운 지점의 지역
   const areaAt = (x: number, y: number) => {
     let best: Point | null = null, min = Infinity;

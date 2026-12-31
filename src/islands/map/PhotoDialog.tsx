@@ -2,9 +2,10 @@
 // 맨 아래 사진+글 제보. 마커가 정해져 있으니 따로 고를 것 없음
 import { useEffect, useRef, useState } from 'react';
 import {
-  PHOTO_TEXT_MAX, SNAP_DELAY, getPending, pastedImage, photoUrl, preparePhoto, reportPhoto, submitPhoto, votePhoto,
+  PHOTO_TEXT_MAX, SNAP_DELAY, getPending, photoUrl, preparePhoto, reportPhoto, submitPhoto, votePhoto,
   type PendingEntry, type PhotoEntry,
 } from '../../lib/photos';
+import { useEscape, usePasteImage } from './hooks';
 import type { App } from './MapApp';
 import { Ic, LoginHint } from './Panel';
 import PhotoCard from './PhotoCard';
@@ -53,11 +54,7 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
   // 다른 마커로 바뀌면 처음부터
   useEffect(() => { setFile(null); setText(''); setMsg(''); setErr(''); }, [point]);
   useEffect(() => () => { if (file) URL.revokeObjectURL(file.url); }, [file]);
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    addEventListener('keydown', k);
-    return () => removeEventListener('keydown', k);
-  }, [onClose]);
+  useEscape(onClose);
   const loadPending = (fresh = false) => getPending(game, fresh).then(setPending).catch(() => setPending(null));
   useEffect(() => { loadPending(); }, [game]);
   // 내가 바꾼 뒤: 스냅샷 다시 만들어질 때쯤 새로 받기
@@ -75,18 +72,7 @@ export default function PhotoDialog({ app, point, title, once, region, icon, don
     if (!f) return;
     try { setFile(await preparePhoto(f)); } catch (e) { setErr(t(photoErr(e))); }
   };
-  // 어디에 포커스가 있든 Ctrl+V 로 사진 받음. 글 붙여넣기는 그대로 둠
-  useEffect(() => {
-    if (!account.user) return;
-    const p = (e: ClipboardEvent) => {
-      const f = pastedImage(e);
-      if (!f || busy) return;
-      e.preventDefault();
-      pick(f);
-    };
-    addEventListener('paste', p);
-    return () => removeEventListener('paste', p);
-  }, [account.user, busy]);
+  usePasteImage(pick, !!account.user && !busy);
   const send = async () => {
     if (!account.user || !file) return;
     setBusy(true); setErr('');

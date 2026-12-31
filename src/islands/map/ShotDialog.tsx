@@ -1,7 +1,9 @@
 // 다른 지도 사이트 캡처에서 획득 기록 가져오기. 찾은 것은 지도에 먼저 보여 주고, 저장을 눌러야 기록에 더함.
 // 획득은 더하기만 하고 기존 기록은 안 지움
 import { useEffect, useRef, useState } from 'react';
-import { SITES, readShot, type Shot, type Site } from '../../lib/shotImport';
+import { SITES, type Pixels, type Shot, type Site } from '../../lib/shotImport';
+import type { ShotJob } from '../../lib/shotWorker';
+import { useEscape } from './hooks';
 import type { App } from './MapApp';
 import { Ic } from './Panel';
 
@@ -22,6 +24,13 @@ async function pixels(f: File) {
   bmp.close();
   return g.getImageData(0, 0, c.width, c.height);
 }
+
+/** 워커에 한 장 맡김. 픽셀은 복사 안 하고 넘김 */
+const ask = (w: Worker, { data, width, height }: Pixels, rest: Omit<ShotJob, 'im'>) => new Promise<Shot | null>((ok, no) => {
+  w.onmessage = (e: MessageEvent<Shot | null>) => ok(e.data);
+  w.onerror = (e) => no(e.message || 'worker');
+  w.postMessage({ im: { data, width, height }, ...rest } satisfies ShotJob, [data.buffer]);
+});
 
 type Props = {
   app: App;
@@ -61,12 +70,10 @@ export default function ShotDialog({ app, from: first, sites: all, onSite, picks
   // 새로 읽을 때마다 저장 칸을 처음으로
   const [round, setRound] = useState(0);
   const dead = useRef(false);
-  useEffect(() => { dead.current = false; return () => { dead.current = true; }; }, []);
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    addEventListener('keydown', k);
-    return () => removeEventListener('keydown', k);
-  }, [onClose]);
+  const worker = useRef<Worker | null>(null);
+  // 닫으면 읽던 것도 멈춤
+  useEffect(() => { dead.current = false; return () => { dead.current = true; worker.current?.terminate(); worker.current = null; }; }, []);
+  useEscape(onClose);
 
   const read = async (list: File[]) => {
     if (!data || !list.length) return;
@@ -74,9 +81,13 @@ export default function ShotDialog({ app, from: first, sites: all, onSite, picks
     const spots = site.labels.flatMap((l) => data.points[l] || []).map((p) => ({ id: p[0], area: p[1], x: p[2], y: p[3] }));
     for (let i = 0; i < list.length; i++) {
       setBusy([i + 1, list.length]);
-      // 글자가 먼저 바뀌게
-      await new Promise((r) => setTimeout(r, 30));
-      const shot = await pixels(list[i]).then((im) => readShot(im, spots, site)).catch((e) => { console.warn(e); return null; });
+      const w = worker.current ??= new Worker(new URL('../../lib/shotWorker.ts', import.meta.url), { type: 'module' });
+      const shot = await pixels(list[i]).then((im) => ask(w, im, { spots, site })).catch((e) => {
+        console.warn(e);
+        // 죽은 워커는 대답이 없어서 다음 장은 새로 띄움
+        w.terminate(); worker.current = null;
+        return null;
+      });
       if (dead.current) return;
       if (shot?.tight) setTight((m) => [...m, list[i].name]);
       if (shot) { setOk((n) => n + 1); onFound(shot); } else setMissed((m) => [...m, list[i].name]);

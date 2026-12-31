@@ -1,6 +1,7 @@
 // 빠진 곳 제보: 지도에서 고른 자리에 분류·사진·메모 붙여 새 지점으로 올림. 올리면 바로 '검증 중' 마커로 보임
 import { useEffect, useState } from 'react';
-import { PHOTO_TEXT_MAX, pastedImage, preparePhoto, submitPhoto } from '../../lib/photos';
+import { PHOTO_TEXT_MAX, preparePhoto, submitPhoto } from '../../lib/photos';
+import { useEscape, usePasteImage } from './hooks';
 import type { App } from './MapApp';
 import { Ic, LoginHint } from './Panel';
 import { photoErr } from './PhotoDialog';
@@ -16,29 +17,14 @@ export default function NewPointDialog({ app, at, area, place, onClose, onSent }
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   useEffect(() => () => { if (file) URL.revokeObjectURL(file.url); }, [file]);
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    addEventListener('keydown', k);
-    return () => removeEventListener('keydown', k);
-  }, [onClose]);
+  useEscape(onClose);
 
   const pick = async (f: File | undefined) => {
     setErr('');
     if (!f) return;
     try { setFile(await preparePhoto(f)); } catch (e) { setErr(t(photoErr(e))); }
   };
-  // 어디에 포커스가 있든 Ctrl+V 로 사진 받음. 글 붙여넣기는 그대로 둠
-  useEffect(() => {
-    if (!account.user) return;
-    const p = (e: ClipboardEvent) => {
-      const f = pastedImage(e);
-      if (!f || busy) return;
-      e.preventDefault();
-      pick(f);
-    };
-    addEventListener('paste', p);
-    return () => removeEventListener('paste', p);
-  }, [account.user, busy]);
+  usePasteImage(pick, !!account.user && !busy);
   const send = async () => {
     if (!account.user || !file) return;
     setBusy(true); setErr('');

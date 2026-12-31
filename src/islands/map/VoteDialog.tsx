@@ -4,6 +4,7 @@ import { getMe } from '../../lib/api';
 import {
   adminPhoto, adminPhotos, getPending, photoUrl, reportPhoto, votePhoto, type AdminPhoto, type NewPoint, type Pending,
 } from '../../lib/photos';
+import { useEscape } from './hooks';
 import type { App } from './MapApp';
 import { Ic, LoginHint } from './Panel';
 import PhotoCard from './PhotoCard';
@@ -23,11 +24,7 @@ export default function VoteDialog({ app, onClose, onShow }: { app: App; onClose
 
   useEffect(() => { getPending(game).then(setList); }, [game]);
   useEffect(() => { if (account.user) getMe(account.user).then((m) => setAdmin(!!m?.is_admin)).catch(() => {}); }, [account.user]);
-  useEffect(() => {
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    addEventListener('keydown', k);
-    return () => removeEventListener('keydown', k);
-  }, [onClose]);
+  useEscape(onClose);
 
   // 지점 id -> 자원 이름
   const nameOfPoint = useMemo(() => {

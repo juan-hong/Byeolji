@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { getMe, setNickname } from '../../lib/api';
 import { errKey, logOut, resetPassword, signIn, signInGoogle, signUp, type User } from '../../lib/auth';
+import { useEscape } from './hooks';
 import type { App } from './MapApp';
 import { Ic } from './Panel';
 import GoogleG from '../GoogleG';
@@ -56,12 +57,7 @@ function NickRow({ app, user }: { app: App; user: User }) {
   const [err, setErr] = useState('');
 
   useEffect(() => { getMe(user).then((m) => setNick(m?.nickname || ''), () => setNick(null)); }, [user]);
-  useEffect(() => {
-    if (!open) return;
-    const k = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    addEventListener('keydown', k);
-    return () => removeEventListener('keydown', k);
-  }, [open]);
+  useEscape(() => setOpen(false), open);
   if (nick === null) return null;
 
   const save = async () => {
