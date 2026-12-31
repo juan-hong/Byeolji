@@ -44,4 +44,6 @@ export const putFavorites = (u: User, game: Game, cards: string[]) => call(u, 'P
 
 // 관리자 여부 (서버 ADMIN_EMAILS)
 export const getMe = (u: User): Promise<{ is_admin?: boolean; nickname?: string | null }> => call(u, 'GET', '/v1/me');
+// 계정 삭제: 서버 기록·제보와 로그인 계정까지. 못 되돌림
+export const deleteMe = (u: User) => call(u, 'DELETE', '/v1/me');
 export const setNickname = (u: User, nickname: string): Promise<{ nickname: string | null }> => call(u, 'PUT', '/v1/me/nickname', { nickname });

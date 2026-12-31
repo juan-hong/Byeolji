@@ -3,7 +3,7 @@
 // 실시간: 같은 브라우저의 지도 탭이 체크하면 localStorage 가 바뀜 -> storage 이벤트로 바로 다시 셈 (서버 요청 없음).
 // 서버 기록은 들어올 때·탭으로 돌아올 때(30초에 한 번까지)·새로고침 버튼으로만 받음
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { getFavorites, getMe, getProgress, setNickname, type Game } from '../../lib/api';
+import { deleteMe, getFavorites, getMe, getProgress, setNickname, type Game } from '../../lib/api';
 import { errKey, logOut, resetPassword, signIn, signInGoogle, signUp, watchUser, type User } from '../../lib/auth';
 import { makeStore } from '../map/core';
 import { makeRecord } from '../map/record';
@@ -76,6 +76,8 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
   const [nickMsg, setNickMsg] = useState('');
   // null = 보기, 문자열 = 고치는 중
   const [nickEdit, setNickEdit] = useState<string | null>(null);
+  // 계정 삭제: 확인 상자 펼침 / 지우는 중 / 방금 지움
+  const [delStep, setDelStep] = useState<'' | 'ask' | 'busy' | 'done'>('');
   const [tick, setTick] = useState(0);
   const [toastText, setToast] = useState<string | null>(null);
   const userRef = useRef<User | null>(null);
@@ -157,6 +159,7 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
       setUser(u);
       setIsAdmin(false);
       setError(''); setInfo('');
+      if (u) setDelStep('');
       if (!u) return;
       try {
         const res = await Promise.allSettled(GAMES.map(async (g) => [g, await loadGame(g)] as const));
@@ -265,12 +268,19 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
     try { await fn(); } catch (e) { const k = errKey(e); setError(k ? t(k) : ''); }
   };
 
+  const removeAccount = (u: User) => run(async () => {
+    setDelStep('busy');
+    try { await deleteMe(u); } catch (e) { setDelStep('ask'); throw e; }
+    setDelStep('done');
+    await logOut();
+  });
+
   const pickTab = (g: Game) => {
     setTab(g);
     try { localStorage.setItem('byeolji.account.tab', JSON.stringify(g)); } catch {}
   };
 
-  const msgs = <>{error && <p className="err">{error}</p>}{info && <p className="ok">{info}</p>}</>;
+  const msgs = <>{error && <p className="err">{error}</p>}{info && <p className="ok">{info}</p>}{user === null && delStep === 'done' && <p className="ok">{t('delDone')}</p>}</>;
 
   let body;
   if (user === undefined) body = <p className="acc-loading">…</p>;
@@ -312,8 +322,16 @@ export default function AccountApp({ lang: pageLang, acc, map }: Props) {
           <div className="row">
             <button className="btn" id="acc-out" type="button" onClick={() => run(logOut)}>{t('signOut')}</button>
             {provider === 'password' && <button className="btn" id="acc-reset" type="button" onClick={() => run(async () => { await resetPassword(user.email || ''); setInfo(t('resetSent')); })}>{t('resetPw')}</button>}
+            {delStep === '' && <button className="btn" id="acc-delete" type="button" onClick={() => setDelStep('ask')}>{t('delAccount')}</button>}
           </div>
         </div>
+        {(delStep === 'ask' || delStep === 'busy') && <div className="del-box" role="alertdialog" aria-label={t('delAccount')}>
+          <p className="err">{t('delWarn')}</p>
+          <div className="row">
+            <button className="btn" type="button" autoFocus disabled={delStep === 'busy'} onClick={() => setDelStep('')}>{t('nickCancel')}</button>
+            <button className="btn danger" id="acc-delete-ok" type="button" disabled={delStep === 'busy'} onClick={() => removeAccount(user)}>{t('delOk')}</button>
+          </div>
+        </div>}
         {msgs}
       </div>
 
