@@ -2599,5 +2599,532 @@
     ]
    ]
   }
+ },
+ "1.1.2": {
+  "date": "2027-01-01",
+  "text": {
+   "en": [
+    [
+     "Honkai: Star Rail",
+     [
+      "It's <b>officially out of beta!!</b>",
+      "Fixed the big map not being recognized in regions other than Herta Space Station. Maps that couldn't be found when zoomed in, like Outlying Snow Plains, are found now too.",
+      "Room entrance markers now show how much of the treasure inside you've collected (<code>1/2</code>). On the Android map, you can also go into a room and come back out!",
+      "Added 6 new panel themes."
+     ]
+    ],
+    [
+     "Wuthering Waves",
+     [
+      "Fixed markers not showing up when playing with a gamepad on PC."
+     ]
+    ],
+    [
+     "Markers and records",
+     [
+      "If you tap the wrong marker with \"Hide found spots\" turned on, you can <b>undo</b> it right away!!",
+      "You can <b>copy your progress as a code and load it back</b>. Use it as a backup or to move your progress to the web map.",
+      "Added a <b>Sync now</b> button to the account screen. It also shows whether you have progress that hasn't been uploaded yet.",
+      "The panel now tells you if your progress can't be saved or the file is damaged.",
+      "Fixed an issue where the previous account's progress could get mixed in when you signed in with a different account."
+     ]
+    ],
+    [
+     "Photo reports",
+     [
+      "Notes on photo reports are now translated into the language you're using. You can still see the original.",
+      "When you're signed in and mark something as collected, you'll sometimes be asked \"Did this photo show the right place?\" One quick tap helps a lot!",
+      "On PC, you can paste a screenshot directly with Ctrl+V."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "You can choose the minimap marker size. (Normal / Large / Extra large)",
+      "If the engine that reads the map stops partway through, it now restarts on its own."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Fixed markers shaking even when the map was standing still.",
+      "You can now type, copy and paste in the floating window too."
+     ]
+    ],
+    [
+     "Everything else",
+     [
+      "You can now check for a new version and install it right from the game selection screen!!",
+      "You can adjust how faint the background picture is in settings.",
+      "If the browser doesn't open during Google sign-in, you can open it again or copy the address.",
+      "If the app closes unexpectedly, it sends me the reason the next time you start it. Your account and screen are never sent, and you can turn this off with \"Send error reports\" in settings."
+     ]
+    ]
+   ],
+   "ko": [
+    [
+     "붕괴: 스타레일",
+     [
+      "이제 <b>베타 딱지를 뗐습니다!!</b>",
+      "헤르타 말고 다른 지역에서 큰 지도를 못 알아보던 문제를 고쳤어요. 외곽 설원처럼 확대하면 못 찾던 지도도 이제 찾습니다.",
+      "방 입구 마커에 안쪽 전리품을 몇 개 먹었는지(<code>1/2</code>) 보여요. 안드로이드 지도에서는 방 안으로 들어갔다 나올 수도 있습니다!",
+      "패널 테마 6개를 새로 넣었어요."
+     ]
+    ],
+    [
+     "명조",
+     [
+      "PC에서 게임패드로 할 때 마커가 안 뜨던 문제를 고쳤습니다."
+     ]
+    ],
+    [
+     "마커와 기록",
+     [
+      "\"획득한 곳 숨기기\"를 켠 채로 잘못 눌러도 바로 <b>되돌리기</b>를 할 수 있어요!!",
+      "획득 기록을 <b>코드로 복사하고 불러올 수</b> 있어요. 백업해 두거나 웹 지도로 옮길 때 쓰면 됩니다.",
+      "계정 화면에 <b>지금 동기화</b> 버튼을 넣었어요. 아직 안 올라간 기록이 있는지도 보여요.",
+      "기록이 저장되지 않거나 파일이 깨졌을 때 패널에서 알려 줍니다.",
+      "계정을 바꿔 로그인할 때 앞 계정의 기록이 섞일 수 있던 문제를 고쳤습니다."
+     ]
+    ],
+    [
+     "사진 제보",
+     [
+      "제보 글이 지금 쓰는 언어로 번역돼서 보여요. 원문도 볼 수 있습니다.",
+      "로그인하고 획득 표시를 하면 가끔 \"사진 속 위치가 맞았나요?\"라고 물어봐요. 한 번씩만 눌러 주시면 정말 큰 도움이 됩니다!",
+      "PC에서는 캡처한 사진을 Ctrl+V로 바로 붙여넣을 수 있어요."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "미니맵 마커 크기를 고를 수 있어요. (보통·크게·아주 크게)",
+      "지도를 읽는 엔진이 중간에 꺼져도 알아서 다시 켜집니다."
+     ]
+    ],
+    [
+     "안드로이드 (베타)",
+     [
+      "지도를 가만히 두어도 마커가 떨리던 문제를 고쳤습니다.",
+      "플로팅 창에서도 글자를 입력하고 복사·붙여넣기를 할 수 있어요."
+     ]
+    ],
+    [
+     "그 밖에",
+     [
+      "이제 게임 고르는 화면에서 새 버전을 확인하고 바로 설치할 수 있어요!!",
+      "배경 그림을 얼마나 옅게 할지 설정에서 조절할 수 있습니다.",
+      "구글 로그인 때 브라우저가 안 뜨면 다시 열거나 주소를 복사할 수 있어요.",
+      "앱이 갑자기 꺼지면 꺼진 이유를 다음에 켤 때 저한테 보내요. 계정이나 화면은 안 보내고, 설정의 \"오류 자동 보고\"에서 끌 수 있습니다."
+     ]
+    ]
+   ],
+   "ja": [
+    [
+     "崩壊：スターレイル",
+     [
+      "<b>ベータを卒業しました!!</b>",
+      "宇宙ステーション「ヘルタ」以外の地域で、大きいマップを認識できなかった問題を直しました。郊外雪原のように、拡大すると見つけられなかったマップも見つかるようになりました。",
+      "部屋の入口のマーカーに、内部の戦利品をいくつ取ったか(<code>1/2</code>)が表示されます。Android のマップでは、部屋の中に入ったり出たりもできます！",
+      "パネルのテーマを6つ追加しました。"
+     ]
+    ],
+    [
+     "鳴潮",
+     [
+      "PC でゲームパッドを使うとマーカーが出なかった問題を直しました。"
+     ]
+    ],
+    [
+     "マーカーと記録",
+     [
+      "「入手済みを非表示」をオンにしたまま間違えて押しても、すぐに<b>元に戻せます</b>!!",
+      "獲得記録を<b>コードでコピーして読み込める</b>ようになりました。バックアップや、Web マップへの引っ越しに使えます。",
+      "アカウント画面に <b>今すぐ同期</b> ボタンを付けました。まだアップロードされていない記録があるかどうかも分かります。",
+      "記録を保存できないときやファイルが壊れているときは、パネルでお知らせします。",
+      "別のアカウントでログインしたとき、前のアカウントの記録が混ざることがあった問題を直しました。"
+     ]
+    ],
+    [
+     "写真の投稿",
+     [
+      "投稿の文章が、使っている言語に翻訳されて表示されます。原文も見られます。",
+      "ログインして獲得済みにすると、ときどき「この写真の場所は合っていましたか？」と聞かれます。一度押していただけるだけで、とても助かります！",
+      "PC では、撮ったスクリーンショットを Ctrl+V でそのまま貼り付けられます。"
+     ]
+    ],
+    [
+     "PC",
+     [
+      "ミニマップのマーカーの大きさを選べます。(標準・大・特大)",
+      "マップを読み取るエンジンが途中で止まっても、自動で再起動します。"
+     ]
+    ],
+    [
+     "Android (ベータ)",
+     [
+      "マップを動かしていないのにマーカーが震えていた問題を直しました。",
+      "フローティングウィンドウでも、文字の入力やコピー・貼り付けができます。"
+     ]
+    ],
+    [
+     "その他",
+     [
+      "ゲームを選ぶ画面で新しいバージョンを確認して、そのままインストールできるようになりました!!",
+      "背景の絵をどれくらい薄くするか、設定で調整できます。",
+      "Google ログインでブラウザが開かないとき、もう一度開いたりアドレスをコピーしたりできます。",
+      "アプリが突然終了すると、次の起動時にその理由を私に送ります。アカウントや画面は送りません。設定の「エラーを自動で報告」でオフにできます。"
+     ]
+    ]
+   ],
+   "zh": [
+    [
+     "崩坏：星穹铁道",
+     [
+      "<b>正式告别测试版了!!</b>",
+      "修复了在空间站「黑塔」以外的地区无法识别大地图的问题。像城郊雪原这样放大后找不到的地图，现在也能找到了。",
+      "房间入口的标记会显示里面的战利品已经拿了几个(<code>1/2</code>)。在安卓的地图里，还可以进入房间再出来！",
+      "新增了 6 个面板主题。"
+     ]
+    ],
+    [
+     "鸣潮",
+     [
+      "修复了在电脑上用手柄玩时不显示标记的问题。"
+     ]
+    ],
+    [
+     "标记与记录",
+     [
+      "开着\"隐藏已获得\"时不小心点错，也可以马上<b>撤销</b>了!!",
+      "可以把获取记录<b>复制成代码，再重新导入</b>。适合用来备份，或者搬到网页地图。",
+      "账号页面新增了 <b>立即同步</b> 按钮，还能看到有没有尚未上传的记录。",
+      "记录无法保存或文件损坏时，面板会提醒你。",
+      "修复了换账号登录时，可能混入上一个账号记录的问题。"
+     ]
+    ],
+    [
+     "照片投稿",
+     [
+      "投稿的文字会翻译成你正在使用的语言，也可以查看原文。",
+      "登录后标记已获取时，偶尔会问你\"这张照片的位置对吗？\"。只要点一下，就是很大的帮助！",
+      "在电脑上，可以用 Ctrl+V 直接粘贴截图。"
+     ]
+    ],
+    [
+     "电脑",
+     [
+      "可以选择小地图标记的大小了。(标准、大、特大)",
+      "识别地图的引擎中途停止时，会自动重新启动。"
+     ]
+    ],
+    [
+     "安卓 (测试版)",
+     [
+      "修复了地图不动时标记也会抖动的问题。",
+      "在悬浮窗里也可以输入文字、复制和粘贴了。"
+     ]
+    ],
+    [
+     "其他",
+     [
+      "现在可以在选择游戏的画面检查新版本，并直接安装!!",
+      "可以在设置中调整背景图片的深浅。",
+      "谷歌登录时如果浏览器没有打开，可以重新打开或复制网址。",
+      "应用突然关闭时，下次启动会把关闭的原因发给我。不会发送账号和画面，可以在设置的\"自动发送错误报告\"中关闭。"
+     ]
+    ]
+   ],
+   "zh-tw": [
+    [
+     "崩壞：星穹鐵道",
+     [
+      "<b>正式告別測試版了!!</b>",
+      "修正了在太空站「黑塔」以外的地區無法辨識大地圖的問題。像城郊雪原這樣放大後找不到的地圖，現在也找得到了。",
+      "房間入口的標記會顯示裡面的戰利品已經拿了幾個(<code>1/2</code>)。在 Android 的地圖裡，還可以進入房間再出來！",
+      "新增了 6 個面板主題。"
+     ]
+    ],
+    [
+     "鳴潮",
+     [
+      "修正了在電腦上用手把玩時不顯示標記的問題。"
+     ]
+    ],
+    [
+     "標記與紀錄",
+     [
+      "開著「隱藏已收集」時不小心點錯，也可以馬上<b>復原</b>了!!",
+      "可以把取得紀錄<b>複製成代碼，再重新匯入</b>。適合用來備份，或搬到網頁地圖。",
+      "帳號畫面新增了 <b>立即同步</b> 按鈕，還能看到有沒有尚未上傳的紀錄。",
+      "紀錄無法儲存或檔案損壞時，面板會提醒你。",
+      "修正了換帳號登入時，可能混入上一個帳號紀錄的問題。"
+     ]
+    ],
+    [
+     "照片投稿",
+     [
+      "投稿的文字會翻譯成你正在使用的語言，也可以查看原文。",
+      "登入後標記已取得時，偶爾會問你「這張照片的位置對嗎？」。只要點一下，就是很大的幫助！",
+      "在電腦上，可以用 Ctrl+V 直接貼上截圖。"
+     ]
+    ],
+    [
+     "電腦",
+     [
+      "可以選擇小地圖標記的大小了。(標準、大、特大)",
+      "辨識地圖的引擎中途停止時，會自動重新啟動。"
+     ]
+    ],
+    [
+     "Android (測試版)",
+     [
+      "修正了地圖不動時標記也會抖動的問題。",
+      "在懸浮視窗裡也可以輸入文字、複製和貼上了。"
+     ]
+    ],
+    [
+     "其他",
+     [
+      "現在可以在選擇遊戲的畫面檢查新版本，並直接安裝!!",
+      "可以在設定中調整背景圖片的深淺。",
+      "Google 登入時如果瀏覽器沒有開啟，可以重新開啟或複製網址。",
+      "應用程式突然關閉時，下次開啟會把關閉的原因傳給我。不會傳送帳號和畫面，可以在設定的「自動傳送錯誤回報」中關閉。"
+     ]
+    ]
+   ],
+   "pt": [
+    [
+     "Honkai: Star Rail",
+     [
+      "<b>Saiu oficialmente da fase beta!!</b>",
+      "Corrigido o mapa grande que não era reconhecido em regiões fora da Estação Espacial Herta. Mapas que não eram encontrados com zoom, como Planícies Nevadas Distantes, agora também são encontrados.",
+      "Os marcadores de entrada das salas mostram quantos tesouros lá dentro você já pegou (<code>1/2</code>). No mapa do Android, também dá para entrar na sala e sair de novo!",
+      "Adicionei 6 novos temas de painel."
+     ]
+    ],
+    [
+     "Wuthering Waves",
+     [
+      "Corrigidos os marcadores que não apareciam ao jogar com controle no PC."
+     ]
+    ],
+    [
+     "Marcadores e registros",
+     [
+      "Se você tocar no marcador errado com \"Ocultar locais encontrados\" ativado, agora dá para <b>desfazer</b> na hora!!",
+      "Você pode <b>copiar seu progresso como um código e carregá-lo de volta</b>. Serve como backup ou para levar o progresso ao mapa web.",
+      "Adicionei o botão <b>Sincronizar agora</b> na tela da conta. Ela também mostra se há progresso que ainda não foi enviado.",
+      "O painel avisa quando o progresso não pode ser salvo ou o arquivo está danificado.",
+      "Corrigido um problema em que o progresso da conta anterior podia se misturar ao entrar com outra conta."
+     ]
+    ],
+    [
+     "Envio de fotos",
+     [
+      "Os textos das fotos enviadas agora aparecem traduzidos para o idioma que você usa. Também dá para ver o original.",
+      "Quando você está conectado e marca algo como coletado, às vezes aparece a pergunta \"Esta foto mostrava o local certo?\". Um toque já ajuda muito!",
+      "No PC, dá para colar uma captura de tela direto com Ctrl+V."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Você pode escolher o tamanho dos marcadores no minimapa. (Normal / Grande / Extra grande)",
+      "Se o motor que lê o mapa parar no meio do caminho, ele reinicia sozinho."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Corrigidos os marcadores que tremiam mesmo com o mapa parado.",
+      "Agora também dá para digitar, copiar e colar na janela flutuante."
+     ]
+    ],
+    [
+     "Outras novidades",
+     [
+      "Agora dá para verificar se há uma versão nova e instalá-la direto na tela de escolha do jogo!!",
+      "Você pode ajustar nas configurações o quanto a imagem de fundo fica apagada.",
+      "Se o navegador não abrir no login do Google, dá para abri-lo de novo ou copiar o endereço.",
+      "Se o app fechar de repente, ele me envia o motivo na próxima vez que você o abrir. Sua conta e sua tela não são enviadas, e dá para desativar isso em \"Enviar relatórios de erro\" nas configurações."
+     ]
+    ]
+   ],
+   "ru": [
+    [
+     "Honkai: Star Rail",
+     [
+      "<b>Поддержка официально вышла из беты!!</b>",
+      "Исправлено: большая карта не распознавалась в регионах, кроме Космической станции «Герта». Карты, которые не находились при увеличении, например «Пригородные снежные поля», теперь тоже находятся.",
+      "На метках у входа в комнаты видно, сколько сокровищ внутри вы уже собрали (<code>1/2</code>). На карте в Android можно ещё и войти в комнату и выйти обратно!",
+      "Добавлено 6 новых тем панели."
+     ]
+    ],
+    [
+     "Wuthering Waves",
+     [
+      "Исправлено: на ПК метки не появлялись при игре с геймпадом."
+     ]
+    ],
+    [
+     "Метки и записи",
+     [
+      "Если при включённой настройке «Скрывать найденные точки» вы нажали не туда, это можно сразу <b>отменить</b>!!",
+      "Прогресс можно <b>скопировать в виде кода и загрузить обратно</b>. Это удобно для резервной копии или переноса на веб-карту.",
+      "На экране аккаунта появилась кнопка <b>«Синхронизировать»</b>. Там же видно, есть ли ещё не отправленный прогресс.",
+      "Панель сообщит, если прогресс не удаётся сохранить или файл повреждён.",
+      "Исправлено: при входе в другой аккаунт мог примешаться прогресс предыдущего."
+     ]
+    ],
+    [
+     "Фото от пользователей",
+     [
+      "Подписи к фото теперь переводятся на ваш язык. Оригинал тоже можно посмотреть.",
+      "Если вы вошли в аккаунт и отмечаете точку как собранную, иногда появится вопрос «Место на фото указано верно?». Одно нажатие очень помогает!",
+      "На ПК снимок экрана можно вставить сразу через Ctrl+V."
+     ]
+    ],
+    [
+     "ПК",
+     [
+      "Можно выбрать размер меток на мини-карте. (Обычный / Крупный / Очень крупный)",
+      "Если модуль, который считывает карту, остановится во время работы, он перезапустится сам."
+     ]
+    ],
+    [
+     "Android (бета)",
+     [
+      "Исправлено: метки дрожали, даже когда карта стояла на месте.",
+      "В плавающем окне теперь тоже можно вводить текст, копировать и вставлять."
+     ]
+    ],
+    [
+     "Остальное",
+     [
+      "Теперь проверить новую версию и сразу установить её можно на экране выбора игры!!",
+      "В настройках можно выбрать, насколько бледным будет фоновый рисунок.",
+      "Если при входе через Google браузер не открылся, можно открыть его ещё раз или скопировать адрес.",
+      "Если приложение внезапно закроется, при следующем запуске оно отправит мне причину. Аккаунт и экран не отправляются, а отключить это можно в настройках: «Отправлять отчёты об ошибках»."
+     ]
+    ]
+   ],
+   "id": [
+    [
+     "Honkai: Star Rail",
+     [
+      "<b>Resmi keluar dari beta!!</b>",
+      "Memperbaiki peta besar yang tidak dikenali di wilayah selain Stasiun Luar Angkasa \"Herta\". Peta yang tidak ditemukan saat diperbesar, seperti Outlying Snow Plains, sekarang juga ditemukan.",
+      "Penanda pintu masuk ruangan menampilkan berapa peti harta di dalamnya yang sudah kamu ambil (<code>1/2</code>). Di peta Android, kamu juga bisa masuk ke ruangan lalu keluar lagi!",
+      "Menambahkan 6 tema panel baru."
+     ]
+    ],
+    [
+     "Wuthering Waves",
+     [
+      "Memperbaiki penanda yang tidak muncul saat bermain dengan gamepad di PC."
+     ]
+    ],
+    [
+     "Penanda dan catatan",
+     [
+      "Kalau salah menekan saat \"Sembunyikan titik yang sudah ditemukan\" aktif, kamu bisa langsung <b>mengurungkannya</b>!!",
+      "Progres bisa <b>disalin sebagai kode lalu dimuat kembali</b>. Cocok untuk cadangan atau untuk memindahkan progres ke peta web.",
+      "Menambahkan tombol <b>Sinkronkan sekarang</b> di layar akun. Di sana juga terlihat apakah ada progres yang belum diunggah.",
+      "Panel akan memberi tahu kalau progres tidak bisa disimpan atau filenya rusak.",
+      "Memperbaiki masalah progres akun sebelumnya yang bisa tercampur saat masuk dengan akun lain."
+     ]
+    ],
+    [
+     "Kiriman foto",
+     [
+      "Teks pada kiriman foto sekarang diterjemahkan ke bahasa yang kamu pakai. Teks aslinya juga bisa dilihat.",
+      "Saat kamu sudah masuk dan menandai sesuatu sebagai sudah diambil, kadang muncul pertanyaan \"Apakah lokasi di foto ini benar?\" Satu ketukan saja sudah sangat membantu!",
+      "Di PC, tangkapan layar bisa langsung ditempel dengan Ctrl+V."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Kamu bisa memilih ukuran penanda minimap. (Normal / Besar / Sangat besar)",
+      "Kalau mesin pembaca peta berhenti di tengah jalan, mesin itu akan menyala lagi sendiri."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Memperbaiki penanda yang bergetar padahal petanya diam.",
+      "Sekarang kamu juga bisa mengetik, menyalin, dan menempel di jendela mengambang."
+     ]
+    ],
+    [
+     "Lainnya",
+     [
+      "Sekarang kamu bisa memeriksa versi baru dan langsung menginstalnya dari layar pemilihan game!!",
+      "Kamu bisa mengatur seberapa samar gambar latar di pengaturan.",
+      "Kalau browser tidak terbuka saat masuk dengan Google, kamu bisa membukanya lagi atau menyalin alamatnya.",
+      "Kalau aplikasi tiba-tiba tertutup, penyebabnya dikirim ke saya saat aplikasi dibuka lagi. Akun dan layarmu tidak dikirim, dan ini bisa dimatikan lewat \"Kirim laporan error\" di pengaturan."
+     ]
+    ]
+   ],
+   "es": [
+    [
+     "Honkai: Star Rail",
+     [
+      "<b>¡¡Ya ha salido oficialmente de la beta!!</b>",
+      "Corregido: el mapa grande no se reconocía en regiones distintas de la Estación Espacial Herta. Los mapas que no se encontraban al ampliar, como Llanuras nevadas de las afueras, ahora también se encuentran.",
+      "Los marcadores de entrada a las salas muestran cuántos tesoros de dentro has recogido (<code>1/2</code>). En el mapa de Android, ¡también puedes entrar en la sala y volver a salir!",
+      "He añadido 6 temas nuevos para el panel."
+     ]
+    ],
+    [
+     "Wuthering Waves",
+     [
+      "Corregido: los marcadores no aparecían al jugar con mando en PC."
+     ]
+    ],
+    [
+     "Marcadores y registros",
+     [
+      "Si te equivocas de marcador con \"Ocultar puntos encontrados\" activado, ¡¡ahora puedes <b>deshacerlo</b> al momento!!",
+      "Puedes <b>copiar tu progreso como un código y volver a cargarlo</b>. Sirve como copia de seguridad o para llevar el progreso al mapa web.",
+      "He añadido el botón <b>Sincronizar ahora</b> en la pantalla de la cuenta. También muestra si queda progreso sin subir.",
+      "El panel te avisa si el progreso no se puede guardar o si el archivo está dañado.",
+      "Corregido un problema por el que el progreso de la cuenta anterior podía mezclarse al iniciar sesión con otra."
+     ]
+    ],
+    [
+     "Envío de fotos",
+     [
+      "Los textos de las fotos enviadas ahora se traducen al idioma que usas. También puedes ver el original.",
+      "Si has iniciado sesión y marcas algo como recogido, a veces te preguntará \"¿Esta foto mostraba el lugar correcto?\". ¡Con un solo toque ya ayudas muchísimo!",
+      "En PC, puedes pegar una captura directamente con Ctrl+V."
+     ]
+    ],
+    [
+     "PC",
+     [
+      "Puedes elegir el tamaño de los marcadores del minimapa. (Normal / Grande / Muy grande)",
+      "Si el motor que lee el mapa se detiene a mitad de camino, se reinicia solo."
+     ]
+    ],
+    [
+     "Android (beta)",
+     [
+      "Corregido: los marcadores temblaban aunque el mapa estuviera quieto.",
+      "Ahora también puedes escribir, copiar y pegar en la ventana flotante."
+     ]
+    ],
+    [
+     "Lo demás",
+     [
+      "¡¡Ahora puedes comprobar si hay una versión nueva e instalarla desde la pantalla de selección de juego!!",
+      "Puedes ajustar en los ajustes lo tenue que se ve la imagen de fondo.",
+      "Si el navegador no se abre al iniciar sesión con Google, puedes abrirlo de nuevo o copiar la dirección.",
+      "Si la app se cierra de repente, la próxima vez que la abras me envía el motivo. No se envían tu cuenta ni tu pantalla, y puedes desactivarlo en \"Enviar informes de errores\", en los ajustes."
+     ]
+    ]
+   ]
+  }
  }
 }
