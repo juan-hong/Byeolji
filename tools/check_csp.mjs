@@ -17,7 +17,7 @@ const missing = new Map();
 for (const f of walk(DIST)) {
   const html = readFileSync(f, 'utf8');
   for (const m of html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)) {
-    if (!m[1]) continue;
+    if (!m[1] || m[0].startsWith('<script type="application/ld+json"')) continue; // 데이터라 CSP 안 걸림
     const h = createHash('sha256').update(m[1]).digest('base64');
     if (!allowed.has(h)) missing.set(h, f);
   }

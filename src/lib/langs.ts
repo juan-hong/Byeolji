@@ -13,18 +13,19 @@ export const NO_INDEX = new Set(['/account/']);
 
 export const langsOf = (page: string) => PAGE_LANGS[page] ?? LANGS;
 
-export const url = (lang: string, page: string) => SITE + (lang === 'ko' ? '' : '/' + lang) + page;
+// 첫 화면만 영어가 루트, 한국어는 /ko/. 나머지 페이지는 한국어가 루트 (scripts/i18n.js hrefOf 와 같게)
+export const rootLang = (page: string) => (page === '/' ? 'en' : 'ko');
+const path = (lang: string, page: string) => (lang === rootLang(page) ? '' : '/' + lang) + page;
+
+export const url = (lang: string, page: string) => SITE + path(lang, page);
 
 // 안쪽 링크. 그 페이지에 없는 언어면 영어
-export const pageHref = (lang: string, page: string) => {
-  if (lang === 'ko') return page;
-  return '/' + (langsOf(page).includes(lang) ? lang : 'en') + page;
-};
+export const pageHref = (lang: string, page: string) => path(langsOf(page).includes(lang) ? lang : 'en', page);
 
 // HTML 덩어리 안 페이지 링크도 같은 언어로 (page_text 본문)
 export const localizeLinks = (lang: string, html: string) =>
   PAGES.reduce((s, p) => s.split(`href="${p}"`).join(`href="${pageHref(lang, p)}"`), html);
 
-// [lang] 페이지용. ko 는 루트라 뺌
+// [lang] 페이지용. 루트에 있는 언어는 뺌
 export const langPaths = (page: string) =>
-  langsOf(page).filter((l) => l !== 'ko').map((lang) => ({ params: { lang }, props: { lang } }));
+  langsOf(page).filter((l) => l !== rootLang(page)).map((lang) => ({ params: { lang }, props: { lang } }));

@@ -4,16 +4,19 @@ import FootLinks from '../components/FootLinks.astro';
 import { siteT, pageT } from '../lib/i18n';
 import { pageHref } from '../lib/langs';
 
-const { lang } = Astro.props;
+// auto = 루트. 원본은 영어, 방문자 언어로 i18n.js 가 바꿈
+const { lang, auto = false } = Astro.props;
 const page = '/';
 const L = (p: string) => pageHref(lang, p);
 const t = siteT(lang);
 const d = pageT(lang, 'home');
+// 구글 검색 결과에 뜨는 사이트 이름
+const SITE_LD = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Byeolji', alternateName: ['별지', 'byeolji.app'], url: 'https://byeolji.app/' });
 ---
-<Base lang={lang} page={page}>
+<Base lang={lang} page={page} auto={auto}>
 <Fragment slot="head">
 <meta name="naver-site-verification" content="f049a4efc02ebd072002f13bef9f6113899d6d13">
-<meta name="twitter:card" content="summary_large_image">
+<script is:inline type="application/ld+json" set:html={SITE_LD}></script>
 <link rel="stylesheet" href="/site.css">
 <style is:inline>
   .hub { padding-bottom: 64px; }
