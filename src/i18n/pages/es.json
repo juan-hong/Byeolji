@@ -59,7 +59,7 @@
    "list": ["Reciclaje de recursos y paquetes perdidos", "Minienigmas, incursiones en el distrito y figuras públicas peligrosas", "Pines de Cognito para viajar rápido", "Gotas de silverio, cajas de madera y lecturas", "Conductos y recolectables"],
    "web": "Activa las tarjetas en el panel izquierdo, pulsa un marcador y elige «Marcar como recogido» (en PC, Ctrl+clic lo marca al momento). Con el selector de mapas cambias entre superficie, interiores y alcantarillas. Si no encuentras un lugar en la calle, puede estar dentro de un edificio o en las alcantarillas.",
    "pc": "Elige Silver Palace en Byeolji y abre el mapa grande en el juego. El minimapa de este juego gira con la cámara, y Byeolji gira los marcadores a la vez para que sigan en su sitio.",
-   "and": "El seguimiento en vivo funciona en calles, interiores y alcantarillas. También funciona el modo flotante, una ventanita de mapa sobre el juego. Los dos están en beta.",
+   "and": "El seguimiento en vivo funciona en calles, interiores y alcantarillas. También funciona el modo flotante, una ventanita de mapa sobre el juego.",
    "xt": "Distrito a distrito",
    "x": ["La ciudad es densa y los marcadores se amontonan si activas todo a la vez. Elige un distrito y empieza por Reciclaje de recursos y los paquetes perdidos. Desbloquea antes los Pines de Cognito y te será fácil volver.", "La versión 1.1.1 quitó 370 lugares erróneos. Si un sitio que marcaste ya no está, puede ser uno de ellos. El progreso de los demás no ha cambiado."]
   }

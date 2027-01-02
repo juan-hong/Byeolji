@@ -31,9 +31,9 @@
 
 | 게임 | Windows 오버레이 | 안드로이드 앱 | 웹 지도 |
 |---|---|---|---|
-| 원신 | ✅ | ✅ 베타 | ✅ |
-| 명조: 워더링 웨이브 | ✅ 베타 | ✅ 베타 | ✅ 베타 |
-| 실버 팰리스 | ✅ 베타 | ✅ 베타 | ✅ 베타 |
+| 원신 | ✅ | ✅ | ✅ |
+| 명조: 워더링 웨이브 | ✅ | ✅ | ✅ |
+| 실버 팰리스 | ✅ | ✅ | ✅ |
 | 붕괴: 스타레일 | ✅ | ✅ | ✅ |
 
 ## 기능
@@ -42,7 +42,7 @@
 - **미니맵**: 걸어 다닐 때 미니맵 안에도 가까운 자원이 뜹니다.
 - **획득 표시**: 마커를 Ctrl+클릭하면 흐리게 표시됩니다(키는 설정에서 바꿀 수 있음).
 - **동기화**: 로그인하면 PC·안드로이드·웹 지도의 기록이 이어집니다. 로그인은 선택이에요.
-- **안드로이드**: 게임 위에 띄우는 플로팅 지도와 실시간 추적(베타).
+- **안드로이드**: 게임 위에 띄우는 플로팅 지도와 실시간 추적.
 - **화면**: 16:9 · 16:10 · 4:3 · 21:9 · 32:9 · 4K. 원신은 패드(컨트롤러) 조작도 지원합니다.
 
 ## 지원 언어
@@ -89,14 +89,14 @@ Byeolji는 HoYoverse, Kuro Games, Elementa와 관계없는 비공식 개인 팬 
 
 | Game | Windows overlay | Android app | Web map |
 |---|---|---|---|
-| Genshin Impact | ✅ | ✅ beta | ✅ |
-| Wuthering Waves | ✅ beta | ✅ beta | ✅ beta |
-| Silver Palace | ✅ beta | ✅ beta | ✅ beta |
+| Genshin Impact | ✅ | ✅ | ✅ |
+| Wuthering Waves | ✅ | ✅ | ✅ |
+| Silver Palace | ✅ | ✅ | ✅ |
 | Honkai: Star Rail | ✅ | ✅ | ✅ |
 
 - Markers follow the big map as you drag and zoom, underground floors included, and also show on the minimap.
 - Ctrl+click a marker to mark it found. Sign in (optional) to sync PC, Android and the web map.
-- Android: a floating map over the game and live tracking (beta).
+- Android: a floating map over the game and live tracking.
 - 16:9, 16:10, 4:3, ultrawide and 4K screens. Controller play is supported in Genshin Impact.
 - Hotkeys (Windows): F6 markers on/off, F7 panel, F8 find my position again, F10 diagnostics.
 - **Languages**: the site, the app and the Genshin, Star Rail and Silver Palace web maps come in 9 (English, 한국어, 日本語, 简体中文, 繁體中文, Português, Русский, Bahasa Indonesia, Español). The Wuthering Waves web map comes in 7 (no Russian or Indonesian).
@@ -114,14 +114,14 @@ Byeolji is an unofficial fan project, not affiliated with HoYoverse, Kuro Games 
 
 | ゲーム | Windowsオーバーレイ | Androidアプリ | Webマップ |
 |---|---|---|---|
-| 原神 | ✅ | ✅ ベータ | ✅ |
-| 鳴潮 | ✅ ベータ | ✅ ベータ | ✅ ベータ |
-| シルバーパレス | ✅ ベータ | ✅ ベータ | ✅ ベータ |
+| 原神 | ✅ | ✅ | ✅ |
+| 鳴潮 | ✅ | ✅ | ✅ |
+| シルバーパレス | ✅ | ✅ | ✅ |
 | 崩壊：スターレイル | ✅ | ✅ | ✅ |
 
 - 大きな地図を動かしたり拡大したりしてもマーカーがついてきます。地下の階層に対応し、ミニマップにも表示されます。
 - マーカーをCtrl+クリックすると入手済みになります。ログイン(任意)するとPC・Android・Webマップの記録が同期されます。
-- Android：ゲームの上に重ねるフローティングマップとリアルタイム追跡(ベータ)。
+- Android：ゲームの上に重ねるフローティングマップとリアルタイム追跡。
 - 16:9・16:10・4:3・ウルトラワイド・4K画面に対応。原神はコントローラー操作にも対応。
 - ショートカット(Windows)：F6 マーカー表示/非表示、F7 パネル、F8 現在地を探し直す、F10 診断画面。
 - **対応言語**：サイト、アプリ、原神・スターレイル・シルバーパレスのWebマップは9言語(日本語、한국어、English、简体中文、繁體中文、Português、Русский、Bahasa Indonesia、Español)。鳴潮のWebマップは7言語(ロシア語・インドネシア語を除く)。
@@ -139,14 +139,14 @@ ByeoljiはHoYoverse・Kuro Games・Elementaとは関係のない非公式の個�
 
 | 游戏 | Windows 叠加工具 | 安卓应用 | 网页地图 |
 |---|---|---|---|
-| 原神 | ✅ | ✅ 测试版 | ✅ |
-| 鸣潮 | ✅ 测试版 | ✅ 测试版 | ✅ 测试版 |
-| 白银之城 | ✅ 测试版 | ✅ 测试版 | ✅ 测试版 |
+| 原神 | ✅ | ✅ | ✅ |
+| 鸣潮 | ✅ | ✅ | ✅ |
+| 白银之城 | ✅ | ✅ | ✅ |
 | 崩坏：星穹铁道 | ✅ | ✅ | ✅ |
 
 - 拖动或缩放大地图时标记随之移动，支持地下层，小地图上也会显示。
 - 按住 Ctrl 点击标记即可记为已获得。登录后（可选）电脑、安卓和网页地图的记录互相同步。
-- 安卓：叠加在游戏上的悬浮地图和实时追踪（测试版）。
+- 安卓：叠加在游戏上的悬浮地图和实时追踪。
 - 支持 16:9、16:10、4:3、超宽屏和 4K 屏幕。原神还支持手柄操作。
 - 快捷键（Windows）：F6 显示/隐藏标记，F7 面板，F8 重新定位，F10 诊断界面。
 - **支持语言**：网站、应用以及原神、星穹铁道、白银之城网页地图有 9 种语言（简体中文、繁體中文、한국어、English、日本語、Português、Русский、Bahasa Indonesia、Español）。鸣潮网页地图有 7 种（不含俄语和印尼语）。
@@ -164,14 +164,14 @@ Byeolji 是与 HoYoverse、库洛游戏、Elementa 无关的非官方个人粉�
 
 | 遊戲 | Windows 疊加工具 | Android 應用程式 | 網頁地圖 |
 |---|---|---|---|
-| 原神 | ✅ | ✅ 測試版 | ✅ |
-| 鳴潮 | ✅ 測試版 | ✅ 測試版 | ✅ 測試版 |
-| 白銀之城 | ✅ 測試版 | ✅ 測試版 | ✅ 測試版 |
+| 原神 | ✅ | ✅ | ✅ |
+| 鳴潮 | ✅ | ✅ | ✅ |
+| 白銀之城 | ✅ | ✅ | ✅ |
 | 崩壞：星穹鐵道 | ✅ | ✅ | ✅ |
 
 - 拖曳或縮放大地圖時標記隨之移動，支援地下層，小地圖上也會顯示。
 - 按住 Ctrl 點擊標記即可記為已收集。登入後（選用）電腦、Android 和網頁地圖的紀錄互相同步。
-- Android：疊加在遊戲上的懸浮地圖和即時追蹤（測試版）。
+- Android：疊加在遊戲上的懸浮地圖和即時追蹤。
 - 支援 16:9、16:10、4:3、超寬螢幕和 4K 螢幕。原神還支援手把操作。
 - 快捷鍵（Windows）：F6 顯示/隱藏標記，F7 面板，F8 重新定位，F10 診斷畫面。
 - **支援語言**：網站、應用程式以及原神、星穹鐵道、白銀之城網頁地圖有 9 種語言（繁體中文、简体中文、한국어、English、日本語、Português、Русский、Bahasa Indonesia、Español）。鳴潮網頁地圖有 7 種（不含俄語和印尼語）。
@@ -189,14 +189,14 @@ Byeolji 是與 HoYoverse、庫洛遊戲、Elementa 無關的非官方個人粉�
 
 | Jogo | Overlay para Windows | App para Android | Mapa web |
 |---|---|---|---|
-| Genshin Impact | ✅ | ✅ beta | ✅ |
-| Wuthering Waves | ✅ beta | ✅ beta | ✅ beta |
-| Silver Palace | ✅ beta | ✅ beta | ✅ beta |
+| Genshin Impact | ✅ | ✅ | ✅ |
+| Wuthering Waves | ✅ | ✅ | ✅ |
+| Silver Palace | ✅ | ✅ | ✅ |
 | Honkai: Star Rail | ✅ | ✅ | ✅ |
 
 - Os marcadores acompanham o mapa quando você arrasta ou dá zoom, inclusive nos andares subterrâneos, e também aparecem no minimapa.
 - Ctrl+clique em um marcador para marcá-lo como encontrado. Entre na conta (opcional) para sincronizar PC, Android e mapa web.
-- Android: mapa flutuante sobre o jogo e rastreamento ao vivo (beta).
+- Android: mapa flutuante sobre o jogo e rastreamento ao vivo.
 - Telas 16:9, 16:10, 4:3, ultrawide e 4K. Em Genshin Impact, também funciona com controle.
 - Atalhos (Windows): F6 mostra/oculta marcadores, F7 painel, F8 achar minha posição de novo, F10 diagnóstico.
 - **Idiomas**: o site, o app e os mapas web de Genshin, Star Rail e Silver Palace têm 9 (Português, English, Español, 한국어, 日本語, 简体中文, 繁體中文, Русский, Bahasa Indonesia). O mapa web de Wuthering Waves tem 7 (sem russo nem indonésio).
@@ -214,14 +214,14 @@ O Byeolji é um projeto de fã não oficial, sem vínculo com a HoYoverse, a Kur
 
 | Игра | Оверлей для Windows | Приложение для Android | Веб-карта |
 |---|---|---|---|
-| Genshin Impact | ✅ | ✅ бета | ✅ |
-| Wuthering Waves | ✅ бета | ✅ бета | ✅ бета |
-| Silver Palace | ✅ бета | ✅ бета | ✅ бета |
+| Genshin Impact | ✅ | ✅ | ✅ |
+| Wuthering Waves | ✅ | ✅ | ✅ |
+| Silver Palace | ✅ | ✅ | ✅ |
 | Honkai: Star Rail | ✅ | ✅ | ✅ |
 
 - Метки следуют за картой при перетаскивании и масштабировании, в том числе на подземных этажах, и видны на мини-карте.
 - Ctrl+клик по метке отмечает её найденной. Войдите в аккаунт (по желанию), чтобы синхронизировать ПК, Android и веб-карту.
-- Android: плавающая карта поверх игры и отслеживание в реальном времени (бета).
+- Android: плавающая карта поверх игры и отслеживание в реальном времени.
 - Экраны 16:9, 16:10, 4:3, ультраширокие и 4K. В Genshin Impact поддерживается геймпад.
 - Горячие клавиши (Windows): F6 — показать/скрыть метки, F7 — панель, F8 — найти позицию заново, F10 — диагностика.
 - **Языки**: сайт, приложение и веб-карты Genshin, Star Rail и Silver Palace — 9 (Русский, English, 한국어, 日本語, 简体中文, 繁體中文, Português, Bahasa Indonesia, Español). Веб-карта Wuthering Waves — 7 (без русского и индонезийского).
@@ -239,14 +239,14 @@ Byeolji — неофициальный фанатский проект, не с�
 
 | Game | Overlay Windows | Aplikasi Android | Peta web |
 |---|---|---|---|
-| Genshin Impact | ✅ | ✅ beta | ✅ |
-| Wuthering Waves | ✅ beta | ✅ beta | ✅ beta |
-| Silver Palace | ✅ beta | ✅ beta | ✅ beta |
+| Genshin Impact | ✅ | ✅ | ✅ |
+| Wuthering Waves | ✅ | ✅ | ✅ |
+| Silver Palace | ✅ | ✅ | ✅ |
 | Honkai: Star Rail | ✅ | ✅ | ✅ |
 
 - Penanda mengikuti peta saat digeser atau diperbesar, termasuk lantai bawah tanah, dan juga tampil di minimap.
 - Ctrl+klik penanda untuk menandainya sudah diambil. Masuk ke akun (opsional) untuk menyinkronkan PC, Android, dan peta web.
-- Android: peta mengambang di atas game dan pelacakan langsung (beta).
+- Android: peta mengambang di atas game dan pelacakan langsung.
 - Layar 16:9, 16:10, 4:3, ultrawide, dan 4K. Genshin Impact juga mendukung kontroler.
 - Pintasan (Windows): F6 tampilkan/sembunyikan penanda, F7 panel, F8 cari posisi lagi, F10 diagnostik.
 - **Bahasa**: situs, aplikasi, serta peta web Genshin, Star Rail, dan Silver Palace tersedia dalam 9 bahasa (Bahasa Indonesia, English, 한국어, 日本語, 简体中文, 繁體中文, Português, Русский, Español). Peta web Wuthering Waves dalam 7 bahasa (tanpa Rusia dan Indonesia).
@@ -264,14 +264,14 @@ Byeolji adalah proyek penggemar tidak resmi yang tidak terkait dengan HoYoverse,
 
 | Juego | Overlay para Windows | App para Android | Mapa web |
 |---|---|---|---|
-| Genshin Impact | ✅ | ✅ beta | ✅ |
-| Wuthering Waves | ✅ beta | ✅ beta | ✅ beta |
-| Silver Palace | ✅ beta | ✅ beta | ✅ beta |
+| Genshin Impact | ✅ | ✅ | ✅ |
+| Wuthering Waves | ✅ | ✅ | ✅ |
+| Silver Palace | ✅ | ✅ | ✅ |
 | Honkai: Star Rail | ✅ | ✅ | ✅ |
 
 - Los marcadores siguen el mapa al arrastrar y hacer zoom, también en los niveles subterráneos, y aparecen en el minimapa.
 - Ctrl+clic en un marcador para marcarlo como encontrado. Inicia sesión (opcional) para sincronizar PC, Android y mapa web.
-- Android: mapa flotante sobre el juego y seguimiento en vivo (beta).
+- Android: mapa flotante sobre el juego y seguimiento en vivo.
 - Pantallas 16:9, 16:10, 4:3, ultrapanorámicas y 4K. En Genshin Impact también funciona con mando.
 - Atajos (Windows): F6 mostrar/ocultar marcadores, F7 panel, F8 volver a buscar mi posición, F10 diagnóstico.
 - **Idiomas**: el sitio, la app y los mapas web de Genshin, Star Rail y Silver Palace están en 9 (Español, English, Português, 한국어, 日本語, 简体中文, 繁體中文, Русский, Bahasa Indonesia). El mapa web de Wuthering Waves, en 7 (sin ruso ni indonesio).

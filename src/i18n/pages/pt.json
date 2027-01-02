@@ -59,7 +59,7 @@
    "list": ["Reciclagem de Recursos e Pacotes Perdidos", "Minienigmas, Blitz do Burgo e Pessoas Perigosas", "Pontos de Cognição para viagem rápida", "Gotas de Prata, Caixotes e Leituras", "Dutos de ar e itens de coleta"],
    "web": "Ative os cartões no painel da esquerda, clique em um marcador e escolha “Marcar como coletado” (no PC, Ctrl+clique marca na hora). Use o seletor de mapas para alternar entre superfície, interiores e esgotos. Se não achar um local na rua, ele pode estar dentro de um prédio ou no esgoto.",
    "pc": "Escolha Silver Palace no Byeolji e abra o mapa grande no jogo. O minimapa deste jogo gira com a sua visão, e o Byeolji gira os marcadores junto para mantê-los no lugar.",
-   "and": "O rastreamento ao vivo funciona nas ruas, em interiores e nos esgotos. O modo flutuante, uma pequena janela de mapa sobre o jogo, também funciona. Os dois estão em beta.",
+   "and": "O rastreamento ao vivo funciona nas ruas, em interiores e nos esgotos. O modo flutuante, uma pequena janela de mapa sobre o jogo, também funciona.",
    "xt": "Um distrito por vez",
    "x": ["A cidade é densa, e os marcadores se sobrepõem se você ativar tudo de uma vez. Escolha um distrito e comece por Reciclagem de Recursos e Pacotes Perdidos. Libere antes os Pontos de Cognição, e será fácil voltar.", "A versão 1.1.1 retirou 370 locais errados. Se um ponto que você marcou sumiu, pode ser um deles. O progresso dos demais locais não mudou."]
   }

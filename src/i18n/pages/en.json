@@ -59,7 +59,7 @@
    "list": ["Resource Recycle and Lost Packages", "Mini Enigmas, Borough Blitzes and Perilous Personages", "Cognito Pins for fast travel", "Silverdrips, Wooden Crates and Readables", "Air Ducts and gatherables"],
    "web": "Turn on cards in the left panel and click a marker, then choose “Mark as collected” (on PC, Ctrl+click does it right away). Use the map picker to switch between the surface, interiors and sewers. If you can't find a spot on the street, it may be inside a building or in the sewers.",
    "pc": "Pick Silver Palace in Byeolji and open the big map in the game. The minimap in this game spins with your view, and Byeolji turns the markers with it to keep them in place.",
-   "and": "Live tracking works on the streets, indoors and in the sewers. Floating mode, a small map window over the game, works too. Both are in beta.",
+   "and": "Live tracking works on the streets, indoors and in the sewers. Floating mode, a small map window over the game, works too.",
    "xt": "Going district by district",
    "x": ["The city is dense, so markers overlap if you turn on every category at once. Try picking one district and starting with Resource Recycle and Lost Packages. Unlock the Cognito Pins first and it's easy to come back.", "Version 1.1.1 removed 370 spots that were wrong. If a place you marked earlier is gone, it may be one of those. Your progress on the remaining spots hasn't changed."]
   }

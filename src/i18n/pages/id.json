@@ -49,7 +49,7 @@
    "list": ["Daur Ulang Sumber Daya dan Package Locator", "Teka-teki Mini, Borough Blitz, dan Personel Berbahaya", "Cognito Pin untuk perjalanan cepat", "Silverdrip, Peti Kayu, dan Bacaan", "Saluran Udara dan bahan yang bisa diambil"],
    "web": "Nyalakan kartu di panel kiri, klik penanda, lalu pilih “Tandai sudah diambil” (di PC, Ctrl+klik langsung menandai). Gunakan pemilih peta untuk berganti antara permukaan, dalam ruangan, dan selokan. Jika lokasi tidak terlihat di jalan, mungkin ada di dalam bangunan atau selokan.",
    "pc": "Pilih Silver Palace di Byeolji, lalu buka peta besar di game. Minimap game ini berputar mengikuti arah pandang, dan Byeolji ikut memutar penandanya agar tetap pas.",
-   "and": "Pelacakan langsung berfungsi di jalanan, dalam ruangan, dan selokan. Mode mengambang, yaitu jendela peta kecil di atas game, juga bisa dipakai. Keduanya masih beta.",
+   "and": "Pelacakan langsung berfungsi di jalanan, dalam ruangan, dan selokan. Mode mengambang, yaitu jendela peta kecil di atas game, juga bisa dipakai.",
    "xt": "Jelajahi per distrik",
    "x": ["Kotanya padat, jadi penanda akan bertumpuk jika semua kategori dinyalakan. Pilih satu distrik dan mulai dari Daur Ulang Sumber Daya dan Package Locator. Buka Cognito Pin lebih dulu supaya mudah kembali.", "Versi 1.1.1 menghapus 370 lokasi yang salah. Jika tempat yang pernah kamu tandai hilang, mungkin itu salah satunya. Progres di lokasi lain tidak berubah."]
   }
